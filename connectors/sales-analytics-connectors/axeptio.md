@@ -60,7 +60,7 @@ Give the connector a unique name within your QUANTI: project, then click **Creat
 
 ## Prebuilt Reports
 
-The connector provides **12 prebuilt tables** organized into five groups: consent events, banner configuration, account structure, vendor catalog, and daily analytics.
+The connector provides **13 prebuilt tables** organized into five groups: consent events, banner configuration, account structure, vendor catalog, and daily analytics.
 
 ### Data model
 
@@ -182,6 +182,24 @@ erDiagram
         integer reject
         float consent_rate
     }
+    stats_by_country {
+        date date PK "UTC day"
+        string project_id PK
+        string country PK "ISO 3166-1 alpha-2"
+        string device PK
+        string config_version PK
+        integer pageview
+        integer visitor
+        integer suspected_bots
+        integer could_interact
+        integer widget_display
+        integer interaction
+        integer consent
+        integer partial
+        integer reject
+        integer bounce
+        integer quick_bounce
+    }
 
     projects ||--o{ consents : "project_id"
     projects ||--o{ cookies : "project_id"
@@ -189,6 +207,7 @@ erDiagram
     projects ||--o{ stats_daily : "project_id"
     projects ||--o{ stats_summary : "project_id"
     projects ||--o{ stats_by_dimension : "project_id"
+    projects ||--o{ stats_by_country : "project_id"
     cookies ||--o{ cookies_steps : "cookie_configuration_id"
     organizations ||--o{ organization_users : "organization_id"
     vendor_categories ||--o{ vendor_categories : "parent_category"
@@ -233,9 +252,46 @@ Stats tables provide **daily metrics per project**, refreshed by delete-insert o
 | `stats_daily` | Daily consent volume: accepts, partial consents, refusals, and unique visitors (bots excluded). |
 | `stats_summary` | Daily consent KPIs: consent rate, opt-in rate, interaction rate, quick bounce rate, with mobile/desktop split. Also exposes `suspected_bots` (already counted in `visitor`). |
 | `stats_by_dimension` | Daily consent stats broken down by device type (desktop, mobile, tablet, smarttv…). Summing devices slightly exceeds the daily total for visitors seen on multiple devices. |
+| `stats_by_country` | Daily consent stats per **country**, device and banner configuration, with the full banner funnel: pageviews, visitors, banner displays, visitors who could interact, interactions, consent choices (full, partial, refusal) and bounces. Days are in **UTC**. |
 
 {% hint style="warning" %}
-**visitor counts differ between stats tables.** `stats_daily.visitor` **excludes** suspected bots; `stats_summary.visitor` and `stats_by_dimension.visitor` **include** them. Use `stats_summary.visitor - stats_summary.suspected_bots` to get the bot-free figure from `stats_summary`.
+**visitor counts differ between stats tables.** `stats_daily.visitor` **excludes** suspected bots; `stats_summary.visitor`, `stats_by_dimension.visitor` and `stats_by_country.visitor` **include** them. Use `visitor - suspected_bots` to get the bot-free figure from `stats_summary` or `stats_by_country`.
+{% endhint %}
+
+#### stats\_by\_country
+
+**Dimensions**
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Day the stats are aggregated on, in **UTC** |
+| `project_id` | STRING | Axeptio project id |
+| `country` | STRING | Visitor country, ISO 3166-1 alpha-2 code |
+| `device` | STRING | Device segment (desktop, mobile, tablet) |
+| `config_version` | STRING | Cookie configuration id the visitor was served |
+
+**Metrics**
+
+| Column | Type | Description |
+|---|---|---|
+| `pageview` | INTEGER | Pageviews |
+| `visitor` | INTEGER | Unique visitors, suspected bots included |
+| `suspected_bots` | INTEGER | Visitors flagged as bots by Axeptio, already counted in `visitor` |
+| `could_interact` | INTEGER | Visitors who could interact with the consent banner |
+| `widget_display` | INTEGER | Consent banner displays |
+| `interaction` | INTEGER | Banner interactions (any choice made) |
+| `consent` | INTEGER | Full consent acceptances — same measure as `accept` in the other stats tables |
+| `partial` | INTEGER | Partial consents |
+| `reject` | INTEGER | Consent refusals |
+| `bounce` | INTEGER | Visitors who left without interacting with the banner |
+| `quick_bounce` | INTEGER | Visitors who left quickly without interacting with the banner |
+
+{% hint style="info" %}
+**Good to know about `stats_by_country`**
+
+* **UTC days.** This table comes from Axeptio's headless stats API, which has no timezone setting. The other stats tables follow the timezone chosen at setup, so daily totals can differ slightly between them.
+* **`consent`, not `accept`.** Full acceptances are named `consent` here; it is the same measure as `accept` in `stats_daily` and `stats_by_dimension`.
+* **Summing rows slightly overcounts visitors.** A visitor seen in two rows (two countries, devices or banner configurations on the same day) counts in both.
 {% endhint %}
 
 ***
@@ -253,7 +309,7 @@ Stats tables provide **daily metrics per project**, refreshed by delete-insert o
 | **Historical load** | Up to 365 days (1, 3, or 6 month quick options) |
 
 {% hint style="info" %}
-Stats and event tables (`consents`, `stats_daily`, `stats_summary`, `stats_by_dimension`) use a **delete-insert** strategy on the lookback window. Dimension tables (`cookies`, `projects`, `organizations`, etc.) use **append-only** insertion — a new row is added each time the record changes.
+Stats and event tables (`consents`, `stats_daily`, `stats_summary`, `stats_by_dimension`, `stats_by_country`) use a **delete-insert** strategy on the lookback window. Dimension tables (`cookies`, `projects`, `organizations`, etc.) use **append-only** insertion — a new row is added each time the record changes.
 {% endhint %}
 
 ***
@@ -286,9 +342,17 @@ These tables are user-scoped and only populated if the authenticated account bel
 
 <details>
 
+<summary>stats_by_country is empty</summary>
+
+When Axeptio refuses access to its stats for a project, QUANTI: logs a warning and leaves the table empty for that project; the other tables keep syncing. Check with Axeptio that the statistics option is enabled on your plan for that project.
+
+</details>
+
+<details>
+
 <summary>Stats show a discrepancy with the Axeptio dashboard</summary>
 
-Axeptio applies late attribution corrections within a short window. Use a lookback of at least 5 days. Also note that `stats_daily.visitor` excludes bots while `stats_summary.visitor` includes them — make sure you are comparing like-for-like figures.
+Axeptio applies late attribution corrections within a short window. Use a lookback of at least 5 days. Also note that `stats_daily.visitor` excludes bots while `stats_summary.visitor` includes them — make sure you are comparing like-for-like figures. `stats_by_country` is bucketed on UTC days, so its daily totals can differ from the other stats tables if your connector uses another timezone.
 
 </details>
 
