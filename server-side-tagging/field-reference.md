@@ -282,3 +282,15 @@ In Tag Manager, open your web container, then your Google tag (its ID starts wit
 **Why it matters**
 
 Writing the URL without https:// or with a trailing slash: the hits go nowhere and the server sees nothing. Without the parameter at all, the server sits idle and your site keeps sending its data directly to Google.
+
+### migration — Moving from another provider without interruption
+
+Answer Yes when this subdomain already serves a server-side tagging server at another provider and keeps its name. QUANTI: plugs it into your new server, with a valid HTTPS certificate, before you change its DNS records, so no visitor is cut off whatever your TTL.
+
+**Where to find it**
+
+QUANTI: gives you a TXT record named `_acme-challenge.<your subdomain>` to add in your DNS zone, at your DNS host. Once the server shows « Ready to switch », it displays the A and AAAA records to switch to; you change them whenever you want.
+
+**Why it matters**
+
+Changing the A/AAAA records before « Ready to switch ». Visitors whose DNS already sees the change reach a server that has no certificate for your subdomain yet: their browser refuses the connection and no tag fires, for as long as their DNS keeps the change (up to your TTL).
