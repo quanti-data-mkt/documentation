@@ -294,3 +294,15 @@ QUANTI: gives you a TXT record named `_acme-challenge.<your subdomain>` to add i
 **Why it matters**
 
 Changing the A/AAAA records before « Ready to switch ». Visitors whose DNS already sees the change reach a server that has no certificate for your subdomain yet: their browser refuses the connection and no tag fires, for as long as their DNS keeps the change (up to your TTL).
+
+### inherited_paths — Loading paths kept from your previous provider
+
+Some providers load GTM from a path of their own, e.g. `https://trk.yoursite.com/a1b2c3d4.js?id=GTM-XXXX`. Declaring that path lets your QUANTI: server answer on it too, so the snippet on your website stays as it is when you switch.
+
+**Where to find it**
+
+In your website's page source, the `src` of the Tag Manager snippet that points to your subdomain (the script, and the noscript iframe). « Detect from my site » reads it for you. Up to 4 paths.
+
+**Why it matters**
+
+Switching the DNS without declaring that path. The snippet asks your new server for a path it does not know, the request fails and the site loses all its tags at once. A path whose URL does not end with `?id=` followed by the container ID cannot be kept: the snippet has to be replaced.
