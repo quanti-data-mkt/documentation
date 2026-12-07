@@ -29,9 +29,9 @@ Dimensions affected in Quanti prebuilt reports:
 | Dimension | Reports |
 |---|---|
 | `browser_version` | Funnel Tech |
-| `manual_creative_format` | Data Driven Transaction IDs |
+| `manual_creative_format`, `source_platform` | Data Driven Transaction IDs |
 | `first_user_manual_creative_format`, `first_user_manual_marketing_tactic` | First User Acquisition |
-| `sessionmanual_creative_format`, `sessionmanual_marketing_tactic` | Session Acquisition |
+| `sessionmanual_creative_format`, `sessionmanual_marketing_tactic`, `session_source_platform` | Session Acquisition |
 
 **To load your history**, remove these dimensions from the report, then run a history reload.
 
