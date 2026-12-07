@@ -1,11 +1,11 @@
 ---
-description: 'Create pre-aggregated views of your data with the QUANTI: AI assistant'
+description: 'Create pre-aggregated views of your data with your own AI assistant, through the QUANTI: MCP server'
 ---
 
 # Aggregation Views
 
 {% hint style="info" %}
-Pre-aggregate cross-channel data in your warehouse, for faster analysis or to feed a push to an ad platform. Aggregation views can only be created through the AI assistant: ask the assistant to build one for you.
+Pre-aggregate cross-channel data in your warehouse, for faster analysis or to feed a push to an ad platform. Aggregation views can only be created through your own AI assistant, connected to the QUANTI: MCP server: ask it to build one for you.
 {% endhint %}
 
 ***
@@ -26,7 +26,7 @@ No authentication is required. Views are created in your warehouse with the cred
 
 ## Setup Instructions
 
-There is no setup screen for this connector. The AI assistant creates each view with the MCP tool `create_aggregation_view`.
+There is no setup screen for this connector. Your AI assistant creates each view with the MCP tool `create_aggregation_view`.
 
 {% stepper %}
 {% step %}

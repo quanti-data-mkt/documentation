@@ -12,7 +12,7 @@ Each QUANTI: project has three distinct roles: `owner`, `admin`, and `user`. Rol
 | View project members | ✅ | ✅ | ✅ |
 | View own permissions | ✅ | ✅ | ✅ |
 | Access the data warehouse (schema, datasets, tables) | ✅ | ✅ | ✅ |
-| Use the AI assistant (query) | ✅ | ✅ | ✅ |
+| Query the data with your AI assistant (MCP server) | ✅ | ✅ | ✅ |
 | Edit the project AI context | ✅ | ✅ | ✅ |
 | Invite a member | ✅ | ✅ | ❌ |
 | Change a member's role | ✅ | ✅ | ❌ |
@@ -36,7 +36,7 @@ Admins can manage the team (invite, change roles, remove members) but cannot mod
 
 **`user`**
 
-Users have read-only access to the project and its data. They can query the data warehouse and use the AI assistant, but cannot manage members or change any settings. This role is suited for analysts and stakeholders who consume data without administering the project.
+Users have read-only access to the project and its data. They can query the data warehouse, including from their own AI assistant through the QUANTI: MCP server, but cannot manage members or change any settings. This role is suited for analysts and stakeholders who consume data without administering the project.
 
 ***
 

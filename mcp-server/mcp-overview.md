@@ -14,7 +14,7 @@ In practice, this means you can ask questions to Claude, ChatGPT, or Copilot, an
 
 > 💬 "What are my top 10 Google Ads campaigns this month in terms of ROAS ?"
 
-The AI assistant automatically generates the SQL query, executes it on your data warehouse, and presents the results clearly.
+Your AI assistant automatically generates the SQL query, executes it on your data warehouse, and presents the results clearly.
 
 ## Features
 
