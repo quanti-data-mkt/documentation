@@ -4,7 +4,7 @@
 
 ## How it works
 
-Dashboards in QUANTI: are **AI-generated**. You describe what you want to see — the metrics, the time range, the layout — and the AI assistant builds the dashboard for you. Under the hood, each dashboard is a declarative spec that binds SQL queries to visual blocks. You never write HTML or JavaScript.
+Dashboards in QUANTI: are **AI-generated** by your own AI assistant, connected to QUANTI: through the [MCP server](../mcp-server/mcp-set-up.md). QUANTI: does not provide the assistant. You describe what you want to see — the metrics, the time range, the layout — and your assistant builds the dashboard for you. Under the hood, each dashboard is a declarative spec that binds SQL queries to visual blocks. You never write HTML or JavaScript.
 
 Each dashboard:
 - runs its queries **live** against your data warehouse when opened
@@ -15,7 +15,7 @@ Each dashboard:
 
 ## Creating a dashboard
 
-To create a dashboard, open the AI assistant and describe what you want:
+To create a dashboard, open your AI assistant (with the QUANTI: MCP server connected) and describe what you want:
 
 > *"Create a dashboard showing our last 30 days of Meta Ads performance — spend, CPC, CTR, and ROAS — with a daily trend chart and a campaign breakdown table."*
 
@@ -72,7 +72,7 @@ If you need a fixed period (e.g. "January 2026 only"), ask explicitly when creat
 
 Dashboards can be shared with any member of your QUANTI: workspace. Only the dashboard **owner** can manage sharing.
 
-To share a dashboard, ask the AI assistant:
+To share a dashboard, ask your AI assistant:
 
 > *"Share dashboard [name or URL] with user@example.com as viewer."*
 
@@ -93,7 +93,7 @@ Sharing a dashboard does not grant access to the underlying data warehouse. The 
 
 ## Modifying a dashboard
 
-To update an existing dashboard, ask the AI assistant to modify it by name or URL. The assistant reads the current state of the dashboard before making any changes, so you can ask for incremental updates:
+To update an existing dashboard, ask your AI assistant to modify it by name or URL. The assistant reads the current state of the dashboard before making any changes, so you can ask for incremental updates:
 
 > *"Add a weekly breakdown by country to the Meta Ads dashboard."*
 > *"Replace the bar chart with a stacked bar, grouped by campaign type."*

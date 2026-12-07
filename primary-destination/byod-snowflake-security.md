@@ -38,7 +38,7 @@ ACCOUNTADMIN ──creates──▶ QUANTI_<ID>_READER ◀──held by───
 7. **`USAGE` on the warehouse**: run queries on it. QUANTI: cannot resize or change it.
 8. **`USAGE`, `CREATE SCHEMA` on the database**: enter the database and create one schema per data source. QUANTI: owns what it creates and never touches your other schemas.
 9. **`EXECUTE MANAGED TASK`, `EXECUTE TASK`**: webhooks only, see [Webhooks: visits](byod-snowflake.md#webhooks-visits).
-10. **The read-only role `QUANTI_<ID>_READER`**: the AI assistant queries your data with it, never with the loading role. The script gives it no read right: each time QUANTI: creates a schema, it grants this role `SELECT` on that schema's tables and views, and nothing else. So the assistant cannot write, and cannot read your own schemas unless you grant them yourself (see **Tables you created yourself**).
+10. **The read-only role `QUANTI_<ID>_READER`**: the QUANTI: MCP server, used by your own AI assistant, queries your data with it, never with the loading role. The script gives it no read right: each time QUANTI: creates a schema, it grants this role `SELECT` on that schema's tables and views, and nothing else. So the assistant cannot write, and cannot read your own schemas unless you grant them yourself (see **Tables you created yourself**).
 11. **`WITH MANAGED ACCESS`**: QUANTI: creates its schemas in this mode. Only the schema's owner, QUANTI:'s loading role, or a role with the `MANAGE GRANTS` privilege can grant access to its tables. That is what lets QUANTI: open them to the read-only role without any account-wide privilege.
 
 ## Tables you created yourself
@@ -48,9 +48,9 @@ QUANTI: sees the schemas and tables it creates: they belong to its role. A table
 | To… | Grant to |
 |---|---|
 | push the table to a destination with a **reverse connector** | `QUANTI_<ID>_ROLE`, the loading role |
-| declare it in a **semantic view**, so the AI assistant can query it | `QUANTI_<ID>_READER`, the read-only role |
+| declare it in a **semantic view**, so your AI assistant can query it | `QUANTI_<ID>_READER`, the read-only role |
 
-The AI assistant only reads with `QUANTI_<ID>_READER`: a table granted to `QUANTI_<ID>_ROLE` alone stays invisible to it. For both uses, grant both roles.
+Your AI assistant only reads with `QUANTI_<ID>_READER`: a table granted to `QUANTI_<ID>_ROLE` alone stays invisible to it. For both uses, grant both roles.
 
 Give read access, nothing more: `USAGE` on the schema, `SELECT` on the table. Run as ACCOUNTADMIN, or as the role that owns the table. For the reverse connector:
 
@@ -59,14 +59,14 @@ GRANT USAGE  ON SCHEMA NEW_DB.PUBLIC        TO ROLE QUANTI_P2F89CC8E_ROLE;
 GRANT SELECT ON TABLE  NEW_DB.PUBLIC.ADOBE1 TO ROLE QUANTI_P2F89CC8E_ROLE;
 ```
 
-For the AI assistant, the same lines with the read-only role:
+For your AI assistant, the same lines with the read-only role:
 
 ```sql
 GRANT USAGE  ON SCHEMA NEW_DB.PUBLIC        TO ROLE QUANTI_P2F89CC8E_READER;
 GRANT SELECT ON TABLE  NEW_DB.PUBLIC.ADOBE1 TO ROLE QUANTI_P2F89CC8E_READER;
 ```
 
-For every table of a schema, including the ones you create later (replace `_ROLE` by `_READER` for the AI assistant):
+For every table of a schema, including the ones you create later (replace `_ROLE` by `_READER` for your AI assistant):
 
 ```sql
 GRANT USAGE  ON SCHEMA NEW_DB.PUBLIC                    TO ROLE QUANTI_P2F89CC8E_ROLE;

@@ -70,7 +70,7 @@ GRANT ROLE identifier($role_name) TO USER identifier($user_name);
 GRANT USAGE ON WAREHOUSE identifier($warehouse_name) TO ROLE identifier($role_name);
 GRANT USAGE, CREATE SCHEMA ON DATABASE identifier($database_name) TO ROLE identifier($role_name);
 
--- Read-only role for QUANTI:'s AI assistant: it only reads the schemas QUANTI: creates.
+-- Read-only role for the QUANTI: MCP server (used by your AI assistant): it only reads the schemas QUANTI: creates.
 SET reader_role_name = 'QUANTI_P2F89CC8E_READER';
 CREATE ROLE IF NOT EXISTS identifier($reader_role_name);
 GRANT ROLE identifier($reader_role_name) TO USER identifier($user_name);

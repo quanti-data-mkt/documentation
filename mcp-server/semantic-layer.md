@@ -43,7 +43,7 @@ The general idea of this transformation step is to make the data more digestible
 
 ## Describing a connected account
 
-Two fields, on the **Reports** tab of any connected account. They are read by the assistant, not by the pipeline: nothing in your data changes if you leave them empty — but the answers you get do.
+Two fields, on the **Reports** tab of any connected account. They are read by your AI assistant (through the MCP server), not by the pipeline: nothing in your data changes if you leave them empty — but the answers you get do.
 
 ### account\_description — What this connected account holds
 
