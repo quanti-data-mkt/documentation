@@ -105,3 +105,14 @@ Semantic View, **Reports** tab, **Semantic** panel of the table, **Partition col
 
 The classic mistake is to keep **None**, or to choose another date, on a table that BigQuery partitions with a required partition filter. A query that does not filter on that exact column is rejected with "Cannot query over table without a filter that can be used for partition elimination", and the assistant has to read the column name from the error and run the query again. We have seen an assistant's first query fail on a Semantic View because it filtered on a date column the table did not have.
 
+### primary_key — Primary key: the columns that make a row unique
+
+Tick the column or columns whose combined values identify one row of the table. Your AI assistant reads them through the MCP server as the unique key of the table. QUANTI: does not write this table, so ticking a box changes nothing in your data.
+
+**Where to find it**
+
+Semantic View, **Reports** tab, **Semantic** panel of the table, **Key** column. Tick every column of a composite key, for example `date` and `campaign_id`, then save.
+
+**Why it matters**
+
+The classic mistake is to leave every box empty on a table that can hold several rows for the same entity. The assistant then cannot tell a duplicate from a legitimate row. We have seen an assistant deduplicate such a table on a key it had guessed: rows were dropped and the totals came out wrong, with no error message.
