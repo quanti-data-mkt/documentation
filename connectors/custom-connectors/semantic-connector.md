@@ -103,4 +103,5 @@ Semantic View, **Reports** tab, **Semantic** panel of the table, **Partition col
 
 **Why it matters**
 
-Keeping **None**, or choosing another date, on a table that BigQuery partitions and that requires a filter on its partition. A query that does not filter on that exact column is rejected with "Cannot query over table without a filter that can be used for partition elimination". The assistant then has to read the column name from the error and start again, on every new question.
+The classic mistake is to keep **None**, or to choose another date, on a table that BigQuery partitions with a required partition filter. A query that does not filter on that exact column is rejected with "Cannot query over table without a filter that can be used for partition elimination", and the assistant has to read the column name from the error and run the query again. We have seen an assistant's first query fail on a Semantic View because it filtered on a date column the table did not have.
+
