@@ -92,3 +92,15 @@ Open the **Semantic** panel for any added table and add a description for each f
 * Any join keys that link this table to your QUANTI: connector data (e.g. "Can be joined with Meta Ads data on `date` and `country`")
 
 The richer the descriptions, the more accurately the MCP can cross-reference your external data with your QUANTI: connector data.
+
+### partition_column — Partition column: the date your assistant filters on
+
+The date column your AI assistant uses to restrict a query to a period. It is an indication read through the MCP server: it does not partition or modify the table.
+
+**Where to find it**
+
+Semantic View, **Reports** tab, **Semantic** panel of the table, **Partition column**, below Business Domain. The list shows the date and timestamp columns of the table. Choose the one that dates each row. When the table is partitioned in BigQuery, choose its partitioning column. Keep **None** when the table has no date.
+
+**Why it matters**
+
+Keeping **None**, or choosing another date, on a table that BigQuery partitions and that requires a filter on its partition. A query that does not filter on that exact column is rejected with "Cannot query over table without a filter that can be used for partition elimination". The assistant then has to read the column name from the error and start again, on every new question.
