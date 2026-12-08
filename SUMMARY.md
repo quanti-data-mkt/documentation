@@ -40,6 +40,7 @@
     * [Amplitude](connectors/analytics-connectors/amplitude.md)
     * [Apify](connectors/custom-connectors/apify.md)
     * [AppFollow](connectors/analytics-connectors/appfollow.md)
+    * [Apple Ads Repository](connectors/exogenous-connectors/apple-ads-repository.md)
     * [Apple Search Ads](connectors/marketing-connectors/apple-search-ads.md)
     * [AppLovin](connectors/marketing-connectors/applovin.md)
     * [AppNexus](connectors/marketing-connectors/appnexus.md)
