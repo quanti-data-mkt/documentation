@@ -202,6 +202,7 @@
   "data.table_nature": "data-management/data-insertion-strategies/insertion-method-selection-guide.md#What type of data are you synchronizing?",
   "semantic.account_description": "mcp-server/semantic-layer.md#account_description",
   "semantic.account_purpose": "mcp-server/semantic-layer.md#account_purpose",
+  "semantic.partition_column": "connectors/custom-connectors/semantic-connector.md#partition_column",
   "sgtm.adblock_paths": "server-side-tagging/field-reference.md#adblock_paths",
   "sgtm.availability": "server-side-tagging/field-reference.md#availability",
   "sgtm.billable_hits": "server-side-tagging/field-reference.md#billable_hits",
