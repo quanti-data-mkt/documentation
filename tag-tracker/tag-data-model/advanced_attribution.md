@@ -244,20 +244,20 @@ Boolean field indicating if the session (the row) occurred within the 180 days p
 
 ### is\_first\_clic\_30
 
-Boolean field indicating if the earliest session of the path is occurred within the 30 days preceding the conversion. Technically, this is the difference between `s_date` and `c_date` and it concern only session with a path\_index = 1.
+Boolean field indicating if the session (the row) is the earliest session of the path within the 30 days preceding the conversion. Technically, among the sessions whose difference between `s_date` and `c_date` is 30 days or less, it is the one with the lowest `path_index`. When no earlier session falls within the 30 days, it is the session during which the conversion took place: every conversion has exactly one first click.
 
 ### is\_first\_clic\_60
 
-Boolean field indicating if the earliest session of the path is occurred within the 60 days preceding the conversion. Technically, this is the difference between `s_date` and `c_date` and it concern only session with a path\_index = 1.
+Boolean field indicating if the session (the row) is the earliest session of the path within the 60 days preceding the conversion. Technically, among the sessions whose difference between `s_date` and `c_date` is 60 days or less, it is the one with the lowest `path_index`. When no earlier session falls within the 60 days, it is the session during which the conversion took place: every conversion has exactly one first click.
 
 ### is\_first\_clic\_90
 
-Boolean field indicating if the earliest session of the path is occurred within the 90 days preceding the conversion. Technically, this is the difference between `s_date` and `c_date` and it concern only session with a path\_index = 1.
+Boolean field indicating if the session (the row) is the earliest session of the path within the 90 days preceding the conversion. Technically, among the sessions whose difference between `s_date` and `c_date` is 90 days or less, it is the one with the lowest `path_index`. When no earlier session falls within the 90 days, it is the session during which the conversion took place: every conversion has exactly one first click.
 
 ### is\_first\_clic\_120
 
-Boolean field indicating if the earliest session of the path is occurred within the 120 days preceding the conversion. Technically, this is the difference between `s_date` and `c_date` and it concern only session with a path\_index = 1.
+Boolean field indicating if the session (the row) is the earliest session of the path within the 120 days preceding the conversion. Technically, among the sessions whose difference between `s_date` and `c_date` is 120 days or less, it is the one with the lowest `path_index`. When no earlier session falls within the 120 days, it is the session during which the conversion took place: every conversion has exactly one first click.
 
 ### is\_first\_clic\_180
 
-Boolean field indicating if the earliest session of the path is occurred within the 180 days preceding the conversion. Technically, this is the difference between `s_date` and `c_date` and it concern only session with a path\_index = 1.
+Boolean field indicating if the session (the row) is the earliest session of the path within the 180 days preceding the conversion. Technically, among the sessions whose difference between `s_date` and `c_date` is 180 days or less, it is the one with the lowest `path_index`. When no earlier session falls within the 180 days, it is the session during which the conversion took place: every conversion has exactly one first click.

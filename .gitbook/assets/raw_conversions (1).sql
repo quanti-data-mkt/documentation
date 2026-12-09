@@ -172,11 +172,13 @@ SELECT
     CASE WHEN timestamp_diff(c_date, date(s_datetime), day) <= 90 then TRUE ELSE FALSE END as  is_post_clic_90,
     CASE WHEN timestamp_diff(c_date, date(s_datetime), day) <= 120 then TRUE ELSE FALSE END as  is_post_clic_120,
     CASE WHEN timestamp_diff(c_date, date(s_datetime), day) <= 180 then TRUE ELSE FALSE END as  is_post_clic_180,
-    CASE WHEN path_index = 1 and timestamp_diff(c_date, date(s_datetime), day) <= 30 then TRUE ELSE FALSE END as is_first_clic_30,
-    CASE WHEN path_index = 1 and timestamp_diff(c_date, date(s_datetime), day) <= 60 then TRUE ELSE FALSE END as is_first_clic_60,
-    CASE WHEN path_index = 1 and timestamp_diff(c_date, date(s_datetime), day) <= 90 then TRUE ELSE FALSE END as is_first_clic_90,
-    CASE WHEN path_index = 1 and timestamp_diff(c_date, date(s_datetime), day) <= 120 then TRUE ELSE FALSE END as is_first_clic_120,
-    CASE WHEN path_index = 1 and timestamp_diff(c_date, date(s_datetime), day) <= 180 then TRUE ELSE FALSE END as is_first_clic_180
+    # First clic N jours : la premiere session DANS la fenetre de N jours (et non la premiere session du parcours si elle est dans la fenetre).
+    # La session de la conversion est toujours dans la fenetre : chaque conversion a donc un first clic et un seul.
+    CASE WHEN path_index = min(case when timestamp_diff(c_date, date(s_datetime), day) <= 30 then path_index end) over (partition by A.hit_id) then TRUE ELSE FALSE END as is_first_clic_30,
+    CASE WHEN path_index = min(case when timestamp_diff(c_date, date(s_datetime), day) <= 60 then path_index end) over (partition by A.hit_id) then TRUE ELSE FALSE END as is_first_clic_60,
+    CASE WHEN path_index = min(case when timestamp_diff(c_date, date(s_datetime), day) <= 90 then path_index end) over (partition by A.hit_id) then TRUE ELSE FALSE END as is_first_clic_90,
+    CASE WHEN path_index = min(case when timestamp_diff(c_date, date(s_datetime), day) <= 120 then path_index end) over (partition by A.hit_id) then TRUE ELSE FALSE END as is_first_clic_120,
+    CASE WHEN path_index = min(case when timestamp_diff(c_date, date(s_datetime), day) <= 180 then path_index end) over (partition by A.hit_id) then TRUE ELSE FALSE END as is_first_clic_180
 FROM tab_with_max_index A
 left join # pour récupérer les max_session en excluant les source_medium=direct/none
     (
