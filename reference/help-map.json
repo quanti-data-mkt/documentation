@@ -213,6 +213,7 @@
   "sgtm.domain_change": "server-side-tagging/field-reference.md#domain_change",
   "sgtm.extra_domains": "server-side-tagging/field-reference.md#extra_domains",
   "sgtm.ga4_routing": "server-side-tagging/field-reference.md#ga4_routing",
+  "sgtm.gtm_connect": "server-side-tagging/field-reference.md#gtm_connect",
   "sgtm.inherited_paths": "server-side-tagging/field-reference.md#inherited_paths",
   "sgtm.library_origin": "server-side-tagging/field-reference.md#library_origin",
   "sgtm.library_slug": "server-side-tagging/field-reference.md#library_slug",
