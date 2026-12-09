@@ -295,6 +295,10 @@ QUANTI: gives you a TXT record named `_acme-challenge.<your subdomain>` to add i
 
 Changing the A/AAAA records before « Ready to switch ». Visitors whose DNS already sees the change reach a server that has no certificate for your subdomain yet: their browser refuses the connection and no tag fires, for as long as their DNS keeps the change (up to your TTL).
 
+**Checking the switch**
+
+Your own computer may keep the old address well beyond the TTL, and show the previous provider while the rest of the world already reaches QUANTI:. Check with a public resolver (for example `dig @8.8.8.8 <your subdomain>`) before concluding the switch failed.
+
 ### inherited_paths — Loading paths kept from your previous provider
 
 Some providers load GTM from a path of their own, e.g. `https://trk.yoursite.com/a1b2c3d4.js?id=GTM-XXXX`. Declaring that path lets your QUANTI: server answer on it too, so the snippet on your website stays as it is when you switch.
