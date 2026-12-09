@@ -306,3 +306,15 @@ In your website's page source, the `src` of the Tag Manager snippet that points 
 **Why it matters**
 
 Switching the DNS without declaring that path. The snippet asks your new server for a path it does not know, the request fails and the site loses all its tags at once. A path whose URL does not end with `?id=` followed by the container ID cannot be kept: the snippet has to be replaced.
+
+### gtm_connect — Connecting Google Tag Manager
+
+Optional. Instead of copying your container configuration, pick your server container from your Tag Manager account, or let QUANTI: create a new one there. You can also select your web containers: each one is declared on your server, and its Google tag is pointed to your server in a new workspace. QUANTI: never publishes.
+
+**Where to find it**
+
+Sign in with a Google account that can edit containers in your Tag Manager account. Your changes wait in a workspace named « Quanti setup » in each web container: review it, then publish it yourself in Tag Manager.
+
+**Why it matters**
+
+Nothing changes on your site until you publish that workspace: your GA4 hits keep going straight to Google. When you move from another provider and create a new server container, import an export of your current one into it before you switch your DNS. A new container only has the default GA4 client: it receives your hits and sends them nowhere.
