@@ -258,6 +258,10 @@ Stats tables provide **daily metrics per project**, refreshed by delete-insert o
 **visitor counts differ between stats tables.** `stats_daily.visitor` **excludes** suspected bots; `stats_summary.visitor`, `stats_by_dimension.visitor` and `stats_by_country.visitor` **include** them. Use `visitor - suspected_bots` to get the bot-free figure from `stats_summary` or `stats_by_country`.
 {% endhint %}
 
+{% hint style="warning" %}
+**Unique visitors cannot be added up across days.** Axeptio counts unique visitors over the day requested. Summing several days counts a returning visitor once per day, so a weekly or monthly total is higher than the unique visitors Axeptio shows for the same period. This applies to every stats table. The gap stays small over short periods; for unique visitors over a whole period, refer to the Axeptio dashboard.
+{% endhint %}
+
 #### stats\_by\_country
 
 **Dimensions**
@@ -275,7 +279,7 @@ Stats tables provide **daily metrics per project**, refreshed by delete-insert o
 | Column | Type | Description |
 |---|---|---|
 | `pageview` | INTEGER | Pageviews |
-| `visitor` | INTEGER | Unique visitors, suspected bots included |
+| `visitor` | INTEGER | Unique visitors within the row (country, device and banner configuration), suspected bots included |
 | `suspected_bots` | INTEGER | Visitors flagged as bots by Axeptio, already counted in `visitor` |
 | `could_interact` | INTEGER | Visitors who could interact with the consent banner |
 | `widget_display` | INTEGER | Consent banner displays |
@@ -291,8 +295,23 @@ Stats tables provide **daily metrics per project**, refreshed by delete-insert o
 
 * **UTC days.** This table comes from Axeptio's headless stats API, which has no timezone setting. The other stats tables follow the timezone chosen at setup, so daily totals can differ slightly between them.
 * **`consent`, not `accept`.** Full acceptances are named `consent` here; it is the same measure as `accept` in `stats_daily` and `stats_by_dimension`.
-* **Summing rows slightly overcounts visitors.** A visitor seen in two rows (two countries, devices or banner configurations on the same day) counts in both.
+* **Summing rows slightly overcounts visitor columns.** `visitor`, `suspected_bots`, `could_interact` and `bounce` are deduplicated within each row only: a visitor seen in two rows on the same day (two countries, devices or banner configurations) counts in both. Event columns (`pageview`, `widget_display`, `interaction`, `consent`, `partial`, `reject`) add up to the same daily totals as Axeptio's summary.
+* **Daily unique visitors.** For the number of unique visitors per day, use `stats_summary.visitor`, which is deduplicated over the whole day. Use `stats_by_country` for breakdowns by country, device or banner configuration.
 {% endhint %}
+
+#### Computing consent rates
+
+`stats_by_country` stores counts only. Rates are not additive: sum the counts over the scope you need (day, period, country, device…), then divide. Axeptio computes its rates as follows:
+
+| Rate | Formula |
+|---|---|
+| Interaction rate | `interaction / could_interact` |
+| Consent rate | `(consent + partial) / interaction` |
+| Opt-in rate | `(consent + partial) / could_interact` |
+| Bounce rate | `bounce / visitor` |
+| Quick bounce rate | `quick_bounce / visitor` |
+
+Consent rate only uses event columns, so it matches Axeptio exactly. Rates that divide by a visitor column (interaction rate, opt-in rate, bounce rate, quick bounce rate) can differ slightly when computed on summed rows, for the reasons above.
 
 ***
 
@@ -353,6 +372,19 @@ When Axeptio refuses access to its stats for a project, QUANTI: logs a warning a
 <summary>Stats show a discrepancy with the Axeptio dashboard</summary>
 
 Axeptio applies late attribution corrections within a short window. Use a lookback of at least 5 days. Also note that `stats_daily.visitor` excludes bots while `stats_summary.visitor` includes them — make sure you are comparing like-for-like figures. `stats_by_country` is bucketed on UTC days, so its daily totals can differ from the other stats tables if your connector uses another timezone.
+
+</details>
+
+<details>
+
+<summary>Visitor totals are higher than in the Axeptio dashboard</summary>
+
+Two effects add up, and both only affect visitor columns (`visitor`, `suspected_bots`, `could_interact`, `bounce`):
+
+* **Within a day**, summing the rows of `stats_by_country` counts a visitor once per country, device and banner configuration they were seen in. Use `stats_summary.visitor` for daily unique visitors.
+* **Across several days**, summing daily rows counts a returning visitor once per day. The connector stores daily figures, so unique visitors over a whole period cannot be rebuilt from them.
+
+Event counts (pageviews, banner displays, interactions, consents, refusals) are not affected and match the Axeptio dashboard.
 
 </details>
 
