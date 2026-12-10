@@ -41,16 +41,21 @@ that only exists inside the server and cannot be reached from the Internet.
 ## Setting it up
 
 1. Open your server in QUANTI:, then the **Enrichment** tab, and enable the option.
-2. Create a collection: choose the source table or view, the key column, and the
-   fields to add. Give it a short name, in lowercase letters, digits and
-   underscores (`products`, `users`). The name is what you will type in Tag
-   Manager, and it cannot be changed after the first refresh.
-3. Download the variable template from the same tab. The downloaded file lists the
-   collections of your server and their fields in the help of the **Collection**
-   parameter.
-4. In your server container, open **Templates**, create a new variable template,
+2. Click **Create a collection**. It opens the connector page of your server's
+   enrichment, where each collection is created and mapped in the **Mapping**
+   tab, like any reverse connector: choose the source table or view, the key
+   column, and the fields to add.
+3. Name the collection. There are no predefined names: the name is the one you
+   give it here, in lowercase letters, digits and underscores, 32 characters at
+   most. `products` and `users` in this page are only examples. The name is what
+   you will type in Tag Manager, and it cannot be changed after the first
+   refresh.
+4. Back in the **Enrichment** tab, download the variable template. The downloaded
+   file lists the collections of your server and their fields in the help of the
+   **Collection** parameter.
+5. In your server container, open **Templates**, create a new variable template,
    then use the ⋮ menu and **Import** to load the file.
-5. Create one variable per need (see below), then use it in your tags.
+6. Create one variable per need (see below), then use it in your tags.
 
 {% hint style="info" %}
 A server created before enrichment existed shows a message asking you to contact
@@ -106,7 +111,8 @@ Returns the record matching a key, or a single field of it.
 
 ## Example: bidding on margin with Google Ads
 
-1. Create a `products` collection with the key `item_id` and the field `margin`.
+1. Create a collection, named `products` here, with the key `item_id` and the
+   field `margin`.
 2. Create a variable **Order margin**: Returns *A field summed over the items*,
    Field to sum `margin`, When an item is not in the collection *Return nothing*.
 3. In your Google Ads conversion tag, set the conversion value to
