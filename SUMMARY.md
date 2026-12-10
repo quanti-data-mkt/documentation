@@ -16,6 +16,7 @@
 * [Track](track/README.md)
   * [Server-side tagging](server-side-tagging/README.md)
     * [Setting up server-side tagging](server-side-tagging/setup-guide.md)
+    * [Enrichment](server-side-tagging/enrichment.md)
     * [Field reference](server-side-tagging/field-reference.md)
   * [Tracking tags](tag-tracker/README.md)
     * [Tag setup](tag-tracker/tag-setup.md)
