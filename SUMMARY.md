@@ -128,6 +128,7 @@
     * [TimeOne](connectors/marketing-connectors/timeone.md)
     * [Tune](connectors/marketing-connectors/tune.md)
     * [Weather](connectors/exogenous-connectors/weather.md)
+    * [Webflow](connectors/sales-analytics-connectors/webflow.md)
     * [Wonderpush](connectors/marketing-connectors/wonderpush.md)
     * [X Ads](connectors/marketing-connectors/x.md)
     * [YouTube Analytics](connectors/analytics-connectors/youtube-analytics.md)
