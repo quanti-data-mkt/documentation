@@ -549,3 +549,15 @@ This is expected: `pages`, `collections`, `collection_items`, `forms`, `products
 Contact QUANTI: support at support@quanti.io or consult our documentation at https://docs.quanti.io
 
 </details>
+
+### access_token — Where to find your Webflow site API token
+
+The site API token lets QUANTI: read the data of one Webflow site (pages, CMS, forms, e-commerce). It replaces any login: QUANTI: deduces the site from the token, so there is no site to select afterwards.
+
+**Where to find it**
+
+In Webflow, click the gear icon of the SITE you want to connect, then open Apps & integrations in the left sidebar. In the API access section, click Generate API token, give it read access to Sites, Pages, CMS, Forms and Ecommerce, generate it and copy it. Only site administrators can create one. One token covers one site: to sync several sites, create one token and one connector per site.
+
+**Why it matters**
+
+Generating the token from the WORKSPACE settings instead of the site settings. A workspace token only offers workspace permissions (Workspace, Workspace Members, Libraries) and no access to site data, so the token check fails with a 403 error. Generate a new token from the site's gear icon.
