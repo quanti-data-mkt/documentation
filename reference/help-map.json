@@ -110,6 +110,7 @@
   "connector.timeone": "connectors/marketing-connectors/timeone.md",
   "connector.tune": "connectors/marketing-connectors/tune.md",
   "connector.weather": "connectors/exogenous-connectors/weather.md",
+  "connector.webflow.access_token": "connectors/sales-analytics-connectors/webflow.md#access_token",
   "connector.webhook-brevo": "connectors/analytics-connectors/webhook-brevo.md",
   "connector.webhook-brevo.campaign_email_events": "connectors/analytics-connectors/webhook-brevo.md#Columns of `campaign_email_events`",
   "connector.webhook-brevo.campaign_sms_events": "connectors/analytics-connectors/webhook-brevo.md#Columns of the SMS tables",
