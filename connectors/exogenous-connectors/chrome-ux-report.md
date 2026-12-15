@@ -31,19 +31,19 @@ The connector authenticates with a Google API key. The same key reads the daily 
 
 {% stepper %}
 {% step %}
-#### Enable the API
+#### How to enable the API?
 
 In the [Google Cloud Console](https://console.cloud.google.com/), open **APIs & Services > Library**, search for **Chrome UX Report API** and click **Enable**.
 {% endstep %}
 
 {% step %}
-#### Create the key
+#### How to create the key?
 
 Open **APIs & Services > Credentials**, click **Create credentials > API key** and copy the key (it starts with `AIza`).
 {% endstep %}
 
 {% step %}
-#### Restrict the key
+#### How to restrict the key?
 
 Click the key, set **API restrictions** to **Restrict key**, select **Chrome UX Report API** and save. The key then cannot be used for any other Google API.
 {% endstep %}
