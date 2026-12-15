@@ -6,8 +6,6 @@ description: 'Send the profit margin of each order to Google Ads as the conversi
 
 To bid on profit instead of revenue, send the margin of each order to Google Ads as the conversion value. With Enrichment, your server-side Tag Manager container reads the margin of each product from your data warehouse during the hit, so your margins never appear in the page.
 
-<a href="https://www.quanti.io/contact" class="button primary">Book a demo</a>
-
 ## The problem
 
 Value-based bidding in Google Ads optimizes toward the conversion value you send. Most sites send the order revenue, so two orders of the same amount count the same, whatever they earn you.
