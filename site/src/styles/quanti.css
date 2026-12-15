@@ -1,0 +1,75 @@
+/* QUANTI: brand on top of Starlight: palette, Inter + Fira Code, pill buttons. */
+:root {
+	--sl-font: 'Inter Variable', Arial, sans-serif;
+	--sl-font-mono: 'Fira Code', ui-monospace, 'SF Mono', Consolas, Menlo, monospace;
+	--sl-content-width: 62rem;
+	/* dark theme */
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #f3f4f6;
+	--sl-color-gray-2: #d1d5db;
+	--sl-color-gray-3: #9ca3af;
+	--sl-color-gray-4: #4b5563;
+	--sl-color-gray-5: #1f2937;
+	--sl-color-gray-6: #111827;
+	--sl-color-black: #030712;
+	--sl-color-accent-low: #450507;
+	--sl-color-accent: #ff340f;
+	--sl-color-accent-high: #10ff9c;
+}
+:root[data-theme='light'] {
+	--sl-color-white: #030712;
+	--sl-color-gray-1: #111827;
+	--sl-color-gray-2: #1f2937;
+	--sl-color-gray-3: #4b5563;
+	--sl-color-gray-4: #6b7280;
+	--sl-color-gray-5: #d1d5db;
+	--sl-color-gray-6: #f3f4f6;
+	--sl-color-gray-7: #f9fafb;
+	--sl-color-black: #ffffff;
+	--sl-color-accent-low: #ffe2d4;
+	--sl-color-accent: #ff340f;
+	--sl-color-accent-high: #c70e07;
+}
+h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.01em; }
+.sl-markdown-content a:not(.sl-link-button):not(.q-card) { color: #009859; }
+:root[data-theme='dark'] .sl-markdown-content a:not(.sl-link-button):not(.q-card) { color: #10ff9c; }
+
+/* theme-dependent images */
+:root[data-theme='light'] .q-dark, :root[data-theme='dark'] .q-light { display: none !important; }
+.q-figure { width: 100%; height: auto; margin-block: 1.5rem; }
+.q-product-icon { width: 48px; height: 48px; }
+
+/* buttons: pill, Fira Code, uppercase */
+.q-cta, .sl-link-button {
+	font-family: var(--sl-font-mono);
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	font-size: 0.8rem !important;
+	border-radius: 80px !important;
+	text-decoration: none;
+}
+.q-cta { background: #ff340f; color: #fff; padding: 0.55rem 1.1rem; white-space: nowrap; }
+.q-cta:hover { background: #ff5e37; }
+.sl-link-button.primary { background: #ff340f; border-color: #ff340f; color: #fff; }
+
+/* two or three columns of prose */
+.q-columns { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-block: 1rem; }
+.q-columns > div > :first-child { margin-top: 0; }
+
+/* cards */
+.q-grid { display: grid; gap: 1rem; grid-template-columns: repeat(var(--q-cols), minmax(0, 1fr)); margin-block: 1.25rem; }
+@media (max-width: 50rem) { .q-grid { grid-template-columns: 1fr; } }
+.q-card {
+	display: flex; flex-direction: column; text-decoration: none; color: var(--sl-color-white);
+	border: 1px solid var(--sl-color-gray-5); background: var(--sl-color-black);
+	border-radius: 8px; overflow: hidden; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.q-card:hover { transform: translateY(-2px); border-color: var(--sl-color-gray-3); box-shadow: 0 6px 18px rgba(3, 7, 18, 0.12); }
+.q-card-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.q-card-body { display: flex; flex-direction: column; gap: 0.4rem; padding: 1rem 1.1rem 1.2rem; }
+.q-card-icon { width: 28px; height: 28px; margin-bottom: 0.2rem; }
+.q-card-title { font-weight: 600; line-height: 1.3; }
+.q-card-desc { color: var(--sl-color-gray-3); font-size: 0.9rem; line-height: 1.5; }
+
+.q-columns > div > h3, .q-columns > div > p:first-child { margin-top: 0 !important; }
+.q-columns > div > * + * { margin-top: 1rem; }

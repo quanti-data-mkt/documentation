@@ -1,0 +1,14 @@
+---
+// A card that is one big link: optional cover (light/dark) or small icon, title, description.
+const { title, description, href, cover, coverDark, icon } = Astro.props;
+---
+
+<a class:list={['q-card', { 'q-card-cover': cover }]} href={href}>
+	{cover && <img class:list={['q-card-img', { 'q-light': coverDark }]} src={cover} alt="" loading="lazy" />}
+	{coverDark && <img class="q-card-img q-dark" src={coverDark} alt="" loading="lazy" />}
+	<span class="q-card-body">
+		{icon && <img class="q-card-icon" src={icon} alt="" />}
+		<span class="q-card-title">{title}</span>
+		{description && <span class="q-card-desc">{description}</span>}
+	</span>
+</a>

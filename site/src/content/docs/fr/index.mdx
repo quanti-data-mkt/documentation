@@ -1,0 +1,25 @@
+---
+title: "QUANTI:"
+template: splash
+hero:
+  title: "Des données marketing aux résultats business. En toute confiance."
+  tagline: "L'infrastructure data-marketing 360° à laquelle votre équipe et votre IA peuvent se fier."
+  actions:
+    - text: Bien démarrer
+      link: /learn/fr/get-started/
+      icon: right-arrow
+    - text: Demander une démo
+      link: https://www.quanti.io/contact
+      variant: minimal
+---
+
+import QCard from '../../../components/QCard.astro';
+import QGrid from '../../../components/QGrid.astro';
+
+<QGrid cols={3}>
+<QCard title="Track" description="Collectez les événements de vos sites et apps, côté serveur et directement dans votre data warehouse." href="/learn/fr/track/" cover="/learn/assets/fr/track_card.svg" coverDark="/learn/assets/fr/track_card_dark.svg" />
+<QCard title="Connect" description="Toutes vos sources marketing dans votre data warehouse, chaque jour." href="/learn/fr/connect/" cover="/learn/assets/fr/connect_card.svg" coverDark="/learn/assets/fr/connect_card_dark.svg" />
+<QCard title="Store" description="Un data warehouse managé, ou votre propre BigQuery, Snowflake ou ClickHouse." href="/learn/fr/store/" cover="/learn/assets/fr/store_card.svg" coverDark="/learn/assets/fr/store_card_dark.svg" />
+<QCard title="Activate" description="Renvoyez audiences et conversions vers vos plateformes publicitaires et analytics." href="/learn/fr/activate/" cover="/learn/assets/fr/activate_card.svg" coverDark="/learn/assets/fr/activate_card_dark.svg" />
+<QCard title="Ask AI" description="Posez vos questions sur vos données en langage naturel, depuis votre propre assistant IA connecté à QUANTI:." href="/learn/fr/ask-ai/" cover="/learn/assets/fr/askAI_card.svg" coverDark="/learn/assets/fr/askAI_card_dark.svg" />
+</QGrid>

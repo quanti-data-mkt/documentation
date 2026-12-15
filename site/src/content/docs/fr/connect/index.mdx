@@ -1,0 +1,76 @@
+---
+title: "Connect : les connecteurs de données marketing pour votre data warehouse"
+description: "Amenez vos données marketing, ventes et analytics dans votre data warehouse avec les connecteurs QUANTI:, et recevez vos événements en temps réel par webhook."
+sidebar:
+  label: "Connect"
+tableOfContents: false
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+import QCard from '../../../../components/QCard.astro';
+import QGrid from '../../../../components/QGrid.astro';
+import ThemedImage from '../../../../components/ThemedImage.astro';
+
+<img class="q-product-icon" src="/learn/assets/fr/product-connect.svg" alt="Connect" />
+
+Connect amène vos données marketing dans votre data warehouse : plateformes publicitaires, outils analytics, outils de vente et de gestion, fichiers et bases de données. Les webhooks temps réel reçoivent les événements au moment où ils se produisent.
+
+<ThemedImage light="/learn/assets/fr/connect-overview.svg" dark="/learn/assets/fr/connect-overview_dark.svg" alt="Les connecteurs synchronisent les données de vos plateformes dans votre data warehouse selon un planning. Les webhooks temps réel reçoivent les événements de tout autre outil sur un point d'entrée HTTPS dédié et les écrivent dans votre data warehouse." />
+
+## Deux façons d'amener vos données
+
+<div class="q-columns">
+<div>
+
+### Les connecteurs
+
+Connectez un compte : chaque synchronisation crée des tables prêtes à l'emploi dans votre data warehouse, les Pre-built Reports du connecteur, par exemple les campagnes publicitaires ou les performances quotidiennes.
+
+Les synchronisations se lancent à la main sur l'offre Free, tournent chaque jour à partir de l'offre Pro, et peuvent tourner chaque heure sur l'offre Enterprise.
+
+<LinkButton href="https://docs.quanti.io/connect/connectors" variant="secondary">Tous les connecteurs</LinkButton>
+
+</div>
+
+<div>
+
+### Les webhooks temps réel
+
+Un point d'entrée HTTPS dédié pour tout outil qui n'a pas de connecteur natif. QUANTI: génère l'URL, déduit le schéma de votre premier envoi de test, et achemine les données dans votre data warehouse.
+
+Chaque envoi est inséré tel qu'il est reçu, sans transformation.
+
+<LinkButton href="https://docs.quanti.io/connect/webhook-custom" variant="secondary">Webhooks temps réel</LinkButton>
+
+</div>
+</div>
+
+## Ce que vous pouvez en faire
+
+<QGrid cols={3}>
+<QCard title="Recevoir les événements Shopify en temps réel" description="Commandes, remboursements, clients, paniers, produits et stocks arrivent dans votre data warehouse au fil de l'eau, une table par événement." href="https://docs.quanti.io/connect/webhook-custom/webhook-shopify" cover="/learn/assets/fr/guide_webhook_shopify.svg" />
+<QCard title="Brancher un outil qui n'a pas de connecteur" description="Événements CRM, alertes applicatives, formulaires web, notifications e-commerce : envoyez-les sur un point d'entrée HTTPS dédié." href="https://docs.quanti.io/connect/webhook-custom" cover="/learn/assets/fr/guide_webhook_custom.svg" />
+<QCard title="Ajouter du contexte externe à vos analyses" description="Calendrier, météo, données démographiques et économiques, à côté de vos propres données." href="https://docs.quanti.io/connect/exogenous-connectors" cover="/learn/assets/fr/guide_market_insights.svg" />
+</QGrid>
+
+## Parcourir les connecteurs
+
+La documentation de référence est pour l'instant en anglais.
+
+<QGrid cols={3}>
+<QCard title="Tous les connecteurs" description="Tous les connecteurs, de A à Z." href="https://docs.quanti.io/connect/connectors" />
+<QCard title="Marketing" description="Plateformes publicitaires, réseaux sociaux, réseaux d'affiliation et outils d'emailing." href="https://docs.quanti.io/connect/marketing-connectors" />
+<QCard title="Sales" description="E-commerce, CRM, paiement, comptabilité et autres outils de gestion." href="https://docs.quanti.io/connect/sales-analytics-connectors" />
+<QCard title="Analytics" description="Outils d'analytics web, app et produit." href="https://docs.quanti.io/connect/analytics-connectors" />
+<QCard title="Custom" description="Fichiers, feuilles de calcul, bases de données, scrapers et vues construites dans votre data warehouse." href="https://docs.quanti.io/connect/custom-connectors" />
+<QCard title="Market Insights" description="Du contexte externe pour vos analyses : calendrier, météo, données démographiques et économiques." href="https://docs.quanti.io/connect/exogenous-connectors" />
+</QGrid>
+
+## Aller plus loin
+
+<QGrid cols={2}>
+<QCard title="Choisir comment les nouvelles lignes rencontrent l'existant" description="Insert, replace ou upsert : la stratégie d'insertion décide si les données sont ajoutées, remplacées ou mises à jour dans vos tables." href="https://docs.quanti.io/connect/data-insertion-strategies" cover="/learn/assets/fr/feature_insertion_strategies.svg" />
+<QCard title="Comprendre les dates, le lookback et les clés" description="Dates et partitionnement, fenêtre de lookback, clés primaires." href="https://docs.quanti.io/connect/fundamental-concepts" cover="/learn/assets/fr/feature_data_concepts.svg" />
+</QGrid>
+
+<LinkButton href="https://www.quanti.io/contact" variant="primary">Demander une démo</LinkButton>
