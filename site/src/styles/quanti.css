@@ -73,3 +73,9 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.01em; }
 
 .q-columns > div > h3, .q-columns > div > p:first-child { margin-top: 0 !important; }
 .q-columns > div > * + * { margin-top: 1rem; }
+
+/* Header logo: Starlight sizes it to the full bar height, too heavy for a wordmark. */
+.site-title img {
+	height: 1.375rem;
+	width: auto;
+}
