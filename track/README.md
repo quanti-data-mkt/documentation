@@ -20,7 +20,7 @@ layout:
 
 Track collects the events of your websites and apps. It gives you two ways to do it, which you can use together: a server-side tagging server of your own, and tracking tags that send events straight into your data warehouse.
 
-<figure><img src="../.gitbook/assets/track-overview.svg" alt="Your site sends events to your own tagging server, which forwards them to GA4 and your other destinations. Tracking tags write events straight into your data warehouse. Enrichment lets the tagging server read your data warehouse."><figcaption></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/track-overview_dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/track-overview.svg" alt="Your site sends events to your own tagging server, which forwards them to GA4 and your other destinations. Tracking tags write events straight into your data warehouse. Enrichment lets your tags read your data warehouse."></picture><figcaption></figcaption></figure>
 
 ## Two ways to collect
 
@@ -46,9 +46,11 @@ You get three tables: every hit, every session, and every conversion attributed 
 {% endcolumn %}
 {% endcolumns %}
 
-## What you can do with it
+## Use cases: what you can do with Track
 
-<table data-view="cards"><thead><tr><th width="48"></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><i class="fa-scale-balanced"></i></td><td><strong>Bid on profit margin in Google Ads</strong></td><td>Send the margin of each order as the conversion value, without publishing your margins in the page.</td><td><a href="use-cases/bid-on-margin-google-ads.md">Bid on profit margin in Google Ads</a></td></tr><tr><td><i class="fa-lightbulb"></i></td><td><strong>All use cases</strong></td><td>Concrete problems, solved step by step.</td><td><a href="use-cases/README.md">Use cases</a></td></tr></tbody></table>
+Concrete problems, solved step by step.
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-cover data-type="image">Cover image</th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover-dark data-type="image">Cover image (dark)</th></tr></thead><tbody><tr><td><strong>Bid on profit margin in Google Ads</strong></td><td>Send the margin of each order as the conversion value, without publishing your margins in the page.</td><td><a href="../.gitbook/assets/usecase_margin_google_ads.svg">usecase_margin_google_ads.svg</a></td><td><a href="use-cases/bid-on-margin-google-ads.md">Bid on profit margin in Google Ads</a></td><td><a href="../.gitbook/assets/usecase_margin_google_ads_dark.svg">usecase_margin_google_ads_dark.svg</a></td></tr><tr><td><strong>All use cases</strong></td><td>Every Track use case, in one place.</td><td><a href="../.gitbook/assets/usecase_all_track.svg">usecase_all_track.svg</a></td><td><a href="use-cases/README.md">Use cases</a></td><td><a href="../.gitbook/assets/usecase_all_track_dark.svg">usecase_all_track_dark.svg</a></td></tr></tbody></table>
 
 ## What server-side tagging changes
 
@@ -80,23 +82,7 @@ Everything passes through your container, so you decide what each destination re
 
 ## Go further
 
-{% columns %}
-{% column width="50%" %}
-### Add your warehouse data to your events
-
-With Enrichment, your tags read data from your data warehouse while a hit is being processed: the margin and stock of a product, the segment of a customer, any field your site does not know or should not expose.
-
-<a href="../server-side-tagging/enrichment.md" class="button secondary">Enrichment</a>
-{% endcolumn %}
-
-{% column width="50%" %}
-### Tie each visit to the ad that drove it
-
-Tracking Templates add a click identifier to your ad URLs, so each visit can be matched with its ad.
-
-<a href="../concepts/tracking-templates.md" class="button secondary">Tracking Templates</a>
-{% endcolumn %}
-{% endcolumns %}
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-cover data-type="image">Cover image</th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover-dark data-type="image">Cover image (dark)</th></tr></thead><tbody><tr><td><strong>Add your warehouse data to your events</strong></td><td>With Enrichment, your tags read data from your data warehouse while a hit is being processed: the margin and stock of a product, the segment of a customer, any field your site does not know or should not expose.</td><td><a href="../.gitbook/assets/feature_enrichment.svg">feature_enrichment.svg</a></td><td><a href="../server-side-tagging/enrichment.md">Enrichment</a></td><td><a href="../.gitbook/assets/feature_enrichment_dark.svg">feature_enrichment_dark.svg</a></td></tr><tr><td><strong>Tie each visit to the ad that drove it</strong></td><td>Tracking Templates add a click identifier to your ad URLs, so each visit can be matched with its ad.</td><td><a href="../.gitbook/assets/feature_tracking_templates.svg">feature_tracking_templates.svg</a></td><td><a href="../concepts/tracking-templates.md">Tracking Templates</a></td><td><a href="../.gitbook/assets/feature_tracking_templates_dark.svg">feature_tracking_templates_dark.svg</a></td></tr></tbody></table>
 
 ## Documentation
 

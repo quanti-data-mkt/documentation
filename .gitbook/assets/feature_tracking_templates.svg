@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="FEATURE: Tracking Templates">
+  <rect width="1600" height="900" fill="#f9fafb"/>
+  <rect x="1240" y="0" width="180" height="180" fill="#e5e7eb"/>
+  <path d="M1420,0 A180,180 0 0 1 1600,180 h-180 Z" fill="#103ffa"/>
+  <path d="M1240,180 v180 h-180 A180,180 0 0 1 1240,180 Z" fill="#88bdff"/>
+  <path d="M1240,180 h180 A180,180 0 0 1 1240,360 Z" fill="#3470ff"/>
+  <rect x="1420" y="180" width="180" height="180" fill="#d6ebff"/>
+  <circle cx="1150.0" cy="450.0" r="90.0" fill="#103ffa"/>
+  <rect x="1240" y="360" width="180" height="180" fill="#e5e7eb"/>
+  <path d="M1600,360 v180 h-180 A180,180 0 0 1 1600,360 Z" fill="#88bdff"/>
+  <rect x="1060" y="540" width="180" height="180" fill="#e5e7eb"/>
+  <path d="M1420,540 v180 h-180 A180,180 0 0 1 1420,540 Z" fill="#d6ebff"/>
+  <circle cx="1510.0" cy="630.0" r="90.0" fill="#3470ff"/>
+  <path d="M1240,720 h180 A180,180 0 0 1 1240,900 Z" fill="#103ffa"/>
+  <rect x="1420" y="720" width="180" height="180" fill="#e5e7eb"/>
+  <rect x="96" y="120" width="361" height="92" rx="46" fill="#103ffa"/>
+  <text x="276.5" y="184" text-anchor="middle" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="52" letter-spacing="7" fill="#ffffff">FEATURE</text>
+  <text x="96" y="410" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="132" font-weight="500" letter-spacing="-3" fill="#030712">Tracking</text><text x="96" y="560" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="132" font-weight="500" letter-spacing="-3" fill="#030712">Templates</text>
+  <text x="96" y="790" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="50" letter-spacing="6" fill="#6b7280">AD URLS</text>
+</svg>

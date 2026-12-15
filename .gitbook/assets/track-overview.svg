@@ -1,46 +1,47 @@
-<svg role="img" aria-label="How Track collects events: your site sends events to your own tagging server, which forwards them to GA4 and your other destinations, and tracking tags write events straight into your data warehouse. Enrichment lets the tagging server read your data warehouse." xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720" role="img" aria-label="Your site sends events to your own tagging server, which forwards them to GA4 and your other destinations. Tracking tags write events straight into your data warehouse. Enrichment lets your tags read your data warehouse.">
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#103ffa"/>
-    </marker>
+    <marker id="f" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="#103ffa"/></marker>
+    <marker id="e" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="#ff340f"/></marker>
   </defs>
+  <rect x="1" y="1" width="1598" height="718" fill="#f9fafb" stroke="#e5e7eb" stroke-width="2"/>
+  <path d="M1599,539 v180 h-180 A180,180 0 0 1 1599,539 Z" fill="#e5e7eb"/>
+  <path d="M1,1 h180 A180,180 0 0 1 1,181 Z" fill="#e5e7eb"/>
 
-  <rect x="0.5" y="0.5" width="959" height="379" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="72" y="92" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="24" letter-spacing="4" fill="#6b7280">YOUR SITE</text>
+  <text x="540" y="92" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="24" letter-spacing="4" fill="#6b7280">TRACK</text>
+  <text x="1168" y="92" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="24" letter-spacing="4" fill="#6b7280">WHERE IT GOES</text>
 
-  <!-- Your site or app -->
-  <rect x="32" y="140" width="200" height="100" fill="#f5f7fa" stroke="#d1d5db"/>
-  <text x="132" y="186" text-anchor="middle" font-size="17" font-weight="600" fill="#111827">Your site or app</text>
-  <text x="132" y="210" text-anchor="middle" font-size="13" fill="#4b5563">web and app events</text>
+  <path d="M392,360 C470,360 462,240 528,240" fill="none" stroke="#103ffa" stroke-width="4" marker-end="url(#f)"/>
+  <path d="M392,440 C470,440 462,560 528,560" fill="none" stroke="#103ffa" stroke-width="4" marker-end="url(#f)"/>
+  <path d="M1000,240 L1156,240" fill="none" stroke="#103ffa" stroke-width="4" marker-end="url(#f)"/>
+  <path d="M1000,560 L1156,560" fill="none" stroke="#103ffa" stroke-width="4" marker-end="url(#f)"/>
+  <path d="M1230,470 C1230,392 1100,310 1014,310" fill="none" stroke="#ff340f" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round" marker-end="url(#e)"/>
+  <circle cx="392" cy="360" r="8" fill="#103ffa"/>
+  <circle cx="392" cy="440" r="8" fill="#103ffa"/>
+  <circle cx="1000" cy="240" r="8" fill="#103ffa"/>
+  <circle cx="1000" cy="560" r="8" fill="#103ffa"/>
+  <circle cx="1230" cy="470" r="8" fill="#ff340f"/>
 
-  <!-- Tagging server -->
-  <rect x="360" y="36" width="260" height="112" fill="#d6ebff" stroke="#3470ff"/>
-  <text x="490" y="74" text-anchor="middle" font-size="17" font-weight="600" fill="#111827">Your tagging server</text>
-  <text x="490" y="98" text-anchor="middle" font-size="13" font-family="'Fira Code', ui-monospace, Menlo, monospace" fill="#103ffa">tag.yoursite.com</text>
-  <text x="490" y="122" text-anchor="middle" font-size="13" fill="#4b5563">Google Tag Manager server container</text>
+  <rect x="72" y="310" width="320" height="180" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <rect x="72" y="310" width="8" height="180" fill="#d1d5db"/>
+  <text x="112" y="392.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#030712">Your site or app</text>
+  <text x="112" y="430.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#6b7280">web and app events</text>
+  <rect x="540" y="140" width="460" height="200" fill="#103ffa"/>
+  <text x="580" y="213.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#ffffff">Server-side tagging</text>
+  <text x="580" y="251.0" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="23" fill="#10ff9c">tag.yoursite.com</text>
+  <text x="580" y="287.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#d6ebff">your Tag Manager server container</text>
+  <rect x="540" y="470" width="460" height="180" fill="#103ffa"/>
+  <text x="580" y="552.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#ffffff">Tracking tags</text>
+  <text x="580" y="590.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#d6ebff">a JavaScript tag on your pages</text>
+  <rect x="1168" y="150" width="360" height="180" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <rect x="1168" y="150" width="8" height="180" fill="#d1d5db"/>
+  <text x="1208" y="232.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#030712">GA4</text>
+  <text x="1208" y="270.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#6b7280">and your other destinations</text>
+  <rect x="1168" y="470" width="360" height="180" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <rect x="1168" y="470" width="8" height="180" fill="#d1d5db"/>
+  <text x="1208" y="552.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#030712">Your data warehouse</text>
+  <text x="1208" y="590.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#6b7280">hits, sessions, conversions</text>
 
-  <!-- Data warehouse -->
-  <rect x="360" y="232" width="260" height="112" fill="#103ffa"/>
-  <text x="490" y="280" text-anchor="middle" font-size="17" font-weight="600" fill="#ffffff">Your data warehouse</text>
-  <text x="490" y="304" text-anchor="middle" font-size="13" fill="#d6ebff">hits, sessions, conversions</text>
-
-  <!-- Destinations -->
-  <rect x="748" y="36" width="180" height="112" fill="#f5f7fa" stroke="#d1d5db"/>
-  <text x="838" y="86" text-anchor="middle" font-size="17" font-weight="600" fill="#111827">GA4</text>
-  <text x="838" y="110" text-anchor="middle" font-size="13" fill="#4b5563">and your other destinations</text>
-
-  <!-- site -> server -->
-  <path d="M232,170 L296,170 L296,92 L352,92" fill="none" stroke="#103ffa" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="296" y="64" text-anchor="middle" font-size="13" font-weight="600" fill="#103ffa">Server-side</text>
-  <text x="296" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="#103ffa">tagging</text>
-
-  <!-- site -> warehouse -->
-  <path d="M232,210 L296,210 L296,288 L352,288" fill="none" stroke="#103ffa" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="296" y="312" text-anchor="middle" font-size="13" font-weight="600" fill="#103ffa">Tracking tags</text>
-
-  <!-- server -> destinations -->
-  <path d="M620,92 L740,92" fill="none" stroke="#103ffa" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- warehouse -> server (Enrichment) -->
-  <path d="M490,232 L490,156" fill="none" stroke="#103ffa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
-  <text x="504" y="198" font-size="13" font-weight="600" fill="#103ffa">Enrichment</text>
+  <rect x="1262" y="374" width="236" height="52" rx="26" fill="#ff340f"/>
+  <text x="1380" y="409" text-anchor="middle" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="22" letter-spacing="4" fill="#ffffff">ENRICHMENT</text>
 </svg>
