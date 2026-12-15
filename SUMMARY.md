@@ -13,7 +13,7 @@
     * [Extra Analytics Capacity](concepts/extra-analytics-capacity.md)
     * [Semantic Layer](concepts/semantic-layer.md)
     * [Marketing Mix Modeling (MMM)](concepts/mmm.md)
-* [Track](track/README.md)
+* [Track: server-side tagging and tracking tags](track/README.md "Track")
   * [Server-side tagging](server-side-tagging/README.md)
     * [Setting up server-side tagging](server-side-tagging/setup-guide.md)
     * [Enrichment](server-side-tagging/enrichment.md)
