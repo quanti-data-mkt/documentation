@@ -26,6 +26,8 @@
       * [raw\_sessions](tag-tracker/tag-data-model/raw_sessions.md)
       * [Rules for calculated attribution](tag-tracker/tag-data-model/rules-for-calculated-attribution.md)
   * [Tracking Templates](concepts/tracking-templates.md)
+  * [Use cases](track/use-cases/README.md)
+    * [Bid on profit margin in Google Ads with server-side GTM](track/use-cases/bid-on-margin-google-ads.md)
 * [Connect](connect/README.md)
   * [All connectors](connect/connectors.md)
     * [(S)FTP](connectors/custom-connectors/ftp.md)
