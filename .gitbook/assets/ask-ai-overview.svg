@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720" role="img" aria-label="Your own AI assistant connects to the QUANTI: MCP server, which runs read-only queries on your data warehouse and builds live dashboards.">
+  <defs>
+    <marker id="f" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="#030712"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1598" height="718" fill="#f9fafb" stroke="#e5e7eb" stroke-width="2"/>
+  <path d="M1599,539 v180 h-180 A180,180 0 0 1 1599,539 Z" fill="#e5e7eb"/>
+  <path d="M1,1 h180 A180,180 0 0 1 1,181 Z" fill="#e5e7eb"/>
+  <text x="72" y="92" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="24" letter-spacing="4" fill="#6b7280">YOUR ASSISTANT</text>
+  <text x="540" y="92" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="24" letter-spacing="4" fill="#6b7280">ASK AI</text>
+  <text x="1168" y="92" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="24" letter-spacing="4" fill="#6b7280">YOUR DATA</text>
+  <path d="M436,395.0 C482.0,395.0 482.0,395.0 528,395.0" fill="none" stroke="#030712" stroke-width="4" marker-end="url(#f)"/>
+  <circle cx="436" cy="395.0" r="8" fill="#030712"/>
+  <path d="M1000,355.0 C1078.0,355.0 1078.0,240.0 1156,240.0" fill="none" stroke="#030712" stroke-width="4" marker-end="url(#f)"/>
+  <circle cx="1000" cy="355.0" r="8" fill="#030712"/>
+  <path d="M1000,435.0 C1078.0,435.0 1078.0,550.0 1156,550.0" fill="none" stroke="#030712" stroke-width="4" marker-end="url(#f)"/>
+  <circle cx="1000" cy="435.0" r="8" fill="#030712"/>
+  <rect x="72" y="295.0" width="364" height="200" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <rect x="72" y="295.0" width="8" height="200" fill="#d1d5db"/>
+  <text x="112" y="387.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#030712">Your AI assistant</text>
+  <text x="112" y="425.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#6b7280" opacity="1">Claude, ChatGPT, Copilot</text>
+  <rect x="540" y="295.0" width="460" height="200" fill="#f7e20e"/>
+  <text x="580" y="368.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#030712">QUANTI: MCP server</text>
+  <text x="580" y="406.0" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="23" fill="#030712">ai.quanti.io/mcp</text>
+  <text x="580" y="442.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#030712" opacity="0.85">read-only queries, OAuth 2.0</text>
+  <rect x="1168" y="150.0" width="360" height="180" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <rect x="1168" y="150.0" width="8" height="180" fill="#d1d5db"/>
+  <text x="1208" y="232.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#030712">Your data warehouse</text>
+  <text x="1208" y="270.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#6b7280" opacity="1">queried directly</text>
+  <rect x="1168" y="460.0" width="360" height="180" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <rect x="1168" y="460.0" width="8" height="180" fill="#d1d5db"/>
+  <text x="1208" y="542.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#030712">Dashboards</text>
+  <text x="1208" y="580.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#6b7280" opacity="1">live, shareable pages</text>
+</svg>

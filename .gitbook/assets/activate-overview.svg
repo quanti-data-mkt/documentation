@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720" role="img" aria-label="A reverse connector reads a table or a view of your data warehouse and sends it to Google Ads, Meta, Google Analytics 4 or Adobe Analytics, on a schedule or on demand.">
+  <defs>
+    <marker id="f" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="#ff12bf"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1598" height="718" fill="#f9fafb" stroke="#e5e7eb" stroke-width="2"/>
+  <path d="M1599,539 v180 h-180 A180,180 0 0 1 1599,539 Z" fill="#e5e7eb"/>
+  <path d="M1,1 h180 A180,180 0 0 1 1,181 Z" fill="#e5e7eb"/>
+  <text x="72" y="92" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="24" letter-spacing="4" fill="#6b7280">YOUR DATA</text>
+  <text x="540" y="92" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="24" letter-spacing="4" fill="#6b7280">ACTIVATE</text>
+  <text x="1168" y="92" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="24" letter-spacing="4" fill="#6b7280">WHERE IT GOES</text>
+  <path d="M436,395.0 C482.0,395.0 482.0,395.0 528,395.0" fill="none" stroke="#ff12bf" stroke-width="4" marker-end="url(#f)"/>
+  <circle cx="436" cy="395.0" r="8" fill="#ff12bf"/>
+  <path d="M1000,345.0 C1078.0,345.0 1078.0,221.0 1156,221.0" fill="none" stroke="#ff12bf" stroke-width="4" marker-end="url(#f)"/>
+  <circle cx="1000" cy="345.0" r="8" fill="#ff12bf"/>
+  <path d="M1000,395.0 C1078.0,395.0 1078.0,395.0 1156,395.0" fill="none" stroke="#ff12bf" stroke-width="4" marker-end="url(#f)"/>
+  <circle cx="1000" cy="395.0" r="8" fill="#ff12bf"/>
+  <path d="M1000,445.0 C1078.0,445.0 1078.0,569.0 1156,569.0" fill="none" stroke="#ff12bf" stroke-width="4" marker-end="url(#f)"/>
+  <circle cx="1000" cy="445.0" r="8" fill="#ff12bf"/>
+  <rect x="72" y="295.0" width="364" height="200" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <rect x="72" y="295.0" width="8" height="200" fill="#d1d5db"/>
+  <text x="112" y="387.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#030712">Your data warehouse</text>
+  <text x="112" y="425.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#6b7280" opacity="1">a table or a view</text>
+  <rect x="540" y="295.0" width="460" height="200" fill="#ff12bf"/>
+  <text x="580" y="368.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#ffffff">Reverse connectors</text>
+  <text x="580" y="406.0" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="23" fill="#ffffff">source, mapping, sync mode</text>
+  <text x="580" y="442.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#ffffff" opacity="0.85">on a schedule or on demand</text>
+  <rect x="1168" y="151.0" width="360" height="140" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <rect x="1168" y="151.0" width="8" height="140" fill="#d1d5db"/>
+  <text x="1208" y="213.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#030712">Google Ads</text>
+  <text x="1208" y="251.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#6b7280" opacity="1">conversions and audiences</text>
+  <rect x="1168" y="325.0" width="360" height="140" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <rect x="1168" y="325.0" width="8" height="140" fill="#d1d5db"/>
+  <text x="1208" y="387.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#030712">Meta</text>
+  <text x="1208" y="425.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#6b7280" opacity="1">events and audiences</text>
+  <rect x="1168" y="499.0" width="360" height="140" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+  <rect x="1168" y="499.0" width="8" height="140" fill="#d1d5db"/>
+  <text x="1208" y="561.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#030712">GA4 and Adobe</text>
+  <text x="1208" y="599.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#6b7280" opacity="1">events and offline data</text>
+</svg>

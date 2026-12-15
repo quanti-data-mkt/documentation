@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="GUIDE: Dashboards from a prompt">
+  <rect width="1600" height="900" fill="#030712"/>
+  <path d="M1060,0 h180 A180,180 0 0 1 1060,180 Z" fill="#fcf14d"/>
+  <path d="M1240,0 h180 A180,180 0 0 1 1240,180 Z" fill="#f7e20e"/>
+  <rect x="1420" y="0" width="180" height="180" fill="#fdf98e"/>
+  <path d="M1060,180 h180 v180 A180,180 0 0 1 1060,180 Z" fill="#111827"/>
+  <path d="M1240,180 h180 A180,180 0 0 1 1240,360 Z" fill="#f7e20e"/>
+  <path d="M1420,180 h180 A180,180 0 0 1 1420,360 Z" fill="#1f2937"/>
+  <path d="M880,360 h180 v180 A180,180 0 0 1 880,360 Z" fill="#f7e20e"/>
+  <path d="M1060,360 h180 A180,180 0 0 1 1060,540 Z" fill="#fefdc4"/>
+  <path d="M1420,360 v180 h-180 A180,180 0 0 1 1420,360 Z" fill="#f7e20e"/>
+  <path d="M1420,360 h180 A180,180 0 0 1 1420,540 Z" fill="#fefdc4"/>
+  <path d="M1060,540 h180 A180,180 0 0 1 1060,720 Z" fill="#111827"/>
+  <path d="M1240,540 A180,180 0 0 1 1420,720 h-180 Z" fill="#f7e20e"/>
+  <path d="M1420,540 h180 v180 A180,180 0 0 1 1420,540 Z" fill="#fcf14d"/>
+  <rect x="1060" y="720" width="180" height="180" fill="#f7e20e"/>
+  <path d="M1240,720 h180 v180 A180,180 0 0 1 1240,720 Z" fill="#111827"/>
+  <path d="M1420,720 A180,180 0 0 1 1600,900 h-180 Z" fill="#f7e20e"/>
+  <rect x="96" y="120" width="275" height="92" rx="46" fill="#f7e20e"/>
+  <text x="233.5" y="184" text-anchor="middle" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="52" letter-spacing="7" fill="#030712">GUIDE</text>
+  <text x="96" y="408" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="109" font-weight="500" letter-spacing="-3" fill="#ffffff">Dashboards</text><text x="96" y="532" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="109" font-weight="500" letter-spacing="-3" fill="#ffffff">from a prompt</text>
+  <text x="96" y="790" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="50" letter-spacing="6" fill="#9ca3af">DASHBOARDS</text>
+</svg>
