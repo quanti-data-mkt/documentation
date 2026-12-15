@@ -1,0 +1,46 @@
+<svg role="img" aria-label="How Track collects events: your site sends events to your own tagging server, which forwards them to GA4 and your other destinations, and tracking tags write events straight into your data warehouse. Enrichment lets the tagging server read your data warehouse." xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#103ffa"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="959" height="379" fill="#ffffff" stroke="#e5e7eb"/>
+
+  <!-- Your site or app -->
+  <rect x="32" y="140" width="200" height="100" fill="#f5f7fa" stroke="#d1d5db"/>
+  <text x="132" y="186" text-anchor="middle" font-size="17" font-weight="600" fill="#111827">Your site or app</text>
+  <text x="132" y="210" text-anchor="middle" font-size="13" fill="#4b5563">web and app events</text>
+
+  <!-- Tagging server -->
+  <rect x="360" y="36" width="260" height="112" fill="#d6ebff" stroke="#3470ff"/>
+  <text x="490" y="74" text-anchor="middle" font-size="17" font-weight="600" fill="#111827">Your tagging server</text>
+  <text x="490" y="98" text-anchor="middle" font-size="13" font-family="'Fira Code', ui-monospace, Menlo, monospace" fill="#103ffa">tag.yoursite.com</text>
+  <text x="490" y="122" text-anchor="middle" font-size="13" fill="#4b5563">Google Tag Manager server container</text>
+
+  <!-- Data warehouse -->
+  <rect x="360" y="232" width="260" height="112" fill="#103ffa"/>
+  <text x="490" y="280" text-anchor="middle" font-size="17" font-weight="600" fill="#ffffff">Your data warehouse</text>
+  <text x="490" y="304" text-anchor="middle" font-size="13" fill="#d6ebff">hits, sessions, conversions</text>
+
+  <!-- Destinations -->
+  <rect x="748" y="36" width="180" height="112" fill="#f5f7fa" stroke="#d1d5db"/>
+  <text x="838" y="86" text-anchor="middle" font-size="17" font-weight="600" fill="#111827">GA4</text>
+  <text x="838" y="110" text-anchor="middle" font-size="13" fill="#4b5563">and your other destinations</text>
+
+  <!-- site -> server -->
+  <path d="M232,170 L296,170 L296,92 L352,92" fill="none" stroke="#103ffa" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="296" y="64" text-anchor="middle" font-size="13" font-weight="600" fill="#103ffa">Server-side</text>
+  <text x="296" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="#103ffa">tagging</text>
+
+  <!-- site -> warehouse -->
+  <path d="M232,210 L296,210 L296,288 L352,288" fill="none" stroke="#103ffa" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="296" y="312" text-anchor="middle" font-size="13" font-weight="600" fill="#103ffa">Tracking tags</text>
+
+  <!-- server -> destinations -->
+  <path d="M620,92 L740,92" fill="none" stroke="#103ffa" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- warehouse -> server (Enrichment) -->
+  <path d="M490,232 L490,156" fill="none" stroke="#103ffa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="504" y="198" font-size="13" font-weight="600" fill="#103ffa">Enrichment</text>
+</svg>

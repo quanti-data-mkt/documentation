@@ -1,5 +1,17 @@
 ---
 description: 'Collect events from your sites and apps with a server-side Google Tag Manager server on your own domain, or with tracking tags that write straight into your data warehouse.'
+layout:
+  width: wide
+  title:
+    visible: true
+  description:
+    visible: true
+  tableOfContents:
+    visible: true
+  outline:
+    visible: false
+  pagination:
+    visible: false
 ---
 
 # Track: server-side tagging and tracking tags
@@ -8,9 +20,7 @@ description: 'Collect events from your sites and apps with a server-side Google 
 
 Track collects the events of your websites and apps. It gives you two ways to do it, which you can use together: a server-side tagging server of your own, and tracking tags that send events straight into your data warehouse.
 
-## What you can do with it
-
-<table data-view="cards"><thead><tr><th width="48"></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><i class="fa-scale-balanced"></i></td><td><strong>Bid on profit margin in Google Ads</strong></td><td>Send the margin of each order as the conversion value, without publishing your margins in the page.</td><td><a href="use-cases/bid-on-margin-google-ads.md">Bid on profit margin in Google Ads</a></td></tr><tr><td><i class="fa-lightbulb"></i></td><td><strong>All use cases</strong></td><td>Concrete problems, solved step by step.</td><td><a href="use-cases/README.md">Use cases</a></td></tr></tbody></table>
+<figure><img src="../.gitbook/assets/track-overview.svg" alt="Your site sends events to your own tagging server, which forwards them to GA4 and your other destinations. Tracking tags write events straight into your data warehouse. Enrichment lets the tagging server read your data warehouse."><figcaption></figcaption></figure>
 
 ## Two ways to collect
 
@@ -22,7 +32,7 @@ A tagging server on your own domain, for example `tag.yoursite.com`. It runs the
 
 We host and operate the server. The Tag Manager account, the tags and the decisions stay yours.
 
-[Server-side tagging](../server-side-tagging/README.md)
+<a href="../server-side-tagging/README.md" class="button secondary">Server-side tagging</a>
 {% endcolumn %}
 
 {% column width="50%" %}
@@ -32,28 +42,61 @@ A JavaScript tag that captures web and app events and streams them straight into
 
 You get three tables: every hit, every session, and every conversion attributed to the sessions that led to it.
 
-[Tracking tags](../tag-tracker/README.md)
+<a href="../tag-tracker/README.md" class="button secondary">Tracking tags</a>
 {% endcolumn %}
 {% endcolumns %}
 
+## What you can do with it
+
+<table data-view="cards"><thead><tr><th width="48"></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><i class="fa-scale-balanced"></i></td><td><strong>Bid on profit margin in Google Ads</strong></td><td>Send the margin of each order as the conversion value, without publishing your margins in the page.</td><td><a href="use-cases/bid-on-margin-google-ads.md">Bid on profit margin in Google Ads</a></td></tr><tr><td><i class="fa-lightbulb"></i></td><td><strong>All use cases</strong></td><td>Concrete problems, solved step by step.</td><td><a href="use-cases/README.md">Use cases</a></td></tr></tbody></table>
+
 ## What server-side tagging changes
 
-* **Measurement travels first-party.** Requests go to a subdomain of your own domain, through DNS records you control.
-* **Fewer requests are dropped.** The paths and the container identifier are specific to your server, so the published filter lists do not recognise them.
-* **Your pages get lighter.** Vendor scripts you route through the server are served from your domain.
-* **You see what leaves.** Everything passes through your container, so you decide what each destination receives.
+{% columns %}
+{% column width="50%" %}
+<i class="fa-house-signal">:house-signal:</i> **Measurement travels first-party.**
+
+Requests go to a subdomain of your own domain, through DNS records you control.
+
+<i class="fa-filter-circle-xmark">:filter-circle-xmark:</i> **Fewer requests are dropped.**
+
+The paths and the container identifier are specific to your server, so the published filter lists do not recognise them.
+{% endcolumn %}
+
+{% column width="50%" %}
+<i class="fa-feather">:feather:</i> **Your pages get lighter.**
+
+Vendor scripts you route through the server are served from your domain.
+
+<i class="fa-eye">:eye:</i> **You see what leaves.**
+
+Everything passes through your container, so you decide what each destination receives.
+{% endcolumn %}
+{% endcolumns %}
 
 {% hint style="info" %}
 **Not immunity to blockers.** A share of requests remains blockable on their parameters alone, which we deliberately do not alter. We check our paths against the real filter lists instead of assuming.
 {% endhint %}
 
-## Add your warehouse data to your events
+## Go further
 
-With [Enrichment](../server-side-tagging/enrichment.md), your tags read data from your data warehouse while a hit is being processed: the margin and stock of a product, the segment of a customer, any field your site does not know or should not expose.
+{% columns %}
+{% column width="50%" %}
+### Add your warehouse data to your events
 
-## Tie each visit to the ad that drove it
+With Enrichment, your tags read data from your data warehouse while a hit is being processed: the margin and stock of a product, the segment of a customer, any field your site does not know or should not expose.
 
-[Tracking Templates](../concepts/tracking-templates.md) add a click identifier to your ad URLs, so each visit can be matched with its ad.
+<a href="../server-side-tagging/enrichment.md" class="button secondary">Enrichment</a>
+{% endcolumn %}
+
+{% column width="50%" %}
+### Tie each visit to the ad that drove it
+
+Tracking Templates add a click identifier to your ad URLs, so each visit can be matched with its ad.
+
+<a href="../concepts/tracking-templates.md" class="button secondary">Tracking Templates</a>
+{% endcolumn %}
+{% endcolumns %}
 
 ## Documentation
 
