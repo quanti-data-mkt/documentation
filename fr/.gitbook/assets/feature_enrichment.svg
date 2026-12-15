@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="FONCTIONNALITÉ: Enrichment">
+  <rect width="1600" height="900" fill="#f9fafb"/>
+  <path d="M1240,0 v180 h-180 A180,180 0 0 1 1240,0 Z" fill="#103ffa"/>
+  <path d="M1240,0 h180 v180 A180,180 0 0 1 1240,0 Z" fill="#3470ff"/>
+  <path d="M1420,0 h180 v180 A180,180 0 0 1 1420,0 Z" fill="#f3f4f6"/>
+  <path d="M1060,180 v180 h-180 A180,180 0 0 1 1060,180 Z" fill="#103ffa"/>
+  <path d="M1060,180 A180,180 0 0 1 1240,360 h-180 Z" fill="#e5e7eb"/>
+  <path d="M1420,180 v180 h-180 A180,180 0 0 1 1420,180 Z" fill="#88bdff"/>
+  <path d="M1600,180 v180 h-180 A180,180 0 0 1 1600,180 Z" fill="#e5e7eb"/>
+  <path d="M1060,360 h180 A180,180 0 0 1 1060,540 Z" fill="#103ffa"/>
+  <path d="M1240,360 A180,180 0 0 1 1420,540 h-180 Z" fill="#3470ff"/>
+  <path d="M1600,360 v180 h-180 A180,180 0 0 1 1600,360 Z" fill="#d6ebff"/>
+  <path d="M880,540 h180 A180,180 0 0 1 880,720 Z" fill="#3470ff"/>
+  <path d="M1060,540 A180,180 0 0 1 1240,720 h-180 Z" fill="#103ffa"/>
+  <path d="M1420,540 v180 h-180 A180,180 0 0 1 1420,540 Z" fill="#d6ebff"/>
+  <circle cx="1510.0" cy="630.0" r="90.0" fill="#3470ff"/>
+  <path d="M1060,720 h180 A180,180 0 0 1 1060,900 Z" fill="#103ffa"/>
+  <path d="M1240,720 h180 A180,180 0 0 1 1240,900 Z" fill="#d6ebff"/>
+  <path d="M1420,720 h180 A180,180 0 0 1 1420,900 Z" fill="#3470ff"/>
+  <rect x="96" y="120" width="662" height="92" rx="46" fill="#103ffa"/>
+  <text x="427.0" y="184" text-anchor="middle" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="52" letter-spacing="7" fill="#ffffff">FONCTIONNALITÉ</text>
+  <text x="96" y="470" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="132" font-weight="500" letter-spacing="-3" fill="#030712">Enrichment</text>
+  <text x="96" y="790" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="50" letter-spacing="6" fill="#6b7280">TAGGING SERVER-SIDE</text>
+</svg>

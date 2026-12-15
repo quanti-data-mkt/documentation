@@ -19,6 +19,6 @@
   <path d="M1600,720 v180 h-180 A180,180 0 0 1 1600,720 Z" fill="#103ffa"/>
   <rect x="96" y="120" width="404" height="92" rx="46" fill="#103ffa"/>
   <text x="298.0" y="184" text-anchor="middle" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="52" letter-spacing="7" fill="#ffffff">USE CASE</text>
-  <text x="96" y="408" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="109" font-weight="500" letter-spacing="-3" fill="#ffffff">Bid on</text><text x="96" y="532" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="109" font-weight="500" letter-spacing="-3" fill="#ffffff">profit margin</text>
+  <text x="96" y="413" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="101" font-weight="500" letter-spacing="-3" fill="#ffffff">Bid on</text><text x="96" y="528" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="101" font-weight="500" letter-spacing="-3" fill="#ffffff">profit margin</text>
   <text x="96" y="790" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="50" letter-spacing="6" fill="#9ca3af">GOOGLE ADS</text>
 </svg>

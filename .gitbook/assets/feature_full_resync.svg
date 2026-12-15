@@ -17,6 +17,6 @@
   <path d="M1420,720 A180,180 0 0 1 1600,900 h-180 Z" fill="#f3f4f6"/>
   <rect x="96" y="120" width="361" height="92" rx="46" fill="#ff12bf"/>
   <text x="276.5" y="184" text-anchor="middle" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="52" letter-spacing="7" fill="#ffffff">FEATURE</text>
-  <text x="96" y="470" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="129" font-weight="500" letter-spacing="-3" fill="#030712">Full resync</text>
+  <text x="96" y="470" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="120" font-weight="500" letter-spacing="-3" fill="#030712">Full resync</text>
   <text x="96" y="790" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="50" letter-spacing="6" fill="#6b7280">REVERSE CONNECTORS</text>
 </svg>

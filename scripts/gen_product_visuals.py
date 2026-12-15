@@ -3,7 +3,8 @@
 
     python3 scripts/gen_product_visuals.py
 
-Writes SVG files into .gitbook/assets/. Each product has its own colour, taken
+Writes SVG files into .gitbook/assets/ (English) and fr/.gitbook/assets/ (French).
+Every text is looked up in FR below; a text missing from FR stays in English. Each product has its own colour, taken
 from its icon (product-<name>.svg). Three families of visuals:
 
   * <product>-overview.svg / _dark.svg   the diagram at the top of the page
@@ -16,7 +17,9 @@ import os
 import random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, '.gitbook', 'assets')
+OUT = {'en': os.path.join(ROOT, '.gitbook', 'assets'),
+       'fr': os.path.join(ROOT, 'fr', '.gitbook', 'assets')}
+LANG = 'en'
 
 SANS = "Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
@@ -42,8 +45,67 @@ PRODUCTS = {
 }
 
 
+FR = {
+    # cover eyebrows and footers
+    'USE CASE': "CAS D'USAGE", 'USE CASES': "CAS D'USAGE", 'FEATURE': 'FONCTIONNALITÉ',
+    'STEP BY STEP': 'PAS À PAS', 'SERVER-SIDE TAGGING': 'TAGGING SERVER-SIDE', 'AD URLS': 'URL DES ANNONCES',
+    'YOUR TABLES': 'VOS TABLES', 'DATES AND KEYS': 'DATES ET CLÉS', 'REVERSE CONNECTORS': 'CONNECTEURS REVERSE',
+    'META CONVERSIONS API': 'API CONVERSIONS META', 'MCP SERVER': 'SERVEUR MCP', 'DASHBOARDS': 'TABLEAUX DE BORD',
+    # cover titles
+    'Bid on': 'Enchérir sur', 'profit margin': 'la marge', 'All Track': 'Tous les cas', 'use cases': "d'usage Track",
+    'Shopify events': 'Shopify', 'in real time': 'en temps réel', 'Any tool,': 'Tout outil,',
+    'by webhook': 'par webhook', 'Weather and': 'Météo et', 'calendar data': 'calendrier',
+    'Insertion': 'Stratégies', 'strategies': "d'insertion", 'Data': 'Concepts', 'concepts': 'de données',
+    'Security': 'Sécurité', 'and costs': 'et coûts', 'Configure': 'Configurer',
+    'Offline': 'Conversions', 'conversions': 'hors ligne', 'Customer': 'Audiences', 'audiences': 'clients',
+    'Server-side': 'Événements', 'events': 'server-side', 'Sync': 'Heure', 'schedule': 'de sync',
+    'Ask your data': 'Interrogez', 'in plain words': 'vos données', 'Dashboards': 'Tableaux de bord',
+    'from a prompt': 'sur un prompt', 'Reusable': 'Analyses', 'analyses': 'réutilisables',
+    # diagram eyebrows
+    'YOUR SITE': 'VOTRE SITE', 'WHERE IT GOES': 'DESTINATIONS', 'YOUR TOOLS': 'VOS OUTILS',
+    'WHERE IT LANDS': 'DESTINATION', 'WHAT COMES IN': 'CE QUI ENTRE', 'WHAT READS IT': 'CE QUI LE LIT',
+    'YOUR DATA': 'VOS DONNÉES', 'YOUR ASSISTANT': 'VOTRE ASSISTANT',
+    # diagram nodes
+    'Your site or app': 'Votre site ou app', 'web and app events': 'événements web et app',
+    'Server-side tagging': 'Tagging server-side', 'your Tag Manager server container': 'votre conteneur serveur Tag Manager',
+    'tag.yoursite.com': 'tag.votresite.com', 'Tracking tags': 'Tags de suivi',
+    'a JavaScript tag on your pages': 'un tag JavaScript sur vos pages',
+    'and your other destinations': 'et vos autres destinations', 'Your data warehouse': 'Votre data warehouse',
+    'Your platforms': 'Vos plateformes', 'ads, analytics, sales, files': 'pub, analytics, ventes, fichiers',
+    'Any other tool': 'Tout autre outil', 'events as they happen': 'les événements en direct',
+    'Connectors': 'Connecteurs', 'syncs on a schedule': 'synchronisations planifiées',
+    'Real-time webhooks': 'Webhooks temps réel', 'a dedicated HTTPS endpoint': "un point d'entrée HTTPS dédié",
+    'ready-to-use tables': "des tables prêtes à l'emploi", 'your platforms and tools': 'vos plateformes et outils',
+    'your sites and apps': 'vos sites et apps', 'BigQuery, Snowflake or ClickHouse': 'BigQuery, Snowflake ou ClickHouse',
+    'managed or your own': 'managé ou le vôtre', 'back to your platforms': 'retour vers vos plateformes',
+    'your own AI assistant': 'votre propre assistant IA', 'a table or a view': 'une table ou une vue',
+    'Reverse connectors': 'Connecteurs reverse', 'on a schedule or on demand': 'planifié ou à la demande',
+    'source, mapping, sync mode': 'source, mapping, mode de sync', 'conversions and audiences': 'conversions et audiences',
+    'events and audiences': 'événements et audiences', 'GA4 and Adobe': 'GA4 et Adobe',
+    'events and offline data': 'événements et données offline', 'Your AI assistant': 'Votre assistant IA',
+    'QUANTI: MCP server': 'Serveur MCP QUANTI:', 'read-only queries, OAuth 2.0': 'lecture seule, OAuth 2.0',
+    'queried directly': 'interrogé directement', 'live, shareable pages': 'pages live, partageables',
+    # diagram descriptions (alt text)
+    'Your site sends events to your own tagging server, which forwards them to GA4 and your other destinations. Tracking tags write events straight into your data warehouse. Enrichment lets your tags read your data warehouse.':
+        'Votre site envoie ses événements à votre propre serveur de tagging, qui les transmet à GA4 et à vos autres destinations. Les tags de suivi écrivent les événements directement dans votre data warehouse. Enrichment permet à vos tags de lire votre data warehouse.',
+    'Connectors sync the data of your platforms into your data warehouse on a schedule. Real-time webhooks receive events from any other tool on a dedicated HTTPS endpoint and write them into your data warehouse.':
+        "Les connecteurs synchronisent les données de vos plateformes dans votre data warehouse selon un planning. Les webhooks temps réel reçoivent les événements de tout autre outil sur un point d'entrée HTTPS dédié et les écrivent dans votre data warehouse.",
+    'Connect and Track write into your data warehouse, which QUANTI: runs for you or which is your own BigQuery, Snowflake or ClickHouse. Activate and Ask AI read it.':
+        'Connect et Track écrivent dans votre data warehouse, que QUANTI: gère pour vous ou qui est votre propre BigQuery, Snowflake ou ClickHouse. Activate et Ask AI le lisent.',
+    'A reverse connector reads a table or a view of your data warehouse and sends it to Google Ads, Meta, Google Analytics 4 or Adobe Analytics, on a schedule or on demand.':
+        'Un connecteur reverse lit une table ou une vue de votre data warehouse et l’envoie à Google Ads, Meta, Google Analytics 4 ou Adobe Analytics, selon un planning ou à la demande.',
+    'Your own AI assistant connects to the QUANTI: MCP server, which runs read-only queries on your data warehouse and builds live dashboards.':
+        'Votre propre assistant IA se connecte au serveur MCP QUANTI:, qui exécute des requêtes en lecture seule sur votre data warehouse et construit des tableaux de bord à jour.',
+}
+
+
+def tr(text):
+    return FR.get(text, text) if LANG == 'fr' else text
+
+
 def write(name, svg):
-    with open(os.path.join(OUT, name), 'w') as f:
+    os.makedirs(OUT[LANG], exist_ok=True)
+    with open(os.path.join(OUT[LANG], name), 'w') as f:
         f.write(svg)
 
 
@@ -66,6 +128,7 @@ def tile(kind, x, y, s, fill):
 def cover(name, product, style, eyebrow, lines, footer):
     """style 'dark' (use cases, guides) or 'light' (features)."""
     p = PRODUCTS[product]
+    eyebrow, footer, lines = tr(eyebrow), tr(footer), [tr(line) for line in lines]
     dark = style == 'dark'
     w, h, s = 1600, 900, 180
     bg = BASE[950] if dark else BASE[50]
@@ -89,7 +152,7 @@ def cover(name, product, style, eyebrow, lines, footer):
             tiles.append(tile(kind, w - (4 - col) * s, row * s, s, fill))
 
     longest = max(len(line) for line in lines)
-    size = int(min(132, 740 / (longest * 0.52)))
+    size = int(min(132, 740 / (longest * 0.56)))
     step = int(size * 1.14)
     y0 = 470 - (len(lines) - 1) * step // 2
     title = ''.join(
@@ -146,6 +209,9 @@ def diagram(product, eyebrows, nodes, links, alt, extra=None):
     links: [(from, to, start offset, end offset)], offsets in px from the node centre.
     extra: function(theme) -> extra SVG (used by Track for the Enrichment arrow)."""
     p = PRODUCTS[product]
+    eyebrows = [tr(e) for e in eyebrows]
+    nodes = {k: (c, tr(a), tr(b), tr(m) if m else None) for k, (c, a, b, m) in nodes.items()}
+    alt = tr(alt)
     for dark in (False, True):
         t = {
             'dark': dark,
@@ -197,14 +263,16 @@ def diagram(product, eyebrows, nodes, links, alt, extra=None):
             parts.append(f'<rect x="{x}" y="{y}" width="{wd}" height="{ht}" fill="{fill}"{stroke}/>')
             if not prod:
                 parts.append(f'<rect x="{x}" y="{y}" width="8" height="{ht}" fill="{t["stroke"]}"/>')
-            parts.append(f'<text x="{x + 40}" y="{ty}" font-family="{SANS}" font-size="32" '
+            tsize = int(min(32, (wd - 64) / (len(title) * 0.54)))
+            ssize = int(min(23, (wd - 64) / (len(sub) * 0.5)))
+            parts.append(f'<text x="{x + 40}" y="{ty}" font-family="{SANS}" font-size="{tsize}" '
                          f'font-weight="500" fill="{tfill}">{title}</text>')
             ty += 38
             if mono:
                 parts.append(f'<text x="{x + 40}" y="{ty}" font-family="{MONO}" font-size="23" '
                              f'fill="{tfill}">{mono}</text>')
                 ty += 36
-            parts.append(f'<text x="{x + 40}" y="{ty}" font-family="{SANS}" font-size="23" '
+            parts.append(f'<text x="{x + 40}" y="{ty}" font-family="{SANS}" font-size="{ssize}" '
                          f'fill="{sfill}" opacity="{0.85 if prod else 1}">{sub}</text>')
 
         body = '\n  '.join(parts)
@@ -231,6 +299,13 @@ def track_enrichment(t):
 
 
 def main():
+    global LANG
+    for LANG in ('en', 'fr'):
+        build()
+    print('ok')
+
+
+def build():
     for name, product, style, eyebrow, lines, footer in COVERS:
         cover(name + '.svg', product, style, eyebrow, lines, footer)
 
@@ -278,7 +353,6 @@ def main():
         'dash': ('right', 'Dashboards', 'live, shareable pages', None),
     }, [('ai', 'mcp', 0, 0), ('mcp', 'dwh', -40, 0), ('mcp', 'dash', 40, 0)],
         'Your own AI assistant connects to the QUANTI: MCP server, which runs read-only queries on your data warehouse and builds live dashboards.')
-    print('ok')
 
 
 if __name__ == '__main__':

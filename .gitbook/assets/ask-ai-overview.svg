@@ -24,7 +24,7 @@
   <text x="580" y="442.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#030712" opacity="0.85">read-only queries, OAuth 2.0</text>
   <rect x="1168" y="150.0" width="360" height="180" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
   <rect x="1168" y="150.0" width="8" height="180" fill="#d1d5db"/>
-  <text x="1208" y="232.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#030712">Your data warehouse</text>
+  <text x="1208" y="232.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="500" fill="#030712">Your data warehouse</text>
   <text x="1208" y="270.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#6b7280" opacity="1">queried directly</text>
   <rect x="1168" y="460.0" width="360" height="180" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
   <rect x="1168" y="460.0" width="8" height="180" fill="#d1d5db"/>

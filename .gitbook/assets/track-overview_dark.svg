@@ -35,9 +35,9 @@
   <rect x="1168" y="150.0" width="360" height="180" fill="#030712" stroke="#374151" stroke-width="2"/>
   <rect x="1168" y="150.0" width="8" height="180" fill="#374151"/>
   <text x="1208" y="232.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#ffffff">GA4</text>
-  <text x="1208" y="270.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#9ca3af" opacity="1">and your other destinations</text>
+  <text x="1208" y="270.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#9ca3af" opacity="1">and your other destinations</text>
   <rect x="1168" y="460.0" width="360" height="180" fill="#030712" stroke="#374151" stroke-width="2"/>
   <rect x="1168" y="460.0" width="8" height="180" fill="#374151"/>
-  <text x="1208" y="542.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#ffffff">Your data warehouse</text>
-  <text x="1208" y="580.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#9ca3af" opacity="1">hits, sessions, conversions</text>
+  <text x="1208" y="542.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="500" fill="#ffffff">Your data warehouse</text>
+  <text x="1208" y="580.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#9ca3af" opacity="1">hits, sessions, conversions</text>
 </svg>

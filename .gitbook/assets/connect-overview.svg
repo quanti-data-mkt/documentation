@@ -19,7 +19,7 @@
   <rect x="72" y="150.0" width="364" height="180" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
   <rect x="72" y="150.0" width="8" height="180" fill="#d1d5db"/>
   <text x="112" y="232.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#030712">Your platforms</text>
-  <text x="112" y="270.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#6b7280" opacity="1">ads, analytics, sales, files</text>
+  <text x="112" y="270.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#6b7280" opacity="1">ads, analytics, sales, files</text>
   <rect x="72" y="460.0" width="364" height="180" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
   <rect x="72" y="460.0" width="8" height="180" fill="#d1d5db"/>
   <text x="112" y="542.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#030712">Any other tool</text>
@@ -32,6 +32,6 @@
   <text x="580" y="580.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#ffffff" opacity="0.85">a dedicated HTTPS endpoint</text>
   <rect x="1168" y="295.0" width="360" height="200" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
   <rect x="1168" y="295.0" width="8" height="200" fill="#d1d5db"/>
-  <text x="1208" y="387.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#030712">Your data warehouse</text>
+  <text x="1208" y="387.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="500" fill="#030712">Your data warehouse</text>
   <text x="1208" y="425.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#6b7280" opacity="1">ready-to-use tables</text>
 </svg>

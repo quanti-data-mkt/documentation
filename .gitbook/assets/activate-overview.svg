@@ -18,7 +18,7 @@
   <circle cx="1000" cy="445.0" r="8" fill="#ff12bf"/>
   <rect x="72" y="295.0" width="364" height="200" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
   <rect x="72" y="295.0" width="8" height="200" fill="#d1d5db"/>
-  <text x="112" y="387.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#030712">Your data warehouse</text>
+  <text x="112" y="387.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="29" font-weight="500" fill="#030712">Your data warehouse</text>
   <text x="112" y="425.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#6b7280" opacity="1">a table or a view</text>
   <rect x="540" y="295.0" width="460" height="200" fill="#ff12bf"/>
   <text x="580" y="368.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#ffffff">Reverse connectors</text>
