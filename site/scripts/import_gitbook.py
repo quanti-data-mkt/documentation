@@ -64,7 +64,8 @@ class Page:
         if os.path.isdir(os.path.join(self.src, path)):
             path = os.path.normpath(os.path.join(path, 'README.md'))
         if path in PAGES:
-            url = f'{self.prefix}/{slug(path)}/'.replace('//', '/')
+            # No trailing slash: Webflow strips it on www.quanti.io (301).
+            url = f'{self.prefix}/{slug(path)}'.replace('//', '/').rstrip('/')
         else:
             url = URLS.get(path, target)
         return url + ('#' + anchor if anchor else '')
@@ -149,7 +150,7 @@ class Page:
             headline, tagline, start, demo = HERO[self.lang]
             head[1] = 'title: "QUANTI:"'
             head += ['template: splash', 'hero:', f'  title: "{headline}"', f'  tagline: "{tagline}"', '  actions:',
-                     f'    - text: {start}', f'      link: {self.prefix}/get-started/', '      icon: right-arrow',
+                     f'    - text: {start}', f'      link: {self.prefix}/get-started', '      icon: right-arrow',
                      f'    - text: {demo}', '      link: https://www.quanti.io/contact', '      variant: minimal']
             body = body.split('\n\n', 1)[1] if body.lstrip().startswith(('QUANTI:', 'QUANTI: ')) else body
         else:

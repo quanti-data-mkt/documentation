@@ -1,0 +1,16 @@
+{
+  "name": "learn-relay",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^13.7.0",
+    "@astrojs/react": "^5.0.7",
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "astro": "^6.4.5"
+  }
+}
