@@ -60,6 +60,7 @@ export default defineConfig({
 			],
 			components: {
 				SocialIcons: './src/components/HeaderCta.astro',
+				LanguageSelect: './src/components/LanguageSelect.astro',
 				ThemeProvider: './src/components/ThemeProvider.astro',
 				ThemeSelect: './src/components/ThemeSelect.astro',
 			},

@@ -128,3 +128,25 @@ h2.q-home-title.q-home-block { margin-top: 3.5rem; }
 .hero .tagline { max-width: 44rem; }
 .q-demo .q-cta { background: #10ff9c; color: #030712; }
 .q-demo .q-cta:hover { background: #6fffc6; }
+
+/* Choice of language: two plain links (see LanguageSelect.astro). */
+.q-lang {
+	display: flex;
+	gap: 0.25rem;
+	font-family: 'Fira Code', ui-monospace, monospace;
+	font-size: 0.8125rem;
+	letter-spacing: 0.08em;
+}
+.q-lang a {
+	padding: 0.25rem 0.5rem;
+	border-radius: 80px;
+	color: var(--sl-color-gray-3);
+	text-decoration: none;
+}
+.q-lang a:hover {
+	color: var(--sl-color-white);
+}
+.q-lang a[aria-current] {
+	background: var(--sl-color-gray-6);
+	color: var(--sl-color-white);
+}

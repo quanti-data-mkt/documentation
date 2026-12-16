@@ -12,18 +12,11 @@
 // LEARN_INDEXABLE=1 at build time opens the site to search engines. Without it
 // every page says noindex: the documentation is not ready to be indexed yet.
 import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';
+import { french } from './translated';
 
 const SITE = 'QUANTI: Docs';
 const HOME = { en: 'QUANTI: Documentation', fr: 'Documentation QUANTI:' };
 const INDEXABLE = process.env.LEARN_INDEXABLE === '1';
-
-// Pages that exist in French: 'track', 'track/use-cases/…', '' for the home page.
-const french = new Set(
-	// A page is either <address>/index.mdx or <address>.mdx.
-	Object.keys(import.meta.glob('./content/docs/fr/**/*.mdx')).map((file) =>
-		file.replace('./content/docs/fr/', '').replace(/(\/?index)?\.mdx$/, ''),
-	),
-);
 
 type Entry = StarlightRouteData['sidebar'][number];
 type Crumb = { name: string; href?: string };
