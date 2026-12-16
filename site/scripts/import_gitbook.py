@@ -84,6 +84,25 @@ def esc(text):
     return text.replace('"', '&quot;')
 
 
+def lead(body, limit=155):
+    """The first real paragraph of a page as plain text, cut at a sentence or a word."""
+    for block in re.split(r'\n\s*\n', body):
+        block = block.strip()
+        if not block or re.match(r'[#<{|!>`\-*+]|\d+\.\s|:::', block):
+            continue
+        text = re.sub(r'!?\[([^\]]*)\]\([^)]*\)', r'\1', block)
+        text = re.sub(r'<[^>]+>|[*_`]|\\', '', text)
+        text = ' '.join(text.split())
+        if len(text) < 50:
+            continue
+        if len(text) <= limit:
+            return text
+        cut = text[:limit]
+        stop = max(cut.rfind('. '), cut.rfind('? '), cut.rfind('! '))
+        return cut[:stop + 1] if stop > 60 else cut[:cut.rfind(' ')].rstrip(',;:') + '…'
+    return ''
+
+
 class Page:
     def __init__(self, lang, rel):
         self.lang, self.rel = lang, rel
@@ -202,6 +221,11 @@ class Page:
         if len(desc) > 1 and desc[0] == desc[-1] and desc[0] in '\'"':
             desc = desc[1:-1].replace("''", "'")
         body = re.sub(r'^\s*# .*\n', '', body, count=1)
+        # Search engines and link previews need a description: without one written
+        # in the page, its first paragraph is used.
+        desc = desc or lead(body)
+        if self.rel == 'README.md':
+            desc = HERO[self.lang][1]
 
         # Code is put aside, then text that MDX would read as an expression or a tag is neutralized.
         body = re.sub(r'^([ \t]*)(```|~~~).*?^[ \t]*\2[ \t]*$', self.keep, body, flags=re.S | re.M)
@@ -394,6 +418,8 @@ def main():
             open(page.out(), 'w').write(content)
             count[lang] += 1
     print(f'{count["en"]} pages in English, {count["fr"]} in French')
+    # The image of link previews: site/public is rebuilt at each run, the original lives in src/assets.
+    shutil.copy(os.path.join(SITE, 'src', 'assets', 'og.png'), os.path.join(SITE, 'public', 'og.png'))
     import_use_cases.main()
     json.dump(sidebar(pages, french), open(os.path.join(SITE, 'src', 'sidebar.json'), 'w'), ensure_ascii=False, indent=1)
 

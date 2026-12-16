@@ -1,10 +1,23 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 
 // Written by scripts/import_gitbook.py: the tree of SUMMARY.md, plus the use cases.
 const sidebar = JSON.parse(readFileSync(new URL('./src/sidebar.json', import.meta.url), 'utf8'));
+
+// A French address whose page is not translated shows the English text: it stays
+// out of the sitemap (its <head> names the English page as the original).
+const docs = new URL('./src/content/docs/', import.meta.url);
+const untranslated = (page) => {
+	const path = new URL(page).pathname.replace(/\/$/, '');
+	if (path !== '/learn/fr' && !path.startsWith('/learn/fr/')) return false;
+	const page_ = path.slice('/learn/fr'.length).replace(/^\//, '');
+	// A page is either <address>/index.mdx or <address>.mdx.
+	const files = page_ ? [`fr/${page_}/index.mdx`, `fr/${page_}.mdx`] : ['fr/index.mdx'];
+	return !files.some((file) => existsSync(new URL(file, docs)));
+};
 
 // Prototype: the documentation served under www.quanti.io/learn,
 // English at the root, French under /learn/fr.
@@ -18,6 +31,11 @@ export default defineConfig({
 	// links, canonical and hreflang must be written without it.
 	trailingSlash: 'never',
 	integrations: [
+		// Declared here, before Starlight, to choose which pages it lists.
+		sitemap({
+			filter: (page) => !untranslated(page),
+			i18n: { defaultLocale: 'root', locales: { root: 'en', fr: 'fr' } },
+		}),
 		starlight({
 			title: 'QUANTI:',
 			logo: {
@@ -25,9 +43,9 @@ export default defineConfig({
 				dark: './src/assets/quanti-dark.svg',
 				replacesTitle: true,
 			},
-			// Prototype: keep it out of search engines. Webflow Cloud gives no
-			// control over response headers, so the tag lives in the page.
-			head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }],
+			// Titles, canonical, language versions, preview image, structured data
+			// and the noindex of the prototype: see src/routeData.ts.
+			routeMiddleware: './src/routeData.ts',
 			defaultLocale: 'root',
 			locales: {
 				root: { label: 'English', lang: 'en' },
