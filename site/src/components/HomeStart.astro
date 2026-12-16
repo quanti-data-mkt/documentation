@@ -1,0 +1,47 @@
+---
+// Home page: where to start (a few links) next to the demo request.
+const { lang = 'en' } = Astro.props;
+const fr = lang === 'fr';
+const base = fr ? '/learn/fr' : '/learn';
+
+const links = fr
+	? [
+			['Vue d’ensemble des produits', '/get-started'],
+			['Concepts clés', '/get-started/concepts'],
+			['Connecter votre assistant IA', '/ask-ai/mcp-set-up'],
+			['Cas d’usage', '/ask-ai/use-cases'],
+		]
+	: [
+			['Product overview', '/get-started'],
+			['Key concepts', '/get-started/concepts'],
+			['Connect your AI assistant', '/ask-ai/mcp-set-up'],
+			['Use cases', '/ask-ai/use-cases'],
+		];
+---
+
+<section class="q-home-block not-content">
+	<h2 class="q-home-title">{fr ? 'Bien démarrer' : 'Get started'}</h2>
+	<div class="q-start">
+		<div class="q-start-links">
+			{
+				links.map(([label, path]) => (
+					<a class="q-start-link" href={base + path}>
+						<span>{label}</span>
+						<span aria-hidden="true">→</span>
+					</a>
+				))
+			}
+		</div>
+		<div class="q-demo">
+			<p class="q-demo-title">{fr ? 'Voir QUANTI: en action' : 'See QUANTI: in action'}</p>
+			<p class="q-demo-text">
+				{
+					fr
+						? 'Nous parcourons la plateforme avec vous, regardons votre stack et voyons ensemble si QUANTI: vous convient.'
+						: 'We walk you through the platform, look at your stack, and figure out together if it is the right fit.'
+				}
+			</p>
+			<a class="q-cta" href="https://www.quanti.io/contact">{fr ? 'Demander une démo' : 'Book a demo'}</a>
+		</div>
+	</div>
+</section>

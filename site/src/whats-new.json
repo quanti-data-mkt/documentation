@@ -1,0 +1,102 @@
+{
+ "en": [
+  {
+   "href": "/learn/track/use-cases/bid-on-margin-google-ads",
+   "title": "Bid on profit margin in Google Ads with server-side GTM",
+   "section": "Track",
+   "description": "Send the profit margin of each order to Google Ads as the conversion value, from your server-side GTM container, without exposing your margins in the page.",
+   "new": true,
+   "date": "2026-12-15"
+  },
+  {
+   "href": "/learn/track/use-cases",
+   "title": "Use cases",
+   "section": "Track",
+   "description": "Concrete problems solved with Track, step by step.",
+   "new": true,
+   "date": "2026-12-15"
+  },
+  {
+   "href": "/learn/connect/connectors/webflow",
+   "title": "Webflow",
+   "section": "Connect",
+   "description": "Bring your Webflow orders, form leads and CMS content into QUANTI: with a single site API token.",
+   "new": true,
+   "date": "2026-12-14"
+  },
+  {
+   "href": "/learn/connect/connectors/axeptio",
+   "title": "Axeptio",
+   "section": "Connect",
+   "description": "Follow our setup guide to connect Axeptio to QUANTI:",
+   "new": false,
+   "date": "2026-12-10"
+  },
+  {
+   "href": "/learn/track/server-side-tagging/enrichment",
+   "title": "Enrichment",
+   "section": "Track",
+   "description": "Enrich your server-side events with data from your warehouse, during the hit.",
+   "new": true,
+   "date": "2026-12-10"
+  },
+  {
+   "href": "/learn/track/tag-tracker/tag-data-model/advanced_attribution",
+   "title": "advanced_attribution",
+   "section": "Track",
+   "description": "The advanced attribution table is a “conversion” scope table. It records all conversions made and attributes them to the sessions that participated.",
+   "new": false,
+   "date": "2026-12-09"
+  }
+ ],
+ "fr": [
+  {
+   "href": "/learn/fr/track/use-cases/bid-on-margin-google-ads",
+   "title": "Enchérir sur la marge dans Google Ads avec GTM server-side",
+   "section": "Track",
+   "description": "Envoyez la marge de chaque commande à Google Ads comme valeur de conversion, depuis votre conteneur GTM server-side, sans exposer vos marges dans la page.",
+   "new": true,
+   "date": "2026-12-15"
+  },
+  {
+   "href": "/learn/fr/track/use-cases",
+   "title": "Cas d'usage",
+   "section": "Track",
+   "description": "Des problèmes concrets résolus avec Track, pas à pas.",
+   "new": true,
+   "date": "2026-12-15"
+  },
+  {
+   "href": "/learn/fr/connect/connectors/webflow",
+   "title": "Webflow",
+   "section": "Connect",
+   "description": "Bring your Webflow orders, form leads and CMS content into QUANTI: with a single site API token.",
+   "new": true,
+   "date": "2026-12-14"
+  },
+  {
+   "href": "/learn/fr/connect/connectors/axeptio",
+   "title": "Axeptio",
+   "section": "Connect",
+   "description": "Follow our setup guide to connect Axeptio to QUANTI:",
+   "new": false,
+   "date": "2026-12-10"
+  },
+  {
+   "href": "/learn/fr/track/server-side-tagging/enrichment",
+   "title": "Enrichment",
+   "section": "Track",
+   "description": "Enrich your server-side events with data from your warehouse, during the hit.",
+   "new": true,
+   "date": "2026-12-10"
+  },
+  {
+   "href": "/learn/fr/track/tag-tracker/tag-data-model/advanced_attribution",
+   "title": "advanced_attribution",
+   "section": "Track",
+   "description": "The advanced attribution table is a “conversion” scope table. It records all conversions made and attributes them to the sessions that participated.",
+   "new": false,
+   "date": "2026-12-09"
+  }
+ ]
+}

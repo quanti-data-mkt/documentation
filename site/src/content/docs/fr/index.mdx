@@ -2,19 +2,23 @@
 title: "QUANTI:"
 template: splash
 hero:
-  title: "Des données marketing aux résultats business. En toute confiance."
-  tagline: "L'infrastructure data-marketing 360° à laquelle votre équipe et votre IA peuvent se fier."
-  actions:
-    - text: Bien démarrer
-      link: /learn/fr/get-started
-      icon: right-arrow
-    - text: Demander une démo
-      link: https://www.quanti.io/contact
-      variant: minimal
+  title: "Documentation QUANTI:"
+  tagline: "Guides de mise en place, référence des connecteurs et des destinations, et cas d'usage prêts à l'emploi pour les cinq produits QUANTI:."
 ---
 
+import HomeSearch from '../../../components/HomeSearch.astro';
+import HomeStart from '../../../components/HomeStart.astro';
 import QCard from '../../../components/QCard.astro';
 import QGrid from '../../../components/QGrid.astro';
+import WhatsNew from '../../../components/WhatsNew.astro';
+
+<HomeSearch lang="fr" />
+
+<WhatsNew lang="fr" />
+
+<HomeStart lang="fr" />
+
+<h2 class="q-home-title q-home-block not-content">Explorer les produits</h2>
 
 <QGrid cols={3}>
 <QCard title="Track" description="Collectez les événements de vos sites et apps, côté serveur et directement dans votre data warehouse." href="/learn/fr/track" cover="/learn/assets/fr/track_card.svg" coverDark="/learn/assets/fr/track_card_dark.svg" />

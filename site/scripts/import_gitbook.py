@@ -12,12 +12,18 @@ A page keeps the address it has on docs.quanti.io (reference/page-urls.json),
 under /learn. A page with no French version is skipped: Starlight then serves
 the English one under /learn/fr. The Ask AI use cases are generated at the end
 by import_use_cases.py.
+
+The home page is built here too: hero, search, "What's new" (the pages added
+or edited last, read from the git history into site/src/whats-new.json),
+"Get started" with the demo request, then the product cards of README.md.
 """
 import json
 import os
 import re
 import shutil
+import subprocess
 import sys
+from datetime import date, timedelta
 from urllib.parse import quote, unquote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -34,13 +40,21 @@ URLS = {k: v for k, v in json.load(open(os.path.join(ROOT, 'reference', 'page-ur
         if isinstance(v, str)}
 # Pages replaced by a generated one (see import_use_cases.py): source file -> address in the site.
 MOVED = {'concepts/use-case.md': import_use_cases.FOLDER}
+# Home page: title and tagline of the hero, title above the product cards.
 HERO = {
-    'en': ('From marketing data to business outcomes. With confidence.',
-           'The 360° marketing data infrastructure your team and AI can trust.', 'Get started', 'Book a demo'),
-    'fr': ('Des données marketing aux résultats business. En toute confiance.',
-           "L'infrastructure data-marketing 360° à laquelle votre équipe et votre IA peuvent se fier.",
-           'Bien démarrer', 'Demander une démo'),
+    'en': ('QUANTI: Documentation',
+           'Setup guides, connector and destination reference, and ready-made use cases for the five QUANTI: products.',
+           'Explore the products'),
+    'fr': ('Documentation QUANTI:',
+           "Guides de mise en place, référence des connecteurs et des destinations, et cas d'usage prêts à l'emploi "
+           'pour les cinq produits QUANTI:.',
+           'Explorer les produits'),
 }
+# "What's new" on the home page: how many pages, and what counts as noise.
+NEWS_COUNT = 6
+NEWS_BULK = 10      # a commit touching more pages than this is a reorganisation, not news
+NEWS_FRESH = 30     # days during which an added page is still shown as new
+HOME_BLOCKS = ('HomeSearch', 'WhatsNew', 'HomeStart')
 HINTS = {'info': 'note', 'warning': 'caution', 'danger': 'danger', 'success': 'tip'}
 # HTML tags the pages really use; any other "<word" is text (a placeholder such as <ID>).
 HTML = {'a', 'img', 'strong', 'em', 'b', 'details', 'summary', 'mark', 'figure', 'figcaption', 'p', 'br', 'table',
@@ -258,19 +272,23 @@ class Page:
         if desc:
             head.append(f'description: {json.dumps(desc, ensure_ascii=False)}')
         if self.rel == 'README.md':
-            headline, tagline, start, demo = HERO[self.lang]
+            # The home page: hero, search, what's new, get started, then the product
+            # cards written in README.md. The blocks are components of site/src/components.
+            headline, tagline, products = HERO[self.lang]
             head[1] = 'title: "QUANTI:"'
-            head += ['template: splash', 'hero:', f'  title: "{headline}"', f'  tagline: "{tagline}"', '  actions:',
-                     f'    - text: {start}', f'      link: {self.prefix}/get-started', '      icon: right-arrow',
-                     f'    - text: {demo}', '      link: https://www.quanti.io/contact', '      variant: minimal']
+            head += ['template: splash', 'hero:', f'  title: {json.dumps(headline, ensure_ascii=False)}',
+                     f'  tagline: {json.dumps(tagline, ensure_ascii=False)}']
             body = body.split('\n\n', 1)[1] if body.lstrip().startswith('QUANTI:') else body
+            self.imports.update(HOME_BLOCKS)
+            blocks = '\n\n'.join(f'<{name} lang="{self.lang}" />' for name in HOME_BLOCKS)
+            body = f'{blocks}\n\n<h2 class="q-home-title q-home-block not-content">{products}</h2>\n\n{body}'
         else:
             head += ['sidebar:', f'  label: {json.dumps(short, ensure_ascii=False)}']
             if 'ThemedImage' in self.imports:
                 head.append('tableOfContents: false')
         head.append('---')
 
-        local = {'QCard', 'QGrid', 'ThemedImage'} & self.imports
+        local = ({'QCard', 'QGrid', 'ThemedImage'} | set(HOME_BLOCKS)) & self.imports
         star = self.imports - local
         lines = []
         if star:
@@ -304,11 +322,66 @@ def sidebar(pages, french):
     return [entry(i) for i, page in enumerate(pages) if page[0] == 0 and page[1] != 'README.md']
 
 
+def description(path):
+    """The description written at the top of a source page, if any."""
+    if not os.path.exists(path):
+        return ''
+    m = re.match(r'---\n(.*?)\n---', open(path).read(), re.S)
+    d = re.search(r'^description:\s*(?:>-?\s*\n)?((?:.+\n?)(?:^[ \t]+.+\n?)*)', m.group(1) + '\n', re.M) if m else None
+    return ' '.join(d.group(1).split()).strip('"\'') if d else ''
+
+
+def whats_new(pages, french_titles):
+    """The pages added or edited last, read from the git history, for the home page.
+
+    Returns {'en': [...], 'fr': [...]}. Empty when the history is not available
+    (shallow clone): the home page then hides the block.
+    """
+    titles, tops, top = {}, {}, None
+    for depth, rel, long, short in pages:
+        top = (rel, short) if depth == 0 else top
+        titles[rel], tops[rel] = long, top
+    log = subprocess.run(['git', '-C', ROOT, 'log', '-M', '--no-merges', '--name-status', '--diff-filter=AM',
+                          '--date=short', '--format=@@%ad', '-n', '500'], capture_output=True, text=True).stdout
+    events = {}  # page -> [(day, 'A' or 'M')], latest first
+    for commit in log.split('@@')[1:]:
+        day, *lines = commit.strip().split('\n')
+        files = [l.split('\t') for l in lines if '\t' in l]
+        touched = [(kind, rel) for kind, rel in files if rel.endswith('.md')]
+        if len(touched) > NEWS_BULK:
+            continue
+        for kind, rel in touched:
+            # The landing page of a product already has its card on the home page.
+            if rel in titles and tops[rel][0] != rel and rel not in MOVED and rel in URLS:
+                events.setdefault(rel, []).append((date.fromisoformat(day), kind))
+    latest = sorted(events, key=lambda rel: events[rel][0][0], reverse=True)[:NEWS_COUNT]
+    out = {'en': [], 'fr': []}
+    for rel in latest:
+        last = events[rel][0][0]
+        new = any(kind == 'A' and day >= last - timedelta(days=NEWS_FRESH) for day, kind in events[rel])
+        top_rel, top_short = tops[rel]
+        for lang, prefix, src in (('en', BASE, ROOT), ('fr', BASE + '/fr', os.path.join(ROOT, 'fr'))):
+            french = lang == 'fr' and rel in french_titles
+            out[lang].append({
+                'href': f'{prefix}/{address(rel)}',
+                'title': french_titles[rel][0] if french else titles[rel],
+                'section': french_titles.get(top_rel, (0, top_short))[1] if lang == 'fr' else top_short,
+                'description': description(os.path.join(src, rel)) or description(os.path.join(ROOT, rel)),
+                'new': new,
+                'date': last.isoformat(),
+            })
+    return out
+
+
 def main():
     shutil.rmtree(DOCS, ignore_errors=True)
     shutil.rmtree(PUBLIC, ignore_errors=True)
     pages = summary(ROOT)
     french = {rel: short for _, rel, _, short in summary(os.path.join(ROOT, 'fr'))}
+    french_titles = {rel: (long, short) for _, rel, long, short in summary(os.path.join(ROOT, 'fr'))}
+    news = whats_new(pages, french_titles)
+    json.dump(news, open(os.path.join(SITE, 'src', 'whats-new.json'), 'w'), ensure_ascii=False, indent=1)
+    print(f'{len(news["en"])} pages in "What\'s new"')
     count = {'en': 0, 'fr': 0}
     for lang, src in (('en', ROOT), ('fr', os.path.join(ROOT, 'fr'))):
         titles = {rel: (long, short) for _, rel, long, short in summary(src)}
