@@ -38,6 +38,8 @@ export default defineConfig({
 		}),
 		starlight({
 			title: 'QUANTI:',
+			// Same icon as the site. The file is copied to public/ by import_gitbook.py.
+			favicon: '/favicon.png',
 			logo: {
 				light: './src/assets/quanti-light.svg',
 				dark: './src/assets/quanti-dark.svg',

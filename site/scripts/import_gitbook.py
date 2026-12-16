@@ -419,7 +419,8 @@ def main():
             count[lang] += 1
     print(f'{count["en"]} pages in English, {count["fr"]} in French')
     # The image of link previews: site/public is rebuilt at each run, the original lives in src/assets.
-    shutil.copy(os.path.join(SITE, 'src', 'assets', 'og.png'), os.path.join(SITE, 'public', 'og.png'))
+    for shared in ('og.png', 'favicon.png'):
+        shutil.copy(os.path.join(SITE, 'src', 'assets', shared), os.path.join(SITE, 'public', shared))
     import_use_cases.main()
     json.dump(sidebar(pages, french), open(os.path.join(SITE, 'src', 'sidebar.json'), 'w'), ensure_ascii=False, indent=1)
 
