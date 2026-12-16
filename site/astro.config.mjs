@@ -1,6 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { readFileSync } from 'node:fs';
 import starlight from '@astrojs/starlight';
+
+// Written by scripts/import_use_cases.py: one entry per use case, grouped.
+const useCases = JSON.parse(readFileSync(new URL('./src/use-cases-sidebar.json', import.meta.url), 'utf8'));
 
 // Prototype: the documentation served under www.quanti.io/learn,
 // English at the root, French under /learn/fr.
@@ -38,7 +42,31 @@ export default defineConfig({
 				SocialIcons: './src/components/HeaderCta.astro',
 			},
 			sidebar: [
-				{ slug: 'get-started' },
+				{
+					label: 'Get started',
+					translations: { fr: 'Bien démarrer' },
+					items: [
+						{ slug: 'get-started' },
+						{
+							label: 'Key Concepts',
+							translations: { fr: 'Concepts clés' },
+							collapsed: true,
+							items: [
+								{ slug: 'concepts' },
+								{ slug: 'concepts/connected-account' },
+								{ slug: 'concepts/data-source' },
+								{ slug: 'concepts/project' },
+								{ slug: 'concepts/project-roles' },
+								{ slug: 'concepts/data-refresh' },
+								{ slug: 'concepts/real-time-analytics' },
+								{ slug: 'concepts/pre-built-report' },
+								{ slug: 'concepts/extra-analytics-capacity' },
+								{ slug: 'concepts/semantic-layer' },
+								{ slug: 'concepts/mmm' },
+							],
+						},
+					],
+				},
 				{
 					label: 'Track',
 					items: [
@@ -53,7 +81,13 @@ export default defineConfig({
 				{ slug: 'connect' },
 				{ slug: 'store' },
 				{ slug: 'activate' },
-				{ slug: 'ask-ai' },
+				{
+					label: 'Ask AI',
+					items: [
+						{ slug: 'ask-ai' },
+						{ label: 'Use cases', translations: { fr: "Cas d'usage" }, items: useCases },
+					],
+				},
 			],
 		}),
 	],

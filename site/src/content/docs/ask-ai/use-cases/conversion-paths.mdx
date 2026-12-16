@@ -1,0 +1,32 @@
+---
+title: "Conversion paths to compare attribution models"
+description: "Compare several attribution models on your sales."
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+
+Compare several attribution models on your sales.
+
+This use case builds an aggregation table of conversion paths: every session that contributed to a conversion, with its source, over a past time window.
+
+You can then analyze conversions under several attribution hypotheses (last click, last non-direct click, first click and others) over different windows (30, 60 or 90 days).
+
+It is specific to the QUANTI: tracking tags and uses the `raw_hits` and `raw_sessions` tables.
+
+## What you need
+
+* **Connectors**: [QUANTI: tracking tags](https://docs.quanti.io/track/tag-tracker)
+* An AI assistant [connected to QUANTI:](https://docs.quanti.io/ask-ai/mcp-set-up).
+* **Level**: Advanced
+
+## What you get
+
+* **Dimensions**: `conversion_id`, `session_id`, `source`, `medium`, `campaign`
+* **Metrics**: `conversion_value`, `path_index`, `lookback_window`, `is_last_click`, `is_last_click_non_direct`, `is_first_click_30`
+
+## How to run it
+
+Ask your AI assistant, connected to QUANTI:, for this use case by its name.
+
+<LinkButton href="https://docs.quanti.io/ask-ai/mcp-set-up" variant="primary">Connect your assistant</LinkButton>
+<LinkButton href="https://www.quanti.io/contact" variant="secondary">Book a demo</LinkButton>

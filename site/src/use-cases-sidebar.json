@@ -1,0 +1,161 @@
+[
+ {
+  "slug": "ask-ai/use-cases"
+ },
+ {
+  "label": "Paid acquisition",
+  "translations": {
+   "fr": "Acquisition payante"
+  },
+  "collapsed": true,
+  "items": [
+   {
+    "slug": "ask-ai/use-cases/google-ads-full-report"
+   },
+   {
+    "slug": "ask-ai/use-cases/google-ads-full-audit"
+   },
+   {
+    "slug": "ask-ai/use-cases/google-ads-ecommerce-audit"
+   },
+   {
+    "slug": "ask-ai/use-cases/google-ads-lead-gen-audit"
+   },
+   {
+    "slug": "ask-ai/use-cases/meta-ads-full-audit"
+   },
+   {
+    "slug": "ask-ai/use-cases/meta-ads-creative-performance"
+   },
+   {
+    "slug": "ask-ai/use-cases/cross-platform-ad-performance"
+   },
+   {
+    "slug": "ask-ai/use-cases/acquisition-performance-by-campaign"
+   },
+   {
+    "slug": "ask-ai/use-cases/google-ads-campaign-performance"
+   },
+   {
+    "slug": "ask-ai/use-cases/microsoft-advertising-campaign-performance"
+   },
+   {
+    "slug": "ask-ai/use-cases/criteo-campaign-performance"
+   },
+   {
+    "slug": "ask-ai/use-cases/snapchat-ads-campaign-performance"
+   },
+   {
+    "slug": "ask-ai/use-cases/tiktok-ads-campaign-performance"
+   }
+  ]
+ },
+ {
+  "label": "SEO",
+  "translations": {
+   "fr": "SEO"
+  },
+  "collapsed": true,
+  "items": [
+   {
+    "slug": "ask-ai/use-cases/seo-keyword-cannibalization"
+   },
+   {
+    "slug": "ask-ai/use-cases/seo-quick-wins"
+   }
+  ]
+ },
+ {
+  "label": "Attribution and conversion",
+  "translations": {
+   "fr": "Attribution et conversion"
+  },
+  "collapsed": true,
+  "items": [
+   {
+    "slug": "ask-ai/use-cases/conversion-paths"
+   },
+   {
+    "slug": "ask-ai/use-cases/funnel-analysis"
+   }
+  ]
+ },
+ {
+  "label": "E-commerce",
+  "translations": {
+   "fr": "E-commerce"
+  },
+  "collapsed": true,
+  "items": [
+   {
+    "slug": "ask-ai/use-cases/rfm-analysis"
+   },
+   {
+    "slug": "ask-ai/use-cases/product-performance"
+   }
+  ]
+ },
+ {
+  "label": "Activation",
+  "translations": {
+   "fr": "Activation"
+  },
+  "collapsed": true,
+  "items": [
+   {
+    "slug": "ask-ai/use-cases/consented-conversions-google-ads-meta"
+   }
+  ]
+ },
+ {
+  "label": "Data quality",
+  "translations": {
+   "fr": "Qualité des données"
+  },
+  "collapsed": true,
+  "items": [
+   {
+    "slug": "ask-ai/use-cases/data-quality-agent"
+   },
+   {
+    "slug": "ask-ai/use-cases/table-no-longer-updated"
+   },
+   {
+    "slug": "ask-ai/use-cases/missing-days"
+   },
+   {
+    "slug": "ask-ai/use-cases/reference-table-losing-rows"
+   },
+   {
+    "slug": "ask-ai/use-cases/webhook-stopped-receiving-events"
+   },
+   {
+    "slug": "ask-ai/use-cases/unusual-number-of-rows"
+   },
+   {
+    "slug": "ask-ai/use-cases/truncated-or-frozen-data"
+   },
+   {
+    "slug": "ask-ai/use-cases/duplicated-rows"
+   },
+   {
+    "slug": "ask-ai/use-cases/impossible-values"
+   },
+   {
+    "slug": "ask-ai/use-cases/metric-spike-or-drop"
+   },
+   {
+    "slug": "ask-ai/use-cases/metrics-that-stopped-agreeing"
+   },
+   {
+    "slug": "ask-ai/use-cases/sources-that-stopped-agreeing"
+   },
+   {
+    "slug": "ask-ai/use-cases/contradicting-ad-metrics"
+   },
+   {
+    "slug": "ask-ai/use-cases/broken-funnel-step"
+   }
+  ]
+ }
+]

@@ -1,0 +1,796 @@
+[
+ {
+  "slug": "consented_conversions_activation",
+  "name": "Consented conversions to Google Ads & Meta",
+  "description": "Send your orders — with their margin when you have it — to Google Ads and Meta, only for buyers whose ad consent is known and granted. Your assistant checks what your project already has, then sets up the missing pieces step by step: server-side GTM, the Quanti tag that captures consent, your order source, the activation view and the Google Ads / Meta connectors.",
+  "category": "Activation",
+  "tags": [
+   "Activation",
+   "Paid Acquisition",
+   "Ecommerce"
+  ],
+  "difficulty": "Hard",
+  "required_skus": [],
+  "output": null
+ },
+ {
+  "slug": "dq_agent",
+  "name": "Set up a data quality agent",
+  "description": "Make sure your data is reliable: a daily check that spots missing data, abnormal values and inconsistencies in your tables, and tells you only when something is wrong.",
+  "category": "Activation",
+  "tags": [
+   "data-quality",
+   "agent",
+   "scheduled"
+  ],
+  "difficulty": null,
+  "required_skus": [],
+  "output": null
+ },
+ {
+  "slug": "uc02_conversion_paths",
+  "name": "Construction des chemins de conversion",
+  "description": "En tant que data analyste, je souhaite comparer différents modèles d'attribution de mes ventes.\n\nCe use case construit une table d'agrégation des \"conversion paths\", c'est-à-dire toutes\nles sessions ainsi que leur source ayant contribué à une conversion, en regardant une\nfenêtre de temps passé.\n\nL'objectif est de pouvoir analyser les conversions avec plusieurs hypothèses d'attribution\n(last click, last click non-direct, first click, etc.) sur différentes fenêtres (30, 60, 90 jours).\n\nNote: Ce use case est spécifique au Tag Quanti et utilise les tables raw_hits/raw_sessions.\n",
+  "category": "attribution",
+  "tags": [
+   "attribution",
+   "conversion-path",
+   "multi-touch",
+   "tag-quanti",
+   "advanced"
+  ],
+  "difficulty": "hard",
+  "required_skus": [
+   "tag"
+  ],
+  "output": {
+   "Dimensions": [
+    {
+     "Alias": "conversion_id",
+     "Code": "d_conversion_id"
+    },
+    {
+     "Alias": "session_id",
+     "Code": "d_session_id"
+    },
+    {
+     "Alias": "source",
+     "Code": "d_source"
+    },
+    {
+     "Alias": "medium",
+     "Code": "d_medium"
+    },
+    {
+     "Alias": "campaign",
+     "Code": "d_campaign"
+    }
+   ],
+   "Metrics": [
+    {
+     "Alias": "conversion_value",
+     "Code": "m_conversion_value"
+    },
+    {
+     "Alias": "path_index",
+     "Code": ""
+    },
+    {
+     "Alias": "lookback_window",
+     "Code": ""
+    },
+    {
+     "Alias": "is_last_click",
+     "Code": ""
+    },
+    {
+     "Alias": "is_last_click_non_direct",
+     "Code": ""
+    },
+    {
+     "Alias": "is_first_click_30",
+     "Code": ""
+    }
+   ]
+  }
+ },
+ {
+  "slug": "google_ads_ecom_audit",
+  "name": "Audit Google Ads E-commerce",
+  "description": "Audit complet Google Ads E-commerce : ROAS, Shopping, PMax, feed produits, termes de recherche, enchères et mesure. Connecté aux pre-built QUANTI.\n\n## Consignes MCP\n\n**Connecteur Google Ads — Pre-built indispensables :**\n- campaign_stats : Métriques globales, budget, évolution temporelle, bidding\n- campaign_conv : Actions de conversion, mesure, attribution\n- search_term_stats : Termes de recherche, gaspillage, négatifs\n- shopping_performance_view : Performance au niveau produit/catégorie\n- shopping_product : Statut des produits dans le feed, disapprovals\n\n**Pre-built importantes (non bloquantes) :**\n- asset_group_product_group_view : Distribution spend PMax par product group\n- product_group_view : Enchères et targets par product group Shopping standard\n- ad_stats : Audit qualité des annonces Search\n\n**Connecteur Merchant Center (requis pour Section 5 complète) :**\n- Price mismatches, erreurs shipping, problèmes de compte, fraîcheur du feed\n- Si absent : Section 5 partielle basée uniquement sur shopping_product\n\n**Notes techniques :**\n- cost_micros / 1 000 000 pour obtenir des euros\n- Utiliser _quanti_date pour filtrer par période\n- Pas de commentaires SQL (--), utiliser des CTEs nommées",
+  "category": "audit",
+  "tags": [],
+  "difficulty": null,
+  "required_skus": [
+   "googleads",
+   "ecommerce"
+  ],
+  "output": null
+ },
+ {
+  "slug": "google_ads_lead_gen_audit",
+  "name": "Audit Google Ads Lead Gen",
+  "description": "Audit complet Google Ads Lead Gen : CPA, mots-clés, termes de recherche, qualité des conversions, enchères et démographie (conditionnel B2C). Connecté aux pre-built QUANTI.\n\n## Consignes MCP\n\nAvant de démarrer l'audit, vérifier que le connecteur Google Ads est actif et que les pre-built reports suivants sont activés :\n\n**Indispensables :**\n- campaign_stats : Métriques générales (budget, enchères, performances)\n- campaign_conv : Types de conversions et vérification des actions de conversion\n- keyword_stats : Audit des mots-clés\n- search_term_stats : Analyse des termes de recherche réels\n\n**Importants (non bloquants) :**\n- ad_stats : Audit qualité des annonces (CTR, contenu, performance par annonce)\n\n**Conditionnels (B2C uniquement) :**\n- age_range_stats : Démographie par âge (uniquement si Lead Gen B2C)\n- gender_stats : Démographie par genre (uniquement si Lead Gen B2C)\n\n**Notes techniques :**\n- En Lead Gen, conversions_value est souvent absente → le CPA est le KPI central\n- cost_micros doit être divisé par 1 000 000 pour obtenir des euros\n- Utiliser _quanti_date pour filtrer par période\n- Si age_range_stats et gender_stats ne sont pas activés, ignorer la section Audiences et démographie",
+  "category": "audit",
+  "tags": [],
+  "difficulty": null,
+  "required_skus": [
+   "googleads"
+  ],
+  "output": null
+ },
+ {
+  "slug": "google_ads_full_audit",
+  "name": "Google Ads Full Audit",
+  "description": "Audit complet et professionnel d'un compte Google Ads : métriques clés, performance quotidienne, mots-clés, termes de recherche, structure du compte, enchères, budget et démographie. Connecté aux pre-built QUANTI.\n\n## Consignes MCP\n\n**Connecteur Google Ads requis avec synchronisation complète.**\n\n**Pre-built reports obligatoires :**\n- campaign_stats : Sections 1, 2, 5\n- ad_stats : Section 4 — Annonces\n- campaign_conv : Section 4 — Tracking\n- keyword_stats : Section 3 — Mots-clés\n- search_term_stats : Section 3.1 — Termes de recherche\n- age_range_stats : Section 6 — Âge\n- gender_stats : Section 6 — Genre\n\n**Permissions MCP :**\n- execute_query (SELECT uniquement)\n- get_schema_context pour la découverte de schéma\n- Connaître le project_id QUANTI cible (utiliser list_projects si nécessaire)\n\n**Conventions techniques :**\n- cost_micros / 1 000 000 pour obtenir des euros\n- Utiliser _quanti_date pour filtrer par période (pas date)\n- Ne pas utiliser INFORMATION_SCHEMA → utiliser get_schema_context\n- Pas de commentaires SQL (--) → utiliser des CTEs nommées\n- UNION ALL sans CTE wrapper peut échouer → toujours encapsuler dans WITH\n- Si une pre-built est absente, l'indiquer explicitement plutôt que d'inventer des données",
+  "category": "audit",
+  "tags": [],
+  "difficulty": null,
+  "required_skus": [],
+  "output": null
+ },
+ {
+  "slug": "uc05_funnel_analysis",
+  "name": "Analyse des entonnoirs de conversion",
+  "description": "En tant qu'analyste, je souhaite analyser les parcours de mes visiteurs on-site.\n\nCe use case permet de mesurer les fuites sur chaque étape d'un parcours défini\npour identifier et optimiser les points de friction.\n\nL'utilisateur doit définir les étapes de son entonnoir (URLs ou événements).\n",
+  "category": "cro",
+  "tags": [
+   "funnel",
+   "conversion",
+   "optimization",
+   "user-journey",
+   "drop-off"
+  ],
+  "difficulty": "medium",
+  "required_skus": [],
+  "output": {
+   "Dimensions": [
+    {
+     "Alias": "step_index",
+     "Code": ""
+    },
+    {
+     "Alias": "step_name",
+     "Code": ""
+    }
+   ],
+   "Metrics": [
+    {
+     "Alias": "sessions",
+     "Code": ""
+    },
+    {
+     "Alias": "exit_rate",
+     "Code": ""
+    },
+    {
+     "Alias": "conversion_rate",
+     "Code": ""
+    }
+   ]
+  }
+ },
+ {
+  "slug": "dq_ads_funnel",
+  "name": "Ad metrics that contradict each other",
+  "description": "Detects ad rows where the metrics cannot all be true: more clicks than impressions, spend without any impression. Works on any ad platform with these columns.",
+  "category": "data-quality",
+  "tags": [
+   "inconsistency",
+   "advertising"
+  ],
+  "difficulty": null,
+  "required_skus": [],
+  "output": null
+ },
+ {
+  "slug": "dq_analytics_funnel",
+  "name": "Broken step in the site funnel",
+  "description": "Detects a funnel step of the site (product views, add to cart, checkout, purchase) whose conversion rate suddenly moves away from its usual level: usually a tag that stopped firing.",
+  "category": "data-quality",
+  "tags": [
+   "inconsistency",
+   "analytics",
+   "tracking"
+  ],
+  "difficulty": null,
+  "required_skus": [],
+  "output": null
+ },
+ {
+  "slug": "dq_duplicates",
+  "name": "Duplicated rows",
+  "description": "Detects rows that appear twice for the same key in a table that should hold one row per key: every total computed on it is inflated.",
+  "category": "data-quality",
+  "tags": [
+   "abnormal-values",
+   "duplicates"
+  ],
+  "difficulty": null,
+  "required_skus": [],
+  "output": null
+ },
+ {
+  "slug": "dq_out_of_range",
+  "name": "Impossible values",
+  "description": "Detects values that cannot be true: negative counts, rates above 100 %, dates in the future. Usually a parsing or unit problem in the source.",
+  "category": "data-quality",
+  "tags": [
+   "abnormal-values",
+   "validity"
+  ],
+  "difficulty": null,
+  "required_skus": [],
+  "output": null
+ },
+ {
+  "slug": "dq_missing_days",
+  "name": "Missing days in a table",
+  "description": "Detects dates with no rows at all in a daily fact table, distinguishing a real hole from provider latency and from a quiet day.",
+  "category": "data-quality",
+  "tags": [
+   "missing-data",
+   "continuity"
+  ],
+  "difficulty": null,
+  "required_skus": [],
+  "output": null
+ },
+ {
+  "slug": "dq_reference_volume",
+  "name": "Reference table losing rows",
+  "description": "Detects a sudden drop in the number of rows of a table without dates (products, customers, campaigns list), which usually means a partial or failed sync.",
+  "category": "data-quality",
+  "tags": [
+   "missing-data",
+   "reference-data"
+  ],
+  "difficulty": null,
+  "required_skus": [],
+  "output": null
+ },
+ {
+  "slug": "dq_metric_drift",
+  "name": "Spike or drop of a key metric",
+  "description": "Detects a day where a key metric (spend, revenue, sessions, conversions) is far from the same weekday usually: a tracking break, a duplicated import, or a real business event worth knowing.",
+  "category": "data-quality",
+  "tags": [
+   "abnormal-values",
+   "metric"
+  ],
+  "difficulty": null,
+  "required_skus": [],
+  "output": null
+ },
+ {
+  "slug": "dq_stale_table",
+  "name": "Table no longer updated",
+  "description": "Detects a table that Quanti stopped loading: the last load is older than the connector's usual rhythm. Works on any table, with or without a business date.",
+  "category": "data-quality",
+  "tags": [
+   "missing-data",
+   "freshness"
+  ],
+  "difficulty": null,
+  "required_skus": [],
+  "output": null
+ },
+ {
+  "slug": "dq_round_count",
+  "name": "Truncated or frozen data",
+  "description": "Detects a daily row count stuck on an API limit (1,000, 10,000…) or identical several days in a row: the provider probably cut the answer.",
+  "category": "data-quality",
+  "tags": [
+   "abnormal-values",
+   "truncation"
+  ],
+  "difficulty": null,
+  "required_skus": [],
+  "output": null
+ },
+ {
+  "slug": "dq_metric_relation",
+  "name": "Two metrics that stopped agreeing",
+  "description": "Detects a broken relation between two metrics of the same table: a part larger than its total, or a ratio that suddenly moves away from its usual level.",
+  "category": "data-quality",
+  "tags": [
+   "inconsistency",
+   "metric"
+  ],
+  "difficulty": null,
+  "required_skus": [],
+  "output": null
+ },
+ {
+  "slug": "dq_cross_source",
+  "name": "Two sources that stopped agreeing",
+  "description": "Compares the same quantity in two sources (revenue in GA4 vs the shop, conversions in an ad platform vs the site) and detects when their usual ratio breaks.",
+  "category": "data-quality",
+  "tags": [
+   "inconsistency",
+   "cross-source"
+  ],
+  "difficulty": null,
+  "required_skus": [],
+  "output": null
+ },
+ {
+  "slug": "dq_volume_drift",
+  "name": "Unusual number of rows",
+  "description": "Detects a day with far fewer or far more rows than the same weekday usually has: a partial sync, a duplicated load, or a tracking change.",
+  "category": "data-quality",
+  "tags": [
+   "abnormal-values",
+   "volume"
+  ],
+  "difficulty": null,
+  "required_skus": [],
+  "output": null
+ },
+ {
+  "slug": "dq_webhook_activity",
+  "name": "Webhook stopped receiving events",
+  "description": "Detects a real-time source (webhook, Quanti tag) that stopped receiving events, or receives far fewer than usual, before the hole shows up in the reports.",
+  "category": "data-quality",
+  "tags": [
+   "missing-data",
+   "webhook",
+   "real-time"
+  ],
+  "difficulty": null,
+  "required_skus": [],
+  "output": null
+ },
+ {
+  "slug": "rfm_analysis",
+  "name": "RFM Analysis",
+  "description": "Segmente la base clients en cohortes RFM (récence, fréquence, montant) sur une fenêtre glissante de 4 semestres. Classe chaque client en Champion, Nouveau, À risque ou Perdu, suit les migrations de segments d'un semestre à l'autre et compare le taux de rachat et la fidélisation par canal d'acquisition. Livre les segments à activer en priorité pour les scénarios CRM et l'arbitrage du budget d'acquisition.",
+  "category": "Ecommerce",
+  "tags": [
+   "Ecommerce",
+   "Paid Acquisition"
+  ],
+  "difficulty": null,
+  "required_skus": [
+   "shopify-v2"
+  ],
+  "output": null
+ },
+ {
+  "slug": "uc03_acquisition_performance",
+  "name": "Performance d'acquisition par campagnes",
+  "description": "En tant qu'analyste, je souhaite analyser les performances de mes sources d'acquisition\npayante et gratuite.\n\nL'objectif est de réconcilier données analytics et données plateformes pour avoir une\nvue complète des performances marketing avec les métriques de coût ET les métriques\nde conversion.\n\nCe use case nécessite des données publicitaires (UC#1) et des données analytics.\n",
+  "category": "marketing-analytics",
+  "tags": [
+   "acquisition",
+   "performance",
+   "reconciliation",
+   "roi",
+   "advanced"
+  ],
+  "difficulty": "hard",
+  "required_skus": [],
+  "output": {
+   "Dimensions": [
+    {
+     "Alias": "date",
+     "Code": "d_date"
+    },
+    {
+     "Alias": "source",
+     "Code": "d_source"
+    },
+    {
+     "Alias": "medium",
+     "Code": "d_medium"
+    },
+    {
+     "Alias": "campaign",
+     "Code": "d_campaign"
+    }
+   ],
+   "Metrics": [
+    {
+     "Alias": "impressions",
+     "Code": "m_impressions"
+    },
+    {
+     "Alias": "clicks",
+     "Code": "m_clicks"
+    },
+    {
+     "Alias": "spend",
+     "Code": "m_spend"
+    },
+    {
+     "Alias": "sessions",
+     "Code": "m_sessions"
+    },
+    {
+     "Alias": "conversions",
+     "Code": "m_conversions"
+    },
+    {
+     "Alias": "revenue",
+     "Code": "m_revenue"
+    },
+    {
+     "Alias": "roas",
+     "Code": "mt_roas"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "uc01_ad_centric_uniformization",
+  "name": "Uniformisation des données Ad-centric",
+  "description": "En tant que data analyste, je souhaite comparer les plateformes d'advertising\n(Google Ads, Meta Ads, Effinity, Bing, etc.) à la campagne entre elles et\nregrouper au sein d'une même source les données des plateformes.\n\nCe use case génère une vue quotidienne des performances d'acquisition,\nconsolidant les données issues de toutes les plateformes marketing publicitaires.\n",
+  "category": "marketing-analytics",
+  "tags": [
+   "advertising",
+   "multi-platform",
+   "consolidation",
+   "ad-centric"
+  ],
+  "difficulty": "medium",
+  "required_skus": [],
+  "output": {
+   "Dimensions": [
+    {
+     "Alias": "date",
+     "Code": "d_date"
+    },
+    {
+     "Alias": "platform",
+     "Code": "d_platform"
+    },
+    {
+     "Alias": "ad_account_name",
+     "Code": "d_ad_account"
+    },
+    {
+     "Alias": "campaign_name",
+     "Code": "d_campaign"
+    }
+   ],
+   "Metrics": [
+    {
+     "Alias": "impressions",
+     "Code": "m_impressions"
+    },
+    {
+     "Alias": "clicks",
+     "Code": "m_clicks"
+    },
+    {
+     "Alias": "spend",
+     "Code": "m_spend"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "uc04_product_performance",
+  "name": "Performance des fiches produits",
+  "description": "En tant qu'analyste, je souhaite analyser les performances de mon offre produit e-commerce.\n\nCe use case permet de comprendre quels produits performent le mieux en termes de\nvues, conversions et chiffre d'affaires.\n",
+  "category": "merchandising",
+  "tags": [
+   "product",
+   "ecommerce",
+   "performance",
+   "conversion-rate"
+  ],
+  "difficulty": "medium",
+  "required_skus": [],
+  "output": {
+   "Dimensions": [
+    {
+     "Alias": "date",
+     "Code": "d_date"
+    },
+    {
+     "Alias": "product_sku",
+     "Code": "d_product_id"
+    },
+    {
+     "Alias": "product_name",
+     "Code": "d_product_name"
+    },
+    {
+     "Alias": "product_category",
+     "Code": "d_product_category"
+    }
+   ],
+   "Metrics": [
+    {
+     "Alias": "product_views",
+     "Code": "m_product_views"
+    },
+    {
+     "Alias": "unique_purchases",
+     "Code": "m_quantity"
+    },
+    {
+     "Alias": "revenue",
+     "Code": "m_revenue"
+    },
+    {
+     "Alias": "conversion_rate",
+     "Code": "mt_conversion_rate"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "seo_keyword_cannibalization_between_pages",
+  "name": "SEO Keyword Cannibalization Between Pages",
+  "description": "Identify pages competing against each other on the same search queries, diluting your SEO authority and splitting clicks. Classify each cannibalization case by severity (critical, moderate, low) based on position gap and impression volume. Deliver a prioritized resolution plan with specific actions per URL: 301 redirect, content merge, canonical tag, or internal linking restructure.",
+  "category": "Organic Acquisition",
+  "tags": [],
+  "difficulty": null,
+  "required_skus": [
+   "googlesearchconsole"
+  ],
+  "output": null
+ },
+ {
+  "slug": "google_ads_full_report",
+  "name": "Google Ads Full Report",
+  "description": "Génère un rapport Google Ads 360° complet sous forme de dashboard QUANTI interactif et partageable. Analyse les dépenses, le ROAS, le CPA et les conversions, la performance jour par jour, les mots-clés et termes de recherche, la structure du compte, la stratégie d'enchères, l'allocation du budget, les audiences par âge et par genre, la performance des landing pages avec la vitesse par device, le détail par campagne et la performance Shopping au niveau produit. Restitue les KPI, des graphiques et des tableaux d'actions priorisées, avec une synthèse des décisions à prendre.",
+  "category": "Paid Acquisition",
+  "tags": [],
+  "difficulty": null,
+  "required_skus": [
+   "googleads"
+  ],
+  "output": null
+ },
+ {
+  "slug": "meta_ads_creative_performance_analysis",
+  "name": "Meta Ads Creative Performance Analysis",
+  "description": "Analyze the performance of your Meta Ads creatives across Facebook and Instagram. Rank each creative into 4 tiers (Winner, Keeper, Test, Kill) based on your account's actual performance benchmarks, with a clear action for each: scale, maintain, monitor, or pause. Cover performance by format and placement, and deliver a presentation-ready PowerPoint report with a prioritized action plan to optimize your creative budget and maximize ROI.",
+  "category": "Paid Acquisition",
+  "tags": [
+   "Paid Acquisition"
+  ],
+  "difficulty": "Medium",
+  "required_skus": [
+   "meta"
+  ],
+  "output": null
+ },
+ {
+  "slug": "meta_ads_full_audit",
+  "name": "Meta Ads Full Audit",
+  "description": "Deliver a comprehensive, action-oriented audit of a Meta Ads account covering the last 30 days. Analyze key performance metrics with week-over-week trends, assess conversion tracking health, review account architecture and campaign structure, evaluate audience efficiency by ad set, detect creative fatigue and saturation signals, break down performance by placement and delivery platform, and identify scaling blockers with budget reallocation opportunities. Each section includes a diagnostic table and prioritized problem/solution recommendations.",
+  "category": "Paid Acquisition",
+  "tags": [],
+  "difficulty": null,
+  "required_skus": [
+   "meta"
+  ],
+  "output": null
+ },
+ {
+  "slug": "uc08_bingads_performance",
+  "name": "Performance des campagnes Bing Ads",
+  "description": "En tant qu'analyste, je souhaite récupérer les données de performance des comptes\npublicitaires de la plateforme Bing Ads (Microsoft Advertising) au niveau campagne.\n",
+  "category": "platform-specific",
+  "tags": [
+   "bing-ads",
+   "microsoft",
+   "advertising",
+   "campaign",
+   "platform-vision"
+  ],
+  "difficulty": "easy",
+  "required_skus": [
+   "bingads"
+  ],
+  "output": {
+   "Dimensions": [
+    {
+     "Alias": "date",
+     "Code": "d_date"
+    },
+    {
+     "Alias": "campaign_name",
+     "Code": "d_campaign"
+    }
+   ],
+   "Metrics": [
+    {
+     "Alias": "spend",
+     "Code": "m_spend"
+    },
+    {
+     "Alias": "clicks",
+     "Code": "m_clicks"
+    },
+    {
+     "Alias": "impressions",
+     "Code": "m_impressions"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "uc11_criteo_performance",
+  "name": "Performance des campagnes Criteo",
+  "description": "En tant qu'analyste, je souhaite récupérer les données de performance des comptes\npublicitaires de la plateforme Criteo au niveau campagne/adset.\n",
+  "category": "platform-specific",
+  "tags": [
+   "criteo",
+   "retargeting",
+   "advertising",
+   "campaign",
+   "platform-vision"
+  ],
+  "difficulty": "easy",
+  "required_skus": [
+   "criteo"
+  ],
+  "output": {
+   "Dimensions": [
+    {
+     "Alias": "date",
+     "Code": "d_date"
+    },
+    {
+     "Alias": "campaign_name",
+     "Code": "d_campaign"
+    }
+   ],
+   "Metrics": [
+    {
+     "Alias": "spend",
+     "Code": "m_spend"
+    },
+    {
+     "Alias": "clicks",
+     "Code": "m_clicks"
+    },
+    {
+     "Alias": "impressions",
+     "Code": "m_impressions"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "uc06_googleads_performance",
+  "name": "Performance des campagnes Google Ads",
+  "description": "En tant qu'analyste, je souhaite récupérer les données de performance des comptes\npublicitaires de la plateforme Google Ads au niveau campagne.\n",
+  "category": "platform-specific",
+  "tags": [
+   "google-ads",
+   "advertising",
+   "campaign",
+   "platform-vision"
+  ],
+  "difficulty": "easy",
+  "required_skus": [
+   "googleads"
+  ],
+  "output": {
+   "Dimensions": [
+    {
+     "Alias": "date",
+     "Code": "d_date"
+    },
+    {
+     "Alias": "campaign_name",
+     "Code": "d_campaign"
+    }
+   ],
+   "Metrics": [
+    {
+     "Alias": "spend",
+     "Code": "m_spend"
+    },
+    {
+     "Alias": "clicks",
+     "Code": "m_clicks"
+    },
+    {
+     "Alias": "impressions",
+     "Code": "m_impressions"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "uc09_snapchat_performance",
+  "name": "Performance des campagnes Snapchat Ads",
+  "description": "En tant qu'analyste, je souhaite récupérer les données de performance des comptes\npublicitaires de la plateforme Snapchat Ads au niveau campagne.\n",
+  "category": "platform-specific",
+  "tags": [
+   "snapchat",
+   "advertising",
+   "campaign",
+   "platform-vision"
+  ],
+  "difficulty": "easy",
+  "required_skus": [
+   "snapchat"
+  ],
+  "output": {
+   "Dimensions": [
+    {
+     "Alias": "date",
+     "Code": "d_date"
+    },
+    {
+     "Alias": "campaign_name",
+     "Code": "d_campaign"
+    }
+   ],
+   "Metrics": [
+    {
+     "Alias": "spend",
+     "Code": "m_spend"
+    },
+    {
+     "Alias": "clicks",
+     "Code": "m_clicks"
+    },
+    {
+     "Alias": "impressions",
+     "Code": "m_impressions"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "uc10_tiktok_performance",
+  "name": "Performance des campagnes TikTok Ads",
+  "description": "En tant qu'analyste, je souhaite récupérer les données de performance des comptes\npublicitaires de la plateforme TikTok Ads au niveau campagne.\n",
+  "category": "platform-specific",
+  "tags": [
+   "tiktok",
+   "advertising",
+   "campaign",
+   "platform-vision"
+  ],
+  "difficulty": "easy",
+  "required_skus": [
+   "tiktok"
+  ],
+  "output": {
+   "Dimensions": [
+    {
+     "Alias": "date",
+     "Code": "d_date"
+    },
+    {
+     "Alias": "campaign_name",
+     "Code": "d_campaign"
+    }
+   ],
+   "Metrics": [
+    {
+     "Alias": "spend",
+     "Code": "m_spend"
+    },
+    {
+     "Alias": "clicks",
+     "Code": "m_clicks"
+    },
+    {
+     "Alias": "impressions",
+     "Code": "m_impressions"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "seo_quick_wins_positions_4_10",
+  "name": "SEO - Quick Wins (Positions 4-10)",
+  "description": "Identifie les mots-clés proches du top 3 pour prioriser les optimisations SEO à fort impact. Analyse des positions 4 à 10 avec estimation du gain de clics potentiel. Connecté aux pre-built QUANTI.\n\n## Consignes MCP\n\n**Connecteur Google Search Console requis avec synchronisation complète.**\n\n**Table requise :**\n- keyword_page_report : Positions, impressions, clics par requête et page (Obligatoire)\n\n**Conventions techniques :**\n- Filtrer sur search_type = 'web'\n- Utiliser _quanti_date pour filtrer par période\n- Pas de commentaires SQL (--) → utiliser des CTEs nommées\n- Si la table est absente ou vide, l'indiquer explicitement\n\n**Méthodologie :**\n- Période d'analyse : 90 derniers jours\n- Filtre : position moyenne entre 4 et 10, impressions >= 100\n- CTR cible position 1 = 28% pour estimation du gap de clics\n- Segmentation : position 4-5 (très proche top 3), 6-7, 8-10",
+  "category": "seo",
+  "tags": [],
+  "difficulty": null,
+  "required_skus": [],
+  "output": null
+ }
+]

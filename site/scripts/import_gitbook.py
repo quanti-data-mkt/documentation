@@ -6,7 +6,8 @@
 Reads the English pages at the repository root and the French pages in fr/,
 writes .mdx files into site/src/content/docs/ and copies the images they use
 into site/public/assets/. Only the pages listed in PAGES are converted; a link
-to any other page points to its current address on docs.quanti.io.
+to any other page points to its current address on docs.quanti.io. A page with
+no French version is skipped: Starlight then serves the English one under /fr.
 """
 import json
 import os
@@ -23,7 +24,13 @@ PAGES = [
     'README.md', 'get-started/README.md', 'track/README.md', 'track/use-cases/README.md',
     'track/use-cases/bid-on-margin-google-ads.md', 'connect/README.md', 'store/README.md',
     'activate/README.md', 'ask-ai/README.md',
+    'concepts/README.md', 'concepts/connected-account.md', 'concepts/data-source.md', 'concepts/project.md',
+    'concepts/project-roles.md', 'concepts/data-refresh.md', 'concepts/real-time-analytics.md',
+    'concepts/pre-built-report.md', 'concepts/extra-analytics-capacity.md', 'concepts/semantic-layer.md',
+    'concepts/mmm.md',
 ]
+# Pages replaced by a generated one (see import_use_cases.py): source file -> address in the site.
+MOVED = {'concepts/use-case.md': 'ask-ai/use-cases'}
 URLS = {k: v for k, v in json.load(open(os.path.join(ROOT, 'reference', 'page-urls.json'))).items()
         if isinstance(v, str)}
 HERO = {
@@ -63,7 +70,9 @@ class Page:
         path = os.path.normpath(os.path.join(os.path.dirname(self.rel), target))
         if os.path.isdir(os.path.join(self.src, path)):
             path = os.path.normpath(os.path.join(path, 'README.md'))
-        if path in PAGES:
+        if path in MOVED:
+            url = f'{self.prefix}/{MOVED[path]}'
+        elif path in PAGES:
             # No trailing slash: Webflow strips it on www.quanti.io (301).
             url = f'{self.prefix}/{slug(path)}'.replace('//', '/').rstrip('/')
         else:
@@ -187,6 +196,8 @@ def main():
     for lang in ('en', 'fr'):
         for rel in PAGES:
             page = Page(lang, rel)
+            if not os.path.exists(os.path.join(page.src, rel)):
+                continue  # not translated yet: Starlight shows the English page
             content = page.convert()
             os.makedirs(os.path.dirname(page.out()), exist_ok=True)
             open(page.out(), 'w').write(content)
