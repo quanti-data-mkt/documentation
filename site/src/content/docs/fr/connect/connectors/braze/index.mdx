@@ -1,0 +1,155 @@
+---
+title: "Braze"
+description: "Connectez Braze à QUANTI: en suivant notre guide de configuration."
+sidebar:
+  label: "Braze"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+:::note
+Synchronisez dans votre data warehouse vos données d'engagement client Braze (statistiques de campagnes, campagnes, Canvases, segments) pour l'analyse des campagnes et des audiences.
+:::
+
+***
+
+## Prérequis
+
+* Une **clé API REST** Braze avec des autorisations de lecture sur les points d'entrée (endpoints) souhaités.
+* Le **point d'entrée REST** propre à votre instance (par exemple `rest.iad-01.braze.com`).
+
+***
+
+## Authentification
+
+Le connecteur utilise une **clé API REST** associée au point d'entrée REST propre à votre instance.
+
+***
+
+## Instructions de configuration
+
+<Steps>
+
+1. **Générez une clé API REST**
+
+   Dans le Dashboard Braze, ouvrez **Settings > APIs and Identifiers** et créez une clé API REST avec des autorisations de lecture.
+
+2. **Copiez votre point d'entrée REST**
+
+   Sur la même page, copiez le point d'entrée REST propre à votre instance (par exemple `rest.iad-01.braze.com`). N'incluez pas `https://`.
+
+3. **Saisissez les deux valeurs**
+
+   Saisissez la **REST API Key** et le **REST Endpoint** dans la configuration du connecteur.
+
+4. **Choisissez vos rapports**
+
+   Choisissez les rapports à synchroniser.
+
+</Steps>
+
+***
+
+## Modèle de données
+
+```mermaid
+erDiagram
+    campaigns {
+        STRING id PK
+        STRING name
+        TIMESTAMP last_edited
+    }
+    campaign_analytics {
+        STRING campaign_id PK
+        TIMESTAMP time
+        INTEGER unique_recipients
+        INTEGER conversions
+        FLOAT revenue
+    }
+    canvases {
+        STRING id PK
+        STRING name
+    }
+    segments {
+        STRING id PK
+        STRING name
+    }
+    campaigns ||--o{ campaign_analytics : "measured by"
+```
+
+***
+
+## Rapports disponibles
+
+### Campaign Analytics
+
+Métriques de performance quotidiennes au niveau de la campagne (destinataires, conversions, chiffre d'affaires), tous canaux de message confondus.
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `campaign_id` | STRING | Identifiant API unique de la campagne, se joint à `campaigns.id` (clé primaire) |
+| `time` | TIMESTAMP | Date du point de données statistiques |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `unique_recipients` | INTEGER | Nombre de destinataires uniques de la campagne à cette date |
+| `conversions` | INTEGER | Nombre de conversions pour l'événement de conversion principal |
+| `conversions1` | INTEGER | Nombre de conversions pour le deuxième événement de conversion |
+| `conversions2` | INTEGER | Nombre de conversions pour le troisième événement de conversion |
+| `conversions3` | INTEGER | Nombre de conversions pour le quatrième événement de conversion |
+| `revenue` | FLOAT | Chiffre d'affaires total généré par cette campagne à cette date |
+
+### Campaigns
+
+Campagnes Braze avec leurs métadonnées.
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` | STRING | Identifiant API unique de la campagne (clé primaire) |
+| `name` | STRING | Nom de la campagne |
+| `last_edited` | TIMESTAMP | Date et heure de la dernière modification de la campagne |
+| `is_api_campaign` | BOOLEAN | Indique si la campagne est déclenchée par API |
+| `tags` | STRING | Liste des tags de la campagne, séparés par des virgules |
+
+### Canvases
+
+Canvases Braze avec leurs métadonnées.
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` | STRING | Identifiant API unique du Canvas (clé primaire) |
+| `name` | STRING | Nom du Canvas |
+| `last_edited` | TIMESTAMP | Date et heure de la dernière modification du Canvas |
+| `tags` | STRING | Liste des tags du Canvas, séparés par des virgules |
+
+### Segments
+
+Segments Braze avec leurs métadonnées.
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` | STRING | Identifiant API unique du segment (clé primaire) |
+| `name` | STRING | Nom du segment |
+| `analytics_tracking_enabled` | BOOLEAN | Indique si le suivi statistique est activé pour ce segment |
+| `tags` | STRING | Liste des tags du segment, séparés par des virgules |
+
+***
+
+## Planification
+
+| Paramètre | Valeur par défaut | Options |
+|---|---|---|
+| **Fréquence** | Quotidienne | Quotidienne, hebdomadaire |
+| **Heure de synchronisation** | 3 h 00 | - |
+| **Fenêtre de rattrapage** | 5 jours | 1, 3, 5 jours |
+| **Chargement de l'historique** | Jusqu'à 365 jours | 3, 6, 12 mois ou dates personnalisées |
+
+***
+
+## Remarques
+
+* Campaigns, Canvases et Segments sont chargés en mode append : chaque synchronisation ajoute de nouvelles lignes, un même élément peut donc apparaître plusieurs fois.

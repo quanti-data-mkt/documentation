@@ -308,7 +308,10 @@
        {
         "slug": "connect/connectors/google-ads/google-ads"
        }
-      ]
+      ],
+      "translations": {
+       "fr": "Google Ads"
+      }
      },
      {
       "slug": "connect/connectors/google-ads-transparency"
@@ -323,7 +326,10 @@
        {
         "slug": "connect/connectors/google-analytics4/google-analytics4"
        }
-      ]
+      ],
+      "translations": {
+       "fr": "Google Analytics 4"
+      }
      },
      {
       "slug": "connect/connectors/google-business-profile"
@@ -344,7 +350,10 @@
        {
         "slug": "connect/connectors/googlesearchconsole-advertising/googlesearchconsole-advertising"
        }
-      ]
+      ],
+      "translations": {
+       "fr": "Google Search Console"
+      }
      },
      {
       "slug": "connect/connectors/google-sheets"
@@ -481,7 +490,10 @@
      {
       "slug": "connect/connectors/youtube-analytics"
      }
-    ]
+    ],
+    "translations": {
+     "fr": "Tous les connecteurs"
+    }
    },
    {
     "slug": "connect/marketing-connectors"
@@ -517,7 +529,10 @@
      {
       "slug": "connect/webhook-custom/webhook-stripe"
      }
-    ]
+    ],
+    "translations": {
+     "fr": "Webhooks en temps réel"
+    }
    },
    {
     "label": "Data insertion strategies",
@@ -637,7 +652,10 @@
      {
       "slug": "activate/reverse-connectors/meta-custom-audiences"
      }
-    ]
+    ],
+    "translations": {
+     "fr": "Connecteurs reverse"
+    }
    }
   ],
   "translations": {

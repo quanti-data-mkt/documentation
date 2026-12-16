@@ -70,7 +70,7 @@
    "href": "/learn/fr/connect/connectors/webflow",
    "title": "Webflow",
    "section": "Connect",
-   "description": "Bring your Webflow orders, form leads and CMS content into QUANTI: with a single site API token.",
+   "description": "Importez vos commandes, vos leads de formulaires et vos contenus CMS Webflow dans QUANTI: avec un seul jeton API de site.",
    "new": true,
    "date": "2026-12-14"
   },
@@ -78,7 +78,7 @@
    "href": "/learn/fr/connect/connectors/axeptio",
    "title": "Axeptio",
    "section": "Connect",
-   "description": "Follow our setup guide to connect Axeptio to QUANTI:",
+   "description": "Connectez Axeptio à QUANTI: en suivant notre guide de configuration.",
    "new": false,
    "date": "2026-12-10"
   },
