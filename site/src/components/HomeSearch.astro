@@ -15,8 +15,10 @@ const label = lang === 'fr' ? 'Rechercher dans la documentation' : 'Search the d
 
 <script>
 	document.querySelectorAll('[data-q-search]').forEach((field) =>
+		// After this click has finished: the search window closes on any click made
+		// outside of it, and would take the click that opens it for one of those.
 		field.addEventListener('click', () =>
-			document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]')?.click(),
+			setTimeout(() => document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]')?.click()),
 		),
 	);
 </script>
