@@ -194,6 +194,10 @@ class Page:
         body = re.sub(r'`[^`\n]+`', self.keep, body)
         body = re.sub(r'<!--.*?-->', '', body, flags=re.S)
         body = re.sub(r'<(https?://[^>\s]+)>', r'[\1](\1)', body)
+        # The documentation named by its bare address, in a sentence: it is this site now.
+        body = re.sub(r'\[https://docs\.quanti\.io/?\]', f'[www.quanti.io{self.prefix}]', body)
+        body = re.sub(r'(?<![\[(<"/\w.])https://docs\.quanti\.io/?(?![\w/#?-])',
+                      f'[www.quanti.io{self.prefix}](https://www.quanti.io{self.prefix})', body)
         body = re.sub(r'{(?!%)', '&#123;', body)
         body = re.sub(r'(?<!%)}', '&#125;', body)
         body = re.sub(r'<(?!/?(?:%s)\b)' % '|'.join(HTML), '&lt;', body)

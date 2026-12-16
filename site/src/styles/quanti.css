@@ -79,3 +79,10 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.01em; }
 	height: 1.375rem;
 	width: auto;
 }
+
+/* Asides in the brand palette: no blue, no purple. Note is neutral, tip green, caution and danger scarlet. */
+.starlight-aside { border-radius: 0 8px 8px 0; }
+.starlight-aside--note { --sl-color-asides-text-accent: #030712; --sl-color-asides-border: #030712; background-color: #f3f4f6; }
+.starlight-aside--tip { --sl-color-asides-text-accent: #047749; --sl-color-asides-border: #00c26d; background-color: #edfff7; }
+.starlight-aside--caution { --sl-color-asides-text-accent: #c70e07; --sl-color-asides-border: #ff340f; background-color: #fff2ed; }
+.starlight-aside--danger { --sl-color-asides-text-accent: #9e0e0f; --sl-color-asides-border: #c70e07; background-color: #ffe2d4; }
