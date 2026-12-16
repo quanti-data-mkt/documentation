@@ -70,17 +70,22 @@ T = {
 BUTTONS = "import { LinkButton } from '@astrojs/starlight/components';"
 
 
+def local(rel, lang):
+    """Address of a documentation page inside the site."""
+    return BASE + ('/fr' if lang == 'fr' else '') + URLS[rel][len('https://docs.quanti.io'):]
+
+
 def q(text):
     return json.dumps(text, ensure_ascii=False)
 
 
 def page(case, row, lang):
     t, text = T[lang], case[lang]
-    mcp = URLS['mcp-server/mcp-set-up.md']
+    mcp = local('mcp-server/mcp-set-up.md', lang)
     skus = case.get('skus', row.get('required_skus') or [])
     out = ['---', f'title: {q(text["title"])}', f'description: {q(text["text"].split(chr(10))[0])}', '---', '',
            BUTTONS, '', text['text'], '', f'## {t["need"]}', '']
-    links = [f'[{CONNECTORS[s][0]}]({URLS[CONNECTORS[s][1]]})' for s in skus if s in CONNECTORS]
+    links = [f'[{CONNECTORS[s][0]}]({local(CONNECTORS[s][1], lang)})' for s in skus if s in CONNECTORS]
     if links:
         out.append(f'* **{t["connectors"]}**{t["sep"]}{", ".join(links)}')
     if case.get('reports'):
@@ -107,7 +112,7 @@ def page(case, row, lang):
 def index(data, lang):
     t = T[lang]
     prefix = BASE + ('/fr' if lang == 'fr' else '')
-    intro = t['index_intro'].format(prebuilt=f'{prefix}/concepts/pre-built-report', mcp=URLS['mcp-server/mcp-set-up.md'])
+    intro = t['index_intro'].format(prebuilt=local('concepts/pre-built-report.md', lang), mcp=local('mcp-server/mcp-set-up.md', lang))
     out = ['---', f'title: {q(t["index_title"])}', f'description: {q(t["index_desc"])}',
            'sidebar:', f'  label: {q(t["all"])}', '---', '', BUTTONS, '', intro, '']
     for group in data['groups']:

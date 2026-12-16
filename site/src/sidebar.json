@@ -1,0 +1,851 @@
+[
+ {
+  "label": "Get started",
+  "collapsed": false,
+  "items": [
+   {
+    "slug": "get-started"
+   },
+   {
+    "label": "Key Concepts",
+    "collapsed": true,
+    "items": [
+     {
+      "slug": "get-started/concepts"
+     },
+     {
+      "slug": "get-started/concepts/connected-account"
+     },
+     {
+      "slug": "get-started/concepts/data-source"
+     },
+     {
+      "label": "Project",
+      "collapsed": true,
+      "items": [
+       {
+        "slug": "get-started/concepts/project"
+       },
+       {
+        "slug": "get-started/concepts/project/project-roles"
+       }
+      ]
+     },
+     {
+      "slug": "get-started/concepts/data-refresh"
+     },
+     {
+      "slug": "get-started/concepts/real-time-analytics"
+     },
+     {
+      "slug": "get-started/concepts/pre-built-report"
+     },
+     {
+      "slug": "get-started/concepts/extra-analytics-capacity"
+     },
+     {
+      "slug": "get-started/concepts/semantic-layer"
+     },
+     {
+      "slug": "get-started/concepts/mmm"
+     }
+    ]
+   }
+  ],
+  "translations": {
+   "fr": "Bien démarrer"
+  }
+ },
+ {
+  "label": "Track",
+  "collapsed": false,
+  "items": [
+   {
+    "slug": "track"
+   },
+   {
+    "label": "Server-side tagging",
+    "collapsed": true,
+    "items": [
+     {
+      "slug": "track/server-side-tagging"
+     },
+     {
+      "slug": "track/server-side-tagging/setup-guide"
+     },
+     {
+      "slug": "track/server-side-tagging/enrichment"
+     },
+     {
+      "slug": "track/server-side-tagging/field-reference"
+     }
+    ]
+   },
+   {
+    "label": "Tracking tags",
+    "collapsed": true,
+    "items": [
+     {
+      "slug": "track/tag-tracker"
+     },
+     {
+      "slug": "track/tag-tracker/tag-setup"
+     },
+     {
+      "label": "Tag data model",
+      "collapsed": true,
+      "items": [
+       {
+        "slug": "track/tag-tracker/tag-data-model"
+       },
+       {
+        "slug": "track/tag-tracker/tag-data-model/advanced_attribution"
+       },
+       {
+        "slug": "track/tag-tracker/tag-data-model/raw_hits"
+       },
+       {
+        "slug": "track/tag-tracker/tag-data-model/raw_sessions"
+       },
+       {
+        "slug": "track/tag-tracker/tag-data-model/rules-for-calculated-attribution"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "track/tracking-templates"
+   },
+   {
+    "label": "Use cases",
+    "collapsed": true,
+    "items": [
+     {
+      "slug": "track/use-cases"
+     },
+     {
+      "slug": "track/use-cases/bid-on-margin-google-ads"
+     }
+    ],
+    "translations": {
+     "fr": "Cas d'usage"
+    }
+   }
+  ],
+  "translations": {
+   "fr": "Track"
+  }
+ },
+ {
+  "label": "Connect",
+  "collapsed": false,
+  "items": [
+   {
+    "slug": "connect"
+   },
+   {
+    "label": "All connectors",
+    "collapsed": true,
+    "items": [
+     {
+      "slug": "connect/connectors"
+     },
+     {
+      "slug": "connect/connectors/ftp"
+     },
+     {
+      "slug": "connect/connectors/adobe-analytics"
+     },
+     {
+      "slug": "connect/connectors/affilae"
+     },
+     {
+      "slug": "connect/connectors/aggregation-views"
+     },
+     {
+      "slug": "connect/connectors/aircall"
+     },
+     {
+      "slug": "connect/connectors/airtable"
+     },
+     {
+      "slug": "connect/connectors/alpha-vantage"
+     },
+     {
+      "slug": "connect/connectors/amazon-ads"
+     },
+     {
+      "slug": "connect/connectors/amazon-dsp"
+     },
+     {
+      "slug": "connect/connectors/amazon-selling-partner"
+     },
+     {
+      "slug": "connect/connectors/amplitude"
+     },
+     {
+      "slug": "connect/connectors/apify"
+     },
+     {
+      "slug": "connect/connectors/appfollow"
+     },
+     {
+      "slug": "connect/connectors/apple-ads-repository"
+     },
+     {
+      "slug": "connect/connectors/apple-search-ads"
+     },
+     {
+      "slug": "connect/connectors/applovin"
+     },
+     {
+      "slug": "connect/connectors/appnexus"
+     },
+     {
+      "slug": "connect/connectors/appsflyer"
+     },
+     {
+      "slug": "connect/connectors/apsis-one"
+     },
+     {
+      "slug": "connect/connectors/ashby"
+     },
+     {
+      "slug": "connect/connectors/attentive"
+     },
+     {
+      "slug": "connect/connectors/auth0"
+     },
+     {
+      "slug": "connect/connectors/awin"
+     },
+     {
+      "slug": "connect/connectors/axeptio"
+     },
+     {
+      "slug": "connect/connectors/bling"
+     },
+     {
+      "slug": "connect/connectors/boxcast"
+     },
+     {
+      "slug": "connect/connectors/braintree"
+     },
+     {
+      "slug": "connect/connectors/branch"
+     },
+     {
+      "slug": "connect/connectors/braze"
+     },
+     {
+      "slug": "connect/connectors/breezometer"
+     },
+     {
+      "slug": "connect/connectors/brevo"
+     },
+     {
+      "slug": "connect/connectors/calendar"
+     },
+     {
+      "slug": "connect/connectors/callrail"
+     },
+     {
+      "slug": "connect/connectors/captain-data"
+     },
+     {
+      "slug": "connect/connectors/cart-com"
+     },
+     {
+      "slug": "connect/connectors/chargebee"
+     },
+     {
+      "slug": "connect/connectors/chargify"
+     },
+     {
+      "slug": "connect/connectors/chartmogul"
+     },
+     {
+      "slug": "connect/connectors/chrome-ux-report"
+     },
+     {
+      "slug": "connect/connectors/cj"
+     },
+     {
+      "slug": "connect/connectors/clickmagick"
+     },
+     {
+      "slug": "connect/connectors/clickup"
+     },
+     {
+      "slug": "connect/connectors/criteo"
+     },
+     {
+      "slug": "connect/connectors/csp"
+     },
+     {
+      "slug": "connect/connectors/effinity"
+     },
+     {
+      "slug": "connect/connectors/email"
+     },
+     {
+      "slug": "connect/connectors/exchange-rates"
+     },
+     {
+      "slug": "connect/connectors/facebookorganic"
+     },
+     {
+      "slug": "connect/connectors/google-ad-manager"
+     },
+     {
+      "label": "Google Ads",
+      "collapsed": true,
+      "items": [
+       {
+        "slug": "connect/connectors/google-ads"
+       },
+       {
+        "slug": "connect/connectors/google-ads/google-ads"
+       }
+      ]
+     },
+     {
+      "slug": "connect/connectors/google-ads-transparency"
+     },
+     {
+      "label": "Google Analytics 4",
+      "collapsed": true,
+      "items": [
+       {
+        "slug": "connect/connectors/google-analytics4"
+       },
+       {
+        "slug": "connect/connectors/google-analytics4/google-analytics4"
+       }
+      ]
+     },
+     {
+      "slug": "connect/connectors/google-business-profile"
+     },
+     {
+      "slug": "connect/connectors/dv360-advertising"
+     },
+     {
+      "slug": "connect/connectors/google-merchant-center"
+     },
+     {
+      "label": "Google Search Console",
+      "collapsed": true,
+      "items": [
+       {
+        "slug": "connect/connectors/googlesearchconsole-advertising"
+       },
+       {
+        "slug": "connect/connectors/googlesearchconsole-advertising/googlesearchconsole-advertising"
+       }
+      ]
+     },
+     {
+      "slug": "connect/connectors/google-sheets"
+     },
+     {
+      "slug": "connect/connectors/hubspot"
+     },
+     {
+      "slug": "connect/connectors/insee-conjoncture"
+     },
+     {
+      "slug": "connect/connectors/instagramorganic"
+     },
+     {
+      "slug": "connect/connectors/klaviyo"
+     },
+     {
+      "slug": "connect/connectors/kwanko"
+     },
+     {
+      "slug": "connect/connectors/lengow-catalog"
+     },
+     {
+      "slug": "connect/connectors/lengow"
+     },
+     {
+      "slug": "connect/connectors/linkedin-ads"
+     },
+     {
+      "slug": "connect/connectors/mailchimp"
+     },
+     {
+      "slug": "connect/connectors/matomo"
+     },
+     {
+      "slug": "connect/connectors/meta-ads"
+     },
+     {
+      "slug": "connect/connectors/meta-ads-library"
+     },
+     {
+      "slug": "connect/connectors/microsoft-advertising"
+     },
+     {
+      "slug": "connect/connectors/mirakl-seller"
+     },
+     {
+      "slug": "connect/connectors/mysql"
+     },
+     {
+      "slug": "connect/connectors/openai-ads"
+     },
+     {
+      "slug": "connect/connectors/outbrain"
+     },
+     {
+      "slug": "connect/connectors/pennylane"
+     },
+     {
+      "slug": "connect/connectors/pennylane-api"
+     },
+     {
+      "slug": "connect/connectors/piano-analytics"
+     },
+     {
+      "slug": "connect/connectors/piano-analytics-1"
+     },
+     {
+      "slug": "connect/connectors/pinterest-advertising"
+     },
+     {
+      "slug": "connect/connectors/pipedrive"
+     },
+     {
+      "slug": "connect/connectors/piwik-pro-analytics"
+     },
+     {
+      "slug": "connect/connectors/postgresql"
+     },
+     {
+      "slug": "connect/connectors/prestashop-api"
+     },
+     {
+      "slug": "connect/connectors/rakuten"
+     },
+     {
+      "slug": "connect/connectors/rtbhouse"
+     },
+     {
+      "slug": "connect/connectors/salesforce"
+     },
+     {
+      "slug": "connect/connectors/semrush"
+     },
+     {
+      "slug": "connect/connectors/shopify"
+     },
+     {
+      "slug": "connect/connectors/snapchat"
+     },
+     {
+      "slug": "connect/connectors/stripe"
+     },
+     {
+      "slug": "connect/connectors/stylight"
+     },
+     {
+      "slug": "connect/connectors/taboola"
+     },
+     {
+      "slug": "connect/connectors/tiktok-advertising"
+     },
+     {
+      "slug": "connect/connectors/tiktok-organic"
+     },
+     {
+      "slug": "connect/connectors/timeone"
+     },
+     {
+      "slug": "connect/connectors/tune"
+     },
+     {
+      "slug": "connect/connectors/weather"
+     },
+     {
+      "slug": "connect/connectors/webflow"
+     },
+     {
+      "slug": "connect/connectors/wonderpush"
+     },
+     {
+      "slug": "connect/connectors/x"
+     },
+     {
+      "slug": "connect/connectors/youtube-analytics"
+     }
+    ]
+   },
+   {
+    "slug": "connect/marketing-connectors"
+   },
+   {
+    "slug": "connect/sales-analytics-connectors"
+   },
+   {
+    "slug": "connect/analytics-connectors"
+   },
+   {
+    "slug": "connect/custom-connectors"
+   },
+   {
+    "slug": "connect/exogenous-connectors"
+   },
+   {
+    "label": "Real-time webhooks",
+    "collapsed": true,
+    "items": [
+     {
+      "slug": "connect/webhook-custom"
+     },
+     {
+      "slug": "connect/webhook-custom/webhook-brevo"
+     },
+     {
+      "slug": "connect/webhook-custom/webhook-hubspot"
+     },
+     {
+      "slug": "connect/webhook-custom/webhook-shopify"
+     },
+     {
+      "slug": "connect/webhook-custom/webhook-stripe"
+     }
+    ]
+   },
+   {
+    "label": "Data insertion strategies",
+    "collapsed": true,
+    "items": [
+     {
+      "slug": "connect/data-insertion-strategies"
+     },
+     {
+      "slug": "connect/data-insertion-strategies/insert-mode"
+     },
+     {
+      "slug": "connect/data-insertion-strategies/insertion-method-selection-guide"
+     },
+     {
+      "slug": "connect/data-insertion-strategies/replace-mode-delete-and-insert"
+     },
+     {
+      "slug": "connect/data-insertion-strategies/upsert-mode-update-and-insert"
+     }
+    ]
+   },
+   {
+    "label": "Data Concepts",
+    "collapsed": true,
+    "items": [
+     {
+      "slug": "connect/fundamental-concepts"
+     },
+     {
+      "slug": "connect/fundamental-concepts/date-and-partitioning"
+     },
+     {
+      "slug": "connect/fundamental-concepts/lookback-window"
+     },
+     {
+      "slug": "connect/fundamental-concepts/primary-key"
+     }
+    ]
+   }
+  ],
+  "translations": {
+   "fr": "Connect"
+  }
+ },
+ {
+  "label": "Store",
+  "collapsed": false,
+  "items": [
+   {
+    "slug": "store"
+   },
+   {
+    "slug": "store/managed-bigquery"
+   },
+   {
+    "label": "BigQuery",
+    "collapsed": true,
+    "items": [
+     {
+      "slug": "store/byod-bigquery"
+     },
+     {
+      "slug": "store/byod-bigquery/bigquery"
+     }
+    ]
+   },
+   {
+    "label": "Snowflake",
+    "collapsed": true,
+    "items": [
+     {
+      "slug": "store/byod-snowflake"
+     },
+     {
+      "slug": "store/byod-snowflake/byod-snowflake-security"
+     }
+    ]
+   },
+   {
+    "slug": "store/byod-clickhouse"
+   },
+   {
+    "slug": "store/primary-destination"
+   }
+  ],
+  "translations": {
+   "fr": "Store"
+  }
+ },
+ {
+  "label": "Activate",
+  "collapsed": false,
+  "items": [
+   {
+    "slug": "activate"
+   },
+   {
+    "label": "Reverse connectors",
+    "collapsed": true,
+    "items": [
+     {
+      "slug": "activate/reverse-connectors"
+     },
+     {
+      "slug": "activate/reverse-connectors/adobe-analytics-reverse"
+     },
+     {
+      "slug": "activate/reverse-connectors/google-ads-reverse-connector"
+     },
+     {
+      "slug": "activate/reverse-connectors/google-analytics-4-reverse"
+     },
+     {
+      "slug": "activate/reverse-connectors/meta-conversions-api-reverse"
+     },
+     {
+      "slug": "activate/reverse-connectors/meta-custom-audiences"
+     }
+    ]
+   }
+  ],
+  "translations": {
+   "fr": "Activate"
+  }
+ },
+ {
+  "label": "Ask AI",
+  "collapsed": false,
+  "items": [
+   {
+    "slug": "ask-ai"
+   },
+   {
+    "label": "Use cases",
+    "translations": {
+     "fr": "Cas d'usage"
+    },
+    "collapsed": true,
+    "items": [
+     {
+      "slug": "ask-ai/use-cases"
+     },
+     {
+      "label": "Paid acquisition",
+      "translations": {
+       "fr": "Acquisition payante"
+      },
+      "collapsed": true,
+      "items": [
+       {
+        "slug": "ask-ai/use-cases/google-ads-full-report"
+       },
+       {
+        "slug": "ask-ai/use-cases/google-ads-full-audit"
+       },
+       {
+        "slug": "ask-ai/use-cases/google-ads-ecommerce-audit"
+       },
+       {
+        "slug": "ask-ai/use-cases/google-ads-lead-gen-audit"
+       },
+       {
+        "slug": "ask-ai/use-cases/meta-ads-full-audit"
+       },
+       {
+        "slug": "ask-ai/use-cases/meta-ads-creative-performance"
+       },
+       {
+        "slug": "ask-ai/use-cases/cross-platform-ad-performance"
+       },
+       {
+        "slug": "ask-ai/use-cases/acquisition-performance-by-campaign"
+       },
+       {
+        "slug": "ask-ai/use-cases/google-ads-campaign-performance"
+       },
+       {
+        "slug": "ask-ai/use-cases/microsoft-advertising-campaign-performance"
+       },
+       {
+        "slug": "ask-ai/use-cases/criteo-campaign-performance"
+       },
+       {
+        "slug": "ask-ai/use-cases/snapchat-ads-campaign-performance"
+       },
+       {
+        "slug": "ask-ai/use-cases/tiktok-ads-campaign-performance"
+       }
+      ]
+     },
+     {
+      "label": "SEO",
+      "translations": {
+       "fr": "SEO"
+      },
+      "collapsed": true,
+      "items": [
+       {
+        "slug": "ask-ai/use-cases/seo-keyword-cannibalization"
+       },
+       {
+        "slug": "ask-ai/use-cases/seo-quick-wins"
+       }
+      ]
+     },
+     {
+      "label": "Attribution and conversion",
+      "translations": {
+       "fr": "Attribution et conversion"
+      },
+      "collapsed": true,
+      "items": [
+       {
+        "slug": "ask-ai/use-cases/conversion-paths"
+       },
+       {
+        "slug": "ask-ai/use-cases/funnel-analysis"
+       }
+      ]
+     },
+     {
+      "label": "E-commerce",
+      "translations": {
+       "fr": "E-commerce"
+      },
+      "collapsed": true,
+      "items": [
+       {
+        "slug": "ask-ai/use-cases/rfm-analysis"
+       },
+       {
+        "slug": "ask-ai/use-cases/product-performance"
+       }
+      ]
+     },
+     {
+      "label": "Activation",
+      "translations": {
+       "fr": "Activation"
+      },
+      "collapsed": true,
+      "items": [
+       {
+        "slug": "ask-ai/use-cases/consented-conversions-google-ads-meta"
+       }
+      ]
+     },
+     {
+      "label": "Data quality",
+      "translations": {
+       "fr": "Qualité des données"
+      },
+      "collapsed": true,
+      "items": [
+       {
+        "slug": "ask-ai/use-cases/data-quality-agent"
+       },
+       {
+        "slug": "ask-ai/use-cases/table-no-longer-updated"
+       },
+       {
+        "slug": "ask-ai/use-cases/missing-days"
+       },
+       {
+        "slug": "ask-ai/use-cases/reference-table-losing-rows"
+       },
+       {
+        "slug": "ask-ai/use-cases/webhook-stopped-receiving-events"
+       },
+       {
+        "slug": "ask-ai/use-cases/unusual-number-of-rows"
+       },
+       {
+        "slug": "ask-ai/use-cases/truncated-or-frozen-data"
+       },
+       {
+        "slug": "ask-ai/use-cases/duplicated-rows"
+       },
+       {
+        "slug": "ask-ai/use-cases/impossible-values"
+       },
+       {
+        "slug": "ask-ai/use-cases/metric-spike-or-drop"
+       },
+       {
+        "slug": "ask-ai/use-cases/metrics-that-stopped-agreeing"
+       },
+       {
+        "slug": "ask-ai/use-cases/sources-that-stopped-agreeing"
+       },
+       {
+        "slug": "ask-ai/use-cases/contradicting-ad-metrics"
+       },
+       {
+        "slug": "ask-ai/use-cases/broken-funnel-step"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "ask-ai/semantic-connector"
+   },
+   {
+    "label": "Dashboards",
+    "collapsed": true,
+    "items": [
+     {
+      "slug": "ask-ai/dashboards"
+     },
+     {
+      "slug": "ask-ai/dashboards/create-dashboard"
+     }
+    ]
+   },
+   {
+    "slug": "ask-ai/mcp-overview"
+   },
+   {
+    "slug": "ask-ai/mcp-set-up"
+   },
+   {
+    "slug": "ask-ai/semantic-layer"
+   }
+  ],
+  "translations": {
+   "fr": "Ask AI"
+  }
+ }
+]

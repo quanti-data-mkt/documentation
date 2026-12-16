@@ -3,8 +3,8 @@ import { defineConfig } from 'astro/config';
 import { readFileSync } from 'node:fs';
 import starlight from '@astrojs/starlight';
 
-// Written by scripts/import_use_cases.py: one entry per use case, grouped.
-const useCases = JSON.parse(readFileSync(new URL('./src/use-cases-sidebar.json', import.meta.url), 'utf8'));
+// Written by scripts/import_gitbook.py: the tree of SUMMARY.md, plus the use cases.
+const sidebar = JSON.parse(readFileSync(new URL('./src/sidebar.json', import.meta.url), 'utf8'));
 
 // Prototype: the documentation served under www.quanti.io/learn,
 // English at the root, French under /learn/fr.
@@ -40,55 +40,10 @@ export default defineConfig({
 			],
 			components: {
 				SocialIcons: './src/components/HeaderCta.astro',
+				ThemeProvider: './src/components/ThemeProvider.astro',
+				ThemeSelect: './src/components/ThemeSelect.astro',
 			},
-			sidebar: [
-				{
-					label: 'Get started',
-					translations: { fr: 'Bien démarrer' },
-					items: [
-						{ slug: 'get-started' },
-						{
-							label: 'Key Concepts',
-							translations: { fr: 'Concepts clés' },
-							collapsed: true,
-							items: [
-								{ slug: 'concepts' },
-								{ slug: 'concepts/connected-account' },
-								{ slug: 'concepts/data-source' },
-								{ slug: 'concepts/project' },
-								{ slug: 'concepts/project-roles' },
-								{ slug: 'concepts/data-refresh' },
-								{ slug: 'concepts/real-time-analytics' },
-								{ slug: 'concepts/pre-built-report' },
-								{ slug: 'concepts/extra-analytics-capacity' },
-								{ slug: 'concepts/semantic-layer' },
-								{ slug: 'concepts/mmm' },
-							],
-						},
-					],
-				},
-				{
-					label: 'Track',
-					items: [
-						{ slug: 'track' },
-						{
-							label: 'Use cases',
-							translations: { fr: "Cas d'usage" },
-							items: [{ slug: 'track/use-cases' }, { slug: 'track/use-cases/bid-on-margin-google-ads' }],
-						},
-					],
-				},
-				{ slug: 'connect' },
-				{ slug: 'store' },
-				{ slug: 'activate' },
-				{
-					label: 'Ask AI',
-					items: [
-						{ slug: 'ask-ai' },
-						{ label: 'Use cases', translations: { fr: "Cas d'usage" }, items: useCases },
-					],
-				},
-			],
+			sidebar,
 		}),
 	],
 });
