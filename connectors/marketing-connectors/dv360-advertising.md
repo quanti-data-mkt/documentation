@@ -10,7 +10,7 @@ description: 'Follow our setup guide to connect Google Display & Video 360 to QU
 
 ## <mark style="background-color:blue;">Prerequisites</mark>
 
-To connect Google DV360 to Quanti:, you need to access a Google account and an advetiser account [here](https://marketingplatform.google.com/about/display-video-360/).
+To connect Google DV360 to Quanti:, you need to access a Google account and an advertiser account [here](https://marketingplatform.google.com/about/display-video-360/).
 
 ***
 

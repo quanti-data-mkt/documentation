@@ -16,7 +16,7 @@ Pour l'éviter, utilisez la fonctionnalité de filtrage afin de réduire le nomb
 
 ## Prérequis
 
-La connexion de Piano à QUANTI: nécessite un compte [Piano](https://piano.io/fr/?utm_source=quanti.io\&utm_medium=partnership\&utlm_campaign=campaign=ecommerce-data-connector).
+La connexion de Piano à QUANTI: nécessite un compte [Piano](https://piano.io/fr/?utm_source=quanti.io\&utm_medium=partnership\&utm_campaign=ecommerce-data-connector).
 
 ## Instructions de configuration
 
@@ -26,7 +26,7 @@ La connexion de Piano à QUANTI: nécessite un compte [Piano](https://piano.io/f
 {% step %}
 #### Accédez aux paramètres de votre profil
 
-Accédez aux paramètres de votre profil, en haut à droite : See profile < API Key<br>
+Accédez aux paramètres de votre profil, en haut à droite : See profile > API Key<br>
 
 <figure><img src="../../.gitbook/assets/piano1.png" alt="Chemin d'accès aux clés API dans l'interface Piano"><figcaption><p>Chemin d'accès aux clés API dans l'interface Piano<br></p></figcaption></figure>
 {% endstep %}

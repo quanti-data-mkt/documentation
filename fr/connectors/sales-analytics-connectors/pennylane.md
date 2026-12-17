@@ -98,7 +98,7 @@ https://app.pennylane.com/companies/{company-id}/...
 
 ***
 
-<a href="pennylane.md" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+<a href="https://dbdiagram.io/e/69443722e4bb1dd3a996db63/69443737e4bb1dd3a996dd95" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
 
 ***
 

@@ -12,4 +12,4 @@ QUANTI: mène vos données marketing jusqu'aux résultats business. Utilisez les
 
 ## Vous découvrez QUANTI: ?
 
-Commencez par les [concepts clés](https://docs.quanti.io/get-started/concepts) (en anglais) : ce que sont un projet, une source de données et un compte connecté, et comment vos données se rafraîchissent.
+Commencez par les [concepts clés](../concepts/README.md) (en anglais) : ce que sont un projet, une source de données et un compte connecté, et comment vos données se rafraîchissent.

@@ -16,7 +16,7 @@ To avoid this, make sure to use the filtering feature to reduce the number of re
 
 ## Prerequisites
 
-To connect Piano to QUANTI, you need a [Piano](https://piano.io/fr/?utm_source=quanti.io\&utm_medium=partnership\&utlm_campaign=campaign=ecommerce-data-connector) account.
+To connect Piano to QUANTI, you need a [Piano](https://piano.io/fr/?utm_source=quanti.io\&utm_medium=partnership\&utm_campaign=ecommerce-data-connector) account.
 
 ## Setup instructions
 
@@ -26,7 +26,7 @@ To connect Piano to QUANTI, you need a [Piano](https://piano.io/fr/?utm_source=q
 {% step %}
 #### Access your profile parameters
 
-Go on your profile parameters to the top-right corner : See profile < API Key<br>
+Go on your profile parameters to the top-right corner : See profile > API Key<br>
 
 <figure><img src="../../.gitbook/assets/piano1.png" alt="Access path to API keys on Piano interface"><figcaption><p>Access path to API keys on Piano interface<br></p></figcaption></figure>
 {% endstep %}

@@ -13,7 +13,7 @@ Pré-agrégez des données cross-canal dans votre data warehouse, pour accélér
 ## Prérequis
 
 * Un projet QUANTI: dont le data warehouse est **BigQuery**. Les vues d'agrégation ne sont pas encore disponibles sur les projets Snowflake.
-* Le serveur MCP QUANTI: connecté à votre assistant IA. Voir [Configuration du MCP](https://docs.quanti.io/ask-ai/mcp-set-up).
+* Le serveur MCP QUANTI: connecté à votre assistant IA. Voir [Configuration du MCP](../../mcp-server/mcp-set-up.md).
 * Pour votre première vue : un emplacement de connecteur libre dans votre offre. La première vue crée le connecteur **Aggregation Views** dans votre projet.
 
 ***
@@ -32,7 +32,7 @@ Ce connecteur n'a pas d'écran de configuration. Votre assistant IA crée chaque
 {% step %}
 **Connectez le serveur MCP QUANTI:**
 
-Connectez le serveur MCP QUANTI: à votre assistant IA en suivant [Configuration du MCP](https://docs.quanti.io/ask-ai/mcp-set-up).
+Connectez le serveur MCP QUANTI: à votre assistant IA en suivant [Configuration du MCP](../../mcp-server/mcp-set-up.md).
 {% endstep %}
 
 {% step %}
@@ -46,7 +46,7 @@ Indiquez à l'assistant ce que la vue doit calculer. Par exemple :
 {% step %}
 **Relisez le SQL et les descriptions de colonnes**
 
-L'assistant rédige l'instruction `CREATE MATERIALIZED VIEW` et décrit chaque colonne de sortie : nom, type, signification métier, et s'il s'agit d'une métrique ou d'une dimension. Ces descriptions alimentent la [Semantic Layer](https://docs.quanti.io/ask-ai/semantic-layer).
+L'assistant rédige l'instruction `CREATE MATERIALIZED VIEW` et décrit chaque colonne de sortie : nom, type, signification métier, et s'il s'agit d'une métrique ou d'une dimension. Ces descriptions alimentent la [Semantic Layer](../../mcp-server/semantic-layer.md).
 {% endstep %}
 
 {% step %}

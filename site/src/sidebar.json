@@ -29,7 +29,10 @@
        {
         "slug": "get-started/concepts/project/project-roles"
        }
-      ]
+      ],
+      "translations": {
+       "fr": "Projet"
+      }
      },
      {
       "slug": "get-started/concepts/data-refresh"
@@ -49,7 +52,10 @@
      {
       "slug": "get-started/concepts/mmm"
      }
-    ]
+    ],
+    "translations": {
+     "fr": "Concepts clés"
+    }
    }
   ],
   "translations": {
@@ -79,7 +85,10 @@
      {
       "slug": "track/server-side-tagging/field-reference"
      }
-    ]
+    ],
+    "translations": {
+     "fr": "Tagging server-side"
+    }
    },
    {
     "label": "Tracking tags",
@@ -110,9 +119,15 @@
        {
         "slug": "track/tag-tracker/tag-data-model/rules-for-calculated-attribution"
        }
-      ]
+      ],
+      "translations": {
+       "fr": "Modèle de données du tag"
+      }
      }
-    ]
+    ],
+    "translations": {
+     "fr": "Tags de suivi"
+    }
    },
    {
     "slug": "track/tracking-templates"
@@ -553,7 +568,10 @@
      {
       "slug": "connect/data-insertion-strategies/upsert-mode-update-and-insert"
      }
-    ]
+    ],
+    "translations": {
+     "fr": "Stratégies d'insertion des données"
+    }
    },
    {
     "label": "Data Concepts",
@@ -571,7 +589,10 @@
      {
       "slug": "connect/fundamental-concepts/primary-key"
      }
-    ]
+    ],
+    "translations": {
+     "fr": "Concepts fondamentaux"
+    }
    }
   ],
   "translations": {
@@ -598,7 +619,10 @@
      {
       "slug": "store/byod-bigquery/bigquery"
      }
-    ]
+    ],
+    "translations": {
+     "fr": "BigQuery"
+    }
    },
    {
     "label": "Snowflake",
@@ -610,7 +634,10 @@
      {
       "slug": "store/byod-snowflake/byod-snowflake-security"
      }
-    ]
+    ],
+    "translations": {
+     "fr": "Snowflake"
+    }
    },
    {
     "slug": "store/byod-clickhouse"
@@ -850,7 +877,10 @@
      {
       "slug": "ask-ai/dashboards/create-dashboard"
      }
-    ]
+    ],
+    "translations": {
+     "fr": "Tableaux de bord"
+    }
    },
    {
     "slug": "ask-ai/mcp-overview"

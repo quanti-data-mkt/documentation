@@ -5,7 +5,7 @@ Les **webhooks en temps réel** vous permettent d'ingérer des événements depu
 Cas d'usage typiques : événements CRM, alertes applicatives, formulaires web, notifications e-commerce, exports de plateformes tierces qui ne disposent pas d'un connecteur QUANTI: natif.
 
 {% hint style="info" %}
-Pour ingérer les données du tag de tracking web QUANTI:, utilisez les [tags de tracking](https://docs.quanti.io/track/tag-tracker) dans Track : ils gèrent nativement les sessions, l'attribution et le consentement.
+Pour ingérer les données du tag de tracking web QUANTI:, utilisez les [tags de tracking](../../tag-tracker/README.md) dans Track : ils gèrent nativement les sessions, l'attribution et le consentement.
 {% endhint %}
 
 ***

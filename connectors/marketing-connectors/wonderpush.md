@@ -30,7 +30,7 @@ To connect Wonderpush to QUANTI, you need a [Wonderpush](https://www.wonderpush.
 ### Find API key
 
 1. Log in to your [Wonderpush account](https://partner.wonderpush.net/login).
-2. In the top-right corner, click on your profile. Next, click on Settings < API credentials.
+2. In the top-right corner, click on your profile. Next, click on Settings > API credentials.
 3. Make a note of the Access token. You will need it to configure QUANTI:.
 
 ### Finish Quanti: configuration

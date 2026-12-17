@@ -21,7 +21,7 @@ Votre serveur de tagging va chercher la marge lui-même. Le site continue d'envo
 
 ## Ce qu'il vous faut
 
-* Un serveur de tagging hébergé par QUANTI:, avec Enrichment activé. Voir [Setting up server-side tagging](https://docs.quanti.io/track/server-side-tagging/setup-guide) (en anglais).
+* Un serveur de tagging hébergé par QUANTI:, avec Enrichment activé. Voir [Setting up server-side tagging](../../server-side-tagging/setup-guide.md) (en anglais).
 * Une table ou une vue de votre data warehouse avec une ligne par produit : l'identifiant du produit et sa marge **à l'unité**.
 * Un événement d'achat dont les articles portent le même identifiant produit, dans `item_id` pour un événement GA4.
 
@@ -40,7 +40,7 @@ L'interface de QUANTI: et celle de Tag Manager sont en anglais : les libellés c
 
 La variable multiplie la marge de chaque article par sa quantité, puis additionne le tout.
 
-Chaque paramètre est décrit dans [Enrichment](https://docs.quanti.io/track/server-side-tagging/enrichment) (en anglais).
+Chaque paramètre est décrit dans [Enrichment](../../server-side-tagging/enrichment.md) (en anglais).
 
 ## Les points à surveiller
 
@@ -60,7 +60,7 @@ La collection est copiée sur votre serveur de tagging et lue sur place pendant 
 
 ## Aller plus loin
 
-* [Enrichment](https://docs.quanti.io/track/server-side-tagging/enrichment) (en anglais) : les trois types de variable, les données client et le consentement, les limites.
-* [Field reference](https://docs.quanti.io/track/server-side-tagging/field-reference) (en anglais)
+* [Enrichment](../../server-side-tagging/enrichment.md) (en anglais) : les trois types de variable, les données client et le consentement, les limites.
+* [Field reference](../../server-side-tagging/field-reference.md) (en anglais)
 
 <a href="https://www.quanti.io/contact" class="button primary">Demander une démo</a>

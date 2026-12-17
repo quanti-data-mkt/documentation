@@ -10,7 +10,7 @@ description: 'Follow our setup guide to connect Outbrain to QUANTI:'
 
 ## <mark style="background-color:blue;">Prerequisites</mark>
 
-To connect Microsoft Advertising to Quanti:, you need to access a [Outbrain](https://my.outbrain.com/login) account.
+To connect Outbrain to QUANTI:, you need access to an [Outbrain](https://my.outbrain.com/login) account.
 
 ***
 

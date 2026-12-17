@@ -45,7 +45,7 @@ Example :  "`5678h0td6-f434-4ggt-932j-b8767cd8d5d2`".
 2. Connector information
    1. Connector Name : Name your connector. It must be unique.
    2. Dataset ID : Define the ID of the dataset. It must not exist yet, as it will be created and data will be sent there.
-3. Create queries : Create your own custom queries. To help you, refer to the 'Custom Query' chapter below."
+3. Create queries : Create your own custom queries. To help you, refer to the 'Custom Query' chapter below.
 
 ***
 
@@ -63,7 +63,7 @@ Example :  "`5678h0td6-f434-4ggt-932j-b8767cd8d5d2`".
 
 ## <mark style="background-color:yellow;">Custom query</mark>
 
-You have to create your own reports. To help you in this step, we recommand to use "Personalized report" tool on Piwik Pro Analytics interface.
+You have to create your own reports. To help you in this step, we recommend using "Personalized report" tool on Piwik Pro Analytics interface.
 
 <figure><img src="../../.gitbook/assets/piwik3.png" alt="Piwik Pro > custom reports" width="375"><figcaption><p>Piwik Pro > custom reports</p></figcaption></figure>
 

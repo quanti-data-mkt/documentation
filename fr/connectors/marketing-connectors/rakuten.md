@@ -30,7 +30,7 @@ Pour connecter Rakuten à QUANTI:, vous devez disposer d'un compte [Rakuten Adve
 ### Créez un rapport Rakuten et trouvez le lien généré
 
 1. Connectez-vous à votre [compte Rakuten](https://auth.rakutenmarketing.com/auth/realms/rakuten-advertising/protocol/openid-connect/auth?client_id=security-admin-console\&redirect_uri=https%3A%2F%2Fauth.rakutenmarketing.com%2Fauth%2Fadmin%2Frakuten-advertising%2Fconsole%2F\&state=0bfc7308-d6d6-411a-a3a2-c858f86852ac\&response_mode=fragment\&response_type=code\&scope=openid\&nonce=37498c3d-5f4c-4dbd-826f-da13d0cb7827\&code_challenge=isEfEnMMx8QHWhWZptlAkdHIxfB3UrcJcjFMuWFf07o\&code_challenge_method=S256).
-2.  Cliquez sur l'onglet Reporting < Statistics\
+2.  Cliquez sur l'onglet Reporting > Statistics\
     <br>
 
     <figure><img src="../../.gitbook/assets/rakuten1.png" alt="Chemin d'accès à l'outil de rapport personnalisé"><figcaption><p>Chemin d'accès à l'outil de rapport personnalisé</p></figcaption></figure>

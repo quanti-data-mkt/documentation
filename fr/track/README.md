@@ -32,7 +32,7 @@ Un serveur de tagging sur votre propre domaine, par exemple `tag.votresite.com`.
 
 Nous hébergeons et opérons le serveur. Le compte Tag Manager, les tags et les décisions restent les vôtres.
 
-<a href="https://docs.quanti.io/track/server-side-tagging" class="button secondary">Tagging server-side</a>
+<a href="../server-side-tagging/README.md" class="button secondary">Tagging server-side</a>
 {% endcolumn %}
 
 {% column width="50%" %}
@@ -42,7 +42,7 @@ Un tag JavaScript qui capte les événements web et app et les envoie en continu
 
 Vous obtenez trois tables : chaque hit, chaque session, et chaque conversion attribuée aux sessions qui y ont mené.
 
-<a href="https://docs.quanti.io/track/tag-tracker" class="button secondary">Tags de suivi</a>
+<a href="../tag-tracker/README.md" class="button secondary">Tags de suivi</a>
 {% endcolumn %}
 {% endcolumns %}
 
@@ -82,12 +82,12 @@ Tout passe par votre conteneur : vous décidez de ce que reçoit chaque destinat
 
 ## Aller plus loin
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-cover data-type="image">Cover image</th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>Ajoutez les données de votre data warehouse à vos événements</strong></td><td>Avec Enrichment, vos tags lisent des données de votre data warehouse pendant le traitement d'un hit : la marge et le stock d'un produit, le segment d'un client, tout champ que votre site ne connaît pas ou ne doit pas exposer.</td><td><a href="../.gitbook/assets/feature_enrichment.svg">feature_enrichment.svg</a></td><td><a href="https://docs.quanti.io/track/server-side-tagging/enrichment">Ajoutez les données de votre data warehouse à vos événements</a></td></tr><tr><td><strong>Reliez chaque visite à l'annonce qui l'a générée</strong></td><td>Les Tracking Templates ajoutent un identifiant de clic à vos URL d'annonces, pour rattacher chaque visite à son annonce.</td><td><a href="../.gitbook/assets/feature_tracking_templates.svg">feature_tracking_templates.svg</a></td><td><a href="https://docs.quanti.io/track/tracking-templates">Reliez chaque visite à l'annonce qui l'a générée</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-cover data-type="image">Cover image</th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>Ajoutez les données de votre data warehouse à vos événements</strong></td><td>Avec Enrichment, vos tags lisent des données de votre data warehouse pendant le traitement d'un hit : la marge et le stock d'un produit, le segment d'un client, tout champ que votre site ne connaît pas ou ne doit pas exposer.</td><td><a href="../.gitbook/assets/feature_enrichment.svg">feature_enrichment.svg</a></td><td><a href="../server-side-tagging/enrichment.md">Ajoutez les données de votre data warehouse à vos événements</a></td></tr><tr><td><strong>Reliez chaque visite à l'annonce qui l'a générée</strong></td><td>Les Tracking Templates ajoutent un identifiant de clic à vos URL d'annonces, pour rattacher chaque visite à son annonce.</td><td><a href="../.gitbook/assets/feature_tracking_templates.svg">feature_tracking_templates.svg</a></td><td><a href="../concepts/tracking-templates.md">Reliez chaque visite à l'annonce qui l'a générée</a></td></tr></tbody></table>
 
 ## Documentation
 
 La documentation de référence est pour l'instant en anglais.
 
-<table data-view="cards"><thead><tr><th width="48"></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><i class="fa-server"></i></td><td><strong>Tagging server-side</strong></td><td>Un serveur de tagging à vous, sur votre propre domaine.</td><td><a href="https://docs.quanti.io/track/server-side-tagging">Tagging server-side</a></td></tr><tr><td><i class="fa-code"></i></td><td><strong>Tags de suivi</strong></td><td>Suivez les événements web et app directement dans votre data warehouse.</td><td><a href="https://docs.quanti.io/track/tag-tracker">Tags de suivi</a></td></tr><tr><td><i class="fa-link"></i></td><td><strong>Tracking Templates</strong></td><td>Ajoutez un identifiant de clic à vos URL d'annonces pour relier chaque visite à l'annonce qui l'a générée.</td><td><a href="https://docs.quanti.io/track/tracking-templates">Tracking Templates</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th width="48"></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><i class="fa-server"></i></td><td><strong>Tagging server-side</strong></td><td>Un serveur de tagging à vous, sur votre propre domaine.</td><td><a href="../server-side-tagging/README.md">Tagging server-side</a></td></tr><tr><td><i class="fa-code"></i></td><td><strong>Tags de suivi</strong></td><td>Suivez les événements web et app directement dans votre data warehouse.</td><td><a href="../tag-tracker/README.md">Tags de suivi</a></td></tr><tr><td><i class="fa-link"></i></td><td><strong>Tracking Templates</strong></td><td>Ajoutez un identifiant de clic à vos URL d'annonces pour relier chaque visite à l'annonce qui l'a générée.</td><td><a href="../concepts/tracking-templates.md">Tracking Templates</a></td></tr></tbody></table>
 
 <a href="https://www.quanti.io/contact" class="button primary">Demander une démo</a>

@@ -31,7 +31,7 @@ Avant de configurer le connecteur (S)FTP, assurez-vous de disposer des élément
    * **Server Username** : votre nom d'utilisateur FTP/SFTP
    * **Server Password** : votre mot de passe FTP/SFTP
    * **Folder Path** : indiquez le chemin du dossier où récupérer les fichiers (par exemple quanti/csv). Laissez vide pour utiliser le répertoire racine.
-   * **File Pattern** (facultatif) : expression régulière pour filtrer les fichiers (par exemple `^*\.csv$`). Si ce champ est laissé vide, tous les fichiers du dossier indiqué seront synchronisés.
+   * **File Pattern** (facultatif) : expression régulière pour filtrer les fichiers (par exemple `^.*\.csv$`). Si ce champ est laissé vide, tous les fichiers du dossier indiqué seront synchronisés.
 
    Cliquez sur **Next**
 
@@ -58,16 +58,16 @@ Avant de configurer le connecteur (S)FTP, assurez-vous de disposer des élément
 
    2. **Méthode de synchronisation**
 
-      Choisissez votre méthode d'insertion : [En savoir plus](/broken/pages/98a3c505f3adcd58f037b12ac3c210d6ccf47a22).
+      Choisissez votre méthode d'insertion : [En savoir plus](/learn/fr/connect/data-insertion-strategies).
 
-      * [**INSERT**](/broken/pages/edb1d99b179d83ec12c96c92bbd27ff39d8d4a26) : ajoute de nouvelles lignes sans vérifier les doublons (recommandé pour les séries temporelles)
-      * [**REPLACE**](/broken/pages/acae44baca6b724928963f1a92670818eabc69b4) : supprime les lignes dans le périmètre de la table et recharge les nouvelles lignes
-      * [**UPSERT**](/broken/pages/73d5a1fe2980d1ec035b1becc9f9675ba6d3268e) : met à jour les lignes existantes ou en insère de nouvelles selon la clé primaire (nécessite un identifiant unique). Aucune ligne n'est supprimée
+      * [**INSERT**](/learn/fr/connect/data-insertion-strategies/insert-mode) : ajoute de nouvelles lignes sans vérifier les doublons (recommandé pour les séries temporelles)
+      * [**REPLACE**](/learn/fr/connect/data-insertion-strategies/replace-mode-delete-and-insert) : supprime les lignes dans le périmètre de la table et recharge les nouvelles lignes
+      * [**UPSERT**](/learn/fr/connect/data-insertion-strategies/upsert-mode-update-and-insert) : met à jour les lignes existantes ou en insère de nouvelles selon la clé primaire (nécessite un identifiant unique). Aucune ligne n'est supprimée
 
    </Steps>
 
    :::note
-   Si vous avez du mal à déterminer la configuration la plus adaptée à votre cas, [découvrez notre guide](/broken/pages/b42505faf73508973903be3bb34709373a294434).
+   Si vous avez du mal à déterminer la configuration la plus adaptée à votre cas, [découvrez notre guide](/learn/fr/connect/data-insertion-strategies/insertion-method-selection-guide).
    :::
 
    Cliquez sur **Next**

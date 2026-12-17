@@ -24,7 +24,7 @@ Add your credentials to let QUANTI download your data:
 * **Server Username**: Your FTP/SFTP username
 * **Server Password**: Your FTP/SFTP password
 * **Folder Path**: Provide the folder path for file retrieval (e.g., quanti/csv). Leave blank to use the root directory.
-* **File Pattern** (optional): Regular expression to filter files (e.g., `^*\.csv$`). If left empty, all files in the folder path will be synchronized.
+* **File Pattern** (optional): Regular expression to filter files (e.g., `^.*\.csv$`). If left empty, all files in the folder path will be synchronized.
 
 Click **Next**
 {% endstep %}
@@ -57,16 +57,16 @@ Select your table type:
 {% step %}
 ### Sync Method
 
-Choose your insertion method: [Learn more](/broken/pages/98a3c505f3adcd58f037b12ac3c210d6ccf47a22).
+Choose your insertion method: [Learn more](https://docs.quanti.io/data-management/data-insertion-strategies).
 
-* [**INSERT**](/broken/pages/edb1d99b179d83ec12c96c92bbd27ff39d8d4a26): Add new rows without checking for duplicates (recommended for time-series data)
-* [**REPLACE**](/broken/pages/acae44baca6b724928963f1a92670818eabc69b4): Delete rows within the table scope and reload new rows
-* [**UPSERT**](/broken/pages/73d5a1fe2980d1ec035b1becc9f9675ba6d3268e): Update existing rows or insert new ones based on primary key (requires unique identifier) - No rows deleted
+* [**INSERT**](https://docs.quanti.io/data-management/data-insertion-strategies/insert-mode): Add new rows without checking for duplicates (recommended for time-series data)
+* [**REPLACE**](https://docs.quanti.io/data-management/data-insertion-strategies/replace-mode-delete-and-insert): Delete rows within the table scope and reload new rows
+* [**UPSERT**](https://docs.quanti.io/data-management/data-insertion-strategies/upsert-mode-update-and-insert): Update existing rows or insert new ones based on primary key (requires unique identifier) - No rows deleted
 {% endstep %}
 {% endstepper %}
 
 {% hint style="info" %}
-If you have difficulties determining the most accurate configuration for your case, [discover our guide](/broken/pages/b42505faf73508973903be3bb34709373a294434).
+If you have difficulties determining the most accurate configuration for your case, [discover our guide](https://docs.quanti.io/data-management/data-insertion-strategies/insertion-method-selection-guide).
 {% endhint %}
 
 Click **Next**

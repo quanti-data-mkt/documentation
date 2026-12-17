@@ -147,7 +147,7 @@ Click **Next**
 **Finish Setup**
 
 * Save your sync settings
-* You can now active the auto-sync or launch a sync now.
+* You can now activate the auto-sync or launch a sync now.
 {% endstep %}
 {% endstepper %}
 
