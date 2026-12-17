@@ -54,6 +54,11 @@ jobs:
           test "$pages" -ge 300
           test -f site/dist/index.html
 
+      # Links to missing pages, files or anchors, report menus leading nowhere,
+      # column lists left folded: the build is not published.
+      - name: Check the links
+        run: python3 site/scripts/check_links.py site/dist
+
       - name: Copy to the preview server
         env:
           DEPLOY_KEY: ${{ secrets.LEARN_DEPLOY_KEY }}
