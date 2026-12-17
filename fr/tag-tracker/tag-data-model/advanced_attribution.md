@@ -149,7 +149,7 @@ En savoir plus sur [s\_keyword](raw_sessions.md#s_keyword).
 Le champ s\_utm\_id est la valeur du paramètre **utm\_id** de la session, issue de la table `raw_sessions`.
 
 {% hint style="info" %}
-En savoir plus sur [s\_utm\_id](raw_sessions.md#s_utm_id).
+En savoir plus sur [s\_utm\_id](raw_sessions.md#s_utmid).
 {% endhint %}
 
 ### s\_consent

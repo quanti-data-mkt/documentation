@@ -148,7 +148,7 @@ Learn more about [s\_keyword](raw_sessions.md#s_keyword).
 The s\_utm\_id field is the value of **utm\_id** parameter of the session arose from `raw_sessions` table.
 
 {% hint style="info" %}
-Learn more about [s\_utm\_id](raw_sessions.md#s_utm_id).
+Learn more about [s\_utm\_id](raw_sessions.md#s_utmid).
 {% endhint %}
 
 ### s\_consent

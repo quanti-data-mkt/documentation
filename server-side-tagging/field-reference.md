@@ -93,7 +93,7 @@ stops answering — so collection stops.
 Plan it in this order: change the domain here, add the new DNS records, wait for
 the check to pass, then deploy the new snippet. Not the other way around.
 
-The [other domains](#extra_domains) of the server are not affected: they keep
+The [other domains](#extra_domains-collecting-on-several-domains) of the server are not affected: they keep
 answering while the main domain changes.
 
 ### extra_domains — Collecting on several domains
@@ -161,7 +161,7 @@ Declare every web container you load through this server. Each one gets its own
 snippet: the container ID is scrambled differently per container, so a snippet
 cannot be reused from one to the next.
 
-If the server has [several domains](#extra_domains), pick the domain of the site
+If the server has [several domains](#extra_domains-collecting-on-several-domains), pick the domain of the site
 before copying its snippet.
 
 ### snippet — Installing the snippet on your site

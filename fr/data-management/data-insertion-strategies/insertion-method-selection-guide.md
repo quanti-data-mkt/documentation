@@ -38,7 +38,7 @@ Contexte : de nombreuses plateformes publicitaires (Google Ads, Meta, etc.) reca
 A) OUI : les métriques peuvent être mises à jour pour des dates passées
 
 * Exemples : conversions Google Ads (attribution à 7 jours), métriques GA4 (délais de traitement)
-* → Allez au [mode replace](insertion-method-selection-guide.md#answer-replace-mode-for-facts)
+* → Allez au [mode replace](replace-mode-delete-and-insert.md)
 
 B) NON : les métriques sont définitives une fois créées
 

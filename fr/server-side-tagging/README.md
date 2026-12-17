@@ -53,7 +53,7 @@ Un même serveur peut servir plusieurs conteneurs web. Déclarez chacun d'eux, e
 
 Un serveur peut aussi répondre sur plusieurs domaines, typiquement le même site dans plusieurs pays : `tag.yoursite.fr`, `tag.yoursite.be`, `tag.yoursite.de`. Chaque domaine a ses propres enregistrements DNS et son propre certificat, et chaque site charge son snippet depuis son propre domaine : sa mesure reste donc first-party.
 
-Le domaine principal est inclus avec le serveur ; chaque domaine supplémentaire est facturé séparément. Tous les domaines d'un serveur partagent ses hits inclus. Détails dans la [référence des champs](field-reference.md#extra_domains).
+Le domaine principal est inclus avec le serveur ; chaque domaine supplémentaire est facturé séparément. Tous les domaines d'un serveur partagent ses hits inclus. Détails dans la [référence des champs](field-reference.md#extra_domains-collecting-on-several-domains).
 
 ## Ce qui est mesuré
 

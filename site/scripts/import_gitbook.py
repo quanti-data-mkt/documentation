@@ -119,6 +119,40 @@ def slug(text, seen):
     return anchor
 
 
+_HEADINGS = {}
+
+
+def headings(path):
+    """Anchors of the headings of a source page, in order, as this site writes them."""
+    if path not in _HEADINGS:
+        try:
+            text = open(os.path.join(ROOT, path), encoding='utf-8').read()
+        except OSError:
+            text = ''
+        text = re.sub(r'^(```|~~~).*?^\1', '', text, flags=re.S | re.M)
+        seen = set()
+        _HEADINGS[path] = [slug(h, seen) for h in re.findall(r'^#{2,6} +(.+?) *#*$', text, re.M)]
+    return _HEADINGS[path]
+
+
+def anchor_in(path, anchor):
+    """The anchor this site gives to a heading that a link names in another way:
+    the way GitBook writes it (one hyphen where this site writes two), or, from a
+    French page, the anchor of the English page (same heading, same position)."""
+    anchors = headings(path)
+    if not anchor or anchor in anchors:
+        return anchor
+    flat = {re.sub(r'-+', '-', a): a for a in anchors}
+    if re.sub(r'-+', '-', anchor) in flat:
+        return flat[re.sub(r'-+', '-', anchor)]
+    if path.startswith('fr/'):
+        english = headings(path[3:])
+        found = anchor if anchor in english else {re.sub(r'-+', '-', a): a for a in english}.get(re.sub(r'-+', '-', anchor))
+        if found and len(english) == len(anchors):
+            return anchors[english.index(found)]
+    return anchor
+
+
 def reports(body, lang):
     """The pre-built reports of a connector page, made easy to find.
 
@@ -178,15 +212,22 @@ class Page:
         self.kept = []
 
     # ---- addresses
+    def source(self, rel):
+        """Path from the repository root of a page of this language."""
+        return ('fr/' if self.lang == 'fr' else '') + rel
+
     def link(self, target):
         if target.rstrip('/') + '/' == ORIGIN or target.startswith(ORIGIN):
             return self.absolute(target)
-        if '://' in target or target.startswith(('#', 'mailto:', '/')):
+        if target.startswith('#'):
+            return '#' + anchor_in(self.source(self.rel), target[1:])
+        if '://' in target or target.startswith(('mailto:', '/')):
             return target
         target, _, anchor = target.partition('#')
         path = os.path.normpath(os.path.join(os.path.dirname(self.rel), unquote(target)))
         if os.path.isdir(os.path.join(ROOT, path)):
             path = os.path.normpath(os.path.join(path, 'README.md'))
+        anchor = anchor_in(self.source(path), unquote(anchor)) if anchor else anchor
         if path in MOVED or path in URLS:
             # No trailing slash: Webflow strips it on www.quanti.io (301).
             url = f'{self.prefix}/{address(path)}'.rstrip('/')

@@ -71,7 +71,7 @@ Changer ce domaine ne met **pas** à jour le snippet déjà installé sur vos pa
 
 Planifiez l'opération dans cet ordre : changez le domaine ici, ajoutez les nouveaux enregistrements DNS, attendez que la vérification passe, puis déployez le nouveau snippet. Pas dans l'ordre inverse.
 
-Les [autres domaines](#extra_domains) du serveur ne sont pas concernés : ils continuent de répondre pendant que le domaine principal change.
+Les [autres domaines](#extra_domains--collecter-sur-plusieurs-domaines) du serveur ne sont pas concernés : ils continuent de répondre pendant que le domaine principal change.
 
 ### extra_domains — Collecter sur plusieurs domaines
 
@@ -117,7 +117,7 @@ Nous refusons la valeur lorsqu'elle correspond au conteneur serveur de *ce* serv
 
 Déclarez chaque conteneur web que vous chargez par ce serveur. Chacun reçoit son propre snippet : l'identifiant du conteneur est brouillé différemment pour chaque conteneur, un snippet ne peut donc pas être réutilisé de l'un à l'autre.
 
-Si le serveur a [plusieurs domaines](#extra_domains), choisissez le domaine du site avant de copier son snippet.
+Si le serveur a [plusieurs domaines](#extra_domains--collecter-sur-plusieurs-domaines), choisissez le domaine du site avant de copier son snippet.
 
 ### snippet — Installer le snippet sur votre site
 

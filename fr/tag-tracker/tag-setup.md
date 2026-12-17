@@ -50,7 +50,7 @@ Dans ce champ, vous pouvez ajouter vos différents domaines (y compris les plate
 ## <mark style="background-color:purple;">Installation du tag client-side</mark>
 
 Le tag QUANTI: est un tag basé sur les événements.\
-Il peut être intégré sur un serveur [client-side](tag-setup.md#client-side-installation) ou sur un serveur [server-side](tag-setup.md#server-side-installation).
+Il peut être intégré sur un serveur [client-side](tag-setup.md#client-side-tag-install) ou sur un serveur [server-side](tag-setup.md#server-side-tag-install).
 
 ### Bibliothèque JS
 

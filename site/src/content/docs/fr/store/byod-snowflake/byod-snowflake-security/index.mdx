@@ -38,7 +38,7 @@ ACCOUNTADMIN ──creates──▶ QUANTI_<ID>_READER ◀──held by───
 6. **`GRANT ROLE … TO USER`** : sans cette ligne, l'utilisateur se connecte sans aucun privilège.
 7. **`USAGE` sur le warehouse** : y exécuter des requêtes. QUANTI: ne peut ni le redimensionner ni le modifier.
 8. **`USAGE`, `CREATE SCHEMA` sur la base de données** : entrer dans la base et créer un schéma par source de données. QUANTI: est propriétaire de ce qu'il crée et ne touche jamais à vos autres schémas.
-9. **`EXECUTE MANAGED TASK`, `EXECUTE TASK`** : webhooks uniquement, voir [Webhooks : visites](/learn/fr/store/byod-snowflake#webhooks-visits).
+9. **`EXECUTE MANAGED TASK`, `EXECUTE TASK`** : webhooks uniquement, voir [Webhooks : visites](/learn/fr/store/byod-snowflake#webhooks--visites).
 10. **Le rôle en lecture seule `QUANTI_<ID>_READER`** : le serveur MCP QUANTI:, utilisé par votre propre assistant IA, interroge vos données avec ce rôle, jamais avec le rôle de chargement. Le script ne lui donne aucun droit de lecture : chaque fois que QUANTI: crée un schéma, il accorde à ce rôle `SELECT` sur les tables et les vues de ce schéma, et rien d'autre. L'assistant ne peut donc pas écrire, et ne peut pas lire vos propres schémas, sauf si vous les lui ouvrez vous-même (voir **Les tables que vous avez créées vous-même**).
 11. **`WITH MANAGED ACCESS`** : QUANTI: crée ses schémas dans ce mode. Seul le propriétaire du schéma, le rôle de chargement de QUANTI:, ou un rôle doté du privilège `MANAGE GRANTS` peut donner accès à ses tables. C'est ce qui permet à QUANTI: de les ouvrir au rôle en lecture seule sans aucun privilège à l'échelle du compte.
 
