@@ -30,6 +30,11 @@ export default defineConfig({
 	// Webflow redirects every address ending with a slash to the one without:
 	// links, canonical and hreflang must be written without it.
 	trailingSlash: 'never',
+	// Addresses of pages that no longer exist, sent to the page that replaces them.
+	redirects: {
+		'/connect/connectors/piano-analytics-1': '/learn/connect/connectors/piano-analytics',
+		'/fr/connect/connectors/piano-analytics-1': '/learn/fr/connect/connectors/piano-analytics',
+	},
 	integrations: [
 		// Declared here, before Starlight, to choose which pages it lists.
 		sitemap({

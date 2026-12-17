@@ -110,7 +110,6 @@
     * [Pennylane](connectors/sales-analytics-connectors/pennylane.md)
     * [Pennylane API](connectors/sales-analytics-connectors/pennylane-api.md)
     * [Piano Analytics](connectors/analytics-connectors/piano-analytics.md)
-    * [Piano Analytics](connectors/analytics-connectors/piano-analytics-1.md)
     * [Pinterest](connectors/marketing-connectors/pinterest-advertising.md)
     * [Pipedrive](connectors/sales-analytics-connectors/pipedrive.md)
     * [Piwik PRO](connectors/analytics-connectors/piwik-pro-analytics.md)
