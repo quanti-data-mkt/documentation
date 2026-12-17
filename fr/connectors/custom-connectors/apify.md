@@ -62,28 +62,71 @@ erDiagram
 
 ***
 
-## Rapports disponibles
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Actor Runs
+Ce connecteur propose 2 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-Une ligne par exécution d'actor, avec les métriques d'exécution et la consommation de calcul.
+## Tables de dimensions
+
+### Actors
+
+Liste actuelle des actors Apify de l'utilisateur, avec métadonnées et statistiques d'exécution.
+
+Table: `actors`
+
+<details>
+<summary>Colonnes</summary>
 
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `run_id` | STRING | Identifiant unique de l'exécution de l'actor (clé primaire) |
-| `actor_id` | STRING | Identifiant de l'actor exécuté |
-| `user_id` | STRING | Identifiant de l'utilisateur qui a lancé l'exécution |
-| `actor_task_id` | STRING | Identifiant de la tâche de l'actor si l'exécution a été déclenchée par une tâche planifiée |
-| `status` | STRING | Statut final de l'exécution (SUCCEEDED, FAILED, ABORTED, TIMED-OUT, etc.) |
-| `started_at` | TIMESTAMP | Horodatage du début de l'exécution |
-| `finished_at` | TIMESTAMP | Horodatage de la fin de l'exécution |
-| `build_id` | STRING | Identifiant du build de l'actor utilisé pour cette exécution |
+| `actor_id` (clé) | STRING | Identifiant unique de l'actor |
+| `name` | STRING | Slug interne de l'actor |
+| `username` | STRING | Nom d'utilisateur du propriétaire de l'actor |
+| `title` | STRING | Titre d'affichage de l'actor |
+| `description` | STRING | Description de ce que fait l'actor |
+| `created_at` | TIMESTAMP | Horodatage de création de l'actor |
+| `modified_at` | TIMESTAMP | Horodatage de la dernière modification |
+| `last_run_started_at` | TIMESTAMP | Horodatage de l'exécution la plus récente |
+| `is_public` | BOOLEAN | Indique si l'actor est publiquement disponible sur la marketplace Apify |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `total_runs` | INTEGER | Nombre total d'exécutions de cet actor |
+
+</details>
+
+## Tables de faits
+
+### Actor Runs
+
+Historique quotidien des exécutions d'actors Apify avec métriques d'exécution et consommation de calcul.
+
+Table: `actor_runs`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `run_id` (clé) | STRING | Identifiant unique de l'exécution de l'actor |
+| `actor_id` | STRING | ID de l'actor exécuté |
+| `user_id` | STRING | ID de l'utilisateur qui a lancé l'exécution |
+| `actor_task_id` | STRING | ID de la tâche de l'actor si l'exécution a été déclenchée par une tâche planifiée |
+| `status` | STRING | Statut d'exécution final (SUCCEEDED, FAILED, ABORTED, TIMED-OUT, etc.) |
+| `started_at` | TIMESTAMP | Horodatage de début de l'exécution |
+| `finished_at` | TIMESTAMP | Horodatage de fin de l'exécution |
+| `build_id` | STRING | ID du build de l'actor utilisé pour cette exécution |
 | `build_number` | STRING | Numéro de version du build de l'actor |
-| `default_dataset_id` | STRING | Identifiant du dataset de sortie par défaut de cette exécution |
+| `default_dataset_id` | STRING | ID du dataset de sortie par défaut pour cette exécution |
 | `meta_origin` | STRING | Mode de déclenchement de l'exécution (API, MANUAL, SCHEDULER, WEBHOOK, etc.) |
-| `meta_schedule_id` | STRING | Identifiant de la planification qui a déclenché cette exécution, le cas échéant |
+| `meta_schedule_id` | STRING | ID de la planification qui a déclenché cette exécution, le cas échéant |
 
 #### Métriques
 
@@ -93,38 +136,16 @@ Une ligne par exécution d'actor, avec les métriques d'exécution et la consomm
 | `compute_units` | FLOAT | Unités de calcul consommées par cette exécution (unité de facturation Apify) |
 | `duration_millis` | FLOAT | Durée totale réelle de l'exécution en millisecondes |
 | `run_time_secs` | FLOAT | Temps d'exécution actif en secondes |
-| `mem_avg_bytes` | FLOAT | Utilisation moyenne de la mémoire vive en octets pendant l'exécution |
-| `mem_max_bytes` | FLOAT | Pic d'utilisation de la mémoire vive en octets pendant l'exécution |
+| `mem_avg_bytes` | FLOAT | Utilisation moyenne de la RAM en octets pendant l'exécution |
+| `mem_max_bytes` | FLOAT | Pic d'utilisation de la RAM en octets pendant l'exécution |
 | `net_rx_bytes` | FLOAT | Total des données réseau reçues en octets |
-| `net_tx_bytes` | FLOAT | Total des données réseau émises en octets |
+| `net_tx_bytes` | FLOAT | Total des données réseau transmises en octets |
 | `restart_count` | INTEGER | Nombre de redémarrages du processus de l'actor |
-| `resurrect_count` | INTEGER | Nombre de fois où l'exécution a été relancée après un échec |
+| `resurrect_count` | INTEGER | Nombre de relances de l'exécution après un échec |
 
-### Actors
+</details>
 
-Une ligne par actor de votre compte, avec ses métadonnées et ses statistiques d'exécution.
-
-#### Dimensions
-
-| Colonne | Type | Description |
-|---|---|---|
-| `actor_id` | STRING | Identifiant unique de l'actor (clé primaire) |
-| `name` | STRING | Nom interne (slug) de l'actor |
-| `username` | STRING | Nom d'utilisateur du propriétaire de l'actor |
-| `title` | STRING | Titre affiché de l'actor |
-| `description` | STRING | Description de ce que fait l'actor |
-| `created_at` | TIMESTAMP | Horodatage de la création de l'actor |
-| `modified_at` | TIMESTAMP | Horodatage de la dernière modification |
-| `last_run_started_at` | TIMESTAMP | Horodatage de l'exécution la plus récente |
-| `is_public` | BOOLEAN | Indique si l'actor est disponible publiquement sur la marketplace Apify |
-
-#### Métriques
-
-| Colonne | Type | Description |
-|---|---|---|
-| `total_runs` | INTEGER | Nombre total d'exécutions de cet actor |
-
-***
+<!-- End of the pre-built reports -->
 
 ## Planification
 

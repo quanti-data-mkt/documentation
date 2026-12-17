@@ -74,7 +74,7 @@ Paste the site API token generated in Webflow (see [Authentication](#authenticat
 {% step %}
 **Select your Prebuilt reports**
 
-Choose which prebuilt reports to activate. See [Prebuilt Reports](#prebuilt-reports) for the content of each table.
+Choose which prebuilt reports to activate. See [Prebuilt Reports](#pre-built-reports) for the content of each table.
 {% endstep %}
 
 {% step %}
@@ -86,203 +86,110 @@ Give the connector a unique name within your QUANTI: project, then click **Creat
 
 ***
 
-## Prebuilt Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-The connector provides **11 prebuilt tables** organized into four groups: site and content, CMS, forms, and e-commerce.
-
-### Data model
-
-```mermaid
-erDiagram
-    sites {
-        string site_id PK
-        string workspace_id
-        string display_name
-        string time_zone
-    }
-    pages {
-        string site_id PK
-        string page_id PK
-        timestamp last_updated PK
-        string title
-        string published_path
-        string seo_title
-    }
-    collections {
-        string site_id PK
-        string collection_id PK
-        timestamp last_updated PK
-        string display_name
-    }
-    collection_items {
-        string collection_id PK
-        string item_id PK
-        string cms_locale_id PK
-        timestamp last_updated PK
-        string name
-        string field_data
-    }
-    forms {
-        string site_id PK
-        string form_id PK
-        timestamp last_updated PK
-        string display_name
-        string page_id
-    }
-    form_submissions {
-        string site_id PK
-        string submission_id PK
-        string form_id
-        timestamp date_submitted
-        string form_response
-    }
-    products {
-        string site_id PK
-        string product_id PK
-        timestamp last_updated PK
-        string name
-        string default_sku
-    }
-    products_skus {
-        string site_id PK
-        string sku_id PK
-        timestamp last_updated PK
-        string product_id
-        integer price_value
-    }
-    inventory {
-        string site_id PK
-        string sku_id PK
-        string inventory_type PK
-        float quantity
-    }
-    orders {
-        string site_id PK
-        string order_id PK
-        string status
-        timestamp accepted_on
-        integer total_value
-    }
-    orders_purchased_items {
-        string site_id PK
-        string order_id PK
-        string variant_id PK
-        string product_id
-        integer count
-        integer row_total_value
-    }
-
-    sites ||--o{ pages : "site_id"
-    sites ||--o{ collections : "site_id"
-    collections ||--o{ collection_items : "collection_id"
-    sites ||--o{ forms : "site_id"
-    forms ||--o{ form_submissions : "form_id"
-    sites ||--o{ products : "site_id"
-    products ||--o{ products_skus : "product_id"
-    products_skus ||--o{ inventory : "sku_id"
-    sites ||--o{ orders : "site_id"
-    orders ||--o{ orders_purchased_items : "order_id"
-    products_skus ||--o{ orders_purchased_items : "variant_id = sku_id"
-```
+This connector comes with 11 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
 {% hint style="info" %}
 **Amounts are in the currency base unit.** All `*_value` amount columns are integers in the smallest unit of the currency (cents for EUR or USD): divide by 100 to get `19.99` from `1999`.
 {% endhint %}
 
-### Site and content
+{% hint style="info" %}
+The e-commerce tables stay **empty on a site without Webflow Ecommerce**. The other tables keep syncing.
+{% endhint %}
 
-#### sites
+### Collection Items
 
-Site settings, domains, locales and time zone. A snapshot is stored at each sync.
+CMS items of all collections with their custom fields.
 
-| Column | Type | Description |
-|---|---|---|
-| `site_id` | STRING | Webflow site ID (primary key) |
-| `workspace_id` | STRING | Webflow workspace ID |
-| `display_name` | STRING | Site display name |
-| `short_name` | STRING | Site short name (webflow.io subdomain) |
-| `preview_url` | STRING | Site preview image URL |
-| `time_zone` | STRING | Site time zone |
-| `parent_folder_id` | STRING | Workspace folder ID |
-| `custom_domains` | STRING | Custom domains (id, url, lastPublished) as JSON array string |
-| `locales` | STRING | Primary and secondary locales as JSON string |
-| `data_collection_enabled` | BOOLEAN | Whether data collection is enabled on the site |
-| `data_collection_type` | STRING | Data collection type |
-| `created_on` | TIMESTAMP | Site creation time |
-| `last_published` | TIMESTAMP | Last publication time |
+Table: `collection_items`
 
-#### pages
+<details>
+<summary>Columns</summary>
 
-Site pages with their SEO and Open Graph metadata. Historized on `last_updated`.
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `site_id` | STRING | Webflow site ID (primary key) |
-| `page_id` | STRING | Page ID (primary key) |
-| `last_updated` | TIMESTAMP | Last update time (primary key, historization key) |
-| `title` | STRING | Page title in the Designer |
-| `slug` | STRING | Page slug |
-| `published_path` | STRING | Published URL path |
-| `locale_id` | STRING | Page locale ID |
-| `archived` | BOOLEAN | Whether the page is archived |
-| `draft` | BOOLEAN | Whether the page is a draft |
-| `can_branch` | BOOLEAN | Whether the page can be branched |
-| `is_branch` | BOOLEAN | Whether the page is a branch |
-| `branch_id` | STRING | Branch ID |
-| `seo_title` | STRING | SEO title tag |
-| `seo_description` | STRING | SEO meta description |
-| `og_title` | STRING | Open Graph title |
-| `og_title_copied` | BOOLEAN | Whether the OG title is copied from the SEO title |
-| `og_description` | STRING | Open Graph description |
-| `og_description_copied` | BOOLEAN | Whether the OG description is copied from the SEO description |
-| `created_on` | TIMESTAMP | Page creation time |
-
-### CMS
-
-#### collections
-
-CMS collections of the site. Historized on `last_updated`.
-
-| Column | Type | Description |
-|---|---|---|
-| `site_id` | STRING | Webflow site ID (primary key) |
-| `collection_id` | STRING | Collection ID (primary key) |
-| `last_updated` | TIMESTAMP | Last update time (primary key, historization key) |
-| `display_name` | STRING | Collection display name (plural) |
-| `singular_name` | STRING | Collection singular name |
-| `slug` | STRING | Collection slug |
-| `created_on` | TIMESTAMP | Collection creation time |
-
-#### collection\_items
-
-Items of all CMS collections, with their custom fields. Historized on `last_updated`.
-
-| Column | Type | Description |
-|---|---|---|
-| `collection_id` | STRING | Parent collection ID (primary key) |
-| `item_id` | STRING | CMS item ID (primary key) |
-| `cms_locale_id` | STRING | CMS locale ID (primary key) |
-| `last_updated` | TIMESTAMP | Last update time (primary key, historization key) |
+| `collection_id` (key) | STRING | Parent collection ID |
+| `item_id` (key) | STRING | CMS item ID |
+| `cms_locale_id` (key) | STRING | CMS locale ID |
+| `last_updated` (key) | TIMESTAMP | Last update time (historization key) |
 | `site_id` | STRING | Webflow site ID |
-| `name` | STRING | Item name |
-| `slug` | STRING | Item slug |
+| `name` | STRING | Item name (fieldData.name) |
+| `slug` | STRING | Item slug (fieldData.slug) |
 | `is_archived` | BOOLEAN | Whether the item is archived |
 | `is_draft` | BOOLEAN | Whether the item is a draft |
 | `created_on` | TIMESTAMP | Item creation time |
 | `last_published` | TIMESTAMP | Last publication time |
 | `field_data` | STRING | All item custom fields as JSON string |
 
-### Forms
+</details>
 
-#### forms
+### Collections
 
-Site forms and their field definitions. Historized on `last_updated`.
+CMS collections of your sites.
+
+Table: `collections`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `site_id` | STRING | Webflow site ID (primary key) |
-| `form_id` | STRING | Form ID (primary key) |
-| `last_updated` | TIMESTAMP | Last update time (primary key, historization key) |
+| `site_id` (key) | STRING | Webflow site ID |
+| `collection_id` (key) | STRING | Collection ID |
+| `last_updated` (key) | TIMESTAMP | Last update time (historization key) |
+| `display_name` | STRING | Collection display name (plural) |
+| `singular_name` | STRING | Collection singular name |
+| `slug` | STRING | Collection slug |
+| `created_on` | TIMESTAMP | Collection creation time |
+
+</details>
+
+### Form Submissions
+
+Leads and submissions received through your forms.
+
+Table: `form_submissions`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `site_id` (key) | STRING | Webflow site ID |
+| `submission_id` (key) | STRING | Form submission ID |
+| `date_submitted` | TIMESTAMP | Submission time |
+| `form_id` | STRING | Form ID |
+| `display_name` | STRING | Form name at submission time |
+| `workspace_id` | STRING | Webflow workspace ID |
+| `locale_id` | STRING | Locale of the submitted page |
+| `form_response` | STRING | Submitted field values (field name to value) as JSON string |
+
+</details>
+
+### Forms
+
+Site forms and their field definitions.
+
+Table: `forms`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `site_id` (key) | STRING | Webflow site ID |
+| `form_id` (key) | STRING | Form ID |
+| `last_updated` (key) | TIMESTAMP | Last update time (historization key) |
 | `display_name` | STRING | Form name |
 | `form_element_id` | STRING | Form element ID (shared by all instances of a form component) |
 | `page_id` | STRING | Page hosting the form |
@@ -293,111 +200,49 @@ Site forms and their field definitions. Historized on `last_updated`.
 | `response_settings` | STRING | Response settings (redirect, confirmation email) as JSON string |
 | `created_on` | TIMESTAMP | Form creation time |
 
-#### form\_submissions
+</details>
 
-Leads and submissions received through the site forms. Fully reloaded at each sync.
+### Inventory
 
-| Column | Type | Description |
-|---|---|---|
-| `site_id` | STRING | Webflow site ID (primary key) |
-| `submission_id` | STRING | Form submission ID (primary key) |
-| `date_submitted` | TIMESTAMP | Submission time |
-| `form_id` | STRING | Form ID |
-| `display_name` | STRING | Form name at submission time |
-| `workspace_id` | STRING | Webflow workspace ID |
-| `locale_id` | STRING | Locale of the submitted page |
-| `form_response` | STRING | Submitted field values (field name to value) as JSON string |
+Stock levels per SKU.
 
-### E-commerce
+Table: `inventory`
 
-{% hint style="info" %}
-The e-commerce tables stay **empty on a site without Webflow Ecommerce**. The other tables keep syncing.
-{% endhint %}
+<details>
+<summary>Columns</summary>
 
-#### products
-
-E-commerce products. Historized on `last_updated`.
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `site_id` | STRING | Webflow site ID (primary key) |
-| `product_id` | STRING | Product ID (primary key) |
-| `last_updated` | TIMESTAMP | Last update time (primary key, historization key) |
-| `cms_locale_id` | STRING | CMS locale ID |
-| `name` | STRING | Product name |
-| `slug` | STRING | Product slug |
-| `description` | STRING | Product description |
-| `shippable` | BOOLEAN | Whether the product requires shipping |
-| `ec_product_type` | STRING | Product type (physical, digital, service, membership) |
-| `tax_category` | STRING | Tax category |
-| `default_sku` | STRING | Default SKU ID |
-| `sku_properties` | STRING | Variant properties (id, name, enum values) as JSON array string |
-| `is_archived` | BOOLEAN | Whether the product is archived |
-| `is_draft` | BOOLEAN | Whether the product is a draft |
-| `created_on` | TIMESTAMP | Product creation time |
-| `last_published` | TIMESTAMP | Last publication time |
-
-#### products\_skus
-
-Product variants (SKUs) with their prices. Historized on `last_updated`.
-
-**Dimensions**
-
-| Column | Type | Description |
-|---|---|---|
-| `site_id` | STRING | Webflow site ID (primary key) |
-| `sku_id` | STRING | SKU ID (primary key) |
-| `last_updated` | TIMESTAMP | Last update time (primary key, historization key) |
-| `product_id` | STRING | Parent product ID |
-| `cms_locale_id` | STRING | CMS locale ID |
-| `name` | STRING | SKU name |
-| `slug` | STRING | SKU slug |
-| `sku` | STRING | Merchant SKU code |
-| `price_unit` | STRING | Price currency (ISO 4217) |
-| `compare_at_price_unit` | STRING | Compare-at price currency |
-| `sku_values` | STRING | Variant property values as JSON string |
-| `billing_method` | STRING | Billing method (one-time or subscription) |
-| `subscription_plan` | STRING | Subscription plan settings (interval, frequency, trial, plans) as JSON string |
-| `main_image_file_id` | STRING | Main image file ID |
-| `created_on` | TIMESTAMP | SKU creation time |
-| `last_published` | TIMESTAMP | Last publication time |
-
-**Metrics**
-
-| Column | Type | Description |
-|---|---|---|
-| `price_value` | INTEGER | Price in currency base unit |
-| `compare_at_price_value` | INTEGER | Compare-at (strikethrough) price in currency base unit |
-
-#### inventory
-
-Stock levels per SKU. A snapshot is stored at each sync, so the table builds the stock history over time.
-
-**Dimensions**
-
-| Column | Type | Description |
-|---|---|---|
-| `site_id` | STRING | Webflow site ID (primary key) |
-| `sku_id` | STRING | SKU ID (primary key) |
-| `inventory_type` | STRING | Inventory tracking type, `infinite` or `finite` (primary key) |
+| `site_id` (key) | STRING | Webflow site ID |
+| `sku_id` (key) | STRING | SKU/variant ID |
+| `inventory_type` (key) | STRING | Inventory tracking type (infinite or finite) |
 | `quantity_limit` | INTEGER | Maximum purchasable quantity per order |
 
-**Metrics**
+#### Metrics
 
 | Column | Type | Description |
 |---|---|---|
 | `quantity` | FLOAT | Current stock quantity (finite inventory only) |
 
-#### orders
+</details>
 
-E-commerce orders with customer, shipping and payment details. Fully reloaded at each sync: each row holds the current status of the order and the dates of each stage it went through.
+### Orders
 
-**Dimensions**
+E-commerce orders with customer, shipping and payment details.
+
+Table: `orders`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `site_id` | STRING | Webflow site ID (primary key) |
-| `order_id` | STRING | Order ID (primary key) |
+| `site_id` (key) | STRING | Webflow site ID |
+| `order_id` (key) | STRING | Order ID |
 | `status` | STRING | Order status (pending, unfulfilled, fulfilled, disputed, dispute-lost, refunded) |
 | `accepted_on` | TIMESTAMP | Order acceptance (placement) time |
 | `fulfilled_on` | TIMESTAMP | Fulfillment time |
@@ -405,7 +250,7 @@ E-commerce orders with customer, shipping and payment details. Fully reloaded at
 | `disputed_on` | TIMESTAMP | Dispute opening time |
 | `dispute_updated_on` | TIMESTAMP | Last dispute update time |
 | `dispute_last_status` | STRING | Last dispute status |
-| `currency` | STRING | Order currency (ISO 4217) |
+| `currency` | STRING | Order currency (ISO 4217, from customerPaid.unit) |
 | `totals_extras` | STRING | Order extras (tax, shipping, discounts with name, description, price) as JSON array string |
 | `customer_full_name` | STRING | Customer full name |
 | `customer_email` | STRING | Customer email |
@@ -446,9 +291,9 @@ E-commerce orders with customer, shipping and payment details. Fully reloaded at
 | `comment` | STRING | Internal comment on the order |
 | `order_comment` | STRING | Comment left by the customer |
 | `custom_data` | STRING | Custom checkout fields as JSON array string |
-| `metadata` | STRING | Order metadata as JSON string |
+| `metadata` | STRING | Order metadata (isBuyNow…) as JSON string |
 
-**Metrics**
+#### Metrics
 
 | Column | Type | Description |
 |---|---|---|
@@ -459,17 +304,24 @@ E-commerce orders with customer, shipping and payment details. Fully reloaded at
 | `total_value` | INTEGER | Order total in currency base unit |
 | `purchased_items_count` | INTEGER | Number of purchased items |
 
-#### orders\_purchased\_items
+</details>
 
-Order lines with product, variant, quantity and price. Fully reloaded at each sync, like `orders`.
+### Orders Purchased Items
 
-**Dimensions**
+Order lines with product, variant, quantity and price.
+
+Table: `orders_purchased_items`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `site_id` | STRING | Webflow site ID (primary key) |
-| `order_id` | STRING | Parent order ID (primary key) |
-| `variant_id` | STRING | Purchased SKU ID (primary key) |
+| `site_id` (key) | STRING | Webflow site ID |
+| `order_id` (key) | STRING | Parent order ID |
+| `variant_id` (key) | STRING | Purchased SKU ID |
 | `product_id` | STRING | Product ID |
 | `product_name` | STRING | Product name at order time |
 | `product_slug` | STRING | Product slug |
@@ -483,7 +335,7 @@ Order lines with product, variant, quantity and price. Fully reloaded at each sy
 | `height` | FLOAT | Item height |
 | `length` | FLOAT | Item length |
 
-**Metrics**
+#### Metrics
 
 | Column | Type | Description |
 |---|---|---|
@@ -491,7 +343,144 @@ Order lines with product, variant, quantity and price. Fully reloaded at each sy
 | `variant_price_value` | INTEGER | Unit price in currency base unit |
 | `row_total_value` | INTEGER | Line total in currency base unit |
 
-***
+</details>
+
+### Pages
+
+Site pages with SEO and Open Graph metadata.
+
+Table: `pages`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `site_id` (key) | STRING | Webflow site ID |
+| `page_id` (key) | STRING | Page ID |
+| `last_updated` (key) | TIMESTAMP | Last update time (historization key) |
+| `title` | STRING | Page title in the Designer |
+| `slug` | STRING | Page slug |
+| `published_path` | STRING | Published URL path |
+| `locale_id` | STRING | Page locale ID |
+| `archived` | BOOLEAN | Whether the page is archived |
+| `draft` | BOOLEAN | Whether the page is a draft |
+| `can_branch` | BOOLEAN | Whether the page can be branched |
+| `is_branch` | BOOLEAN | Whether the page is a branch |
+| `branch_id` | STRING | Branch ID |
+| `seo_title` | STRING | SEO title tag |
+| `seo_description` | STRING | SEO meta description |
+| `og_title` | STRING | Open Graph title |
+| `og_title_copied` | BOOLEAN | Whether the OG title is copied from the SEO title |
+| `og_description` | STRING | Open Graph description |
+| `og_description_copied` | BOOLEAN | Whether the OG description is copied from the SEO description |
+| `created_on` | TIMESTAMP | Page creation time |
+
+</details>
+
+### Products
+
+E-commerce products.
+
+Table: `products`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `site_id` (key) | STRING | Webflow site ID |
+| `product_id` (key) | STRING | Product ID |
+| `last_updated` (key) | TIMESTAMP | Last update time (historization key) |
+| `cms_locale_id` | STRING | CMS locale ID |
+| `name` | STRING | Product name |
+| `slug` | STRING | Product slug |
+| `description` | STRING | Product description |
+| `shippable` | BOOLEAN | Whether the product requires shipping |
+| `ec_product_type` | STRING | Product type (physical, digital, service, membership) |
+| `tax_category` | STRING | Tax category |
+| `default_sku` | STRING | Default SKU ID |
+| `sku_properties` | STRING | Variant properties (id, name, enum values) as JSON array string |
+| `is_archived` | BOOLEAN | Whether the product is archived |
+| `is_draft` | BOOLEAN | Whether the product is a draft |
+| `created_on` | TIMESTAMP | Product creation time |
+| `last_published` | TIMESTAMP | Last publication time |
+
+</details>
+
+### Products Skus
+
+Product variants (SKUs) with prices.
+
+Table: `products_skus`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `site_id` (key) | STRING | Webflow site ID |
+| `sku_id` (key) | STRING | SKU ID |
+| `last_updated` (key) | TIMESTAMP | Last update time (historization key) |
+| `product_id` | STRING | Parent product ID |
+| `cms_locale_id` | STRING | CMS locale ID |
+| `name` | STRING | SKU name |
+| `slug` | STRING | SKU slug |
+| `sku` | STRING | Merchant SKU code |
+| `price_unit` | STRING | Price currency (ISO 4217) |
+| `compare_at_price_unit` | STRING | Compare-at price currency |
+| `sku_values` | STRING | Variant property values as JSON string |
+| `billing_method` | STRING | Billing method (one-time or subscription) |
+| `subscription_plan` | STRING | Subscription plan settings (interval, frequency, trial, plans) as JSON string |
+| `main_image_file_id` | STRING | Main image file ID |
+| `created_on` | TIMESTAMP | SKU creation time |
+| `last_published` | TIMESTAMP | Last publication time |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `price_value` | INTEGER | Price in currency base unit |
+| `compare_at_price_value` | INTEGER | Compare-at (strikethrough) price in currency base unit |
+
+</details>
+
+### Sites
+
+Site settings, domains, locales and time zone.
+
+Table: `sites`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `site_id` (key) | STRING | Webflow site ID |
+| `workspace_id` | STRING | Webflow workspace ID |
+| `display_name` | STRING | Site display name |
+| `short_name` | STRING | Site short name (webflow.io subdomain) |
+| `preview_url` | STRING | Site preview image URL |
+| `time_zone` | STRING | Site time zone |
+| `parent_folder_id` | STRING | Workspace folder ID |
+| `custom_domains` | STRING | Custom domains (id, url, lastPublished) as JSON array string |
+| `locales` | STRING | Primary and secondary locales as JSON string |
+| `data_collection_enabled` | BOOLEAN | Whether data collection is enabled on the site |
+| `data_collection_type` | STRING | Data collection type |
+| `created_on` | TIMESTAMP | Site creation time |
+| `last_published` | TIMESTAMP | Last publication time |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

@@ -13,6 +13,14 @@ Sync your ChartMogul subscription analytics (MRR, ARR, churn, LTV, customers) in
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">3</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Dimension tables</p><ul><li><a href="#customers">Customers</a> <code>customers</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Fact tables</p><ul><li><a href="#key-metrics">Key Metrics</a> <code>key_metrics</code></li><li><a href="#mrr">MRR</a> <code>mrr</code></li></ul></div>
+</div>
+</div>
+
 ## Prerequisites
 
 * A **ChartMogul** account with access to **Profile > View Profile > API Keys**.
@@ -75,17 +83,27 @@ erDiagram
 
 ***
 
-## Available Reports
+
+## Pre-built reports
+
+This connector comes with 3 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
+
+## Dimension tables
 
 ### Customers
 
 Current state of all customers with their subscription status, location and MRR.
 
+Table: `customers`
+
+<details open>
+<summary>Columns</summary>
+
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `uuid` | STRING | ChartMogul customer UUID (primary key) |
+| `uuid` (key) | STRING | ChartMogul customer UUID |
 | `external_id` | STRING | External ID from the billing system |
 | `name` | STRING | Customer display name |
 | `email` | STRING | Customer email address |
@@ -107,15 +125,24 @@ Current state of all customers with their subscription status, location and MRR.
 | `mrr` | FLOAT | Current Monthly Recurring Revenue in account currency |
 | `arr` | FLOAT | Current Annual Recurring Revenue in account currency |
 
+</details>
+
+## Fact tables
+
 ### Key Metrics
 
 All key subscription metrics per day: MRR, ARR, churn rate, LTV, customers, ASP, ARPA.
+
+Table: `key_metrics`
+
+<details open>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `date` | DATE | End of the interval date (primary key) |
+| `date` (key) | DATE | End of the interval date |
 
 #### Metrics
 
@@ -138,15 +165,22 @@ All key subscription metrics per day: MRR, ARR, churn rate, LTV, customers, ASP,
 | `arpa` | INTEGER | Average Revenue Per Account in cents |
 | `arpa_percentage_change` | FLOAT | ARPA percentage change vs previous interval |
 
+</details>
+
 ### MRR
 
 Daily MRR breakdown: new business, expansion, contraction, churn, reactivation.
+
+Table: `mrr`
+
+<details open>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `date` | DATE | End of the interval date (primary key) |
+| `date` (key) | DATE | End of the interval date |
 
 #### Metrics
 
@@ -160,7 +194,9 @@ Daily MRR breakdown: new business, expansion, contraction, churn, reactivation.
 | `mrr_churn` | INTEGER | Churn MRR in cents (cancellations) |
 | `mrr_reactivation` | INTEGER | Reactivation MRR in cents (returning customers) |
 
-***
+</details>
+
+
 
 ## Scheduling
 

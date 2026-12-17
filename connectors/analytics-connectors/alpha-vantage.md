@@ -61,37 +61,27 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Daily Prices
+This connector comes with 2 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-Daily open, high, low, close and volume, one row per symbol per day.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `symbol` | STRING | Stock ticker symbol (e.g. IBM, AAPL) (primary key) |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `open` | FLOAT | Daily opening price |
-| `high` | FLOAT | Daily highest price |
-| `low` | FLOAT | Daily lowest price |
-| `close` | FLOAT | Daily closing price |
-| `volume` | INTEGER | Daily trading volume (number of shares traded) |
+## Dimension tables
 
 ### Company Overview
 
-Company fundamentals, one row per symbol: sector, market cap, valuation ratios, dividends and analyst target price.
+Company fundamentals: sector, market cap, P/E ratio, EPS, dividends, analyst ratings and valuation metrics.
+
+Table: `company_overview`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `symbol` | STRING | Stock ticker symbol (primary key) |
+| `symbol` (key) | STRING | Stock ticker symbol |
 | `name` | STRING | Company name |
 | `exchange` | STRING | Stock exchange (NYSE, NASDAQ, etc.) |
 | `currency` | STRING | Trading currency (USD, EUR, etc.) |
@@ -117,7 +107,38 @@ Company fundamentals, one row per symbol: sector, market cap, valuation ratios, 
 | `revenue_ttm` | FLOAT | Total revenue (trailing twelve months) in USD |
 | `profit_margin` | FLOAT | Net profit margin (decimal, e.g. 0.12 = 12%) |
 
-***
+</details>
+
+## Fact tables
+
+### Daily Prices
+
+Daily OHLCV (open, high, low, close, volume) prices for configured stock symbols.
+
+Table: `daily_prices`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `symbol` (key) | STRING | Stock ticker symbol (e.g. IBM, AAPL) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `open` | FLOAT | Daily opening price |
+| `high` | FLOAT | Daily highest price |
+| `low` | FLOAT | Daily lowest price |
+| `close` | FLOAT | Daily closing price |
+| `volume` | INTEGER | Daily trading volume (number of shares traded) |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

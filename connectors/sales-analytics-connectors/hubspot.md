@@ -67,45 +67,178 @@ Before connecting HubSpot to QUANTI, ensure you have:
 
 ***
 
-## Prebuilt reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
+
+This connector comes with 8 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
 {% hint style="warning" %}
 **Dynamic Schema Notice**: Some tables (Deals, Contacts, Leads) have dynamic schemas that depend on the native and custom properties configured in your HubSpot account. The actual fields in these tables will vary based on your HubSpot configuration. All standard HubSpot properties are included, plus any custom properties you've created.
 {% endhint %}
 
-### CRM Objects (Core Entities)
+### Contacts
 
-These tables contain your primary CRM data and have dynamic schemas that adapt to your HubSpot property configuration.
+The contacts list from your HubSpot account.
 
-* **Deals**: Complete deal records from your HubSpot CRM including all deal properties (both standard and custom). Standard properties include deal name, amount, close date, deal stage, pipeline, deal owner, create date, last modified date, and deal source. Custom properties you've created (e.g., custom fields for your business process, integration data, calculated fields) are automatically included. Essential for sales pipeline analysis, revenue forecasting, and win/loss analysis. The schema adapts to your HubSpot configuration, so new properties are automatically synced.
-* **Contacts**: Complete contact records with all contact properties including standard fields (email, first name, last name, company, phone, lifecycle stage, lead status, original source, create date, last activity date) and any custom properties you've defined (custom demographics, qualification scores, engagement metrics, integration data). Critical for marketing analysis, lead scoring, segmentation, and customer journey tracking. Enables analysis of contact behavior, conversion paths, and engagement patterns.
-* **Leads**: Lead records from your HubSpot account with all lead properties. In HubSpot, leads can represent different stages or types of prospects depending on your sales process configuration. Includes standard lead properties and custom fields specific to lead qualification and routing. Used for lead generation analysis, qualification funnel tracking, and lead source attribution.
-* **Forms**: Marketing and non-marketing forms configuration and metadata. Contains form details including form GUID (unique identifier), form name, form type (embedded, standalone, popup), created date, last updated date, redirect URL, submission notification settings, field configurations, styling settings, thank you message, and form performance metrics. Essential for understanding form structure, tracking form changes over time, and analyzing which forms drive conversions. Links to Form Submissions table for complete submission analysis.
+Table: `contacts`
 
-### Association Tables (Relationships)
+<details>
+<summary>Columns</summary>
 
-These tables map relationships between different CRM objects, enabling multi-object analysis and relationship tracking.
+#### Dimensions
 
-* **Deal Contact Associations**: Links deals to associated contacts, establishing the many-to-many relationship between these entities. Contains deal ID and contact ID pairs with association timestamps. Essential for understanding who is involved in each deal, analyzing contact influence on deal outcomes, and building relationship networks. Enables analysis like "which contacts are associated with closed-won deals" or "average number of contacts per deal by deal size."
-* **Lead Contact Associations**: Maps the relationship between leads and contacts in your HubSpot CRM. Contains lead ID and contact ID pairs. Useful for tracking lead-to-contact conversion paths, understanding relationship hierarchies, and analyzing how leads are qualified and converted into active contacts. Supports lead nurturing analysis and conversion funnel optimization.
+| Column | Type | Description |
+|---|---|---|
+| `hubspot_id` (key) | INTEGER | HubSpot contact identifier |
+| `archived` | BOOLEAN | Whether the contact is archived |
 
-### Pipeline & Stages
+</details>
 
-These tables provide sales pipeline structure and stage tracking for deal progression analysis.
+### Deal Contact Associations
 
-* **Deal Pipeline**: Sales pipeline configuration and current stage information for deals. Contains deal ID, pipeline ID, stage ID, stage label, stage display order, probability (win likelihood percentage for the stage), closed-won flag, and stage timestamps. Essential for sales funnel analysis, conversion rate calculation by stage, deal velocity tracking, and pipeline health monitoring. Enables analysis of stage progression patterns, bottleneck identification, and forecast accuracy by pipeline stage.
+The list of associations between deals and contacts.
 
-### Transaction Tables (Events & Activities)
+Table: `deal_contact`
 
-These tables capture time-stamped events and user activities within HubSpot.
+<details>
+<summary>Columns</summary>
 
-* **Form Submissions**: Form submission events with captured field values and page context. Contains form GUID (links to Forms table), conversion ID (unique submission identifier), submission timestamp, page URL where form was submitted, page title, submitted field values (as JSON), contact ID (if known), and source information. Critical for form performance analysis, conversion path tracking, lead source attribution, and understanding what content drives form fills. Enables calculation of form conversion rates, submission trends over time, and analysis of which pages generate the most form submissions.
+#### Dimensions
 
-***
+| Column | Type | Description |
+|---|---|---|
+| `deal_id` (key) | INTEGER | Deal identifier from association |
+| `contact_id` (key) | INTEGER | Contact identifier from association |
 
-<a href="https://dbdiagram.io/e/67aa29e6263d6cf9a0a7bd09/67aa2dd5263d6cf9a0a82d44" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
+</details>
 
-***
+### Deal Pipeline
+
+The pipeline and current stage of your deals.
+
+Table: `deal_pipeline`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Pipeline unique identifier |
+| `label` | STRING | Pipeline display label |
+| `display_order` | INTEGER | Pipeline display order |
+| `stage_id` (key) | STRING | Stage unique identifier |
+| `stage_label` | STRING | Stage display label |
+| `stage_display_order` | INTEGER | Stage display order |
+
+</details>
+
+### Deals
+
+The deals list from your HubSpot account.
+
+Table: `deals`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `hubspot_id` (key) | INTEGER | HubSpot deal identifier |
+| `archived` | BOOLEAN | Whether the deal is archived |
+
+</details>
+
+### Form Submissions
+
+Form submission events with field values and page context.
+
+Table: `form_submissions`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `form_guid` (key) | STRING | Form unique identifier (foreign key to forms table) |
+| `conversion_id` (key) | STRING | Unique identifier for the form submission |
+| `submitted_at` | TIMESTAMP | Timestamp when the form was submitted |
+| `values` | STRING | Form field values submitted as JSON string |
+| `page_url` | STRING | URL of the page where the form was submitted |
+
+</details>
+
+### Forms
+
+Marketing and non-marketing forms configuration and metadata.
+
+Table: `forms`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `portal_id` | INTEGER | HubSpot portal identifier |
+| `guid` (key) | STRING | Unique identifier for the form |
+| `name` | STRING | Name of the form |
+| `form_type` | STRING | Type of the form (marketing, non-marketing) |
+| `created_at` | TIMESTAMP | Timestamp when the form was created |
+| `updated_at` | TIMESTAMP | Timestamp when the form was last updated |
+| `is_published` | BOOLEAN | Whether the form is published |
+| `submit_text` | STRING | Text displayed on the submit button |
+| `redirect` | STRING | Redirect URL after form submission |
+| `captcha_enabled` | BOOLEAN | Whether CAPTCHA is enabled |
+| `deletable` | BOOLEAN | Whether the form can be deleted |
+| `cloneable` | BOOLEAN | Whether the form can be cloned |
+| `editable` | BOOLEAN | Whether the form can be edited |
+
+</details>
+
+### Lead Contact Associations
+
+The list of associations between leads and contacts.
+
+Table: `lead_contact`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `lead_id` (key) | INTEGER | Lead identifier from association |
+| `contact_id` (key) | INTEGER | Contact identifier from association |
+
+</details>
+
+### Leads
+
+The leads list from your HubSpot account.
+
+Table: `leads`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `hubspot_id` (key) | INTEGER | HubSpot lead identifier |
+| `archived` | BOOLEAN | Whether the lead is archived |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Troubleshooting
 

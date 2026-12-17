@@ -84,36 +84,356 @@ Select the pre-built reports you want to activate, and/or create your own custom
 {% endstep %}
 {% endstepper %}
 
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
 ## Pre-built reports
 
-All prebuilt tables are metric tables partitioned by `_quanti_date` (delete-insert per day).
+This connector comes with 12 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-### Content & Navigation
+### Content Pages
 
-* **content\_pages**: Contains daily records of user interactions for each website page, enabling content-level performance tracking.
-* **traffic\_sources**: Describes how users arrive on the site, with detailed information about traffic origin, campaigns, and referrers.
-* **internal\_search**: Internal site search performance — keywords searched and result page consulted, with unique visitor counts.
-* **marketing\_campaigns**: Consolidated traffic and conversion view by marketing campaign (UTM source, campaign name, content, term).
+Content pages performance metrics including visits, events and time spent. Analyze page-level content performance. Track page views, time spent, bounce rates, entry/exit rates and revenue per page.
 
-### Commerce & Conversions
+Table: `content_pages`
 
-* **transaction\_source**: Stores transactional data along with marketing attribution fields, providing insight into the source and context of each purchase.
-* **product\_cart\_funnel**: Product and cart funnel — product page views, add/remove-to-cart and purchases by product ID and category. Complements `transaction_source`, which only captures the final transaction.
+<details>
+<summary>Columns</summary>
 
-### Audience & Behaviour
+#### Dimensions
 
-* **geo\_breakdown**: Audience and revenue breakdown by geographic zone (country, region, city).
-* **device\_tech**: Audience breakdown by device type, operating system, browser family and screen resolution.
-* **visitor\_loyalty**: Visitor loyalty metrics — new vs returning visitors split by `visitor_new_return` dimension.
+| Column | Type | Description |
+|---|---|---|
+| `page` (key) | STRING | Page name |
 
-### Advertising
+#### Metrics
 
-* **onsite\_ads\_performance**: Onsite advertising and self-promotion performance (impressions, clicks) by campaign, type, placement, format and advertiser.
-* **publisher\_ad\_revenue**: Third-party advertising revenue for publishers — clicks by advertiser, format and placement.
+| Column | Type | Description |
+|---|---|---|
+| `m_bounces` | INTEGER | Number of bounces |
+| `m_events` | INTEGER | Number of events |
+| `m_events_all` | INTEGER | Total number of events |
+| `m_page_loads` | INTEGER | Number of page views |
+| `m_time_spent` | FLOAT | Time spent (seconds) |
+| `m_transactions` | INTEGER | Number of transactions |
+| `m_transactions_turnover_withtax` | FLOAT | Revenue including tax |
+| `m_unique_visitors` | INTEGER | Unique visitors |
+| `m_users` | INTEGER | Number of users |
+| `m_entry_rate` | STRING | Entry rate |
+| `m_exit_rate` | STRING | Exit rate |
+| `m_visits` | INTEGER | Number of visits |
 
-### Media
+</details>
 
-* **video\_engagement**: Video and audio content engagement (plays, completion, time watched) by media name, type (video / audio / live) and channel.
+### Device & Tech
+
+Audience breakdown by device type, operating system, browser and screen resolution. Analyze audience distribution by device type, OS, browser and screen resolution.
+
+Table: `device_tech`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `device_type` (key) | STRING | Device type (mobile, desktop, tablet) |
+| `os` (key) | STRING | Operating system |
+| `browser_group` (key) | STRING | Browser family/group |
+| `device_screen_width` (key) | STRING | Screen width in pixels |
+| `device_screen_height` (key) | STRING | Screen height in pixels |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `m_visits` | INTEGER | Number of visits |
+| `m_unique_visitors` | INTEGER | Unique visitors |
+| `m_bounce_rate` | STRING | Bounce rate |
+
+</details>
+
+### Geography
+
+Audience and revenue breakdown by geographic zone (country, region, city). Analyze audience and revenue distribution by geographic zone (country, region, city).
+
+Table: `geo_breakdown`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `geo_country` (key) | STRING | Country |
+| `geo_region` (key) | STRING | Region |
+| `geo_city` (key) | STRING | City |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `m_visits` | INTEGER | Number of visits |
+| `m_unique_visitors` | INTEGER | Unique visitors |
+| `m_transactions` | INTEGER | Number of transactions |
+| `m_transactions_turnover_withtax` | FLOAT | Revenue including tax |
+
+</details>
+
+### Internal Search
+
+Internal site search performance: keywords searched, results consulted and click position. Analyze internal site search usage. Track search keywords, result consultation and click-through position.
+
+Table: `internal_search`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `ise_keyword` (key) | STRING | Search keyword/query typed by the visitor |
+| `ise_page` (key) | STRING | Result page number (pagination) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `m_unique_visitors` | INTEGER | Unique visitors |
+
+</details>
+
+### Marketing Campaigns
+
+Consolidated view of traffic and conversion by marketing campaign (UTM), aggregating acquisition and conversion data. Analyze marketing campaign performance end to end: visits generated and resulting conversions/revenue, per campaign/UTM.
+
+Table: `marketing_campaigns`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `src` (key) | STRING | Traffic source (SEO, SEA, Direct, etc.) |
+| `src_campaign` (key) | STRING | Source campaign name |
+| `src_content` (key) | STRING | UTM Content |
+| `src_term` (key) | STRING | UTM Term |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `m_visits` | INTEGER | Number of visits |
+| `m_transactions` | INTEGER | Number of transactions |
+| `m_transactions_turnover_withtax` | FLOAT | Revenue including tax |
+
+</details>
+
+### Onsite Ads Performance
+
+Onsite advertising and self-promotion performance: impressions, clicks and CTR by placement. Analyze onsite advertising and self-promotion performance. Track impressions, clicks and CTR by placement, format and advertiser.
+
+Table: `onsite_ads_performance`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `onsitead_campaign` (key) | STRING | Ad campaign name |
+| `onsitead_type` (key) | STRING | Ad type: self_promotion or publisher |
+| `onsitead_general_placement` (key) | STRING | Ad placement/position on page |
+| `onsitead_format` (key) | STRING | Ad format |
+| `onsitead_advertiser` (key) | STRING | Advertiser name (publisher ads only) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `m_clicks` | INTEGER | Number of clicks |
+
+</details>
+
+### Product & Cart Funnel
+
+Product and cart funnel: views, add/remove to cart and purchases, complementing the transaction_source prebuild. Analyze the product and cart funnel from product view to purchase. Complements transaction_source, which only captures the final transaction.
+
+Table: `product_cart_funnel`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `product_id` (key) | STRING | Product identifier |
+| `product_category1` (key) | STRING | Product category (level 1) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `m_prod_page_loads` | INTEGER | Number of product page views |
+| `m_prod_add_cart` | INTEGER | Number of add-to-cart events |
+| `m_prod_remove_cart` | INTEGER | Number of remove-from-cart events |
+| `m_prod_purchased` | INTEGER | Number of products purchased |
+| `m_prod_qty_purchased` | INTEGER | Quantity of units purchased |
+
+</details>
+
+### Publisher Ad Revenue
+
+Third-party advertising performance and revenue for publishers monetizing their audience. Analyze third-party advertising performance and revenue by advertiser, format and placement.
+
+Table: `publisher_ad_revenue`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `onsitead_advertiser` (key) | STRING | Advertiser name |
+| `onsitead_format` (key) | STRING | Ad format |
+| `onsitead_general_placement` (key) | STRING | Ad placement/position on page |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `m_clicks` | INTEGER | Number of clicks |
+
+</details>
+
+### Traffic Sources
+
+Traffic sources metrics including visits, events and revenue by campaign. Analyze website traffic sources performance (SEO, SEA, Direct, referrals). Compare visits, bounce rates, events and revenue by campaign and source type.
+
+Table: `traffic_sources`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `src` (key) | STRING | Traffic source (SEO, SEA, Direct, etc.) |
+| `src_campaign` (key) | STRING | Source campaign name |
+| `src_detail` (key) | STRING | Source detail |
+| `src_type` (key) | STRING | Source type |
+| `src_referrer_url` (key) | STRING | Referrer URL |
+| `src_referrer_site_url` (key) | STRING | Referrer site URL |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `m_bounces` | INTEGER | Number of bounces |
+| `m_events` | INTEGER | Number of events |
+| `m_events_all` | INTEGER | Total number of events |
+| `m_page_loads` | INTEGER | Number of page views |
+| `m_time_spent` | FLOAT | Time spent (seconds) |
+| `m_transactions` | INTEGER | Number of transactions |
+| `m_transactions_turnover_withtax` | FLOAT | Revenue including tax |
+| `m_unique_visitors` | INTEGER | Unique visitors |
+| `m_users` | INTEGER | Number of users |
+| `m_visits` | INTEGER | Number of visits |
+
+</details>
+
+### Transaction Source
+
+Transaction origins details including campaign data and product revenue. Analyze e-commerce transaction attribution by traffic source. Track revenue, product quantities and shipping costs per campaign, UTM parameters and promo codes.
+
+Table: `transaction_source`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `transaction_id` (key) | STRING | Transaction ID |
+| `src` (key) | STRING | Traffic source |
+| `src_campaign` (key) | STRING | Source campaign name |
+| `src_campaign_group` (key) | STRING | Source campaign group |
+| `src_content` (key) | STRING | UTM Content |
+| `src_term` (key) | STRING | UTM Term |
+| `src_referrer_url` (key) | STRING | Referrer URL |
+| `transaction_promocode` (key) | STRING | Transaction promo code |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `m_transactions_prod_bought_qty` | INTEGER | Quantity of products purchased |
+| `m_transactions_turnover_taxfree` | FLOAT | Revenue excluding tax |
+| `m_transactions_turnover_withtax` | FLOAT | Revenue including tax |
+| `m_transactions_shipping_withtax` | FLOAT | Shipping costs including tax |
+
+</details>
+
+### Video Engagement
+
+Video/audio engagement metrics including plays, completion, time watched and playback quality issues. Analyze video/audio content engagement. Track plays, completion rate, time watched, and playback quality issues per media.
+
+Table: `video_engagement`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `av_content` (key) | STRING | Media/content name |
+| `av_content_type` (key) | STRING | Media type (video, audio, live) |
+| `av_channel` (key) | STRING | Media channel/category |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `m_unique_visitors` | INTEGER | Unique visitors |
+
+</details>
+
+### Visitor Loyalty
+
+Visitor loyalty metrics: new vs returning visitors, visit frequency and recency. Segment the audience by loyalty behaviour: new vs returning visitors, visit frequency and recency.
+
+Table: `visitor_loyalty`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `visitor_new_return` (key) | STRING | Visitor status: new or returning |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `m_unique_visitors` | INTEGER | Unique visitors |
+| `m_visits` | INTEGER | Number of visits |
+| `m_new_visitors` | INTEGER | Number of new visitors |
+| `m_returning_visitors` | INTEGER | Number of returning visitors |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Custom reports
 

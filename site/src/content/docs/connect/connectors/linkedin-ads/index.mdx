@@ -11,6 +11,14 @@ import { Steps } from '@astrojs/starlight/components';
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">19</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Dimension tables</p><ul><li><a href="#account-history">Account History</a> <code>account_history</code></li><li><a href="#campaign-group-history">Campaign Group History</a> <code>campaign_group_history</code></li><li><a href="#campaign-history">Campaign History</a> <code>campaign_history</code></li><li><a href="#creative-history">Creative History</a> <code>creative_history</code></li><li><a href="#geo-location">Geo Location</a> <code>geo</code></li><li><a href="#industries">Industries</a> <code>industry</code></li><li><a href="#job-function">Job Function</a> <code>job_function</code></li><li><a href="#job-title">Job Title</a> <code>job_title</code></li><li><a href="#organization">Organization</a> <code>organization</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Fact tables</p><ul><li><a href="#ad-analytics-by-campaign">Ad Analytics by Campaign</a> <code>ad_analytics_by_campaign</code></li><li><a href="#ad-analytics-by-creative">Ad Analytics by Creative</a> <code>ad_analytics_by_creative</code></li><li><a href="#ad-analytics-by-creative-with-conversion-breakdown">Ad Analytics by Creative with Conversion Breakdown</a> <code>ad_analytics_by_creative_with_conversion_breakdown</code></li><li><a href="#ad-analytics-by-member-company">Ad Analytics by Member Company</a> <code>ad_analytics_by_member_company</code></li><li><a href="#ad-analytics-by-member-company-size">Ad Analytics by Member Company Size</a> <code>ad_analytics_by_member_company_size</code></li><li><a href="#ad-analytics-by-member-country">Ad Analytics by Member Country</a> <code>ad_analytics_by_member_country</code></li><li><a href="#ad-analytics-by-member-industry">Ad Analytics by Member Industry</a> <code>ad_analytics_by_member_industry</code></li><li><a href="#ad-analytics-by-member-job-function">Ad Analytics by Member Job Function</a> <code>ad_analytics_by_member_job_function</code></li><li><a href="#ad-analytics-by-member-job-title">Ad Analytics by Member Job Title</a> <code>ad_analytics_by_member_job_title</code></li><li><a href="#ad-analytics-by-member-region">Ad Analytics by Member Region</a> <code>ad_analytics_by_member_region</code></li></ul></div>
+</div>
+</div>
+
 ## Prerequisites
 
 Before connecting LinkedIn Ads to QUANTI, ensure you have:
@@ -68,52 +76,1091 @@ Before connecting LinkedIn Ads to QUANTI, ensure you have:
 
 ***
 
-## Prebuilt reports
 
-### Dimension Tables
+## Pre-built reports
 
-These tables track the structure and configuration of your LinkedIn Ads account, providing context for performance analysis and enabling audit trails.
+This connector comes with 19 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-* **Account History**: Account-level configuration including currency, account type, notification preferences (campaign optimization, creative approval/rejection, end of campaign alerts), serving statuses, and version tracking. Essential for multi-account management and understanding account-level settings that impact campaign delivery.
-* **Campaign Group History**: Campaign group (formerly known as campaigns) information including name, status, serving statuses, run schedule start dates, creation and modification timestamps with actor information, allowed campaign types, test flag, and backfill status. Campaign groups organize multiple campaigns under a common budget and objective, enabling portfolio-level analysis.
-* **Campaign History**: Comprehensive campaign configuration including account reference, campaign group association, audience expansion settings, daily budget (amount and currency), campaign format, objective type (brand awareness, website visits, engagement, video views, lead generation, website conversions, job applicants), locale (country and language), optimization target type, pacing strategy, creative selection mode, cost type, serving statuses, status, campaign type, unit cost, run schedule, offsite delivery settings, publisher restrictions, and complete audit trail with creation and modification timestamps. Central table for understanding campaign strategy and configuration evolution.
-* **Creative History**: Individual creative asset details including account and campaign references, content reference, creation and modification timestamps with actor information, serving hold reasons, serving status, and intended status. Tracks the lifecycle of ad creatives from creation through approval to serving, essential for creative performance analysis and understanding what assets are active.
+## Dimension tables
 
-### Reference Data Tables (Dimensions)
+### Account History
 
-These standardized reference tables provide demographic and targeting classification data for joining with performance tables.
+Stores account details and status. Tracks LinkedIn advertising account configuration, currency settings, notification preferences, and operational status for multi-account management and billing analysis.
 
-* **Job Function**: Standardized LinkedIn job function taxonomy with function ID, name in English, and localized name. Used for targeting and reporting on professional roles (e.g., Accounting, Engineering, Marketing, Sales). Essential for B2B audience analysis and understanding which job functions respond best to campaigns.
-* **Industries**: LinkedIn's standardized industry classification with industry ID, name in English, and localized name. Covers all LinkedIn industry verticals from technology to healthcare to finance. Critical for analyzing campaign performance by target industry and vertical-specific optimization.
-* **Job Title**: Comprehensive LinkedIn job title reference with title ID, name, category (e.g., C-level, Director, Manager, Entry level), seniority (numeric ranking), and localized name. Enables granular analysis of which seniority levels and specific titles drive the best campaign results.
-* **Geo Location**: Geographic location reference data with location ID, location type (country, region, city), English name, and localized name. Used for geographic targeting and performance analysis by location. Enables regional performance comparison and location-based budget allocation.
-* **Organization**: LinkedIn organization (company) profiles including organization ID, localized name, English name, vanity name (custom URL), logo URL, and localized website URL. Links to member company demographics in performance tables, enabling account-based marketing analysis and understanding which companies are engaging with your ads.
+Table: `account_history`
 
-### Metric Tables
+<details open>
+<summary>Columns</summary>
 
-These tables contain aggregated performance metrics at different levels, forming the foundation for campaign analysis and optimization.
+#### Dimensions
 
-* **Ad Analytics by Creative**: Daily performance metrics aggregated by creative including impressions, clicks, cost, engagement metrics (likes, comments, shares, follows), video metrics (views, completions, starts), conversion metrics (leads, other conversions), click-through rate, cost per click, cost per impression, viral metrics (viral impressions, viral clicks, viral engagement), and LinkedIn-specific metrics like lead form opens and sends. Essential for creative performance optimization and understanding which ad assets drive the best results.
-* **Ad Analytics by Creative with Conversion Breakdown**: Creative-level performance with detailed conversion breakdown by conversion type. Contains all creative analytics metrics plus conversion-specific data including conversion ID, conversion name, conversion type, conversion value, post-click conversions, view-through conversions, and conversion rates. Critical for understanding ROI by conversion action and optimizing campaigns toward specific conversion goals like form fills, downloads, or purchases.
-* **Ad Analytics by Campaign**: Campaign-level performance metrics aggregated across all creatives and ad groups. Includes impressions, clicks, cost, engagement, video metrics, conversions, efficiency metrics (CTR, CPC, CPM), viral metrics, and LinkedIn-specific conversion events (lead form submissions, follows, website actions). Provides high-level campaign performance overview for budget management and strategic optimization decisions.
+| Column | Type | Description |
+|---|---|---|
+| `currency` (key) | STRING | Three-character ISO currency code (e.g., USD, EUR, GBP) representing the account's billing currency. |
+| `id` (key) | INTEGER | Unique numerical identifier for the record. System-generated and immutable. |
+| `name` (key) | STRING | Human-readable label assigned for identification and organizational purposes. |
+| `notifiedOnCampaignOptimization` (key) | BOOLEAN | Boolean flag indicating if campaign contacts receive optimization opportunity notifications. |
+| `notifiedOnCreativeApproval` (key) | BOOLEAN | Boolean flag indicating if creative contacts receive approval notifications. |
+| `notifiedOnCreativeRejection` (key) | BOOLEAN | Boolean flag indicating if creative contacts receive rejection notifications. |
+| `notifiedOnEndOfCampaign` (key) | BOOLEAN | Boolean flag indicating if campaign contacts receive campaign completion notifications. |
+| `reference` (key) | STRING | URN identifying the entity on whose behalf the account advertises (person or organization). |
+| `servingStatuses` (key) | STRING | Array of system-controlled status values indicating serving capability or issues. |
+| `status` (key) | STRING | User-managed operational status indicator. |
+| `type` (key) | STRING | Classification or category indicator. |
+| `version_version_tag` (key) | STRING | Version number incremented with each update for change tracking. |
 
-### Demographic Breakdown Tables
+</details>
 
-These tables segment performance by LinkedIn's professional demographic dimensions, enabling deep audience insights and targeting optimization.
+### Campaign Group History
 
-* **Ad Analytics by Member Company**: Campaign performance segmented by the company where LinkedIn members work. Includes all standard performance metrics plus member company ID (links to Organization table). Essential for account-based marketing, identifying high-value companies, and optimizing targeting for specific organizations. Enables analysis like "which companies generate the most leads" or "what's our CPL for Fortune 500 companies."
-* **Ad Analytics by Member Company Size**: Campaign performance broken down by company size brackets (1-10, 11-50, 51-200, 201-500, 501-1000, 1001-5000, 5001-10000, 10001+ employees, self-employed). Identifies whether your campaigns perform better with SMBs, mid-market, or enterprise audiences. Critical for optimizing targeting strategies and budget allocation by company size segment.
-* **Ad Analytics by Member Country**: Campaign performance segmented by the country of LinkedIn members. Includes all performance metrics plus member country (links to Geo table). Enables geographic performance analysis, identification of high-performing markets, and localization strategy optimization. Essential for international campaigns and market expansion planning.
-* **Ad Analytics by Member Industry**: Campaign performance broken down by the industry of LinkedIn members (links to Industries reference table). Shows which industry verticals are most engaged and cost-effective. Critical for B2B campaigns targeting specific industries and for understanding cross-industry performance patterns.
-* **Ad Analytics by Member Job Function**: Campaign performance segmented by job function (links to Job Function reference table). Identifies which professional functions (e.g., Marketing, Sales, IT, HR) respond best to your campaigns. Essential for role-based targeting optimization and understanding functional buying behaviors.
-* **Ad Analytics by Member Job Title**: Campaign performance broken down by specific job titles (links to Job Title reference table). Provides granular insights into which titles and seniority levels drive the best results. Enables precise targeting optimization for decision-maker roles and analysis of engagement patterns by career level.
-* **Ad Analytics by Member Region**: Campaign performance segmented by geographic region within countries (e.g., California, Ontario, Bavaria). More granular than country-level analysis, useful for regional campaigns and understanding sub-national performance patterns. Enables region-specific optimization and budget allocation strategies.
+Stores campaign group info and status. Captures campaign group hierarchies, budget allocations, scheduling, and audit trails for portfolio-level campaign organization and performance analysis.
 
-***
+Table: `campaign_group_history`
 
-<a href="https://dbdiagram.io/e/682b4daf1227bdcb4eff888a/682b4fa51227bdcb4effdd6c" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
+<details open>
+<summary>Columns</summary>
 
-***
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `run_schedule_start` (key) | TIMESTAMP | Unix timestamp indicating the inclusive start date/time. |
+| `change_audit_stamps_created_time` (key) | TIMESTAMP | Unix timestamp recording creation time. |
+| `change_audit_stamps_last_modified_time` (key) | TIMESTAMP | Unix timestamp recording last modification time. |
+| `name` (key) | STRING | Human-readable label assigned for identification and organizational purposes. |
+| `test` (key) | BOOLEAN | Boolean flag indicating test account status. |
+| `serving_statuses` (key) | STRING | Array of system status values indicating serving eligibility. |
+| `allowed_campaign_types` (key) | STRING | Array of permitted campaign format types for ENTERPRISE accounts. |
+| `backfilled` (key) | BOOLEAN | Boolean flag indicating system-generated vs user-created origin. |
+| `id` (key) | INTEGER | Unique numerical identifier for the record. System-generated and immutable. |
+| `account` (key) | STRING | URN identifying the parent advertising account. |
+| `status` (key) | STRING | User-managed operational status indicator. |
+
+</details>
+
+### Campaign History
+
+Stores campaign settings and audit data. Maintains comprehensive campaign configuration including targeting, budgets, bidding strategies, objectives, and scheduling for detailed campaign analysis and optimization tracking.
+
+Table: `campaign_history`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `account` (key) | STRING | URN identifying the parent advertising account. |
+| `associated_entity` (key) | STRING | URN identifying the campaign's beneficiary brand or person. |
+| `audience_expansion_enabled` (key) | STRING | Boolean enabling audience expansion beyond defined targeting. |
+| `campaign_group` (key) | STRING | URN identifying the parent campaign group. |
+| `change_audit_stamps_created_actor` (key) | STRING | URN of the person who created the record. |
+| `change_audit_stamps_created_time` (key) | INTEGER | Unix timestamp recording creation time. |
+| `change_audit_stamps_last_modified_actor` (key) | STRING | URN of the person who last modified the record. |
+| `change_audit_stamps_last_modified_time` (key) | INTEGER | Unix timestamp recording last modification time. |
+| `connected_television_only` (key) | STRING | Boolean flag for Connected TV exclusive campaigns. |
+| `cost_type` (key) | STRING | Pricing model: CPM, CPC, or CPV determining cost calculation. |
+| `creative_selection` (key) | STRING | Creative rotation strategy: OPTIMIZED or ROUND_ROBIN. |
+| `daily_budget_amount` (key) | FLOAT | Maximum daily spend amount in local currency. |
+| `daily_budget_currency_code` (key) | STRING | ISO currency code for the daily budget. |
+| `format` (key) | STRING | Ad creative format or layout specification. |
+| `id` (key) | INTEGER | Unique numerical identifier for the record. System-generated and immutable. |
+| `locale_country` (key) | STRING | Two-letter country code (ISO-3166) for primary geographic market. |
+| `locale_language` (key) | STRING | Two-letter language code (ISO-639) for primary language. |
+| `name` (key) | STRING | Human-readable label assigned for identification and organizational purposes. |
+| `objective_type` (key) | STRING | Campaign business objective: BRAND_AWARENESS, ENGAGEMENT, WEBSITE_VISITS, etc. |
+| `offsite_delivery_enabled` (key) | STRING | Boolean enabling serving on LinkedIn Audience Network beyond LinkedIn.com. |
+| `offsite_preferences_iab_categories_exclude` (key) | STRING | Array of IAB content category URNs to exclude for brand safety. |
+| `offsite_preferences_publisher_restriction_files_exclude` (key) | STRING | Array of publisher exclusion list URNs. |
+| `offsite_preferences_publisher_restriction_files_include` (key) | STRING | Array of publisher allowlist URNs. |
+| `optimization_target_type` (key) | STRING | Bidding strategy: NONE, MAX_IMPRESSION, MAX_CLICK, MAX_CONVERSION, etc. |
+| `pacing_strategy` (key) | STRING | Budget delivery strategy: LIFETIME or ACCELERATED. |
+| `run_schedule_start` (key) | INTEGER | Unix timestamp indicating the inclusive start date/time. |
+| `serving_statuses` (key) | STRING | Array of system status values indicating serving eligibility. |
+| `status` (key) | STRING | User-managed operational status indicator. |
+| `story_delivery_enabled` (key) | STRING | Boolean enabling LinkedIn Stories placement. |
+| `type` (key) | STRING | Classification or category indicator. |
+| `unit_cost_amount` (key) | FLOAT | Bid amount used as manual bid, target cost, or cost cap. |
+| `unit_cost_currency_code` (key) | STRING | ISO currency code for the bid amount. |
+| `version_version_tag` (key) | STRING | Version number incremented with each update for change tracking. |
+
+</details>
+
+### Creative History
+
+Stores creative asset details and status. Maintains creative asset metadata including serving status, audit trails, and content references for creative performance analysis and approval workflow tracking.
+
+Table: `creative_history`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `created_at` (key) | TIMESTAMP | Unix timestamp recording creation time. |
+| `serving_hold_reasons` (key) | STRING | Array of reasons preventing serving: STOPPED, UNDER_REVIEW, REJECTED, etc. |
+| `last_modified_at` (key) | TIMESTAMP | Unix timestamp recording last modification time. |
+| `created_by` (key) | STRING | URN of the person who created the record. |
+| `is_serving` (key) | BOOLEAN | Boolean indicating current serving eligibility status. |
+| `last_modified_by` (key) | STRING | URN of the person who last modified the record. |
+| `campaign` (key) | STRING | URN identifying the parent campaign. |
+| `id` (key) | STRING | Unique identifier for the record. System-generated and immutable. |
+| `intended_status` (key) | STRING | User-managed status: ACTIVE, PAUSED, DRAFT, etc. |
+| `account` (key) | STRING | URN identifying the parent advertising account. |
+| `content_reference` (key) | STRING | URN referencing the sponsored content asset. |
+
+</details>
+
+### Geo Location
+
+Geographic location reference data for demographic targeting and reporting. Lookup table for resolving geographic URNs from demographic analytics to human-readable location names. Enables location-based reporting, regional performance analysis, and geographic audience segmentation across countries, regions, and cities.
+
+Table: `geo`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Unique numerical identifier for the geographic location. |
+| `urn` | STRING | Standardized geographic URN in format urn:li:geo:&#123;id&#125;. |
+| `name` | STRING | Human-readable localized name of the geographic location (e.g., 'San Francisco Bay Area', 'France'). |
+| `locale_country` | STRING | Uppercase two-letter country code (ISO-3166) of the locale used for the name. |
+| `locale_language` | STRING | Lowercase two-letter language code (ISO-639) of the locale used for the name. |
+
+</details>
+
+### Industries
+
+Standardized industry reference data for demographic analysis. Lookup table for resolving industry URNs from demographic analytics to human-readable industry names across multiple locales. Enables vertical market reporting and sector-based audience insights.
+
+Table: `industry`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Unique numerical identifier for the industry. System-generated and immutable. |
+| `urn` | STRING | Standardized industry URN in format urn:li:industry:&#123;id&#125;. Universal resource identifier used across LinkedIn APIs. |
+| `name_localized` | STRING | Localized industry name as JSON object mapping locale codes to translated names (e.g., &#123;"en_US":"Technology","de_DE":"Technologie"&#125;). Stored as serialized STRING. |
+
+</details>
+
+### Job Function
+
+Standardized job function reference data for demographic analysis. Lookup table for resolving job function URNs from demographic analytics to human-readable function names across multiple locales. Enables function-based reporting and audience understanding.
+
+Table: `job_function`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Unique numerical identifier for the job function. System-generated and immutable. |
+| `urn` | STRING | Standardized function URN in format urn:li:function:&#123;id&#125;. Universal resource identifier used across LinkedIn APIs. |
+| `name_localized` | STRING | Localized function name as JSON object mapping locale codes to translated names (e.g., &#123;"en_US":"Engineering","fr_FR":"Ingénierie"&#125;). Stored as serialized STRING. |
+
+</details>
+
+### Job Title
+
+Standardized job title reference data for demographic analysis. Lookup table for resolving job title URNs from demographic analytics to human-readable titles with hierarchical relationships. Enables seniority-based reporting, decision-maker identification, and title-level audience segmentation.
+
+Table: `job_title`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Unique numerical identifier for the job title. System-generated and immutable. |
+| `urn` | STRING | Standardized title URN in format urn:li:title:&#123;id&#125;. Universal resource identifier used across LinkedIn APIs. |
+| `name_localized` | STRING | Localized title name as JSON object mapping locale codes to translated titles (e.g., &#123;"en_US":"Chief Executive Officer","es_ES":"Director Ejecutivo"&#125;). Stored as serialized STRING. |
+| `function` | STRING | Function URN (urn:li:function:&#123;id&#125;) indicating the job function category this title belongs to. Links titles to broader functional areas. |
+| `super_title` | STRING | Parent title URN (urn:li:title:&#123;id&#125;) if this title is part of a hierarchical taxonomy. Null for top-level titles. |
+| `name_preferred_locale_country` | STRING | Country code of the preferred locale for fallback display. |
+| `name_preferred_locale_language` | STRING | Language code of the preferred locale for fallback display. |
+
+</details>
+
+### Organization
+
+Organization profiles with company details and branding assets. Lookup table for resolving organization URNs from demographic analytics to core company profile information including localized names, websites, branding assets, locations, and organization type classification.
+
+Table: `organization`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Unique numerical identifier for the organization. |
+| `urn` | STRING | Standardized organization URN in format urn:li:organization:&#123;id&#125;. |
+| `localized_name` | STRING | Locale-specific name of the organization. |
+| `vanity_name` | STRING | Unique name used in the organization's LinkedIn URL (e.g., linkedin.com/company/&#123;vanityName&#125;). |
+| `primary_organization_type` | STRING | Primary type of organization: SCHOOL, BRAND, or NONE. |
+| `localized_website` | STRING | Locale-specific website URL of the organization. |
+
+</details>
+
+## Fact tables
+
+### Ad Analytics by Campaign
+
+Campaign analytics data with daily metrics. Delivers campaign-level daily performance metrics for budget tracking, objective achievement monitoring, and campaign effectiveness evaluation.
+
+Table: `ad_analytics_by_campaign`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `campaign_id` (key) | STRING | Campaign URN identifier from pivot dimension. |
+| `video_starts` | INTEGER | Count of video ads started by users. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `action_clicks` | INTEGER | Count of clicks on Sponsored Messaging action buttons. |
+| `ad_unit_clicks` | INTEGER | Count of clicks on ad units alongside Sponsored Messaging. |
+| `card_clicks` | INTEGER | Count of clicks per carousel card (non-demographic pivots only). |
+| `card_impressions` | INTEGER | Count of impressions per carousel card (non-demographic pivots only). |
+| `clicks` | INTEGER | Count of chargeable clicks based on campaign objective. |
+| `comment_likes` | INTEGER | Count of likes on comments to Sponsored Content. |
+| `comments` | INTEGER | Count of comments on Sponsored Content. |
+| `company_page_clicks` | INTEGER | Count of clicks to view the company's LinkedIn page. |
+| `conversion_value_in_local_currency` | FLOAT | Conversion value in account's local currency (non-demographic pivots). |
+| `cost_in_local_currency` | FLOAT | Total advertising cost in account's local currency. |
+| `cost_in_usd` | FLOAT | Total advertising cost converted to USD. |
+| `external_website_conversions` | INTEGER | Total conversions after clicking or viewing an ad. |
+| `external_website_post_click_conversions` | INTEGER | Conversions specifically after clicking an ad. |
+| `external_website_post_view_conversions` | INTEGER | Conversions specifically after viewing an ad. |
+| `follows` | INTEGER | Count of follows from ads. |
+| `full_screen_plays` | INTEGER | Count of full-screen video plays. |
+| `impressions` | INTEGER | Count of ad impressions (or 'sends' for Sponsored Messaging). |
+| `landing_page_clicks` | INTEGER | Count of clicks directing users to the creative's landing page. |
+| `lead_generation_mail_contact_info_shares` | INTEGER | Count of contact info shares through Lead Gen forms. |
+| `lead_generation_mail_interested_clicks` | INTEGER | Count of interest clicks in Sponsored Messaging. |
+| `likes` | INTEGER | Count of likes on Sponsored Content. |
+| `one_click_lead_form_opens` | INTEGER | Count of One Click Lead Gen form opens. |
+| `one_click_leads` | INTEGER | Count of leads generated through One Click Lead Gen. |
+| `opens` | INTEGER | Count of opens for Sponsored Messaging ads. |
+| `other_engagements` | INTEGER | Count of other user interactions with the ad unit. |
+| `sends` | INTEGER | Count of sends for Sponsored Messaging ads. |
+| `shares` | INTEGER | Count of shares of Sponsored Content. |
+| `text_url_clicks` | INTEGER | Count of clicks on links in Sponsored Messaging body text. |
+| `total_engagements` | INTEGER | Count of all user interactions with the ad unit. |
+| `video_completions` | INTEGER | Count of videos played 97-100% through. |
+| `video_first_quartile_completions` | INTEGER | Count of videos played through first 25%. |
+| `video_midpoint_completions` | INTEGER | Count of videos played through 50%. |
+| `video_third_quartile_completions` | INTEGER | Count of videos played through 75%. |
+| `video_views` | INTEGER | Count of videos playing ≥2 seconds at 50% in-view, or CTA click. |
+| `viral_card_clicks` | INTEGER | Clicks on carousel cards from viral impressions. |
+| `viral_card_impressions` | INTEGER | Impressions of carousel cards from viral impressions. |
+| `viral_clicks` | INTEGER | Clicks from user shares to their networks. |
+| `viral_comment_likes` | INTEGER | Likes on comments from viral impressions. |
+| `viral_comments` | INTEGER | Comments from viral impressions. |
+| `viral_company_page_clicks` | INTEGER | Company page clicks from viral impressions. |
+| `viral_external_website_conversions` | INTEGER | Total conversions from viral impressions. |
+| `viral_external_website_post_click_conversions` | INTEGER | Click conversions from viral impressions. |
+| `viral_external_website_post_view_conversions` | INTEGER | View conversions from viral impressions. |
+| `viral_follows` | INTEGER | Follows from viral impressions. |
+| `viral_full_screen_plays` | INTEGER | Full-screen video plays from viral impressions. |
+| `viral_impressions` | INTEGER | Impressions from user shares to their networks. |
+| `viral_landing_page_clicks` | INTEGER | Landing page clicks from viral impressions. |
+| `viral_likes` | INTEGER | Likes from viral impressions. |
+| `viral_one_click_lead_form_opens` | INTEGER | Lead form opens from viral impressions. |
+| `viral_one_click_leads` | INTEGER | Leads generated from viral impressions. |
+| `viral_other_engagements` | INTEGER | Other interactions from viral impressions. |
+| `viral_shares` | INTEGER | Shares from viral impressions. |
+| `viral_total_engagements` | INTEGER | All interactions from viral impressions. |
+| `viral_video_completions` | INTEGER | Complete video views from viral impressions. |
+| `viral_video_first_quartile_completions` | INTEGER | First 25% video views from viral impressions. |
+| `viral_video_midpoint_completions` | INTEGER | 50% video views from viral impressions. |
+| `viral_video_starts` | INTEGER | Video starts from viral impressions. |
+| `viral_video_third_quartile_completions` | INTEGER | 75% video views from viral impressions. |
+| `viral_video_views` | INTEGER | Standard video views from viral impressions. |
+| `approximate_unique_impressions` | INTEGER | Estimated unique members with at least one impression (≤92 days). |
+
+</details>
+
+### Ad Analytics by Creative
+
+Aggregates performance metrics by creative. Aggregates daily creative-level performance metrics including impressions, clicks, conversions, engagement, video views, and costs for granular creative optimization and ROI analysis.
+
+Table: `ad_analytics_by_creative`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `creative_id` (key) | STRING | Creative URN identifier from pivot dimension. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `action_clicks` | INTEGER | Count of clicks on Sponsored Messaging action buttons. |
+| `ad_unit_clicks` | INTEGER | Count of clicks on ad units alongside Sponsored Messaging. |
+| `approximate_unique_impressions` | INTEGER | Estimated unique members with at least one impression (≤92 days). |
+| `card_clicks` | INTEGER | Count of clicks per carousel card (non-demographic pivots only). |
+| `card_impressions` | INTEGER | Count of impressions per carousel card (non-demographic pivots only). |
+| `clicks` | INTEGER | Count of chargeable clicks based on campaign objective. |
+| `comment_likes` | INTEGER | Count of likes on comments to Sponsored Content. |
+| `comments` | INTEGER | Count of comments on Sponsored Content. |
+| `company_page_clicks` | INTEGER | Count of clicks to view the company's LinkedIn page. |
+| `conversion_value_in_local_currency` | FLOAT | Conversion value in account's local currency (non-demographic pivots). |
+| `cost_in_local_currency` | FLOAT | Total advertising cost in account's local currency. |
+| `cost_in_usd` | FLOAT | Total advertising cost converted to USD. |
+| `external_website_conversions` | INTEGER | Total conversions after clicking or viewing an ad. |
+| `external_website_post_click_conversions` | INTEGER | Conversions specifically after clicking an ad. |
+| `external_website_post_view_conversions` | INTEGER | Conversions specifically after viewing an ad. |
+| `follows` | INTEGER | Count of follows from ads. |
+| `full_screen_plays` | INTEGER | Count of full-screen video plays. |
+| `impressions` | INTEGER | Count of ad impressions (or 'sends' for Sponsored Messaging). |
+| `landing_page_clicks` | INTEGER | Count of clicks directing users to the creative's landing page. |
+| `lead_generation_mail_contact_info_shares` | INTEGER | Count of contact info shares through Lead Gen forms. |
+| `lead_generation_mail_interested_clicks` | INTEGER | Count of interest clicks in Sponsored Messaging. |
+| `likes` | INTEGER | Count of likes on Sponsored Content. |
+| `one_click_lead_form_opens` | INTEGER | Count of One Click Lead Gen form opens. |
+| `one_click_leads` | INTEGER | Count of leads generated through One Click Lead Gen. |
+| `opens` | INTEGER | Count of opens for Sponsored Messaging ads. |
+| `other_engagements` | INTEGER | Count of other user interactions with the ad unit. |
+| `sends` | INTEGER | Count of sends for Sponsored Messaging ads. |
+| `shares` | INTEGER | Count of shares of Sponsored Content. |
+| `text_url_clicks` | INTEGER | Count of clicks on links in Sponsored Messaging body text. |
+| `total_engagements` | INTEGER | Count of all user interactions with the ad unit. |
+| `video_completions` | INTEGER | Count of videos played 97-100% through. |
+| `video_first_quartile_completions` | INTEGER | Count of videos played through first 25%. |
+| `video_midpoint_completions` | INTEGER | Count of videos played through 50%. |
+| `video_starts` | INTEGER | Count of video ads started by users. |
+| `video_third_quartile_completions` | INTEGER | Count of videos played through 75%. |
+| `video_views` | INTEGER | Count of videos playing ≥2 seconds at 50% in-view, or CTA click. |
+| `viral_card_clicks` | INTEGER | Clicks on carousel cards from viral impressions. |
+| `viral_card_impressions` | INTEGER | Impressions of carousel cards from viral impressions. |
+| `viral_clicks` | INTEGER | Clicks from user shares to their networks. |
+| `viral_comment_likes` | INTEGER | Likes on comments from viral impressions. |
+| `viral_comments` | INTEGER | Comments from viral impressions. |
+| `viral_company_page_clicks` | INTEGER | Company page clicks from viral impressions. |
+| `viral_external_website_conversions` | INTEGER | Total conversions from viral impressions. |
+| `viral_external_website_post_click_conversions` | INTEGER | Click conversions from viral impressions. |
+| `viral_external_website_post_view_conversions` | INTEGER | View conversions from viral impressions. |
+| `viral_follows` | INTEGER | Follows from viral impressions. |
+| `viral_full_screen_plays` | INTEGER | Full-screen video plays from viral impressions. |
+| `viral_impressions` | INTEGER | Impressions from user shares to their networks. |
+| `viral_landing_page_clicks` | INTEGER | Landing page clicks from viral impressions. |
+| `viral_likes` | INTEGER | Likes from viral impressions. |
+| `viral_one_click_lead_form_opens` | INTEGER | Lead form opens from viral impressions. |
+| `viral_one_click_leads` | INTEGER | Leads generated from viral impressions. |
+| `viral_other_engagements` | INTEGER | Other interactions from viral impressions. |
+| `viral_shares` | INTEGER | Shares from viral impressions. |
+| `viral_total_engagements` | INTEGER | All interactions from viral impressions. |
+| `viral_video_completions` | INTEGER | Complete video views from viral impressions. |
+| `viral_video_first_quartile_completions` | INTEGER | First 25% video views from viral impressions. |
+| `viral_video_midpoint_completions` | INTEGER | 50% video views from viral impressions. |
+| `viral_video_starts` | INTEGER | Video starts from viral impressions. |
+| `viral_video_third_quartile_completions` | INTEGER | 75% video views from viral impressions. |
+| `viral_video_views` | INTEGER | Standard video views from viral impressions. |
+| `approximate_member_reach` | INTEGER | Estimated unique members reached (≤92 days, limited pivots). |
+
+</details>
+
+### Ad Analytics by Creative with Conversion Breakdown
+
+Aggregates creative metrics with conversion breakdown. Provides creative performance metrics segmented by individual conversion actions, enabling attribution analysis and conversion-specific optimization strategies.
+
+Table: `ad_analytics_by_creative_with_conversion_breakdown`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `conversion_id` (key) | STRING | Conversion action URN identifier from pivot dimension. |
+| `creative_id` (key) | STRING | Creative URN identifier from pivot dimension. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `action_clicks` | INTEGER | Count of clicks on Sponsored Messaging action buttons. |
+| `ad_unit_clicks` | INTEGER | Count of clicks on ad units alongside Sponsored Messaging. |
+| `approximate_unique_impressions` | INTEGER | Estimated unique members with at least one impression (≤92 days). |
+| `card_clicks` | INTEGER | Count of clicks per carousel card (non-demographic pivots only). |
+| `card_impressions` | INTEGER | Count of impressions per carousel card (non-demographic pivots only). |
+| `clicks` | INTEGER | Count of chargeable clicks based on campaign objective. |
+| `comment_likes` | INTEGER | Count of likes on comments to Sponsored Content. |
+| `comments` | INTEGER | Count of comments on Sponsored Content. |
+| `company_page_clicks` | INTEGER | Count of clicks to view the company's LinkedIn page. |
+| `conversion_value_in_local_currency` | FLOAT | Conversion value in account's local currency (non-demographic pivots). |
+| `cost_in_local_currency` | FLOAT | Total advertising cost in account's local currency. |
+| `cost_in_usd` | FLOAT | Total advertising cost converted to USD. |
+| `external_website_conversions` | INTEGER | Total conversions after clicking or viewing an ad. |
+| `external_website_post_click_conversions` | INTEGER | Conversions specifically after clicking an ad. |
+| `external_website_post_view_conversions` | INTEGER | Conversions specifically after viewing an ad. |
+| `follows` | INTEGER | Count of follows from ads. |
+| `full_screen_plays` | INTEGER | Count of full-screen video plays. |
+| `impressions` | INTEGER | Count of ad impressions (or 'sends' for Sponsored Messaging). |
+| `landing_page_clicks` | INTEGER | Count of clicks directing users to the creative's landing page. |
+| `lead_generation_mail_contact_info_shares` | INTEGER | Count of contact info shares through Lead Gen forms. |
+| `lead_generation_mail_interested_clicks` | INTEGER | Count of interest clicks in Sponsored Messaging. |
+| `likes` | INTEGER | Count of likes on Sponsored Content. |
+| `one_click_lead_form_opens` | INTEGER | Count of One Click Lead Gen form opens. |
+| `one_click_leads` | INTEGER | Count of leads generated through One Click Lead Gen. |
+| `opens` | INTEGER | Count of opens for Sponsored Messaging ads. |
+| `other_engagements` | INTEGER | Count of other user interactions with the ad unit. |
+| `sends` | INTEGER | Count of sends for Sponsored Messaging ads. |
+| `shares` | INTEGER | Count of shares of Sponsored Content. |
+| `text_url_clicks` | INTEGER | Count of clicks on links in Sponsored Messaging body text. |
+| `total_engagements` | INTEGER | Count of all user interactions with the ad unit. |
+| `video_completions` | INTEGER | Count of videos played 97-100% through. |
+| `video_first_quartile_completions` | INTEGER | Count of videos played through first 25%. |
+| `video_midpoint_completions` | INTEGER | Count of videos played through 50%. |
+| `video_starts` | INTEGER | Count of video ads started by users. |
+| `video_third_quartile_completions` | INTEGER | Count of videos played through 75%. |
+| `video_views` | INTEGER | Count of videos playing ≥2 seconds at 50% in-view, or CTA click. |
+| `viral_card_clicks` | INTEGER | Clicks on carousel cards from viral impressions. |
+| `viral_card_impressions` | INTEGER | Impressions of carousel cards from viral impressions. |
+| `viral_clicks` | INTEGER | Clicks from user shares to their networks. |
+| `viral_comment_likes` | INTEGER | Likes on comments from viral impressions. |
+| `viral_comments` | INTEGER | Comments from viral impressions. |
+| `viral_company_page_clicks` | INTEGER | Company page clicks from viral impressions. |
+| `viral_external_website_conversions` | INTEGER | Total conversions from viral impressions. |
+| `viral_external_website_post_click_conversions` | INTEGER | Click conversions from viral impressions. |
+| `viral_external_website_post_view_conversions` | INTEGER | View conversions from viral impressions. |
+| `viral_follows` | INTEGER | Follows from viral impressions. |
+| `viral_full_screen_plays` | INTEGER | Full-screen video plays from viral impressions. |
+| `viral_impressions` | INTEGER | Impressions from user shares to their networks. |
+| `viral_landing_page_clicks` | INTEGER | Landing page clicks from viral impressions. |
+| `viral_likes` | INTEGER | Likes from viral impressions. |
+| `viral_one_click_lead_form_opens` | INTEGER | Lead form opens from viral impressions. |
+| `viral_one_click_leads` | INTEGER | Leads generated from viral impressions. |
+| `viral_other_engagements` | INTEGER | Other interactions from viral impressions. |
+| `viral_shares` | INTEGER | Shares from viral impressions. |
+| `viral_total_engagements` | INTEGER | All interactions from viral impressions. |
+| `viral_video_completions` | INTEGER | Complete video views from viral impressions. |
+| `viral_video_first_quartile_completions` | INTEGER | First 25% video views from viral impressions. |
+| `viral_video_midpoint_completions` | INTEGER | 50% video views from viral impressions. |
+| `viral_video_starts` | INTEGER | Video starts from viral impressions. |
+| `viral_video_third_quartile_completions` | INTEGER | 75% video views from viral impressions. |
+| `viral_video_views` | INTEGER | Standard video views from viral impressions. |
+| `approximate_member_reach` | INTEGER | Estimated unique members reached (≤92 days, limited pivots). |
+
+</details>
+
+### Ad Analytics by Member Company
+
+Aggregates performance metrics by member company demographic. Segments daily campaign performance by company to identify high-value B2B accounts, inform targeting strategies, and measure company-level penetration and engagement. Limited to top 100 values per creative per day with 12-24h reporting delay.
+
+Table: `ad_analytics_by_member_company`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `campaign_id` (key) | STRING |  |
+| `member_company` (key) | STRING | Organization URN identifier from demographic pivot (e.g., urn:li:organization:1234). Represents the company of LinkedIn members who engaged with ads. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `action_clicks` | INTEGER | Count of clicks on Sponsored Messaging action buttons. |
+| `ad_unit_clicks` | INTEGER | Count of clicks on ad units alongside Sponsored Messaging. |
+| `approximate_unique_impressions` | INTEGER | Estimated unique members with at least one impression (≤92 days). |
+| `card_clicks` | INTEGER | Count of clicks per carousel card (non-demographic pivots only). |
+| `card_impressions` | INTEGER | Count of impressions per carousel card (non-demographic pivots only). |
+| `clicks` | INTEGER | Count of chargeable clicks based on campaign objective. |
+| `comment_likes` | INTEGER | Count of likes on comments to Sponsored Content. |
+| `comments` | INTEGER | Count of comments on Sponsored Content. |
+| `company_page_clicks` | INTEGER | Count of clicks to view the company's LinkedIn page. |
+| `conversion_value_in_local_currency` | FLOAT | Conversion value in account's local currency (non-demographic pivots). |
+| `cost_in_local_currency` | FLOAT | Total advertising cost in account's local currency. |
+| `cost_in_usd` | FLOAT | Total advertising cost converted to USD. |
+| `external_website_conversions` | INTEGER | Total conversions after clicking or viewing an ad. |
+| `external_website_post_click_conversions` | INTEGER | Conversions specifically after clicking an ad. |
+| `external_website_post_view_conversions` | INTEGER | Conversions specifically after viewing an ad. |
+| `follows` | INTEGER | Count of follows from ads. |
+| `full_screen_plays` | INTEGER | Count of full-screen video plays. |
+| `impressions` | INTEGER | Count of ad impressions (or 'sends' for Sponsored Messaging). |
+| `landing_page_clicks` | INTEGER | Count of clicks directing users to the creative's landing page. |
+| `lead_generation_mail_contact_info_shares` | INTEGER | Count of contact info shares through Lead Gen forms. |
+| `lead_generation_mail_interested_clicks` | INTEGER | Count of interest clicks in Sponsored Messaging. |
+| `likes` | INTEGER | Count of likes on Sponsored Content. |
+| `one_click_lead_form_opens` | INTEGER | Count of One Click Lead Gen form opens. |
+| `one_click_leads` | INTEGER | Count of leads generated through One Click Lead Gen. |
+| `opens` | INTEGER | Count of opens for Sponsored Messaging ads. |
+| `other_engagements` | INTEGER | Count of other user interactions with the ad unit. |
+| `sends` | INTEGER | Count of sends for Sponsored Messaging ads. |
+| `shares` | INTEGER | Count of shares of Sponsored Content. |
+| `text_url_clicks` | INTEGER | Count of clicks on links in Sponsored Messaging body text. |
+| `total_engagements` | INTEGER | Count of all user interactions with the ad unit. |
+| `video_completions` | INTEGER | Count of videos played 97-100% through. |
+| `video_first_quartile_completions` | INTEGER | Count of videos played through first 25%. |
+| `video_midpoint_completions` | INTEGER | Count of videos played through 50%. |
+| `video_starts` | INTEGER | Count of video ads started by users. |
+| `video_third_quartile_completions` | INTEGER | Count of videos played through 75%. |
+| `video_views` | INTEGER | Count of videos playing ≥2 seconds at 50% in-view, or CTA click. |
+| `viral_card_clicks` | INTEGER | Clicks per carousel card from viral impressions. |
+| `viral_card_impressions` | INTEGER | Impressions per carousel card from viral shares. |
+| `viral_clicks` | INTEGER | Clicks from user shares to their networks. |
+| `viral_comment_likes` | INTEGER | Likes on comments from viral impressions. |
+| `viral_comments` | INTEGER | Comments from viral impressions. |
+| `viral_company_page_clicks` | INTEGER | Company page clicks from viral impressions. |
+| `viral_external_website_conversions` | INTEGER | Total conversions from viral impressions. |
+| `viral_external_website_post_click_conversions` | INTEGER | Click conversions from viral impressions. |
+| `viral_external_website_post_view_conversions` | INTEGER | View conversions from viral impressions. |
+| `viral_follows` | INTEGER | Follows from viral impressions. |
+| `viral_full_screen_plays` | INTEGER | Full-screen video plays from viral impressions. |
+| `viral_impressions` | INTEGER | Impressions from user shares to their networks. |
+| `viral_landing_page_clicks` | INTEGER | Landing page clicks from viral impressions. |
+| `viral_likes` | INTEGER | Likes from viral impressions. |
+| `viral_one_click_lead_form_opens` | INTEGER | Lead form opens from viral impressions. |
+| `viral_one_click_leads` | INTEGER | Leads generated from viral impressions. |
+| `viral_other_engagements` | INTEGER | Other interactions from viral impressions. |
+| `viral_shares` | INTEGER | Shares from viral impressions. |
+| `viral_total_engagements` | INTEGER | All interactions from viral impressions. |
+| `viral_video_completions` | INTEGER | Complete video views from viral impressions. |
+| `viral_video_first_quartile_completions` | INTEGER | First 25% video views from viral impressions. |
+| `viral_video_midpoint_completions` | INTEGER | 50% video views from viral impressions. |
+| `viral_video_starts` | INTEGER | Video starts from viral impressions. |
+| `viral_video_third_quartile_completions` | INTEGER | 75% video views from viral impressions. |
+| `viral_video_views` | INTEGER | Standard video views from viral impressions. |
+
+</details>
+
+### Ad Analytics by Member Company Size
+
+Aggregates performance metrics by member company size demographic. Segments daily campaign performance by company size to identify optimal business segments, inform targeting strategies by organization scale, and measure penetration across SMB vs Enterprise audiences. Note: Data limited to top 100 values per creative per day with 12-24 hour reporting delay.
+
+Table: `ad_analytics_by_member_company_size`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `campaign_id` (key) | STRING |  |
+| `member_company_size` (key) | STRING | Company size category from demographic pivot. Standard values: SIZE_1_10, SIZE_11_50, SIZE_51_200, SIZE_201_500, SIZE_501_1000, SIZE_1001_5000, SIZE_5001_10000, SIZE_10001_OR_MORE. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `action_clicks` | INTEGER | Count of clicks on Sponsored Messaging action buttons. |
+| `ad_unit_clicks` | INTEGER | Count of clicks on ad units alongside Sponsored Messaging. |
+| `approximate_unique_impressions` | INTEGER | Estimated unique members with at least one impression (≤92 days). |
+| `card_clicks` | INTEGER | Count of clicks per carousel card (non-demographic pivots only). |
+| `card_impressions` | INTEGER | Count of impressions per carousel card (non-demographic pivots only). |
+| `clicks` | INTEGER | Count of chargeable clicks based on campaign objective. |
+| `comment_likes` | INTEGER | Count of likes on comments to Sponsored Content. |
+| `comments` | INTEGER | Count of comments on Sponsored Content. |
+| `company_page_clicks` | INTEGER | Count of clicks to view the company's LinkedIn page. |
+| `conversion_value_in_local_currency` | FLOAT | Conversion value in account's local currency (non-demographic pivots). |
+| `cost_in_local_currency` | FLOAT | Total advertising cost in account's local currency. |
+| `cost_in_usd` | FLOAT | Total advertising cost converted to USD. |
+| `external_website_conversions` | INTEGER | Total conversions after clicking or viewing an ad. |
+| `external_website_post_click_conversions` | INTEGER | Conversions specifically after clicking an ad. |
+| `external_website_post_view_conversions` | INTEGER | Conversions specifically after viewing an ad. |
+| `follows` | INTEGER | Count of follows from ads. |
+| `full_screen_plays` | INTEGER | Count of full-screen video plays. |
+| `impressions` | INTEGER | Count of ad impressions (or 'sends' for Sponsored Messaging). |
+| `landing_page_clicks` | INTEGER | Count of clicks directing users to the creative's landing page. |
+| `lead_generation_mail_contact_info_shares` | INTEGER | Count of contact info shares through Lead Gen forms. |
+| `lead_generation_mail_interested_clicks` | INTEGER | Count of interest clicks in Sponsored Messaging. |
+| `likes` | INTEGER | Count of likes on Sponsored Content. |
+| `one_click_lead_form_opens` | INTEGER | Count of One Click Lead Gen form opens. |
+| `one_click_leads` | INTEGER | Count of leads generated through One Click Lead Gen. |
+| `opens` | INTEGER | Count of opens for Sponsored Messaging ads. |
+| `other_engagements` | INTEGER | Count of other user interactions with the ad unit. |
+| `sends` | INTEGER | Count of sends for Sponsored Messaging ads. |
+| `shares` | INTEGER | Count of shares of Sponsored Content. |
+| `text_url_clicks` | INTEGER | Count of clicks on links in Sponsored Messaging body text. |
+| `total_engagements` | INTEGER | Count of all user interactions with the ad unit. |
+| `video_completions` | INTEGER | Count of videos played 97-100% through. |
+| `video_first_quartile_completions` | INTEGER | Count of videos played through first 25%. |
+| `video_midpoint_completions` | INTEGER | Count of videos played through 50%. |
+| `video_starts` | INTEGER | Count of video ads started by users. |
+| `video_third_quartile_completions` | INTEGER | Count of videos played through 75%. |
+| `video_views` | INTEGER | Count of videos playing ≥2 seconds at 50% in-view, or CTA click. |
+| `viral_card_clicks` | INTEGER | Clicks per carousel card from viral impressions. |
+| `viral_card_impressions` | INTEGER | Impressions per carousel card from viral shares. |
+| `viral_clicks` | INTEGER | Clicks from user shares to their networks. |
+| `viral_comment_likes` | INTEGER | Likes on comments from viral impressions. |
+| `viral_comments` | INTEGER | Comments from viral impressions. |
+| `viral_company_page_clicks` | INTEGER | Company page clicks from viral impressions. |
+| `viral_external_website_conversions` | INTEGER | Total conversions from viral impressions. |
+| `viral_external_website_post_click_conversions` | INTEGER | Click conversions from viral impressions. |
+| `viral_external_website_post_view_conversions` | INTEGER | View conversions from viral impressions. |
+| `viral_follows` | INTEGER | Follows from viral impressions. |
+| `viral_full_screen_plays` | INTEGER | Full-screen video plays from viral impressions. |
+| `viral_impressions` | INTEGER | Impressions from user shares to their networks. |
+| `viral_landing_page_clicks` | INTEGER | Landing page clicks from viral impressions. |
+| `viral_likes` | INTEGER | Likes from viral impressions. |
+| `viral_one_click_lead_form_opens` | INTEGER | Lead form opens from viral impressions. |
+| `viral_one_click_leads` | INTEGER | Leads generated from viral impressions. |
+| `viral_other_engagements` | INTEGER | Other interactions from viral impressions. |
+| `viral_shares` | INTEGER | Shares from viral impressions. |
+| `viral_total_engagements` | INTEGER | All interactions from viral impressions. |
+| `viral_video_completions` | INTEGER | Complete video views from viral impressions. |
+| `viral_video_first_quartile_completions` | INTEGER | First 25% video views from viral impressions. |
+| `viral_video_midpoint_completions` | INTEGER | 50% video views from viral impressions. |
+| `viral_video_starts` | INTEGER | Video starts from viral impressions. |
+| `viral_video_third_quartile_completions` | INTEGER | 75% video views from viral impressions. |
+| `viral_video_views` | INTEGER | Standard video views from viral impressions. |
+
+</details>
+
+### Ad Analytics by Member Country
+
+Aggregates performance metrics by member country demographic. Segments daily campaign performance by country to identify geographic opportunities, optimize regional targeting, and measure international market penetration. Note: Data limited to top 100 values per creative per day with 12-24 hour reporting delay.
+
+Table: `ad_analytics_by_member_country`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `campaign_id` (key) | STRING |  |
+| `member_country` (key) | STRING | Country URN identifier from demographic pivot (e.g., urn:li:country:us). Represents the country of LinkedIn members who engaged with ads. Resolve via geo API. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `action_clicks` | INTEGER | Count of clicks on Sponsored Messaging action buttons. |
+| `ad_unit_clicks` | INTEGER | Count of clicks on ad units alongside Sponsored Messaging. |
+| `approximate_unique_impressions` | INTEGER | Estimated unique members with at least one impression (≤92 days). |
+| `card_clicks` | INTEGER | Count of clicks per carousel card (non-demographic pivots only). |
+| `card_impressions` | INTEGER | Count of impressions per carousel card (non-demographic pivots only). |
+| `clicks` | INTEGER | Count of chargeable clicks based on campaign objective. |
+| `comment_likes` | INTEGER | Count of likes on comments to Sponsored Content. |
+| `comments` | INTEGER | Count of comments on Sponsored Content. |
+| `company_page_clicks` | INTEGER | Count of clicks to view the company's LinkedIn page. |
+| `conversion_value_in_local_currency` | FLOAT | Conversion value in account's local currency (non-demographic pivots). |
+| `cost_in_local_currency` | FLOAT | Total advertising cost in account's local currency. |
+| `cost_in_usd` | FLOAT | Total advertising cost converted to USD. |
+| `external_website_conversions` | INTEGER | Total conversions after clicking or viewing an ad. |
+| `external_website_post_click_conversions` | INTEGER | Conversions specifically after clicking an ad. |
+| `external_website_post_view_conversions` | INTEGER | Conversions specifically after viewing an ad. |
+| `follows` | INTEGER | Count of follows from ads. |
+| `full_screen_plays` | INTEGER | Count of full-screen video plays. |
+| `impressions` | INTEGER | Count of ad impressions (or 'sends' for Sponsored Messaging). |
+| `landing_page_clicks` | INTEGER | Count of clicks directing users to the creative's landing page. |
+| `lead_generation_mail_contact_info_shares` | INTEGER | Count of contact info shares through Lead Gen forms. |
+| `lead_generation_mail_interested_clicks` | INTEGER | Count of interest clicks in Sponsored Messaging. |
+| `likes` | INTEGER | Count of likes on Sponsored Content. |
+| `one_click_lead_form_opens` | INTEGER | Count of One Click Lead Gen form opens. |
+| `one_click_leads` | INTEGER | Count of leads generated through One Click Lead Gen. |
+| `opens` | INTEGER | Count of opens for Sponsored Messaging ads. |
+| `other_engagements` | INTEGER | Count of other user interactions with the ad unit. |
+| `sends` | INTEGER | Count of sends for Sponsored Messaging ads. |
+| `shares` | INTEGER | Count of shares of Sponsored Content. |
+| `text_url_clicks` | INTEGER | Count of clicks on links in Sponsored Messaging body text. |
+| `total_engagements` | INTEGER | Count of all user interactions with the ad unit. |
+| `video_completions` | INTEGER | Count of videos played 97-100% through. |
+| `video_first_quartile_completions` | INTEGER | Count of videos played through first 25%. |
+| `video_midpoint_completions` | INTEGER | Count of videos played through 50%. |
+| `video_starts` | INTEGER | Count of video ads started by users. |
+| `video_third_quartile_completions` | INTEGER | Count of videos played through 75%. |
+| `video_views` | INTEGER | Count of videos playing ≥2 seconds at 50% in-view, or CTA click. |
+| `viral_card_clicks` | INTEGER | Clicks per carousel card from viral impressions. |
+| `viral_card_impressions` | INTEGER | Impressions per carousel card from viral shares. |
+| `viral_clicks` | INTEGER | Clicks from user shares to their networks. |
+| `viral_comment_likes` | INTEGER | Likes on comments from viral impressions. |
+| `viral_comments` | INTEGER | Comments from viral impressions. |
+| `viral_company_page_clicks` | INTEGER | Company page clicks from viral impressions. |
+| `viral_external_website_conversions` | INTEGER | Total conversions from viral impressions. |
+| `viral_external_website_post_click_conversions` | INTEGER | Click conversions from viral impressions. |
+| `viral_external_website_post_view_conversions` | INTEGER | View conversions from viral impressions. |
+| `viral_follows` | INTEGER | Follows from viral impressions. |
+| `viral_full_screen_plays` | INTEGER | Full-screen video plays from viral impressions. |
+| `viral_impressions` | INTEGER | Impressions from user shares to their networks. |
+| `viral_landing_page_clicks` | INTEGER | Landing page clicks from viral impressions. |
+| `viral_likes` | INTEGER | Likes from viral impressions. |
+| `viral_one_click_lead_form_opens` | INTEGER | Lead form opens from viral impressions. |
+| `viral_one_click_leads` | INTEGER | Leads generated from viral impressions. |
+| `viral_other_engagements` | INTEGER | Other interactions from viral impressions. |
+| `viral_shares` | INTEGER | Shares from viral impressions. |
+| `viral_total_engagements` | INTEGER | All interactions from viral impressions. |
+| `viral_video_completions` | INTEGER | Complete video views from viral impressions. |
+| `viral_video_first_quartile_completions` | INTEGER | First 25% video views from viral impressions. |
+| `viral_video_midpoint_completions` | INTEGER | 50% video views from viral impressions. |
+| `viral_video_starts` | INTEGER | Video starts from viral impressions. |
+| `viral_video_third_quartile_completions` | INTEGER | 75% video views from viral impressions. |
+| `viral_video_views` | INTEGER | Standard video views from viral impressions. |
+
+</details>
+
+### Ad Analytics by Member Industry
+
+Aggregates performance metrics by member industry demographic. Segments daily campaign performance by industry to identify vertical opportunities, optimize sector-specific targeting, and measure industry penetration for tailored messaging. Note: Data limited to top 100 values per creative per day with 12-24 hour reporting delay.
+
+Table: `ad_analytics_by_member_industry`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `campaign_id` (key) | STRING |  |
+| `member_industry` (key) | STRING | Industry URN identifier from demographic pivot (e.g., urn:li:industry:4). Represents the industry of LinkedIn members who engaged with ads. Resolve via industries API. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `action_clicks` | INTEGER | Count of clicks on Sponsored Messaging action buttons. |
+| `ad_unit_clicks` | INTEGER | Count of clicks on ad units alongside Sponsored Messaging. |
+| `approximate_unique_impressions` | INTEGER | Estimated unique members with at least one impression (≤92 days). |
+| `card_clicks` | INTEGER | Count of clicks per carousel card (non-demographic pivots only). |
+| `card_impressions` | INTEGER | Count of impressions per carousel card (non-demographic pivots only). |
+| `clicks` | INTEGER | Count of chargeable clicks based on campaign objective. |
+| `comment_likes` | INTEGER | Count of likes on comments to Sponsored Content. |
+| `comments` | INTEGER | Count of comments on Sponsored Content. |
+| `company_page_clicks` | INTEGER | Count of clicks to view the company's LinkedIn page. |
+| `conversion_value_in_local_currency` | FLOAT | Conversion value in account's local currency (non-demographic pivots). |
+| `cost_in_local_currency` | FLOAT | Total advertising cost in account's local currency. |
+| `cost_in_usd` | FLOAT | Total advertising cost converted to USD. |
+| `external_website_conversions` | INTEGER | Total conversions after clicking or viewing an ad. |
+| `external_website_post_click_conversions` | INTEGER | Conversions specifically after clicking an ad. |
+| `external_website_post_view_conversions` | INTEGER | Conversions specifically after viewing an ad. |
+| `follows` | INTEGER | Count of follows from ads. |
+| `full_screen_plays` | INTEGER | Count of full-screen video plays. |
+| `impressions` | INTEGER | Count of ad impressions (or 'sends' for Sponsored Messaging). |
+| `landing_page_clicks` | INTEGER | Count of clicks directing users to the creative's landing page. |
+| `lead_generation_mail_contact_info_shares` | INTEGER | Count of contact info shares through Lead Gen forms. |
+| `lead_generation_mail_interested_clicks` | INTEGER | Count of interest clicks in Sponsored Messaging. |
+| `likes` | INTEGER | Count of likes on Sponsored Content. |
+| `one_click_lead_form_opens` | INTEGER | Count of One Click Lead Gen form opens. |
+| `one_click_leads` | INTEGER | Count of leads generated through One Click Lead Gen. |
+| `opens` | INTEGER | Count of opens for Sponsored Messaging ads. |
+| `other_engagements` | INTEGER | Count of other user interactions with the ad unit. |
+| `sends` | INTEGER | Count of sends for Sponsored Messaging ads. |
+| `shares` | INTEGER | Count of shares of Sponsored Content. |
+| `text_url_clicks` | INTEGER | Count of clicks on links in Sponsored Messaging body text. |
+| `total_engagements` | INTEGER | Count of all user interactions with the ad unit. |
+| `video_completions` | INTEGER | Count of videos played 97-100% through. |
+| `video_first_quartile_completions` | INTEGER | Count of videos played through first 25%. |
+| `video_midpoint_completions` | INTEGER | Count of videos played through 50%. |
+| `video_starts` | INTEGER | Count of video ads started by users. |
+| `video_third_quartile_completions` | INTEGER | Count of videos played through 75%. |
+| `video_views` | INTEGER | Count of videos playing ≥2 seconds at 50% in-view, or CTA click. |
+| `viral_card_clicks` | INTEGER | Clicks per carousel card from viral impressions. |
+| `viral_card_impressions` | INTEGER | Impressions per carousel card from viral shares. |
+| `viral_clicks` | INTEGER | Clicks from user shares to their networks. |
+| `viral_comment_likes` | INTEGER | Likes on comments from viral impressions. |
+| `viral_comments` | INTEGER | Comments from viral impressions. |
+| `viral_company_page_clicks` | INTEGER | Company page clicks from viral impressions. |
+| `viral_external_website_conversions` | INTEGER | Total conversions from viral impressions. |
+| `viral_external_website_post_click_conversions` | INTEGER | Click conversions from viral impressions. |
+| `viral_external_website_post_view_conversions` | INTEGER | View conversions from viral impressions. |
+| `viral_follows` | INTEGER | Follows from viral impressions. |
+| `viral_full_screen_plays` | INTEGER | Full-screen video plays from viral impressions. |
+| `viral_impressions` | INTEGER | Impressions from user shares to their networks. |
+| `viral_landing_page_clicks` | INTEGER | Landing page clicks from viral impressions. |
+| `viral_likes` | INTEGER | Likes from viral impressions. |
+| `viral_one_click_lead_form_opens` | INTEGER | Lead form opens from viral impressions. |
+| `viral_one_click_leads` | INTEGER | Leads generated from viral impressions. |
+| `viral_other_engagements` | INTEGER | Other interactions from viral impressions. |
+| `viral_shares` | INTEGER | Shares from viral impressions. |
+| `viral_total_engagements` | INTEGER | All interactions from viral impressions. |
+| `viral_video_completions` | INTEGER | Complete video views from viral impressions. |
+| `viral_video_first_quartile_completions` | INTEGER | First 25% video views from viral impressions. |
+| `viral_video_midpoint_completions` | INTEGER | 50% video views from viral impressions. |
+| `viral_video_starts` | INTEGER | Video starts from viral impressions. |
+| `viral_video_third_quartile_completions` | INTEGER | 75% video views from viral impressions. |
+| `viral_video_views` | INTEGER | Standard video views from viral impressions. |
+
+</details>
+
+### Ad Analytics by Member Job Function
+
+Aggregates performance metrics by member job function demographic. Segments daily campaign performance by job function to identify engaged professional roles, optimize role-based targeting, and measure functional area penetration for persona-based marketing. Note: Data limited to top 100 values per creative per day with 12-24 hour reporting delay.
+
+Table: `ad_analytics_by_member_job_function`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `campaign_id` (key) | STRING |  |
+| `member_job_function` (key) | STRING | Job function URN identifier from demographic pivot (e.g., urn:li:function:8). Represents the job function category of LinkedIn members who engaged with ads. Resolve via functions API. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `action_clicks` | INTEGER | Count of clicks on Sponsored Messaging action buttons. |
+| `ad_unit_clicks` | INTEGER | Count of clicks on ad units alongside Sponsored Messaging. |
+| `approximate_unique_impressions` | INTEGER | Estimated unique members with at least one impression (≤92 days). |
+| `card_clicks` | INTEGER | Count of clicks per carousel card (non-demographic pivots only). |
+| `card_impressions` | INTEGER | Count of impressions per carousel card (non-demographic pivots only). |
+| `clicks` | INTEGER | Count of chargeable clicks based on campaign objective. |
+| `comment_likes` | INTEGER | Count of likes on comments to Sponsored Content. |
+| `comments` | INTEGER | Count of comments on Sponsored Content. |
+| `company_page_clicks` | INTEGER | Count of clicks to view the company's LinkedIn page. |
+| `conversion_value_in_local_currency` | FLOAT | Conversion value in account's local currency (non-demographic pivots). |
+| `cost_in_local_currency` | FLOAT | Total advertising cost in account's local currency. |
+| `cost_in_usd` | FLOAT | Total advertising cost converted to USD. |
+| `external_website_conversions` | INTEGER | Total conversions after clicking or viewing an ad. |
+| `external_website_post_click_conversions` | INTEGER | Conversions specifically after clicking an ad. |
+| `external_website_post_view_conversions` | INTEGER | Conversions specifically after viewing an ad. |
+| `follows` | INTEGER | Count of follows from ads. |
+| `full_screen_plays` | INTEGER | Count of full-screen video plays. |
+| `impressions` | INTEGER | Count of ad impressions (or 'sends' for Sponsored Messaging). |
+| `landing_page_clicks` | INTEGER | Count of clicks directing users to the creative's landing page. |
+| `lead_generation_mail_contact_info_shares` | INTEGER | Count of contact info shares through Lead Gen forms. |
+| `lead_generation_mail_interested_clicks` | INTEGER | Count of interest clicks in Sponsored Messaging. |
+| `likes` | INTEGER | Count of likes on Sponsored Content. |
+| `one_click_lead_form_opens` | INTEGER | Count of One Click Lead Gen form opens. |
+| `one_click_leads` | INTEGER | Count of leads generated through One Click Lead Gen. |
+| `opens` | INTEGER | Count of opens for Sponsored Messaging ads. |
+| `other_engagements` | INTEGER | Count of other user interactions with the ad unit. |
+| `sends` | INTEGER | Count of sends for Sponsored Messaging ads. |
+| `shares` | INTEGER | Count of shares of Sponsored Content. |
+| `text_url_clicks` | INTEGER | Count of clicks on links in Sponsored Messaging body text. |
+| `total_engagements` | INTEGER | Count of all user interactions with the ad unit. |
+| `video_completions` | INTEGER | Count of videos played 97-100% through. |
+| `video_first_quartile_completions` | INTEGER | Count of videos played through first 25%. |
+| `video_midpoint_completions` | INTEGER | Count of videos played through 50%. |
+| `video_starts` | INTEGER | Count of video ads started by users. |
+| `video_third_quartile_completions` | INTEGER | Count of videos played through 75%. |
+| `video_views` | INTEGER | Count of videos playing ≥2 seconds at 50% in-view, or CTA click. |
+| `viral_card_clicks` | INTEGER | Clicks per carousel card from viral impressions. |
+| `viral_card_impressions` | INTEGER | Impressions per carousel card from viral shares. |
+| `viral_clicks` | INTEGER | Clicks from user shares to their networks. |
+| `viral_comment_likes` | INTEGER | Likes on comments from viral impressions. |
+| `viral_comments` | INTEGER | Comments from viral impressions. |
+| `viral_company_page_clicks` | INTEGER | Company page clicks from viral impressions. |
+| `viral_external_website_conversions` | INTEGER | Total conversions from viral impressions. |
+| `viral_external_website_post_click_conversions` | INTEGER | Click conversions from viral impressions. |
+| `viral_external_website_post_view_conversions` | INTEGER | View conversions from viral impressions. |
+| `viral_follows` | INTEGER | Follows from viral impressions. |
+| `viral_full_screen_plays` | INTEGER | Full-screen video plays from viral impressions. |
+| `viral_impressions` | INTEGER | Impressions from user shares to their networks. |
+| `viral_landing_page_clicks` | INTEGER | Landing page clicks from viral impressions. |
+| `viral_likes` | INTEGER | Likes from viral impressions. |
+| `viral_one_click_lead_form_opens` | INTEGER | Lead form opens from viral impressions. |
+| `viral_one_click_leads` | INTEGER | Leads generated from viral impressions. |
+| `viral_other_engagements` | INTEGER | Other interactions from viral impressions. |
+| `viral_shares` | INTEGER | Shares from viral impressions. |
+| `viral_total_engagements` | INTEGER | All interactions from viral impressions. |
+| `viral_video_completions` | INTEGER | Complete video views from viral impressions. |
+| `viral_video_first_quartile_completions` | INTEGER | First 25% video views from viral impressions. |
+| `viral_video_midpoint_completions` | INTEGER | 50% video views from viral impressions. |
+| `viral_video_starts` | INTEGER | Video starts from viral impressions. |
+| `viral_video_third_quartile_completions` | INTEGER | 75% video views from viral impressions. |
+| `viral_video_views` | INTEGER | Standard video views from viral impressions. |
+
+</details>
+
+### Ad Analytics by Member Job Title
+
+Aggregates performance metrics by member job title demographic. Segments daily campaign performance by job title to identify high-value decision-maker roles, optimize seniority-based targeting, and measure title-level penetration for precise audience targeting. Note: Data limited to top 100 values per creative per day with 12-24 hour reporting delay.
+
+Table: `ad_analytics_by_member_job_title`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `campaign_id` (key) | STRING |  |
+| `member_job_title` (key) | STRING | Job title URN identifier from demographic pivot (e.g., urn:li:title:9). Represents the job title of LinkedIn members who engaged with ads. Resolve via titles API. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `action_clicks` | INTEGER | Count of clicks on Sponsored Messaging action buttons. |
+| `ad_unit_clicks` | INTEGER | Count of clicks on ad units alongside Sponsored Messaging. |
+| `approximate_unique_impressions` | INTEGER | Estimated unique members with at least one impression (≤92 days). |
+| `card_clicks` | INTEGER | Count of clicks per carousel card (non-demographic pivots only). |
+| `card_impressions` | INTEGER | Count of impressions per carousel card (non-demographic pivots only). |
+| `clicks` | INTEGER | Count of chargeable clicks based on campaign objective. |
+| `comment_likes` | INTEGER | Count of likes on comments to Sponsored Content. |
+| `comments` | INTEGER | Count of comments on Sponsored Content. |
+| `company_page_clicks` | INTEGER | Count of clicks to view the company's LinkedIn page. |
+| `conversion_value_in_local_currency` | FLOAT | Conversion value in account's local currency (non-demographic pivots). |
+| `cost_in_local_currency` | FLOAT | Total advertising cost in account's local currency. |
+| `cost_in_usd` | FLOAT | Total advertising cost converted to USD. |
+| `external_website_conversions` | INTEGER | Total conversions after clicking or viewing an ad. |
+| `external_website_post_click_conversions` | INTEGER | Conversions specifically after clicking an ad. |
+| `external_website_post_view_conversions` | INTEGER | Conversions specifically after viewing an ad. |
+| `follows` | INTEGER | Count of follows from ads. |
+| `full_screen_plays` | INTEGER | Count of full-screen video plays. |
+| `impressions` | INTEGER | Count of ad impressions (or 'sends' for Sponsored Messaging). |
+| `landing_page_clicks` | INTEGER | Count of clicks directing users to the creative's landing page. |
+| `lead_generation_mail_contact_info_shares` | INTEGER | Count of contact info shares through Lead Gen forms. |
+| `lead_generation_mail_interested_clicks` | INTEGER | Count of interest clicks in Sponsored Messaging. |
+| `likes` | INTEGER | Count of likes on Sponsored Content. |
+| `one_click_lead_form_opens` | INTEGER | Count of One Click Lead Gen form opens. |
+| `one_click_leads` | INTEGER | Count of leads generated through One Click Lead Gen. |
+| `opens` | INTEGER | Count of opens for Sponsored Messaging ads. |
+| `other_engagements` | INTEGER | Count of other user interactions with the ad unit. |
+| `sends` | INTEGER | Count of sends for Sponsored Messaging ads. |
+| `shares` | INTEGER | Count of shares of Sponsored Content. |
+| `text_url_clicks` | INTEGER | Count of clicks on links in Sponsored Messaging body text. |
+| `total_engagements` | INTEGER | Count of all user interactions with the ad unit. |
+| `video_completions` | INTEGER | Count of videos played 97-100% through. |
+| `video_first_quartile_completions` | INTEGER | Count of videos played through first 25%. |
+| `video_midpoint_completions` | INTEGER | Count of videos played through 50%. |
+| `video_starts` | INTEGER | Count of video ads started by users. |
+| `video_third_quartile_completions` | INTEGER | Count of videos played through 75%. |
+| `video_views` | INTEGER | Count of videos playing ≥2 seconds at 50% in-view, or CTA click. |
+| `viral_card_clicks` | INTEGER | Clicks per carousel card from viral impressions. |
+| `viral_card_impressions` | INTEGER | Impressions per carousel card from viral shares. |
+| `viral_clicks` | INTEGER | Clicks from user shares to their networks. |
+| `viral_comment_likes` | INTEGER | Likes on comments from viral impressions. |
+| `viral_comments` | INTEGER | Comments from viral impressions. |
+| `viral_company_page_clicks` | INTEGER | Company page clicks from viral impressions. |
+| `viral_external_website_conversions` | INTEGER | Total conversions from viral impressions. |
+| `viral_external_website_post_click_conversions` | INTEGER | Click conversions from viral impressions. |
+| `viral_external_website_post_view_conversions` | INTEGER | View conversions from viral impressions. |
+| `viral_follows` | INTEGER | Follows from viral impressions. |
+| `viral_full_screen_plays` | INTEGER | Full-screen video plays from viral impressions. |
+| `viral_impressions` | INTEGER | Impressions from user shares to their networks. |
+| `viral_landing_page_clicks` | INTEGER | Landing page clicks from viral impressions. |
+| `viral_likes` | INTEGER | Likes from viral impressions. |
+| `viral_one_click_lead_form_opens` | INTEGER | Lead form opens from viral impressions. |
+| `viral_one_click_leads` | INTEGER | Leads generated from viral impressions. |
+| `viral_other_engagements` | INTEGER | Other interactions from viral impressions. |
+| `viral_shares` | INTEGER | Shares from viral impressions. |
+| `viral_total_engagements` | INTEGER | All interactions from viral impressions. |
+| `viral_video_completions` | INTEGER | Complete video views from viral impressions. |
+| `viral_video_first_quartile_completions` | INTEGER | First 25% video views from viral impressions. |
+| `viral_video_midpoint_completions` | INTEGER | 50% video views from viral impressions. |
+| `viral_video_starts` | INTEGER | Video starts from viral impressions. |
+| `viral_video_third_quartile_completions` | INTEGER | 75% video views from viral impressions. |
+| `viral_video_views` | INTEGER | Standard video views from viral impressions. |
+
+</details>
+
+### Ad Analytics by Member Region
+
+Aggregates performance metrics by member region demographic. Segments daily campaign performance by geographic region to identify sub-national opportunities, optimize regional targeting within countries, and measure local market penetration. Note: Data limited to top 100 values per creative per day with 12-24 hour reporting delay.
+
+Table: `ad_analytics_by_member_region`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `campaign_id` (key) | STRING |  |
+| `member_region` (key) | STRING | Region URN identifier from demographic pivot (e.g., urn:li:region:104565322). Represents the geographic region of LinkedIn members who engaged with ads. Resolve via geo API. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `action_clicks` | INTEGER | Count of clicks on Sponsored Messaging action buttons. |
+| `ad_unit_clicks` | INTEGER | Count of clicks on ad units alongside Sponsored Messaging. |
+| `approximate_unique_impressions` | INTEGER | Estimated unique members with at least one impression (≤92 days). |
+| `card_clicks` | INTEGER | Count of clicks per carousel card (non-demographic pivots only). |
+| `card_impressions` | INTEGER | Count of impressions per carousel card (non-demographic pivots only). |
+| `clicks` | INTEGER | Count of chargeable clicks based on campaign objective. |
+| `comment_likes` | INTEGER | Count of likes on comments to Sponsored Content. |
+| `comments` | INTEGER | Count of comments on Sponsored Content. |
+| `company_page_clicks` | INTEGER | Count of clicks to view the company's LinkedIn page. |
+| `conversion_value_in_local_currency` | FLOAT | Conversion value in account's local currency (non-demographic pivots). |
+| `cost_in_local_currency` | FLOAT | Total advertising cost in account's local currency. |
+| `cost_in_usd` | FLOAT | Total advertising cost converted to USD. |
+| `external_website_conversions` | INTEGER | Total conversions after clicking or viewing an ad. |
+| `external_website_post_click_conversions` | INTEGER | Conversions specifically after clicking an ad. |
+| `external_website_post_view_conversions` | INTEGER | Conversions specifically after viewing an ad. |
+| `follows` | INTEGER | Count of follows from ads. |
+| `full_screen_plays` | INTEGER | Count of full-screen video plays. |
+| `impressions` | INTEGER | Count of ad impressions (or 'sends' for Sponsored Messaging). |
+| `landing_page_clicks` | INTEGER | Count of clicks directing users to the creative's landing page. |
+| `lead_generation_mail_contact_info_shares` | INTEGER | Count of contact info shares through Lead Gen forms. |
+| `lead_generation_mail_interested_clicks` | INTEGER | Count of interest clicks in Sponsored Messaging. |
+| `likes` | INTEGER | Count of likes on Sponsored Content. |
+| `one_click_lead_form_opens` | INTEGER | Count of One Click Lead Gen form opens. |
+| `one_click_leads` | INTEGER | Count of leads generated through One Click Lead Gen. |
+| `opens` | INTEGER | Count of opens for Sponsored Messaging ads. |
+| `other_engagements` | INTEGER | Count of other user interactions with the ad unit. |
+| `sends` | INTEGER | Count of sends for Sponsored Messaging ads. |
+| `shares` | INTEGER | Count of shares of Sponsored Content. |
+| `text_url_clicks` | INTEGER | Count of clicks on links in Sponsored Messaging body text. |
+| `total_engagements` | INTEGER | Count of all user interactions with the ad unit. |
+| `video_completions` | INTEGER | Count of videos played 97-100% through. |
+| `video_first_quartile_completions` | INTEGER | Count of videos played through first 25%. |
+| `video_midpoint_completions` | INTEGER | Count of videos played through 50%. |
+| `video_starts` | INTEGER | Count of video ads started by users. |
+| `video_third_quartile_completions` | INTEGER | Count of videos played through 75%. |
+| `video_views` | INTEGER | Count of videos playing ≥2 seconds at 50% in-view, or CTA click. |
+| `viral_card_clicks` | INTEGER | Clicks per carousel card from viral impressions. |
+| `viral_card_impressions` | INTEGER | Impressions per carousel card from viral shares. |
+| `viral_clicks` | INTEGER | Clicks from user shares to their networks. |
+| `viral_comment_likes` | INTEGER | Likes on comments from viral impressions. |
+| `viral_comments` | INTEGER | Comments from viral impressions. |
+| `viral_company_page_clicks` | INTEGER | Company page clicks from viral impressions. |
+| `viral_external_website_conversions` | INTEGER | Total conversions from viral impressions. |
+| `viral_external_website_post_click_conversions` | INTEGER | Click conversions from viral impressions. |
+| `viral_external_website_post_view_conversions` | INTEGER | View conversions from viral impressions. |
+| `viral_follows` | INTEGER | Follows from viral impressions. |
+| `viral_full_screen_plays` | INTEGER | Full-screen video plays from viral impressions. |
+| `viral_impressions` | INTEGER | Impressions from user shares to their networks. |
+| `viral_landing_page_clicks` | INTEGER | Landing page clicks from viral impressions. |
+| `viral_likes` | INTEGER | Likes from viral impressions. |
+| `viral_one_click_lead_form_opens` | INTEGER | Lead form opens from viral impressions. |
+| `viral_one_click_leads` | INTEGER | Leads generated from viral impressions. |
+| `viral_other_engagements` | INTEGER | Other interactions from viral impressions. |
+| `viral_shares` | INTEGER | Shares from viral impressions. |
+| `viral_total_engagements` | INTEGER | All interactions from viral impressions. |
+| `viral_video_completions` | INTEGER | Complete video views from viral impressions. |
+| `viral_video_first_quartile_completions` | INTEGER | First 25% video views from viral impressions. |
+| `viral_video_midpoint_completions` | INTEGER | 50% video views from viral impressions. |
+| `viral_video_starts` | INTEGER | Video starts from viral impressions. |
+| `viral_video_third_quartile_completions` | INTEGER | 75% video views from viral impressions. |
+| `viral_video_views` | INTEGER | Standard video views from viral impressions. |
+
+</details>
+
+
 
 ## Troubleshooting
 

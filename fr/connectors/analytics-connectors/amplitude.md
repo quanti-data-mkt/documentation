@@ -70,89 +70,30 @@ erDiagram
 
 ***
 
-## Rapports disponibles
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Active Users
+Ce connecteur propose 5 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-Nombre quotidien d'utilisateurs actifs, une ligne par segment et par jour.
-
-#### Dimensions
-
-| Colonne | Type | Description |
-|---|---|---|
-| `segment_label` | STRING | Libellé du segment (« All Users » par défaut lorsqu'aucun regroupement n'est appliqué) (clé primaire) |
-
-#### Métriques
-
-| Colonne | Type | Description |
-|---|---|---|
-| `count` | INTEGER | Nombre d'utilisateurs actifs |
-
-### New Users
-
-Nombre quotidien de nouveaux utilisateurs, une ligne par segment et par jour.
-
-#### Dimensions
-
-| Colonne | Type | Description |
-|---|---|---|
-| `segment_label` | STRING | Libellé du segment (« All Users » par défaut lorsqu'aucun regroupement n'est appliqué) (clé primaire) |
-
-#### Métriques
-
-| Colonne | Type | Description |
-|---|---|---|
-| `count` | INTEGER | Nombre de nouveaux utilisateurs |
-
-### Average Session Length
-
-Durée moyenne quotidienne des sessions en secondes, une ligne par segment et par jour.
-
-#### Dimensions
-
-| Colonne | Type | Description |
-|---|---|---|
-| `segment_label` | STRING | Libellé du segment (« All Users » par défaut lorsqu'aucun regroupement n'est appliqué) (clé primaire) |
-
-#### Métriques
-
-| Colonne | Type | Description |
-|---|---|---|
-| `avg_session_seconds` | FLOAT | Durée moyenne des sessions en secondes |
-
-### Events List
-
-Une ligne par événement suivi, avec ses métadonnées et son nombre total d'occurrences.
-
-#### Dimensions
-
-| Colonne | Type | Description |
-|---|---|---|
-| `event_name` | STRING | Nom du type d'événement (par exemple 'AddedToCart') (clé primaire) |
-| `hidden` | BOOLEAN | Indique si l'événement est masqué dans les graphiques |
-| `deleted` | BOOLEAN | Indique si l'événement a été supprimé |
-| `non_active` | BOOLEAN | Indique si l'événement est considéré comme non actif |
-| `flow_hidden` | BOOLEAN | Indique si l'événement est masqué dans le graphique des parcours utilisateurs |
-| `display_name` | STRING | Nom d'affichage qui remplace celui de l'événement |
-
-#### Métriques
-
-| Colonne | Type | Description |
-|---|---|---|
-| `totals` | INTEGER | Nombre total de déclenchements de cet événement |
+## Tables de dimensions
 
 ### Cohorts
 
-Une ligne par cohorte comportementale définie dans Amplitude.
+Liste des cohortes comportementales définies dans Amplitude.
+
+Table: `cohorts`
+
+<details>
+<summary>Colonnes</summary>
 
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `id` | STRING | Identifiant unique de la cohorte (clé primaire) |
+| `id` (clé) | STRING | Identifiant unique de la cohorte |
 | `name` | STRING | Nom d'affichage de la cohorte |
 | `cohort_type` | STRING | Type de la cohorte (par exemple 'custom', 'predictive') |
-| `created_at` | INTEGER | Horodatage Unix (ms) de la création de la cohorte |
+| `created_at` | INTEGER | Horodatage Unix (ms) de création de la cohorte |
 | `last_mod` | INTEGER | Horodatage Unix (ms) de la dernière modification de la cohorte |
 | `last_computed` | INTEGER | Horodatage Unix (ms) du dernier calcul de la cohorte |
 
@@ -162,7 +103,108 @@ Une ligne par cohorte comportementale définie dans Amplitude.
 |---|---|---|
 | `size` | INTEGER | Nombre d'utilisateurs dans la cohorte |
 
-***
+</details>
+
+### Events List
+
+Liste de tous les événements suivis avec leurs métadonnées et leurs totaux.
+
+Table: `events_list`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `event_name` (clé) | STRING | Nom du type d'événement (ex. 'AddedToCart') |
+| `hidden` | BOOLEAN | Indique si l'événement est masqué dans les graphiques |
+| `deleted` | BOOLEAN | Indique si l'événement a été supprimé |
+| `non_active` | BOOLEAN | Indique si l'événement est considéré comme non actif |
+| `flow_hidden` | BOOLEAN | Indique si l'événement est masqué dans le graphique des parcours utilisateurs |
+| `display_name` | STRING | Nom d'affichage de remplacement de l'événement |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `totals` | INTEGER | Nombre total de déclenchements de cet événement |
+
+</details>
+
+## Tables de faits
+
+### Active Users
+
+Nombre quotidien d'utilisateurs actifs par segment.
+
+Table: `active_users`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `segment_label` (clé) | STRING | Libellé du segment ('All Users' par défaut quand aucun regroupement n'est appliqué) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `count` | INTEGER | Nombre d'utilisateurs actifs |
+
+</details>
+
+### Average Session Length
+
+Durée moyenne quotidienne des sessions en secondes.
+
+Table: `average_session_length`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `segment_label` (clé) | STRING | Libellé du segment ('All Users' par défaut quand aucun regroupement n'est appliqué) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `avg_session_seconds` | FLOAT | Durée moyenne des sessions en secondes |
+
+</details>
+
+### New Users
+
+Nombre quotidien de nouveaux utilisateurs par segment.
+
+Table: `new_users`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `segment_label` (clé) | STRING | Libellé du segment ('All Users' par défaut quand aucun regroupement n'est appliqué) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `count` | INTEGER | Nombre de nouveaux utilisateurs |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Planification
 

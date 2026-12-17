@@ -56,85 +56,109 @@ Donnez au connecteur un nom unique au sein de votre projet QUANTI:, puis cliquez
 
 ***
 
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
 ## Pre-built reports
 
-Le connecteur fournit **3 tables pre-built** organisées en deux groupes : enregistrements d'appels et annuaire.
+Ce connecteur propose 3 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-### Modèle de données
+## Tables de dimensions
 
-<a href="https://dbdiagram.io/e/6a9add725450bea1bef14411/6a9addda5450bea1bef1498c" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+### Numbers
 
-```mermaid
-erDiagram
-    numbers {
-        integer id PK
-        string name
-        string digits
-        string country
-        string time_zone
-        boolean open
-        string availability_status
-        boolean is_ivr
-        boolean live_recording_activated
-        timestamp created_at
-    }
-    users {
-        integer id PK
-        string name
-        string email
-        boolean available
-        string availability_status
-        timestamp created_at
-        string time_zone
-        string language
-        string substatus
-        integer wrap_up_time
-        string extension
-    }
-    calls {
-        integer id PK
-        timestamp started_at
-        timestamp answered_at
-        timestamp ended_at
-        integer duration
-        string status
-        string direction
-        string raw_digits
-        string missed_call_reason
-        boolean archived
-        integer number_id
-        string number_name
-        string number_digits
-        string number_country
-        integer user_id
-        string user_name
-        string user_email
-        integer contact_id
-        string contact_name
-    }
+Liste de tous les numéros de téléphone (lignes) Aircall configurés dans le compte.
 
-    numbers ||--o{ calls : "number_id"
-    users ||--o{ calls : "user_id"
-```
+Table: `numbers`
 
-### Enregistrements d'appels
+<details>
+<summary>Colonnes</summary>
 
-| Table | Description |
-|---|---|
-| `calls` | Enregistrements d'appels individuels filtrés par date de début. Une ligne par appel, avec le sens (inbound/outbound), le statut (answered, missed, done, voicemail, blocked), la durée, l'agent qui a traité l'appel, le numéro de téléphone et le contact associé. Clé : `id`. Actualisée par delete-insert sur `started_at`. |
+#### Dimensions
 
-### Annuaire
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | Identifiant unique du numéro de téléphone |
+| `name` | STRING | Nom d'affichage du numéro de téléphone |
+| `digits` | STRING | Numéro de téléphone au format E.164 |
+| `country` | STRING | Code pays ISO 3166-1 alpha-2 du numéro de téléphone |
+| `time_zone` | STRING | Fuseau horaire IANA utilisé pour les horaires d'ouverture de ce numéro |
+| `open` | BOOLEAN | Indique si la ligne téléphonique est actuellement ouverte aux appels |
+| `availability_status` | STRING | Statut de disponibilité actuel du numéro (open, closed, custom) |
+| `is_ivr` | BOOLEAN | Indique si ce numéro utilise un menu SVI (serveur vocal interactif, IVR) |
+| `live_recording_activated` | BOOLEAN | Indique si l'enregistrement des appels en direct est activé pour ce numéro |
+| `created_at` | TIMESTAMP | Horodatage de création du numéro de téléphone (ISO 8601 UTC) |
 
-| Table | Description |
-|---|---|
-| `numbers` | Toutes les lignes téléphoniques Aircall configurées dans le compte : nom, numéro E.164, pays, fuseau horaire, indicateur SVI, paramètre d'enregistrement et statut de disponibilité actuel. Actualisée à chaque exécution (append-only). |
-| `users` | Tous les agents Aircall (utilisateurs) : nom, e-mail, disponibilité, sous-statut, temps de post-appel, extension et fuseau horaire. Actualisée à chaque exécution (append-only). |
+</details>
 
-***
+### Users
 
-<a href="https://dbdiagram.io/e/6a9add725450bea1bef14411/6a9addda5450bea1bef1498c" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+Liste de tous les utilisateurs (agents) Aircall avec leur profil et leur disponibilité.
 
-***
+Table: `users`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | Identifiant unique de l'utilisateur |
+| `name` | STRING | Nom d'affichage complet de l'utilisateur |
+| `email` | STRING | Adresse e-mail de l'utilisateur |
+| `available` | BOOLEAN | Indique si l'utilisateur est actuellement disponible pour prendre des appels |
+| `availability_status` | STRING | Statut de disponibilité actuel de l'utilisateur (available, unavailable, custom) |
+| `created_at` | TIMESTAMP | Horodatage de création du compte utilisateur (ISO 8601 UTC) |
+| `time_zone` | STRING | Identifiant de fuseau horaire IANA de l'utilisateur (par ex. Europe/Paris) |
+| `language` | STRING | Langue d'interface préférée de l'utilisateur (par exemple en, fr) |
+| `substatus` | STRING | Sous-statut de l'utilisateur lorsqu'il est indisponible (par ex. Away, Lunch) |
+| `wrap_up_time` | INTEGER | Temps de post-appel configuré pour l'utilisateur, en secondes |
+| `extension` | STRING | Numéro de poste interne de l'utilisateur |
+
+</details>
+
+## Tables de faits
+
+### Calls
+
+Enregistrements d'appels individuels filtrés par date de début. Une ligne par appel.
+
+Table: `calls`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | Identifiant unique de l'appel |
+| `started_at` | TIMESTAMP | Horodatage de début de l'appel (ISO 8601 UTC) |
+| `answered_at` | TIMESTAMP | Horodatage de prise de l'appel (ISO 8601 UTC) |
+| `ended_at` | TIMESTAMP | Horodatage de fin de l'appel (ISO 8601 UTC) |
+| `status` | STRING | Statut de l'appel (répondu, manqué, terminé, messagerie vocale, bloqué) |
+| `direction` | STRING | Sens de l'appel (entrant ou sortant) |
+| `raw_digits` | STRING | Numéro de téléphone de l'appelant ou de l'appelé |
+| `missed_call_reason` | STRING | Motif de l'appel manqué (declined, no_agent_available, out_of_opening_hours, etc.) |
+| `archived` | BOOLEAN | Indique si l'appel a été archivé |
+| `number_id` | INTEGER | ID du numéro de téléphone Aircall qui a traité l'appel |
+| `number_name` | STRING | Nom d'affichage du numéro de téléphone Aircall |
+| `number_digits` | STRING | Numéro de téléphone au format E.164 |
+| `number_country` | STRING | Code pays ISO 3166-1 alpha-2 du numéro de téléphone |
+| `user_id` | INTEGER | ID de l'agent qui a traité l'appel (null pour les appels manqués) |
+| `user_name` | STRING | Nom d'affichage de l'agent qui a traité l'appel |
+| `user_email` | STRING | Adresse e-mail de l'agent qui a traité l'appel |
+| `contact_id` | INTEGER | ID du contact Aircall associé à l'appel |
+| `contact_name` | STRING | Nom d'affichage du contact associé à l'appel |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `duration` | INTEGER | Durée de l'appel en secondes |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Planification
 

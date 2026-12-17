@@ -68,33 +68,25 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Transactions
-
-Payment transactions processed through Braintree, synced by creation date.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Unique transaction ID, GraphQL global ID (primary key) |
-| `legacy_id` | STRING | Legacy transaction ID (REST API format) |
-| `amount_value` | STRING | Transaction amount as a string (e.g. '10.00') |
-| `amount_currency_iso_code` | STRING | ISO 4217 currency code for the transaction amount |
-| `status` | STRING | Transaction status (e.g. AUTHORIZED, SETTLED, VOIDED, FAILED) |
-| `created_at` | TIMESTAMP | ISO 8601 timestamp when the transaction was created |
-| `order_id` | STRING | Merchant-provided order identifier |
-| `merchant_account_id` | STRING | Merchant account ID associated with the transaction |
-| `channel_id` | STRING | Channel identifier used to create the transaction |
-| `processor_response_code` | STRING | Processor legacy response code (e.g. '1000' for Approved) |
-| `processor_response_message` | STRING | Human-readable processor response message |
+This connector comes with 2 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
 ### Disputes
 
-Payment disputes (chargebacks) filed against transactions, synced by received date.
+Daily snapshot of payment disputes (chargebacks) filed against transactions.
+
+Table: `disputes`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Unique dispute ID, GraphQL global ID (primary key) |
+| `id` (key) | STRING | Unique dispute ID (GraphQL global ID) |
 | `legacy_id` | STRING | Legacy dispute ID (REST API format) |
 | `amount_disputed_value` | STRING | Disputed amount as a string (e.g. '25.00') |
 | `amount_disputed_currency` | STRING | ISO 4217 currency code for the disputed amount |
@@ -106,9 +98,38 @@ Payment disputes (chargebacks) filed against transactions, synced by received da
 | `created_at` | TIMESTAMP | ISO 8601 timestamp when the dispute record was created |
 | `updated_at` | TIMESTAMP | ISO 8601 timestamp when the dispute record was last updated |
 | `case_number` | STRING | Card issuer case number for the dispute |
-| `transaction_id` | STRING | ID of the original transaction, joins `transactions.id` |
+| `transaction_id` | STRING | ID of the original transaction associated with this dispute |
 
-***
+</details>
+
+### Transactions
+
+Daily snapshot of payment transactions processed through Braintree.
+
+Table: `transactions`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique transaction ID (GraphQL global ID) |
+| `legacy_id` | STRING | Legacy transaction ID (REST API format) |
+| `amount_value` | STRING | Transaction amount as a string (e.g. '10.00') |
+| `amount_currency_iso_code` | STRING | ISO 4217 currency code for the transaction amount |
+| `status` | STRING | Transaction status (e.g. AUTHORIZED, SETTLED, VOIDED, FAILED) |
+| `created_at` | TIMESTAMP | ISO 8601 timestamp when the transaction was created |
+| `order_id` | STRING | Merchant-provided order identifier |
+| `merchant_account_id` | STRING | Merchant account ID associated with the transaction |
+| `channel_id` | STRING | Channel identifier used to create the transaction |
+| `processor_response_code` | STRING | Processor legacy response code (e.g. '1000' for Approved) |
+| `processor_response_message` | STRING | Human-readable processor response message |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

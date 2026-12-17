@@ -64,30 +64,25 @@ erDiagram
 
 ***
 
-## Rapports disponibles
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Webhooks
-
-Liste des abonnements webhook Attentive configurés, avec leurs types d'événements et leur statut.
-
-| Colonne | Type | Description |
-|---|---|---|
-| `id` | STRING | Identifiant unique du webhook (clé primaire) |
-| `url` | STRING | URL de destination qui reçoit les charges utiles du webhook |
-| `type` | STRING | Type de webhook : SUBSCRIPTION ou STATIC |
-| `events` | STRING | Liste, séparée par des virgules, des types d'événements auxquels le webhook est abonné (par exemple sms.subscribed, sms.sent) |
-| `company_id` | STRING | Identifiant de l'entreprise Attentive qui a installé ce webhook |
-| `disabled_at` | STRING | Horodatage de la désactivation du webhook (null s'il est actif) |
+Ce connecteur propose 2 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
 ### Catalog Uploads
 
 Historique des imports du catalogue produits et de leur statut d'ingestion.
 
+Table: `catalog_upload`
+
+<details>
+<summary>Colonnes</summary>
+
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `upload_id` | STRING | Identifiant unique de la tâche d'import du catalogue (clé primaire) |
+| `upload_id` (clé) | STRING | Identifiant unique du job d'import du catalogue |
 | `status` | STRING | Statut du processus d'import : initialized, validating, validated ou completed |
 | `last_updated` | TIMESTAMP | Horodatage de la dernière mise à jour du statut de cet import |
 | `validate_only` | BOOLEAN | Indique si cet import était une simple validation (produits non enregistrés dans le catalogue) |
@@ -97,9 +92,33 @@ Historique des imports du catalogue produits et de leur statut d'ingestion.
 | Colonne | Type | Description |
 |---|---|---|
 | `products_received` | INTEGER | Nombre total de produits vus pendant la validation |
-| `products_processed` | INTEGER | Nombre de produits validés et ingérés avec succès |
+| `products_processed` | INTEGER | Nombre de produits validés et intégrés avec succès |
 
-***
+</details>
+
+### Webhooks
+
+Liste des abonnements webhook Attentive configurés, avec leurs types d'événements et leur statut.
+
+Table: `webhook`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | STRING | Identifiant unique du webhook |
+| `url` | STRING | URL de destination recevant les payloads de webhook |
+| `type` | STRING | Type de webhook : SUBSCRIPTION ou STATIC |
+| `events` | STRING | Liste des types d'événements souscrits, séparés par des virgules (par ex. sms.subscribed, sms.sent) |
+| `company_id` | STRING | Identifiant de l'entreprise Attentive ayant installé ce webhook |
+| `disabled_at` | STRING | Horodatage de désactivation du webhook (null si actif) |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Planification
 

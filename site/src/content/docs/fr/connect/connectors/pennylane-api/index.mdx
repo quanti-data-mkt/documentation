@@ -13,6 +13,14 @@ Ce connecteur utilise l'[API REST publique de Pennylane](https://pennylane.readm
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">13</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Tables de dimensions</p><ul><li><a href="#bank-accounts">Bank accounts</a> <code>bank_accounts</code></li><li><a href="#companies">Companies</a> <code>companies</code></li><li><a href="#customers">Customers</a> <code>customers</code></li><li><a href="#fiscal-years">Fiscal years</a> <code>fiscal_years</code></li><li><a href="#quotes">Quotes</a> <code>quotes</code></li><li><a href="#suppliers">Suppliers</a> <code>suppliers</code></li><li><a href="#tags">Tags</a> <code>tags</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Tables de faits</p><ul><li><a href="#analytical-ledger">Analytical ledger</a> <code>analytical_ledger</code></li><li><a href="#bank-transactions">Bank transactions</a> <code>bank_transactions</code></li><li><a href="#customer-invoice-lines">Customer invoice lines</a> <code>customer_invoice_lines</code></li><li><a href="#customer-invoices">Customer invoices</a> <code>customer_invoices</code></li><li><a href="#general-ledger">General ledger</a> <code>general_ledger</code></li><li><a href="#supplier-invoices">Supplier invoices</a> <code>supplier_invoices</code></li></ul></div>
+</div>
+</div>
+
 ## Vue d'ensemble
 
 Le connecteur Pennylane API centralise vos données comptables et financières dans votre data warehouse. Il couvre l'ensemble du périmètre comptable accessible via l'API REST de Pennylane : écritures comptables, factures, transactions bancaires, clients, fournisseurs, comptes bancaires, exercices fiscaux et tags analytiques.
@@ -181,214 +189,14 @@ Aucun jeton d'API ni aucune génération manuelle d'identifiants n'est nécessai
 
 ***
 
+
 ## Pre-built reports
 
-Le connecteur fournit **11 tables**, réparties entre tables de dimensions et tables de transactions.
-
-### Tables de référence (append-only)
-
-Les données de référence sont toujours récupérées en intégralité : il n'y a pas de filtre de date sur ces points d'entrée (endpoints).
-
-#### `companies`
-
-La société Pennylane à laquelle la connexion est rattachée. Alimentée à partir de `GET /me` : l'API publique de Pennylane n'a pas de point d'entrée de liste ou de détail des sociétés, cette table ne contient donc que les trois champs exposés sur la société de l'utilisateur courant.
-
-| Champ | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Identifiant de la société (quantiId) |
-| `name` | STRING | Dénomination légale de la société |
-| `registration_number` | STRING | SIREN/SIRET ou équivalent local |
-
-#### `fiscal_years`
-
-Périodes d'exercice fiscal définies dans Pennylane. Servent de référence pour limiter les rapports comptables à un exercice ouvert ou clôturé.
-
-| Champ | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Identifiant de l'exercice fiscal (quantiId) |
-| `start_date` | DATE | Date de début de l'exercice fiscal |
-| `end_date` | DATE | Date de fin de l'exercice fiscal |
-| `status` | STRING | `open`, `reopen`, `closed` ou `frozen` |
-| `created_at` | TIMESTAMP | Horodatage de création |
-| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour |
-
-#### `customers`
-
-Toutes les fiches clients déclarées dans Pennylane, récupérées en intégralité à chaque exécution.
-
-| Champ | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Identifiant du client (quantiId) |
-| `name` | STRING | Nom du client |
-| `customer_type` | STRING | `company` ou `individual` |
-| `ledger_account_id` | INTEGER | Identifiant du compte comptable lié |
-| `registration_number` | STRING | SIREN/SIRET ou équivalent |
-| `vat_number` | STRING | Numéro de TVA |
-| `postal_code` | STRING | Code postal de l'adresse de facturation |
-| `city` | STRING | Ville de l'adresse de facturation |
-| `country_alpha2` | STRING | Pays de l'adresse de facturation (ISO 3166-1 alpha-2) |
-| `external_reference` | STRING | Référence vers un système externe (CRM, ERP…) |
-| `created_at` | TIMESTAMP | Horodatage de création |
-| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour |
-
-#### `suppliers`
-
-Toutes les fiches fournisseurs déclarées dans Pennylane, récupérées en intégralité à chaque exécution.
-
-| Champ | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Identifiant du fournisseur (quantiId) |
-| `name` | STRING | Nom du fournisseur |
-| `ledger_account_id` | INTEGER | Identifiant du compte comptable lié |
-| `registration_number` | STRING | SIREN/SIRET ou équivalent |
-| `vat_number` | STRING | Numéro de TVA |
-| `postal_code` | STRING | Code postal de l'adresse postale |
-| `city` | STRING | Ville de l'adresse postale |
-| `country_alpha2` | STRING | Pays de l'adresse postale (ISO 3166-1 alpha-2) |
-| `external_reference` | STRING | Référence vers un système externe |
-| `created_at` | TIMESTAMP | Horodatage de création |
-| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour |
-
-#### `bank_accounts`
-
-Tous les comptes bancaires reliés à Pennylane, récupérés en intégralité à chaque exécution. Le champ `balance` reflète le solde courant au moment de la synchronisation.
-
-| Champ | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Identifiant du compte bancaire (quantiId) |
-| `name` | STRING | Nom du compte bancaire |
-| `currency` | STRING | Devise du compte (ISO 4217) |
-| `balance` | FLOAT | Solde courant du compte |
-| `bank_establishment_id` | INTEGER | Identifiant de l'établissement bancaire |
-| `journal_id` | INTEGER | Identifiant du journal lié |
-| `ledger_account_id` | INTEGER | Identifiant du compte comptable lié |
-| `created_at` | TIMESTAMP | Horodatage de création |
-| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour |
-
-#### `tags`
-
-Affectations de tags analytiques sur les lignes d'écritures comptables, une ligne par `(line, tag)`. Une même ligne peut porter plusieurs tags analytiques pondérés : cette table en expose la ventilation complète. Utilisez `analytical_ledger.analytical_code` pour le tag principal uniquement.
-
-Récupération incrémentale : les nouvelles lignes depuis `startDate` sont ajoutées à chaque exécution (pas de rechargement complet).
-
-| Champ | Type | Description |
-|---|---|---|
-| `analytical_ledger_id` | INTEGER | Ligne d'écriture comptable à laquelle ce tag appartient (quantiId, composite avec `tag_label` + `tag_group` + `tag_weight`) |
-| `tag_label` | STRING | Libellé du tag analytique (composante du quantiId) |
-| `tag_group` | STRING | Libellé du groupe de tags analytiques, résolu à partir du dictionnaire `category_groups` (composante du quantiId) |
-| `tag_weight` | FLOAT | Part du montant de la ligne affectée à ce tag, entre 0 et 1 (composante du quantiId) |
-
-***
-
-### Tables de transactions (delete-insert sur `_quanti_date`)
-
-Les tables de transactions sont partitionnées par date et rafraîchies à l'aide d'une fenêtre de rattrapage. La colonne `_quanti_date` correspond à la **date comptable ou d'émission** utilisée comme filtre de l'API, et non à l'horodatage de création de l'enregistrement.
-
-#### `bank_transactions`
-
-Transactions bancaires de tous les comptes bancaires connectés. `_quanti_date` = `execution_date` (date de la transaction telle qu'enregistrée par la banque).
-
-| Champ | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Identifiant de la transaction (quantiId) |
-| `execution_date` | DATE | Date de la transaction (`_quanti_date`) |
-| `label` | STRING | Libellé de la transaction |
-| `amount` | FLOAT | Montant de la transaction dans la devise du compte (positif = crédit, négatif = débit) |
-| `currency` | STRING | Devise du compte (ISO 4217) |
-| `currency_amount` | FLOAT | Montant dans la devise d'origine de la transaction (pour les transactions en devise étrangère) |
-| `outstanding_balance` | FLOAT | Solde du compte bancaire après cette transaction |
-| `bank_account_id` | INTEGER | Identifiant du compte bancaire, à joindre avec `bank_accounts.id` |
-| `customer_id` | INTEGER | Identifiant du client rapproché, si Pennylane a rapproché cette transaction, à joindre avec `customers.id` |
-| `supplier_id` | INTEGER | Identifiant du fournisseur rapproché, si Pennylane a rapproché cette transaction, à joindre avec `suppliers.id` |
-| `archived_at` | TIMESTAMP | Horodatage de l'archivage, null si non archivée |
-| `created_at` | TIMESTAMP | Horodatage de création de l'enregistrement |
-| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour |
-
-#### `customer_invoices`
-
-Factures émises à destination des clients. `_quanti_date` = `issue_date` (la date de la facture, et non la date de création dans Pennylane).
-
-| Champ | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Identifiant de la facture (quantiId) |
-| `issue_date` | DATE | Date d'émission de la facture (`_quanti_date`) |
-| `deadline` | DATE | Échéance de paiement |
-| `customer_id` | INTEGER | Identifiant du client, à joindre avec `customers.id` |
-| `invoice_number` | STRING | Numéro de facture tel qu'affiché dans Pennylane |
-| `label` | STRING | Libellé de la facture |
-| `amount` | FLOAT | Montant total de la facture, TTC, en `currency` |
-| `tax` | FLOAT | Montant total des taxes |
-| `currency` | STRING | Devise de la facture (ISO 4217) |
-| `status` | STRING | Statut de la facture : `draft`, `pending`, `paid`, `partially_paid`, `late`, `cancelled` |
-| `is_paid` | BOOLEAN | Indique si la facture est entièrement payée |
-| `is_draft` | BOOLEAN | Indique si la facture est encore un brouillon |
-| `outstanding_balance` | FLOAT | Montant restant à payer, TTC |
-| `external_reference` | STRING | Référence vers un système externe (identifiant de commande, affaire CRM…) |
-| `created_at` | TIMESTAMP | Horodatage de création de l'enregistrement |
-| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour |
+Ce connecteur propose 13 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
 :::note
 `amount` est toujours exprimé dans la `currency` de la facture. L'API Pennylane n'expose pas de montant converti en EUR pour les factures en devise étrangère : pour une analyse multidevise, appliquez votre propre conversion de taux de change.
 :::
-
-#### `supplier_invoices`
-
-Factures reçues des fournisseurs. `_quanti_date` = `issue_date` (la date de la facture).
-
-| Champ | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Identifiant de la facture (quantiId) |
-| `issue_date` | DATE | Date d'émission de la facture (`_quanti_date`) |
-| `deadline` | DATE | Échéance de paiement |
-| `supplier_id` | INTEGER | Identifiant du fournisseur, à joindre avec `suppliers.id` |
-| `invoice_number` | STRING | Numéro de facture |
-| `amount` | FLOAT | Montant total de la facture, TTC, en `currency` |
-| `tax` | FLOAT | Montant total des taxes |
-| `currency` | STRING | Devise de la facture (ISO 4217) |
-| `payment_status` | STRING | `to_be_paid`, `paid` ou valeur similaire |
-| `is_paid` | BOOLEAN | Indique si la facture est entièrement payée |
-| `outstanding_balance` | FLOAT | Montant restant à payer, TTC |
-| `source` | STRING | Canal d'import : `dropbox`, `email`, `manual`, etc. |
-| `external_reference` | STRING | Référence vers un système externe |
-| `created_at` | TIMESTAMP | Horodatage de création de l'enregistrement |
-| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour |
-
-#### `general_ledger`
-
-Toutes les lignes d'écritures de journal au niveau le plus fin, jointes à leurs écritures comptables parentes et au dictionnaire des journaux. `_quanti_date` = `date` (la date comptable de la ligne).
-
-La table est construite par QUANTI: en joignant trois ressources de l'API : `ledger_entry_lines` (données des lignes), `ledger_entries` (en-tête du document parent) et `journals` (cache résolu en mémoire). Les champs sans équivalent dans l'API (`thirdparty_*`, `created_by`, `lettering`) sont volontairement absents : voir plus bas la note sur les connecteurs Pennylane et Redshift.
-
-| Champ | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Identifiant de la ligne d'écriture comptable (quantiId) |
-| `date` | DATE | Date comptable (`_quanti_date`) |
-| `label` | STRING | Libellé de la ligne |
-| `debit` | FLOAT | Montant au débit (0 s'il s'agit d'une ligne au crédit) |
-| `credit` | FLOAT | Montant au crédit (0 s'il s'agit d'une ligne au débit) |
-| `plan_item_number` | STRING | Numéro de compte du plan comptable (Plan Comptable), par exemple `411000` |
-| `journal_code` | STRING | Code du journal, résolu à partir du dictionnaire des journaux, par exemple `VT`, `ACH` |
-| `journal_label` | STRING | Libellé du journal, résolu à partir du dictionnaire des journaux |
-| `document_id` | INTEGER | Identifiant de l'écriture comptable parente : relie les lignes d'une même pièce comptable |
-| `document_label` | STRING | Libellé de l'écriture comptable parente (en-tête du document) |
-| `invoice_number` | STRING | Numéro de la facture associée, si cette écriture est liée à une facture |
-| `fec_pieceref` | STRING | Référence de pièce FEC (`piece_number`), utilisée pour l'export réglementaire français (FEC) |
-| `invoice_link` | STRING | URL du document joint (PDF de facture ou reçu), le cas échéant |
-| `document_created_at` | TIMESTAMP | Horodatage de création de l'écriture comptable parente |
-| `document_updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour de l'écriture comptable parente |
-
-#### `analytical_ledger`
-
-Toutes les lignes d'écritures de journal, enrichies de leur **tag analytique principal** et des bornes de leur exercice fiscal. Structure identique à celle de `general_ledger`, avec trois colonnes supplémentaires. `_quanti_date` = `date`.
-
-Pour les lignes portant plusieurs tags analytiques, seul `categories[0]` (le tag principal) est exposé ici : utilisez la table `tags` pour la ventilation complète de tous les tags avec leurs pondérations.
-
-| Champ | Type | Description |
-|---|---|---|
-| *(tous les champs de `general_ledger`)* | - | Mêmes colonnes que `general_ledger` |
-| `analytical_code` | STRING | Code du tag analytique principal (`categories[0].analytical_code`), null si aucun tag n'est affecté |
-| `fiscal_start_date` | DATE | Date de début de l'exercice fiscal contenant cette écriture |
-| `fiscal_end_date` | DATE | Date de fin de l'exercice fiscal contenant cette écriture |
 
 :::caution
 **`general_ledger` et `analytical_ledger` : les modifications d'écritures existantes ne sont pas resynchronisées automatiquement**
@@ -398,7 +206,421 @@ La date comptable (`date`) utilisée comme `_quanti_date` est fixée à la créa
 Pour capturer les mises à jour d'écritures existantes, allez dans l'onglet **Historical data** du connecteur et lancez un rechargement sur la période concernée.
 :::
 
-***
+## Tables de dimensions
+
+### Bank accounts
+
+Comptes bancaires liés à Pennylane. Comptes bancaires liés à Pennylane. Récupérés intégralement à chaque exécution : l'endpoint bank_accounts n'a aucun paramètre de filtre.
+
+Table: `bank_accounts`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | Identifiant du compte bancaire |
+| `name` | STRING | Nom du compte bancaire |
+| `currency` | STRING | Devise du compte |
+| `bank_establishment_id` | INTEGER | Identifiant de l'établissement bancaire |
+| `journal_id` | INTEGER | Identifiant du journal associé |
+| `ledger_account_id` | INTEGER | Identifiant du compte comptable associé |
+| `created_at` | TIMESTAMP | Horodatage de création |
+| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `balance` | FLOAT | Solde actuel du compte |
+
+</details>
+
+### Companies
+
+Entité juridique de l'entreprise connectée. Identifier l'entreprise Pennylane à laquelle cette connexion est rattachée. L'API publique n'expose que le profil de l'entreprise courante via /me (id, nom, numéro d'immatriculation) ; elle n'a pas d'endpoint de détail ou de liste des entreprises, cette table est donc volontairement réduite par rapport à l'export 'companies' du Data Sharing.
+
+Table: `companies`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | Identifiant de l'entreprise |
+| `name` | STRING | Raison sociale de l'entreprise |
+| `registration_number` | STRING | Numéro d'immatriculation de l'entreprise (SIREN/SIRET ou équivalent local) |
+
+</details>
+
+### Customers
+
+Données clients avec identification et localisation. Données clients avec identification et localisation. Récupérées intégralement à chaque exécution : l'endpoint customers n'a pas de filtre de date documenté.
+
+Table: `customers`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | Identifiant du client |
+| `name` | STRING | Nom du client |
+| `customer_type` | STRING | 'company' ou 'individual' |
+| `ledger_account_id` | INTEGER | Identifiant du compte comptable associé |
+| `registration_number` | STRING | Numéro d'immatriculation du client |
+| `vat_number` | STRING | Numéro de TVA du client |
+| `postal_code` | STRING | Code postal de l'adresse de facturation |
+| `city` | STRING | Ville de l'adresse de facturation |
+| `country_alpha2` | STRING | Pays de l'adresse de facturation (ISO alpha-2) |
+| `external_reference` | STRING | Référence du système externe |
+| `created_at` | TIMESTAMP | Horodatage de création |
+| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour |
+
+</details>
+
+### Fiscal years
+
+Périodes des exercices fiscaux. Périodes des exercices fiscaux, pour borner les états comptables à un exercice clos ou ouvert.
+
+Table: `fiscal_years`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | Identifiant de l'exercice fiscal |
+| `start_date` | DATE | Date de début de l'exercice fiscal |
+| `end_date` | DATE | Date de fin de l'exercice fiscal |
+| `status` | STRING | Statut de l'exercice fiscal : open, reopen, closed ou frozen |
+| `created_at` | TIMESTAMP | Horodatage de création |
+| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour |
+
+</details>
+
+### Quotes
+
+Devis clients avec statut et montants. Jointure avec customer_invoices sur customer_invoices.quote_id = quotes.id. Devis clients, pour suivre devis -> facture -> paiement via customer_invoices.quote_id. Récupérés en entier à chaque exécution : l'endpoint quotes ne filtre que sur id, customer_id et status.
+
+Table: `quotes`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | Identifiant du devis |
+| `quote_number` | STRING | Numéro du devis |
+| `label` | STRING | Libellé du devis |
+| `external_reference` | STRING | Référence du système externe |
+| `customer_id` | INTEGER | Identifiant du client |
+| `quote_date` | DATE | Date d'émission du devis |
+| `expiry_date` | DATE | Date d'expiration du devis |
+| `status` | STRING | Statut du devis : pending, accepted, denied, invoiced, expired |
+| `currency` | STRING | Devise du devis (ISO 4217) |
+| `archived_at` | TIMESTAMP | Horodatage d'archivage, null si non archivé |
+| `created_at` | TIMESTAMP | Horodatage de création |
+| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `amount` | FLOAT | Montant total du devis, TTC, en euros |
+| `currency_amount` | FLOAT | Montant total du devis, TTC, dans la devise du devis |
+| `currency_amount_before_tax` | FLOAT | Montant HT du devis, dans la devise du devis |
+| `tax` | FLOAT | Montant total des taxes |
+| `currency_tax` | FLOAT | Montant total des taxes, dans la devise du devis |
+
+</details>
+
+### Suppliers
+
+Entités juridiques des fournisseurs. Entités juridiques des fournisseurs. Récupérées en totalité à chaque exécution, l'endpoint suppliers n'ayant pas de filtre de date documenté.
+
+Table: `suppliers`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | Identifiant du fournisseur |
+| `name` | STRING | Nom du fournisseur |
+| `ledger_account_id` | INTEGER | Identifiant du compte comptable associé |
+| `registration_number` | STRING | Numéro d'immatriculation du fournisseur |
+| `vat_number` | STRING | Numéro de TVA du fournisseur |
+| `postal_code` | STRING | Code postal de l'adresse postale |
+| `city` | STRING | Ville de l'adresse postale |
+| `country_alpha2` | STRING | Pays de l'adresse postale (ISO alpha-2) |
+| `external_reference` | STRING | Référence du système externe |
+| `created_at` | TIMESTAMP | Horodatage de création |
+| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour |
+| `due_date_delay` | INTEGER | Délai de paiement par défaut accordé par le fournisseur, en jours (ex. 30, 60). Appliqué selon due_date_rule. Null si non défini sur le fournisseur |
+| `due_date_rule` | STRING | Mode de calcul de la date d'échéance à partir de due_date_delay : days (date de facture + N jours) ou days_or_end_of_month (N jours fin de mois). Null si non défini sur le fournisseur |
+| `payment_method` | STRING | Mode de paiement par défaut du fournisseur : automatic_transfer, manual_transfer, automatic_debiting, bill_of_exchange, check, cash, card ou other. Null si non défini sur le fournisseur |
+
+</details>
+
+### Tags
+
+Affectations d'étiquettes analytiques aux lignes d'écritures, à raison d'une ligne par couple (ligne, étiquette). Affectations d'étiquettes analytiques aux lignes d'écritures, à raison d'une ligne par couple (ligne, étiquette) ; une ligne peut porter plusieurs étiquettes pondérées. Modélisée comme une dimension (comme la version Redshift) mais récupérée en incrémental, car le filtre de date de ledger_entry_lines est documenté, contrairement aux autres dimensions de ce connecteur ; relire tout le grand livre à chaque exécution serait du gaspillage.
+
+Table: `tags`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `analytical_ledger_id` (clé) | INTEGER | Ligne d'écriture comptable à laquelle appartient cette affectation de tag |
+| `tag_label` (clé) | STRING | Libellé de l'étiquette analytique |
+| `tag_group` (clé) | STRING | Libellé du groupe d'étiquettes analytiques, résolu depuis le dictionnaire category_groups |
+| `tag_weight` (clé) | FLOAT | Part du montant de la ligne attribuée à ce tag (0-1) |
+
+</details>
+
+## Tables de faits
+
+### Analytical ledger
+
+Toutes les lignes d'écritures comptables avec leur étiquette analytique principale, au niveau le plus fin. Toutes les lignes d'écritures comptables avec leur étiquette analytique principale. Une ligne peut porter plusieurs étiquettes analytiques pondérées dans Pennylane ; cette table n'expose que la première/principale pour reproduire la forme à colonne unique de Redshift. Voir le prebuild 'tags' pour la ventilation complète (ligne x étiquette) avec les pondérations.
+
+Table: `analytical_ledger`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | Identifiant de la ligne d'écriture comptable |
+| `date` | DATE | Date comptable |
+| `label` | STRING | Libellé de la ligne |
+| `credit` | FLOAT | Montant au crédit |
+| `plan_item_number` | STRING | Numéro de compte du plan comptable |
+| `journal_code` | STRING | Code du journal, résolu depuis le dictionnaire des journaux |
+| `journal_label` | STRING | Libellé du journal, résolu depuis le dictionnaire des journaux |
+| `document_id` | INTEGER | Identifiant de l'écriture comptable parente |
+| `document_label` | STRING | Libellé de l'écriture comptable parente |
+| `invoice_number` | STRING | Numéro de la facture liée, le cas échéant |
+| `invoice_link` | STRING | Lien vers le document joint, le cas échéant |
+| `fec_pieceref` | STRING | Référence de la pièce FEC (piece_number) |
+| `document_created_at` | TIMESTAMP | Horodatage de création de l'écriture comptable parente |
+| `document_updated_at` | TIMESTAMP | Horodatage de dernière mise à jour de l'écriture comptable parente |
+| `analytical_code` | STRING | Code de l'étiquette analytique principale attribuée à cette ligne (voir la table « tags » pour la ventilation complète multi-étiquettes avec pondérations) |
+| `fiscal_start_date` | DATE | Date de début de l'exercice comptable contenant cette écriture |
+| `fiscal_end_date` | DATE | Date de fin de l'exercice fiscal contenant cette écriture |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `debit` | FLOAT | Montant au débit |
+
+</details>
+
+### Bank transactions
+
+Transactions bancaires avec dates d'exécution et statut de rapprochement. Transactions bancaires avec dates d'exécution, client/fournisseur rapproché et statut de rapprochement.
+
+Table: `bank_transactions`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | Identifiant de la transaction |
+| `execution_date` | DATE | Date de la transaction |
+| `label` | STRING | Libellé de la transaction |
+| `currency` | STRING | Devise de la transaction |
+| `currency_amount` | FLOAT | Montant dans la devise de la transaction |
+| `outstanding_balance` | FLOAT | Solde du compte bancaire après cette transaction |
+| `bank_account_id` | INTEGER | Identifiant du compte bancaire |
+| `customer_id` | INTEGER | Identifiant du client rapproché, le cas échéant |
+| `supplier_id` | INTEGER | Identifiant du fournisseur rapproché, le cas échéant |
+| `archived_at` | TIMESTAMP | Horodatage d'archivage, si archivé |
+| `created_at` | TIMESTAMP | Horodatage de création |
+| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `amount` | FLOAT | Montant de la transaction |
+
+</details>
+
+### Customer invoice lines
+
+Lignes des factures et avoirs émis aux clients, avec leur période d'imputation. Lignes de facture avec leur période d'imputation, pour affecter les montants facturés à la période qu'ils couvrent.
+
+Table: `customer_invoice_lines`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | Identifiant de la ligne de facture |
+| `invoice_id` | INTEGER | Identifiant de la facture ou de l'avoir parent (jointure sur customer_invoices.id) |
+| `invoice_number` | STRING | Numéro de la facture ou de l'avoir parent |
+| `issue_date` | DATE | Date d'émission de la facture ou de l'avoir parent |
+| `label` | STRING | Libellé de la ligne |
+| `description` | STRING | Description de la ligne |
+| `product_id` | INTEGER | Identifiant du produit vendu sur la ligne, null si aucun |
+| `unit` | STRING | Unité de la quantité |
+| `currency` | STRING | Devise de la facture parente, s'applique à currency_amount_before_tax |
+| `vat_rate` | STRING | Code du taux de TVA (par exemple FR_200, exempt) |
+| `imputation_start_date` | DATE | Date de début de la période d'imputation de la ligne, null si non définie |
+| `imputation_end_date` | DATE | Date de fin de la période d'imputation de la ligne, null si non définie |
+| `created_at` | TIMESTAMP | Horodatage de création |
+| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `quantity` | FLOAT | Nombre d'unités |
+| `amount` | FLOAT | Total de la ligne en euros, toutes taxes comprises, après remise |
+| `tax` | FLOAT | Montant de taxe de la ligne en euros |
+| `currency_amount_before_tax` | FLOAT | Total de la ligne hors taxes, dans la devise de la facture |
+
+</details>
+
+### Customer invoices
+
+Factures émises aux clients. Factures émises aux clients, avec statut de paiement et solde restant dû.
+
+Table: `customer_invoices`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | Identifiant de la facture |
+| `issue_date` | DATE | Date d'émission de la facture |
+| `deadline` | DATE | Échéance de paiement |
+| `customer_id` | INTEGER | Identifiant du client |
+| `invoice_number` | STRING | Numéro de facture |
+| `label` | STRING | Libellé de la facture |
+| `currency` | STRING | Devise de la facture |
+| `status` | STRING | Statut de la facture (par ex. paid, partially_paid, late, cancelled, partially_cancelled, credit_note). Une facture annulée a quand même is_paid = true et outstanding_balance = 0 : se fier à ce champ |
+| `is_paid` | BOOLEAN | Indique si la facture est entièrement payée |
+| `is_draft` | BOOLEAN | Indique si la facture est encore un brouillon |
+| `outstanding_balance` | FLOAT | Montant restant à payer, toutes taxes comprises |
+| `external_reference` | STRING | Référence du système externe |
+| `quote_id` | INTEGER | Identifiant du devis à l'origine de la facture, null si aucun (jointure sur quotes.id) |
+| `credited_invoice_id` | INTEGER | Sur un avoir, identifiant de la facture qu'il annule (jointure avec customer_invoices.id) ; null sur une facture ordinaire |
+| `created_at` | TIMESTAMP | Horodatage de création |
+| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `amount` | FLOAT | Montant total de la facture, TTC |
+| `tax` | FLOAT | Montant total des taxes |
+
+</details>
+
+### General ledger
+
+Toutes les lignes d'écritures de journal au niveau le plus fin, pour une comptabilité complète. Toutes les lignes d'écritures de journal au niveau le plus fin, pour une comptabilité complète. Construite en joignant côté client les ledger_entry_lines à leurs ledger_entries parentes (pour les champs d'en-tête de facture/document) et au dictionnaire des journaux (pour le code/libellé du journal), car l'API ne les intègre pas dans l'objet ligne. Les champs sans équivalent dans l'API (thirdparty_*, created_by, lettering, plan_item_label) sont volontairement omis : voir CONNECTOR_SPEC.md.
+
+Table: `general_ledger`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | Identifiant de la ligne d'écriture comptable |
+| `date` | DATE | Date comptable |
+| `label` | STRING | Libellé de la ligne |
+| `plan_item_number` | STRING | Numéro de compte du plan comptable |
+| `journal_code` | STRING | Code du journal, résolu depuis le dictionnaire des journaux |
+| `journal_label` | STRING | Libellé du journal, résolu depuis le dictionnaire des journaux |
+| `document_id` | INTEGER | Identifiant de l'écriture comptable parente |
+| `document_label` | STRING | Libellé de l'écriture comptable parente |
+| `invoice_number` | STRING | Numéro de la facture liée, le cas échéant |
+| `fec_pieceref` | STRING | Référence de la pièce FEC (piece_number) |
+| `invoice_link` | STRING | Lien vers le document joint, le cas échéant |
+| `document_created_at` | TIMESTAMP | Horodatage de création de l'écriture comptable parente |
+| `document_updated_at` | TIMESTAMP | Horodatage de dernière mise à jour de l'écriture comptable parente |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `debit` | FLOAT | Montant au débit |
+| `credit` | FLOAT | Montant au crédit |
+
+</details>
+
+### Supplier invoices
+
+Factures fournisseurs reçues par différents canaux. Factures fournisseurs reçues par différents canaux, avec statut de paiement et solde restant dû.
+
+Table: `supplier_invoices`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | Identifiant de la facture |
+| `issue_date` | DATE | Date d'émission de la facture |
+| `deadline` | DATE | Échéance de paiement |
+| `supplier_id` | INTEGER | Identifiant du fournisseur |
+| `invoice_number` | STRING | Numéro de facture |
+| `currency` | STRING | Devise de la facture |
+| `payment_status` | STRING | Statut du paiement (par ex. to_be_paid, paid) |
+| `is_paid` | BOOLEAN | Indique si la facture est entièrement payée |
+| `outstanding_balance` | FLOAT | Montant restant à payer, toutes taxes comprises |
+| `source` | STRING | Canal d'import (par ex. dropbox, email, manual) |
+| `external_reference` | STRING | Référence du système externe |
+| `created_at` | TIMESTAMP | Horodatage de création |
+| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `amount` | FLOAT | Montant total de la facture, TTC |
+| `tax` | FLOAT | Montant total des taxes |
+
+</details>
+
+
 
 ## Pennylane API ou Pennylane (Redshift)
 

@@ -67,45 +67,178 @@ Avant de connecter HubSpot à QUANTI:, assurez-vous de disposer des éléments s
 
 ***
 
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
 ## Pre-built reports
+
+Ce connecteur propose 8 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
 {% hint style="warning" %}
 **Avertissement sur les schémas dynamiques** : certaines tables (Deals, Contacts, Leads) ont un schéma dynamique qui dépend des propriétés natives et personnalisées configurées dans votre compte HubSpot. Les champs réellement présents dans ces tables varient selon votre configuration HubSpot. Toutes les propriétés standard de HubSpot sont incluses, ainsi que toutes les propriétés personnalisées que vous avez créées.
 {% endhint %}
 
-### Objets CRM (entités principales)
+### Contacts
 
-Ces tables contiennent vos données CRM principales et ont un schéma dynamique qui s'adapte à la configuration de vos propriétés HubSpot.
+La liste des contacts de votre compte HubSpot.
 
-* **Deals** : enregistrements complets des transactions de votre CRM HubSpot, avec toutes leurs propriétés (standard et personnalisées). Les propriétés standard comprennent le nom de la transaction, le montant, la date de clôture, la phase de la transaction, le pipeline, le propriétaire de la transaction, la date de création, la date de dernière modification et la source de la transaction. Les propriétés personnalisées que vous avez créées (par exemple des champs propres à votre processus métier, des données d'intégration, des champs calculés) sont incluses automatiquement. Indispensable pour l'analyse du pipeline de vente, les prévisions de chiffre d'affaires et l'analyse des transactions gagnées et perdues. Le schéma s'adapte à votre configuration HubSpot, les nouvelles propriétés sont donc synchronisées automatiquement.
-* **Contacts** : enregistrements complets des contacts avec toutes leurs propriétés, dont les champs standard (e-mail, prénom, nom, entreprise, téléphone, phase du cycle de vie, statut du lead, source d'origine, date de création, date de dernière activité) et toutes les propriétés personnalisées que vous avez définies (données démographiques personnalisées, scores de qualification, métriques d'engagement, données d'intégration). Essentiel pour l'analyse marketing, le scoring des leads, la segmentation et le suivi du parcours client. Permet d'analyser le comportement des contacts, les chemins de conversion et les schémas d'engagement.
-* **Leads** : enregistrements des leads de votre compte HubSpot avec toutes leurs propriétés. Dans HubSpot, les leads peuvent représenter différentes étapes ou différents types de prospects selon la configuration de votre processus de vente. Inclut les propriétés standard des leads et les champs personnalisés propres à leur qualification et à leur routage. Utilisé pour l'analyse de la génération de leads, le suivi du tunnel de qualification et l'attribution des sources de leads.
-* **Forms** : configuration et métadonnées des formulaires marketing et non marketing. Contient le détail des formulaires, dont le GUID du formulaire (identifiant unique), son nom, son type (intégré, autonome, pop-up), la date de création, la date de dernière mise à jour, l'URL de redirection, les paramètres de notification des soumissions, la configuration des champs, les paramètres de style, le message de remerciement et les métriques de performance du formulaire. Indispensable pour comprendre la structure des formulaires, suivre leurs modifications dans le temps et analyser quels formulaires génèrent des conversions. Se rattache à la table Form Submissions pour une analyse complète des soumissions.
+Table: `contacts`
 
-### Tables d'association (relations)
+<details>
+<summary>Colonnes</summary>
 
-Ces tables décrivent les relations entre les différents objets CRM, ce qui permet des analyses portant sur plusieurs objets et le suivi des relations.
+#### Dimensions
 
-* **Deal Contact Associations** : relie les transactions aux contacts associés, en établissant la relation plusieurs-à-plusieurs entre ces entités. Contient des paires identifiant de transaction et identifiant de contact, avec les horodatages d'association. Indispensable pour comprendre qui intervient dans chaque transaction, analyser l'influence des contacts sur l'issue des transactions et construire des réseaux de relations. Permet des analyses comme « quels contacts sont associés aux transactions gagnées » ou « nombre moyen de contacts par transaction selon la taille de la transaction ».
-* **Lead Contact Associations** : décrit la relation entre les leads et les contacts dans votre CRM HubSpot. Contient des paires identifiant de lead et identifiant de contact. Utile pour suivre les chemins de conversion des leads en contacts, comprendre les hiérarchies de relations et analyser comment les leads sont qualifiés et convertis en contacts actifs. Sert à l'analyse du nurturing des leads et à l'optimisation du tunnel de conversion.
+| Colonne | Type | Description |
+|---|---|---|
+| `hubspot_id` (clé) | INTEGER | Identifiant du contact HubSpot |
+| `archived` | BOOLEAN | Indique si le contact est archivé |
 
-### Pipeline et phases
+</details>
 
-Ces tables fournissent la structure du pipeline de vente et le suivi des phases, pour analyser la progression des transactions.
+### Deal Contact Associations
 
-* **Deal Pipeline** : configuration du pipeline de vente et phase actuelle des transactions. Contient l'identifiant de la transaction, l'identifiant du pipeline, l'identifiant de la phase, le libellé de la phase, l'ordre d'affichage de la phase, la probabilité (pourcentage de chances de gain pour la phase), l'indicateur de transaction gagnée et les horodatages des phases. Indispensable pour l'analyse du tunnel de vente, le calcul des taux de conversion par phase, le suivi de la vélocité des transactions et la surveillance de la santé du pipeline. Permet d'analyser les schémas de progression entre phases, d'identifier les goulots d'étranglement et de mesurer la précision des prévisions par phase du pipeline.
+La liste des associations entre deals et contacts.
 
-### Tables de transactions (événements et activités)
+Table: `deal_contact`
 
-Ces tables enregistrent les événements horodatés et les activités des utilisateurs dans HubSpot.
+<details>
+<summary>Colonnes</summary>
 
-* **Form Submissions** : événements de soumission de formulaire, avec les valeurs des champs saisies et le contexte de la page. Contient le GUID du formulaire (lien vers la table Forms), l'identifiant de conversion (identifiant unique de la soumission), l'horodatage de la soumission, l'URL de la page où le formulaire a été soumis, le titre de la page, les valeurs des champs soumis (au format JSON), l'identifiant du contact (s'il est connu) et les informations de source. Essentiel pour l'analyse de la performance des formulaires, le suivi des chemins de conversion, l'attribution des sources de leads et la compréhension des contenus qui incitent à remplir les formulaires. Permet de calculer les taux de conversion des formulaires, les tendances des soumissions dans le temps et d'analyser quelles pages génèrent le plus de soumissions.
+#### Dimensions
 
-***
+| Colonne | Type | Description |
+|---|---|---|
+| `deal_id` (clé) | INTEGER | Identifiant du deal issu de l'association |
+| `contact_id` (clé) | INTEGER | Identifiant du contact issu de l'association |
 
-<a href="https://dbdiagram.io/e/67aa29e6263d6cf9a0a7bd09/67aa2dd5263d6cf9a0a82d44" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+</details>
 
-***
+### Deal Pipeline
+
+Le pipeline et l'étape actuelle de vos deals.
+
+Table: `deal_pipeline`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | STRING | Identifiant unique du pipeline |
+| `label` | STRING | Libellé d'affichage du pipeline |
+| `display_order` | INTEGER | Ordre d'affichage du pipeline |
+| `stage_id` (clé) | STRING | Identifiant unique de l'étape |
+| `stage_label` | STRING | Libellé d'affichage de l'étape |
+| `stage_display_order` | INTEGER | Ordre d'affichage de l'étape |
+
+</details>
+
+### Deals
+
+La liste des deals de votre compte HubSpot.
+
+Table: `deals`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `hubspot_id` (clé) | INTEGER | Identifiant du deal HubSpot |
+| `archived` | BOOLEAN | Indique si le deal est archivé |
+
+</details>
+
+### Form Submissions
+
+Événements de soumission de formulaire avec valeurs des champs et contexte de la page.
+
+Table: `form_submissions`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `form_guid` (clé) | STRING | Identifiant unique du formulaire (clé étrangère vers la table forms) |
+| `conversion_id` (clé) | STRING | Identifiant unique de l'envoi du formulaire |
+| `submitted_at` | TIMESTAMP | Horodatage de soumission du formulaire |
+| `values` | STRING | Valeurs des champs du formulaire soumises, sous forme de chaîne JSON |
+| `page_url` | STRING | URL de la page où le formulaire a été envoyé |
+
+</details>
+
+### Forms
+
+Configuration et métadonnées des formulaires marketing et non marketing.
+
+Table: `forms`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `portal_id` | INTEGER | Identifiant du portail HubSpot |
+| `guid` (clé) | STRING | Identifiant unique du formulaire |
+| `name` | STRING | Nom du formulaire |
+| `form_type` | STRING | Type du formulaire (marketing, non-marketing) |
+| `created_at` | TIMESTAMP | Horodatage de création du formulaire |
+| `updated_at` | TIMESTAMP | Horodatage de dernière mise à jour du formulaire |
+| `is_published` | BOOLEAN | Indique si le formulaire est publié |
+| `submit_text` | STRING | Texte affiché sur le bouton d'envoi |
+| `redirect` | STRING | URL de redirection après envoi du formulaire |
+| `captcha_enabled` | BOOLEAN | Indique si le CAPTCHA est activé |
+| `deletable` | BOOLEAN | Indique si le formulaire peut être supprimé |
+| `cloneable` | BOOLEAN | Indique si le formulaire peut être cloné |
+| `editable` | BOOLEAN | Indique si le formulaire peut être modifié |
+
+</details>
+
+### Lead Contact Associations
+
+La liste des associations entre leads et contacts.
+
+Table: `lead_contact`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `lead_id` (clé) | INTEGER | Identifiant du lead issu de l'association |
+| `contact_id` (clé) | INTEGER | Identifiant du contact issu de l'association |
+
+</details>
+
+### Leads
+
+La liste des leads de votre compte HubSpot.
+
+Table: `leads`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `hubspot_id` (clé) | INTEGER | Identifiant du lead HubSpot |
+| `archived` | BOOLEAN | Indique si le lead est archivé |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Dépannage
 

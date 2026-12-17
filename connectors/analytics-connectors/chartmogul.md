@@ -78,17 +78,27 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
+
+This connector comes with 3 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
+
+## Dimension tables
 
 ### Customers
 
 Current state of all customers with their subscription status, location and MRR.
 
+Table: `customers`
+
+<details>
+<summary>Columns</summary>
+
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `uuid` | STRING | ChartMogul customer UUID (primary key) |
+| `uuid` (key) | STRING | ChartMogul customer UUID |
 | `external_id` | STRING | External ID from the billing system |
 | `name` | STRING | Customer display name |
 | `email` | STRING | Customer email address |
@@ -110,15 +120,24 @@ Current state of all customers with their subscription status, location and MRR.
 | `mrr` | FLOAT | Current Monthly Recurring Revenue in account currency |
 | `arr` | FLOAT | Current Annual Recurring Revenue in account currency |
 
+</details>
+
+## Fact tables
+
 ### Key Metrics
 
 All key subscription metrics per day: MRR, ARR, churn rate, LTV, customers, ASP, ARPA.
+
+Table: `key_metrics`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `date` | DATE | End of the interval date (primary key) |
+| `date` (key) | DATE | End of the interval date |
 
 #### Metrics
 
@@ -141,15 +160,22 @@ All key subscription metrics per day: MRR, ARR, churn rate, LTV, customers, ASP,
 | `arpa` | INTEGER | Average Revenue Per Account in cents |
 | `arpa_percentage_change` | FLOAT | ARPA percentage change vs previous interval |
 
+</details>
+
 ### MRR
 
 Daily MRR breakdown: new business, expansion, contraction, churn, reactivation.
+
+Table: `mrr`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `date` | DATE | End of the interval date (primary key) |
+| `date` (key) | DATE | End of the interval date |
 
 #### Metrics
 
@@ -163,7 +189,9 @@ Daily MRR breakdown: new business, expansion, contraction, churn, reactivation.
 | `mrr_churn` | INTEGER | Churn MRR in cents (cancellations) |
 | `mrr_reactivation` | INTEGER | Reactivation MRR in cents (returning customers) |
 
-***
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

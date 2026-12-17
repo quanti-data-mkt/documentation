@@ -24,14 +24,68 @@ La connexion de Mailchimp à QUANTI: nécessite l'accès à un compte [Mailchimp
 
 ***
 
-## <mark style="background-color:blue;">Pre-built reports</mark>
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-* **campaigns\_history** : stocke la configuration et les métadonnées des campagnes e-mail, notamment la configuration d'envoi, les options de mise en forme et la planification.
-* **campaign\_recipient\_history** : associe chaque campagne à ses destinataires, en enregistrant quels membres ont reçu quelles campagnes et leur statut de remise.
-* **campaign\_recipient\_activity** : capture les interactions des destinataires, comme les ouvertures, les clics et les rebonds, pour un suivi détaillé de l'engagement.
-* **lists\_history** : représente la structure et les métadonnées des listes de diffusion, notamment les réglages de la liste, les informations de création et la gestion des abonnements.
-* **members\_history** : conserve des enregistrements détaillés sur chaque abonné, notamment les identifiants, les préférences, les sources d'abonnement et l'historique des statuts.
+Ce connecteur propose 5 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-***
+## Tables de dimensions
 
-<a href="https://dbdiagram.io/e/682704361227bdcb4e9c9d5b/6827045e1227bdcb4e9ca579" class="button primary" data-icon="table-tree">Pre-built reports et définitions  </a>
+### Campaigns history
+
+Table contenant la configuration complète et les métadonnées de toutes les campagnes e-mail (newsletters, promotions, tests A/B, RSS). Stocke des attributs tels que le type de campagne, les paramètres d'envoi, les options de suivi, les réglages de personnalisation et les résultats des tests multivariés.
+
+Table: `campaigns_history`
+
+<details>
+<summary>Colonnes</summary>
+
+</details>
+
+### Lists history
+
+Contient l'historique des listes/audiences e-mail : coordonnées, paramètres par défaut des campagnes et paramètres d'abonnement.
+
+Table: `lists_history`
+
+<details>
+<summary>Colonnes</summary>
+
+</details>
+
+## Tables de faits
+
+### Campaign recipient activity
+
+Enregistre les actions des destinataires sur les campagnes e-mail, dont ouvertures, clics et rebonds, avec horodatages et adresses IP.
+
+Table: `campaigns_recipient_activity`
+
+<details>
+<summary>Colonnes</summary>
+
+</details>
+
+### Campaign recipient history
+
+Liste les destinataires ciblés par chaque campagne avec leurs associations de campagne, de membre et de liste.
+
+Table: `campaigns_recipient_history`
+
+<details>
+<summary>Colonnes</summary>
+
+</details>
+
+### Members history
+
+Suit le détail des abonnés et leurs listes, dont l'e-mail, la localisation, le statut d'abonnement et les métriques d'engagement.
+
+Table: `members_history`
+
+<details>
+<summary>Colonnes</summary>
+
+</details>
+
+<!-- End of the pre-built reports -->

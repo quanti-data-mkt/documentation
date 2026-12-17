@@ -11,6 +11,13 @@ import { Steps } from '@astrojs/starlight/components';
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">3</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Pre-built reports</p><ul><li><a href="#core-web-vitals">Core Web Vitals</a> <code>core_web_vitals</code></li><li><a href="#core-web-vitals-weekly-history">Core Web Vitals (weekly history)</a> <code>core_web_vitals_weekly</code></li><li><a href="#crux-metrics-detailed">CrUX Metrics (detailed)</a> <code>crux_metrics</code></li></ul></div>
+</div>
+</div>
+
 ## Présentation
 
 Le connecteur Chrome UX Report vous donne les performances web en conditions réelles des sites que vous suivez, les vôtres et ceux de vos concurrents, telles que Google les mesure auprès des utilisateurs de Chrome via l'API [Chrome UX Report](https://developer.chrome.com/docs/crux) (CrUX). Utilisez-le pour suivre vos Core Web Vitals (LCP, INP, CLS) jour après jour, voir comment ils ont évolué sur les 9 derniers mois, comparer votre vitesse de chargement et votre réactivité à celles de vos concurrents, et les rapprocher de vos résultats SEO et de conversion.
@@ -75,16 +82,10 @@ Le connecteur s'authentifie avec une clé API Google. La même clé lit l'API qu
 
 ***
 
+
 ## Pre-built reports
 
-Chaque valeur couvre une **fenêtre de 28 jours** de chargements de pages. L'API Chrome UX Report n'a pas de paramètre de date : elle renvoie toujours la dernière fenêtre, que Google actualise une fois par jour, avec environ deux jours de retard sur la date du jour. Le connecteur charge donc un **instantané** à chaque exécution :
-
-* `core_web_vitals` et `crux_metrics` reçoivent la dernière fenêtre, de sorte qu'une exécution quotidienne construit au fil du temps un historique jour par jour.
-* `core_web_vitals_weekly` reçoit des fenêtres hebdomadaires issues de l'API History. « Hebdomadaire » désigne le rythme auquel Google publie un nouveau point : chaque point couvre toujours 28 jours et se termine un samedi, si bien que deux points voisins ont trois semaines en commun. Une exécution quotidienne ajoute la dernière semaine publiée par Google. Un chargement d'historique ajoute les semaines qui se terminent dans sa plage de dates, dans la limite des 40 dernières semaines (environ 9 mois).
-
-Utilisez `core_web_vitals` pour la valeur la plus récente, et `core_web_vitals_weekly` pour voir la tendance sur les mois passés.
-
-Chaque site est interrogé pour quatre appareils : `PHONE`, `DESKTOP`, `TABLET`, et `ALL` pour tous les appareils réunis. `collection_last_date` identifie la fenêtre de chaque ligne.
+Ce connecteur propose 3 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
 :::note
 Chaque exécution est **ajoutée à la suite** : deux exécutions qui voient la même fenêtre donnent plusieurs copies de la même ligne. Une nouvelle semaine sort une fois par semaine, donc les exécutions quotidiennes intermédiaires chargent de nouveau la même semaine. Conservez la copie la plus récente par site, appareil et fenêtre avant d'agréger :
@@ -99,93 +100,125 @@ QUALIFY ROW_NUMBER() OVER (
 Pour `crux_metrics`, ajoutez `metric` et `bin_label` au `PARTITION BY`.
 :::
 
-**core\_web\_vitals** : une ligne par site, appareil et exécution. Le 75e centile et les parts « good », « needs improvement » et « poor » des Core Web Vitals et des principales métriques de chargement.
+### Core Web Vitals
+
+Core Web Vitals de chaque site que vous suivez, mesurés par Google sur de vrais utilisateurs de Chrome sur une fenêtre glissante de 28 jours. Une ligne par site, appareil et jour : 75e percentile et parts « bon » / « à améliorer » / « mauvais » de LCP, INP, CLS, FCP et TTFB. Google met à jour la fenêtre chaque jour avec environ deux jours de retard ; les jours passés ne peuvent pas être rechargés. Suivre jour par jour la vitesse de chargement et la réactivité réelles de votre site et les comparer à celles de vos concurrents.
+
+Table: `core_web_vitals`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `form_factor` | STRING | Appareil couvert par la mesure : PHONE, DESKTOP, TABLET ou ALL. |
-| `collection_first_date` | DATE | Premier jour de la fenêtre de 28 jours (heure du Pacifique). |
-| `collection_last_date` | DATE | Dernier jour de la fenêtre de 28 jours (heure du Pacifique). |
-| `lcp_p75` | FLOAT | Largest Contentful Paint au 75e centile, en ms. |
-| `lcp_good` / `lcp_needs_improvement` / `lcp_poor` | FLOAT | Part des chargements de pages dans chaque tranche LCP, entre 0 et 1. |
-| `inp_p75` | FLOAT | Interaction to Next Paint au 75e centile, en ms. |
-| `inp_good` / `inp_needs_improvement` / `inp_poor` | FLOAT | Part des chargements de pages dans chaque tranche INP, entre 0 et 1. |
-| `cls_p75` | FLOAT | Cumulative Layout Shift au 75e centile (score sans unité). |
-| `cls_good` / `cls_needs_improvement` / `cls_poor` | FLOAT | Part des chargements de pages dans chaque tranche CLS, entre 0 et 1. |
-| `fcp_p75` | FLOAT | First Contentful Paint au 75e centile, en ms. |
-| `fcp_good` / `fcp_needs_improvement` / `fcp_poor` | FLOAT | Part des chargements de pages dans chaque tranche FCP, entre 0 et 1. |
-| `ttfb_p75` | FLOAT | Time to First Byte au 75e centile, en ms. |
-| `ttfb_good` / `ttfb_needs_improvement` / `ttfb_poor` | FLOAT | Part des chargements de pages dans chaque tranche TTFB, entre 0 et 1. |
+| `form_factor` (clé) | STRING | Appareil couvert par la mesure : PHONE, DESKTOP, TABLET, ou ALL pour tous les appareils confondus. |
+| `collection_first_date` | DATE | Premier jour de la fenêtre de 28 jours agrégée par Google (heure du Pacifique). |
+| `collection_last_date` (clé) | DATE | Dernier jour de la fenêtre de 28 jours agrégée par Google (heure du Pacifique). C'est aussi le _quanti_date de la ligne. |
 
-Les trois tranches sont celles que Google renvoie pour chaque métrique ; la somme de leurs parts vaut environ 1.
-
-**crux\_metrics** : la distribution complète de chaque métrique Chrome UX Report. Une ligne par site, appareil, exécution, métrique et tranche : les tranches d'histogramme avec leur part et le 75e centile de la métrique, plus les métriques de type fraction comme les types de navigation.
+#### Métriques
 
 | Colonne | Type | Description |
 |---|---|---|
-| `form_factor` | STRING | Appareil couvert par la mesure : PHONE, DESKTOP, TABLET ou ALL. |
-| `metric` | STRING | Nom de la métrique Chrome UX Report, par exemple `largest_contentful_paint`, `navigation_types`. |
-| `bin_label` | STRING | Tranche : `start-end` pour un histogramme (par exemple `0-2500`, `4000+`), ou la catégorie pour une métrique de type fraction (par exemple `navigate`, `reload`). |
-| `bin_start` | FLOAT | Borne inférieure de la tranche d'histogramme, dans l'unité de la métrique. Vide pour les métriques de type fraction. |
-| `bin_end` | FLOAT | Borne supérieure de la tranche d'histogramme. Vide pour la dernière tranche et pour les métriques de type fraction. |
-| `density` | FLOAT | Part des chargements de pages dans cette tranche, entre 0 et 1. |
-| `p75` | FLOAT | 75e centile de la métrique, répété sur chacune de ses tranches : ne l'additionnez pas. Vide pour les métriques de type fraction. |
-| `collection_first_date` | DATE | Premier jour de la fenêtre de 28 jours (heure du Pacifique). |
-| `collection_last_date` | DATE | Dernier jour de la fenêtre de 28 jours (heure du Pacifique). |
+| `lcp_p75` | FLOAT | Largest Contentful Paint au 75e percentile (ms) : 75 % des chargements de page ont fait au moins aussi bien. |
+| `lcp_good` | FLOAT | Part des chargements de page avec un bon Largest Contentful Paint (inférieur à 2500 ms), entre 0 et 1. |
+| `lcp_needs_improvement` | FLOAT | Part des chargements de page dont le Largest Contentful Paint est à améliorer (de 2500 ms à 4000 ms), entre 0 et 1. |
+| `lcp_poor` | FLOAT | Part des chargements de page avec un mauvais Largest Contentful Paint (supérieur à 4000 ms), entre 0 et 1. |
+| `inp_p75` | FLOAT | Interaction to Next Paint au 75e percentile (ms) : 75 % des chargements de page ont fait au moins aussi bien. |
+| `inp_good` | FLOAT | Part des chargements de page avec une bonne Interaction to Next Paint (inférieure à 200 ms), entre 0 et 1. |
+| `inp_needs_improvement` | FLOAT | Part des chargements de page dont l'Interaction to Next Paint est à améliorer (de 200 ms à 500 ms), entre 0 et 1. |
+| `inp_poor` | FLOAT | Part des chargements de page avec une mauvaise Interaction to Next Paint (supérieure à 500 ms), entre 0 et 1. |
+| `cls_p75` | FLOAT | Cumulative Layout Shift au 75e percentile (score sans unité) : 75 % des chargements de page ont fait au moins aussi bien. |
+| `cls_good` | FLOAT | Part des chargements de page avec un bon Cumulative Layout Shift (inférieur à 0.1), entre 0 et 1. |
+| `cls_needs_improvement` | FLOAT | Part des chargements de page dont le Cumulative Layout Shift est à améliorer (de 0.1 à 0.25), entre 0 et 1. |
+| `cls_poor` | FLOAT | Part des chargements de page avec un mauvais Cumulative Layout Shift (supérieur à 0.25), entre 0 et 1. |
+| `fcp_p75` | FLOAT | First Contentful Paint au 75e percentile (ms) : 75 % des chargements de page ont fait au moins aussi bien. |
+| `fcp_good` | FLOAT | Part des chargements de page avec un bon First Contentful Paint (inférieur à 1800 ms), entre 0 et 1. |
+| `fcp_needs_improvement` | FLOAT | Part des chargements de page dont le First Contentful Paint est à améliorer (de 1800 ms à 3000 ms), entre 0 et 1. |
+| `fcp_poor` | FLOAT | Part des chargements de page avec un mauvais First Contentful Paint (supérieur à 3000 ms), entre 0 et 1. |
+| `ttfb_p75` | FLOAT | Time to First Byte au 75e percentile (ms) : 75 % des chargements de page ont fait au moins aussi bien. |
+| `ttfb_good` | FLOAT | Part des chargements de page avec un bon Time to First Byte (inférieur à 800 ms), entre 0 et 1. |
+| `ttfb_needs_improvement` | FLOAT | Part des chargements de page dont le Time to First Byte est à améliorer (de 800 ms à 1800 ms), entre 0 et 1. |
+| `ttfb_poor` | FLOAT | Part des chargements de page avec un mauvais Time to First Byte (supérieur à 1800 ms), entre 0 et 1. |
 
-**core\_web\_vitals\_weekly** : l'historique hebdomadaire des Core Web Vitals, issu de l'API History de Chrome UX Report. Une ligne par site, appareil et semaine, chacune sur une fenêtre de 28 jours se terminant un samedi. Par exemple, la semaine qui se termine le samedi 14 novembre couvre la période du 18 octobre au 14 novembre, et la semaine précédente celle du 11 octobre au 7 novembre. Une exécution quotidienne ajoute la dernière semaine ; un chargement d'historique ajoute les semaines qui se terminent dans sa plage de dates, dans la limite des 40 dernières semaines. Mêmes colonnes que `core_web_vitals`. Une semaine sans trafic Chrome suffisant reste vide.
+</details>
+
+### Core Web Vitals (weekly history)
+
+Historique hebdomadaire des Core Web Vitals de chaque site suivi, issu de l'API Chrome UX Report History. Une ligne par site, appareil et semaine : 75e centile et parts bon / à améliorer / mauvais de LCP, INP, CLS, FCP et TTFB, chacun sur une fenêtre de 28 jours se terminant un samedi. Une exécution quotidienne ajoute la dernière semaine publiée par Google ; une exécution d'historique ajoute les semaines se terminant dans sa plage, jusqu'aux 40 dernières semaines (environ 9 mois). Une même semaine peut être ajoutée plusieurs fois : garder le _quanti_loaded_at le plus récent par site, appareil et collection_last_date ; une semaine sans trafic Chrome suffisant reste vide. Voyez comment la vitesse de chargement et la réactivité réelles de votre site ont évolué ces derniers mois, et comparez-les à celles de vos concurrents, dès la première exécution.
+
+Table: `core_web_vitals_weekly`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `form_factor` | STRING | Appareil couvert par la mesure : PHONE, DESKTOP, TABLET ou ALL. |
-| `collection_first_date` | DATE | Premier jour de la fenêtre de 28 jours (heure du Pacifique). |
-| `collection_last_date` | DATE | Dernier jour de la fenêtre de 28 jours, toujours un samedi (heure du Pacifique). |
-| `lcp_p75` … `ttfb_poor` | FLOAT | Les mêmes 20 colonnes de métriques que `core_web_vitals`. |
+| `form_factor` (clé) | STRING | Appareil couvert par la mesure : PHONE, DESKTOP, TABLET, ou ALL pour tous les appareils confondus. |
+| `collection_first_date` | DATE | Premier jour de la fenêtre de 28 jours agrégée par Google (heure du Pacifique). |
+| `collection_last_date` (clé) | DATE | Dernier jour de la fenêtre de 28 jours agrégée par Google (heure du Pacifique). C'est aussi le _quanti_date de la ligne. |
 
-Google ajoute une nouvelle semaine chaque lundi.
+#### Métriques
 
-```mermaid
-erDiagram
-    core_web_vitals {
-        STRING _quanti_ad_account PK "website origin"
-        DATE   collection_last_date PK "last day of the window"
-        STRING form_factor PK
-        DATE   collection_first_date
-        FLOAT  lcp_p75
-        FLOAT  inp_p75
-        FLOAT  cls_p75
-        FLOAT  fcp_p75
-        FLOAT  ttfb_p75
-        FLOAT  lcp_good "and needs_improvement, poor for each metric"
-    }
-    crux_metrics {
-        STRING _quanti_ad_account PK "website origin"
-        DATE   collection_last_date PK "last day of the window"
-        STRING form_factor PK
-        STRING metric PK
-        STRING bin_label PK
-        FLOAT  bin_start
-        FLOAT  bin_end
-        FLOAT  density
-        FLOAT  p75
-    }
-    core_web_vitals_weekly {
-        STRING _quanti_ad_account PK "website origin"
-        DATE   collection_last_date PK "a Saturday"
-        STRING form_factor PK
-        DATE   collection_first_date
-        FLOAT  lcp_p75
-        FLOAT  inp_p75
-        FLOAT  cls_p75
-    }
-    core_web_vitals ||--o{ crux_metrics : "_quanti_ad_account, collection_last_date, form_factor"
-```
+| Colonne | Type | Description |
+|---|---|---|
+| `lcp_p75` | FLOAT | Largest Contentful Paint au 75e percentile (ms) : 75 % des chargements de page ont fait au moins aussi bien. |
+| `lcp_good` | FLOAT | Part des chargements de page avec un bon Largest Contentful Paint (inférieur à 2500 ms), entre 0 et 1. |
+| `lcp_needs_improvement` | FLOAT | Part des chargements de page dont le Largest Contentful Paint est à améliorer (de 2500 ms à 4000 ms), entre 0 et 1. |
+| `lcp_poor` | FLOAT | Part des chargements de page avec un mauvais Largest Contentful Paint (supérieur à 4000 ms), entre 0 et 1. |
+| `inp_p75` | FLOAT | Interaction to Next Paint au 75e percentile (ms) : 75 % des chargements de page ont fait au moins aussi bien. |
+| `inp_good` | FLOAT | Part des chargements de page avec une bonne Interaction to Next Paint (inférieure à 200 ms), entre 0 et 1. |
+| `inp_needs_improvement` | FLOAT | Part des chargements de page dont l'Interaction to Next Paint est à améliorer (de 200 ms à 500 ms), entre 0 et 1. |
+| `inp_poor` | FLOAT | Part des chargements de page avec une mauvaise Interaction to Next Paint (supérieure à 500 ms), entre 0 et 1. |
+| `cls_p75` | FLOAT | Cumulative Layout Shift au 75e percentile (score sans unité) : 75 % des chargements de page ont fait au moins aussi bien. |
+| `cls_good` | FLOAT | Part des chargements de page avec un bon Cumulative Layout Shift (inférieur à 0.1), entre 0 et 1. |
+| `cls_needs_improvement` | FLOAT | Part des chargements de page dont le Cumulative Layout Shift est à améliorer (de 0.1 à 0.25), entre 0 et 1. |
+| `cls_poor` | FLOAT | Part des chargements de page avec un mauvais Cumulative Layout Shift (supérieur à 0.25), entre 0 et 1. |
+| `fcp_p75` | FLOAT | First Contentful Paint au 75e percentile (ms) : 75 % des chargements de page ont fait au moins aussi bien. |
+| `fcp_good` | FLOAT | Part des chargements de page avec un bon First Contentful Paint (inférieur à 1800 ms), entre 0 et 1. |
+| `fcp_needs_improvement` | FLOAT | Part des chargements de page dont le First Contentful Paint est à améliorer (de 1800 ms à 3000 ms), entre 0 et 1. |
+| `fcp_poor` | FLOAT | Part des chargements de page avec un mauvais First Contentful Paint (supérieur à 3000 ms), entre 0 et 1. |
+| `ttfb_p75` | FLOAT | Time to First Byte au 75e percentile (ms) : 75 % des chargements de page ont fait au moins aussi bien. |
+| `ttfb_good` | FLOAT | Part des chargements de page avec un bon Time to First Byte (inférieur à 800 ms), entre 0 et 1. |
+| `ttfb_needs_improvement` | FLOAT | Part des chargements de page dont le Time to First Byte est à améliorer (de 800 ms à 1800 ms), entre 0 et 1. |
+| `ttfb_poor` | FLOAT | Part des chargements de page avec un mauvais Time to First Byte (supérieur à 1800 ms), entre 0 et 1. |
 
-***
+</details>
 
-<a href="https://dbdiagram.io/d/[Chrome-UX-Report]-6afdd823d4a729077d2de1ef" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+### CrUX Metrics (detailed)
 
-***
+Distribution complète de chaque métrique du Chrome UX Report pour chaque site que vous suivez, sur une fenêtre glissante de 28 jours. Une ligne par site, appareil, jour, métrique et compartiment : compartiments d'histogramme avec leur part et le 75e percentile, plus des métriques de fraction comme les types de navigation. Google met à jour la fenêtre chaque jour avec environ deux jours de retard ; les jours passés ne peuvent pas être rechargés. Aller au-delà des Core Web Vitals : voir la distribution complète de chaque métrique et la façon dont les visiteurs naviguent sur votre site.
+
+Table: `crux_metrics`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `form_factor` (clé) | STRING | Appareil couvert par la mesure : PHONE, DESKTOP, TABLET, ou ALL pour tous les appareils confondus. |
+| `metric` (clé) | STRING | Nom de la métrique CrUX tel que renvoyé par Google (ex. largest_contentful_paint, navigation_types). |
+| `bin_label` (clé) | STRING | Tranche de la distribution : 'start-end' pour un histogramme (par ex. 0-2500, 4000+), ou le nom de la catégorie pour une métrique de fraction (par ex. navigate, reload). |
+| `bin_start` | FLOAT | Borne inférieure de l'intervalle de l'histogramme, dans l'unité de la métrique. Vide pour les métriques en fraction. |
+| `bin_end` | FLOAT | Borne supérieure de la tranche de l'histogramme, dans l'unité de la métrique. Vide pour la dernière tranche et pour les métriques en fraction. |
+| `p75` | FLOAT | 75e centile de la métrique, répété sur chacune de ses tranches. Vide pour les métriques de fraction. |
+| `collection_first_date` | DATE | Premier jour de la fenêtre de 28 jours agrégée par Google (heure du Pacifique). |
+| `collection_last_date` (clé) | DATE | Dernier jour de la fenêtre de 28 jours agrégée par Google (heure du Pacifique). C'est aussi le _quanti_date de la ligne. |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `density` | FLOAT | Part des chargements de page dans cette tranche, entre 0 et 1. Les tranches d'une même métrique totalisent environ 1. |
+
+</details>
+
+
 
 ## Planification
 

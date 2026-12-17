@@ -11,13 +11,13 @@ sidebar:
 
 ***
 
-## <mark style="background-color:blue;">Prerequisites</mark>
+## Prerequisites
 
 To connect Effinity to QUANTI, you need an [Effinity](https://www.effinity.fr/?utm_source=quanti.io\&utm_medium=partnership\&utm_campaign=effinity_data_connector) account.
 
 ***
 
-## <mark style="background-color:blue;">Setup instructions</mark>
+## Setup instructions
 
 ### Find API key
 
@@ -35,10 +35,55 @@ To connect Effinity to QUANTI, you need an [Effinity](https://www.effinity.fr/?u
 
 ***
 
-## <mark style="background-color:blue;">Prebuilt reports</mark>
 
-* Performances : Aggregated daily performance metrics.
+## Pre-built reports
 
-***
+This connector comes with one pre-built report: a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-<a href="https://dbdiagram.io/e/65577c543be149578735ccf9/65cf2b18ac844320ae4a3ed6" class="button primary" data-icon="table-tree">Prebuilt reports and definition  </a>
+### Performances
+
+Aggregated daily performance metrics. Track affiliate program performance (impressions, clicks, commissions, royalties) by program and publisher.
+
+Table: `performances`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `lineid` | INTEGER | Row ID from the Effinity report line. |
+| `date` (key) | STRING | Report date (YYYY-MM-DD). |
+| `program_id` (key) | INTEGER | Effinity program (advertiser) ID. |
+| `program` | STRING | Effinity program (advertiser) name. |
+| `publisher_id` (key) | INTEGER | Effinity publisher (affiliate) ID. |
+| `publisher` | STRING | Effinity publisher (affiliate) name. |
+| `url` | STRING | Tracking URL for this report line. |
+| `typeaffilie` (key) | STRING | Affiliation type segment. |
+| `currency` (key) | STRING | Currency of the amounts in this line. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `shows` | INTEGER | Number of ad impressions (views). |
+| `clics` | INTEGER | Number of clicks. |
+| `com_traffic` | INTEGER | Traffic commission. |
+| `roy_traffic` | FLOAT | Traffic royalty. |
+| `nb_pending` | INTEGER | Number of pending transactions. |
+| `ca_pending` | INTEGER | Pending revenue (CA). |
+| `com_pending` | FLOAT | Pending commission. |
+| `roy_pending` | FLOAT | Pending royalty. |
+| `nb_canceled` | INTEGER | Number of canceled transactions. |
+| `ca_canceled` | INTEGER | Canceled revenue (CA). |
+| `com_canceled` | INTEGER | Canceled commission. |
+| `roy_canceled` | FLOAT | Canceled royalty. |
+| `nb_validated` | INTEGER | Number of validated transactions. |
+| `ca_validated` | INTEGER | Validated revenue (CA). |
+| `com_validated` | INTEGER | Validated commission. |
+| `roy_validated` | FLOAT | Validated royalty. |
+| `com_extra` | FLOAT | Extra commission. |
+| `roy_extra` | FLOAT | Extra royalty. |
+
+</details>

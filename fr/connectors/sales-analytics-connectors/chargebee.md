@@ -89,49 +89,97 @@ erDiagram
 
 ***
 
-## Rapports disponibles
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
+
+Ce connecteur propose 4 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
+
+## Tables de dimensions
 
 ### Customers
 
 Liste complète des clients Chargebee avec leurs attributs de facturation et de compte.
 
+Table: `customers`
+
+<details>
+<summary>Colonnes</summary>
+
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `id` | STRING | Identifiant unique du client (clé primaire) |
+| `id` (clé) | STRING | Identifiant unique du client |
 | `first_name` | STRING | Prénom du client |
 | `last_name` | STRING | Nom de famille du client |
 | `email` | STRING | Adresse e-mail du client |
 | `phone` | STRING | Numéro de téléphone du client |
 | `company` | STRING | Nom de l'entreprise associée au client |
-| `auto_collection` | STRING | Indique si les montants sont encaissés automatiquement (on/off) |
+| `auto_collection` | STRING | Indique si les paiements sont encaissés automatiquement (on/off) |
 | `net_term_days` | INTEGER | Délai de paiement net en jours |
-| `currency_code` | STRING | Code de devise ISO 4217 du client |
+| `currency_code` | STRING | Code devise ISO 4217 du client |
 | `taxability` | STRING | Statut fiscal du client (taxable/exempt) |
-| `created_at` | INTEGER | Horodatage Unix de la création du client |
+| `created_at` | INTEGER | Horodatage Unix de création du client |
 | `updated_at` | INTEGER | Horodatage Unix de la dernière mise à jour du client |
 
 #### Métriques
 
 | Colonne | Type | Description |
 |---|---|---|
-| `promotional_credits` | INTEGER | Solde des crédits promotionnels, dans la plus petite unité de la devise |
-| `unbilled_charges` | INTEGER | Total des montants non facturés, dans la plus petite unité de la devise |
-| `refundable_credits` | INTEGER | Total des crédits remboursables, dans la plus petite unité de la devise |
-| `excess_payments` | INTEGER | Total des trop-perçus, dans la plus petite unité de la devise |
+| `promotional_credits` | INTEGER | Solde des crédits promotionnels dans la plus petite unité monétaire |
+| `unbilled_charges` | INTEGER | Total des frais non facturés dans la plus petite unité monétaire |
+| `refundable_credits` | INTEGER | Total des avoirs remboursables, dans la plus petite unité monétaire |
+| `excess_payments` | INTEGER | Total des trop-perçus, dans la plus petite unité monétaire |
 
-### Subscriptions
+</details>
 
-Liste complète des abonnements Chargebee avec le statut, le cycle de facturation et les métriques de revenus.
+### Plans
+
+Liste des plans de facturation Chargebee avec détail des prix et des périodes.
+
+Table: `plans`
+
+<details>
+<summary>Colonnes</summary>
 
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `id` | STRING | Identifiant unique de l'abonnement (clé primaire) |
+| `id` (clé) | STRING | Identifiant unique du plan |
+| `name` | STRING | Nom d'affichage du forfait |
+| `currency_code` | STRING | Code devise ISO 4217 du plan |
+| `period` | INTEGER | Fréquence de facturation (nombre de period_units entre deux prélèvements) |
+| `period_unit` | STRING | Unité de la période de facturation (day/week/month/year) |
+| `pricing_model` | STRING | Modèle de tarification (flat_fee/per_unit/tiered/volume/stairstep) |
+| `trial_period` | INTEGER | Durée de l'essai gratuit |
+| `trial_period_unit` | STRING | Unité de la période d'essai (day/month) |
+| `status` | STRING | Statut de l'offre (active/archived/deleted) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `price` | INTEGER | Prix de l'offre dans la plus petite unité monétaire |
+
+</details>
+
+### Subscriptions
+
+Liste complète des abonnements Chargebee avec statut, cycle de facturation et métriques de chiffre d'affaires.
+
+Table: `subscriptions`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | STRING | Identifiant unique de l'abonnement |
 | `customer_id` | STRING | Identifiant du client titulaire de cet abonnement |
-| `currency_code` | STRING | Code de devise ISO 4217 de l'abonnement |
+| `currency_code` | STRING | Code devise ISO 4217 de l'abonnement |
 | `status` | STRING | Statut de l'abonnement (future/in_trial/active/non_renewing/paused/cancelled/transferred) |
 | `billing_period` | INTEGER | Durée du cycle de facturation |
 | `billing_period_unit` | STRING | Unité de la période de facturation (day/week/month/year) |
@@ -139,70 +187,57 @@ Liste complète des abonnements Chargebee avec le statut, le cycle de facturatio
 | `current_term_end` | INTEGER | Horodatage Unix de la fin de la période de facturation en cours |
 | `next_billing_at` | INTEGER | Horodatage Unix de la prochaine date de facturation prévue |
 | `has_scheduled_changes` | BOOLEAN | Indique si l'abonnement a des modifications planifiées en attente |
-| `created_at` | INTEGER | Horodatage Unix de la création de l'abonnement |
+| `created_at` | INTEGER | Horodatage Unix de création de l'abonnement |
 | `updated_at` | INTEGER | Horodatage Unix de la dernière mise à jour de l'abonnement |
 
 #### Métriques
 
 | Colonne | Type | Description |
 |---|---|---|
-| `mrr` | INTEGER | Revenu récurrent mensuel, dans la plus petite unité de la devise |
-| `total_dues` | INTEGER | Total des sommes restant dues, dans la plus petite unité de la devise |
+| `mrr` | INTEGER | Revenu récurrent mensuel dans la plus petite unité monétaire |
+| `total_dues` | INTEGER | Total des sommes restant dues, dans la plus petite unité monétaire |
+
+</details>
+
+## Tables de faits
 
 ### Invoices
 
-Factures Chargebee quotidiennes avec les montants, le statut et les détails de paiement.
+Factures Chargebee quotidiennes avec montants, statut et détails de paiement.
+
+Table: `invoices`
+
+<details>
+<summary>Colonnes</summary>
 
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `id` | STRING | Identifiant unique de la facture (clé primaire) |
-| `customer_id` | STRING | Identifiant du client auquel cette facture appartient |
+| `id` (clé) | STRING | Identifiant unique de la facture |
+| `customer_id` | STRING | Identifiant du client auquel appartient cette facture |
 | `subscription_id` | STRING | Identifiant de l'abonnement concerné par cette facture (null pour les factures consolidées) |
 | `status` | STRING | Statut de la facture (paid/posted/payment_due/not_paid/voided/pending) |
 | `date` | INTEGER | Horodatage Unix de la date du document de facture |
 | `due_date` | INTEGER | Horodatage Unix de la date d'échéance du paiement |
-| `currency_code` | STRING | Code de devise ISO 4217 de cette facture |
+| `currency_code` | STRING | Code devise ISO 4217 de cette facture |
 | `recurring` | BOOLEAN | Indique si la facture est liée à un abonnement |
-| `dunning_status` | STRING | État des relances de paiement pour les factures en retard |
+| `dunning_status` | STRING | État des nouvelles tentatives de paiement pour les factures en retard |
 
 #### Métriques
 
 | Colonne | Type | Description |
 |---|---|---|
-| `total` | INTEGER | Montant total de la facture, dans la plus petite unité de la devise (par exemple les centimes) |
-| `sub_total` | INTEGER | Somme des lignes avant taxes, dans la plus petite unité de la devise |
-| `tax` | INTEGER | Montant total des taxes, dans la plus petite unité de la devise |
-| `amount_paid` | INTEGER | Montant déjà encaissé, dans la plus petite unité de la devise |
-| `amount_due` | INTEGER | Solde restant dû, dans la plus petite unité de la devise |
-| `credits_applied` | INTEGER | Total des crédits appliqués à cette facture, dans la plus petite unité de la devise |
+| `total` | INTEGER | Montant total de la facture dans la plus petite unité monétaire (par ex. centimes) |
+| `sub_total` | INTEGER | Somme des lignes avant taxes, dans la plus petite unité monétaire |
+| `tax` | INTEGER | Montant total des taxes dans la plus petite unité monétaire |
+| `amount_paid` | INTEGER | Montant déjà encaissé, dans la plus petite unité monétaire |
+| `amount_due` | INTEGER | Solde restant dû dans la plus petite unité monétaire |
+| `credits_applied` | INTEGER | Total des avoirs appliqués à cette facture, dans la plus petite unité monétaire |
 
-### Plans
+</details>
 
-Liste des plans de facturation Chargebee avec les détails de prix et de période.
-
-#### Dimensions
-
-| Colonne | Type | Description |
-|---|---|---|
-| `id` | STRING | Identifiant unique du plan (clé primaire) |
-| `name` | STRING | Nom d'affichage du plan |
-| `currency_code` | STRING | Code de devise ISO 4217 du plan |
-| `period` | INTEGER | Fréquence de facturation (nombre de period_units entre deux facturations) |
-| `period_unit` | STRING | Unité de la période de facturation (day/week/month/year) |
-| `pricing_model` | STRING | Modèle de tarification (flat_fee/per_unit/tiered/volume/stairstep) |
-| `trial_period` | INTEGER | Durée de l'essai gratuit |
-| `trial_period_unit` | STRING | Unité de la période d'essai (day/month) |
-| `status` | STRING | Statut du plan (active/archived/deleted) |
-
-#### Métriques
-
-| Colonne | Type | Description |
-|---|---|---|
-| `price` | INTEGER | Prix du plan, dans la plus petite unité de la devise |
-
-***
+<!-- End of the pre-built reports -->
 
 ## Planification
 

@@ -91,15 +91,27 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
+
+This connector comes with 4 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
+
+## Dimension tables
 
 ### Customers
 
 Full list of Chargify customers with their billing and contact attributes.
 
+Table: `customers`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
 | Column | Type | Description |
 |---|---|---|
-| `id` | INTEGER | Unique integer identifier of the customer (primary key) |
+| `id` (key) | INTEGER | Unique integer identifier of the customer |
 | `first_name` | STRING | First name of the customer |
 | `last_name` | STRING | Last name of the customer |
 | `email` | STRING | Email address of the customer |
@@ -115,15 +127,22 @@ Full list of Chargify customers with their billing and contact attributes.
 | `created_at` | TIMESTAMP | ISO 8601 timestamp of customer creation |
 | `updated_at` | TIMESTAMP | ISO 8601 timestamp of the last customer update |
 
+</details>
+
 ### Subscriptions
 
 Full list of Chargify subscriptions with status, billing cycle and revenue metrics.
+
+Table: `subscriptions`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | INTEGER | Unique integer identifier of the subscription (primary key) |
+| `id` (key) | INTEGER | Unique integer identifier of the subscription |
 | `state` | STRING | Subscription state (active, canceled, expired, trialing, past_due, pending, suspended) |
 | `customer_id` | INTEGER | Identifier of the customer owning this subscription |
 | `product_id` | INTEGER | Identifier of the subscribed product |
@@ -144,15 +163,24 @@ Full list of Chargify subscriptions with status, billing cycle and revenue metri
 | `total_revenue_in_cents` | INTEGER | Total lifetime revenue collected for this subscription in cents |
 | `product_price_in_cents` | INTEGER | Current product price in cents |
 
+</details>
+
+## Fact tables
+
 ### Invoices
 
 Daily Chargify invoices with amounts, payment status and billing details.
+
+Table: `invoices`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `uid` | STRING | Unique string identifier of the invoice (e.g. inv_8hr3546h3bhq) (primary key) |
+| `uid` (key) | STRING | Unique string identifier of the invoice (e.g. inv_8hr3546h3bhq) |
 | `subscription_id` | INTEGER | Identifier of the subscription this invoice is for |
 | `customer_id` | INTEGER | Identifier of the customer this invoice belongs to |
 | `number` | STRING | Human-readable invoice number |
@@ -168,20 +196,27 @@ Daily Chargify invoices with amounts, payment status and billing details.
 
 | Column | Type | Description |
 |---|---|---|
-| `total_amount` | FLOAT | Total invoice amount |
-| `paid_amount` | FLOAT | Amount already collected |
-| `amount_remaining` | FLOAT | Outstanding balance |
-| `tax_amount` | FLOAT | Tax portion of the invoice |
+| `total_amount` | FLOAT | Total invoice amount as a decimal string (e.g. '29.90') |
+| `paid_amount` | FLOAT | Amount already collected as a decimal string |
+| `amount_remaining` | FLOAT | Outstanding balance as a decimal string |
+| `tax_amount` | FLOAT | Tax portion of the invoice as a decimal string |
+
+</details>
 
 ### Transactions
 
 Daily Chargify financial transactions (payments, refunds, credits) with amounts and status.
 
+Table: `transactions`
+
+<details>
+<summary>Columns</summary>
+
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | INTEGER | Unique integer identifier of the transaction (primary key) |
+| `id` (key) | INTEGER | Unique integer identifier of the transaction |
 | `subscription_id` | INTEGER | Identifier of the subscription this transaction belongs to |
 | `type` | STRING | Transaction type (Payment, Refund, Adjustment, etc.) |
 | `kind` | STRING | Transaction kind (baseline, initial, trial, etc.) |
@@ -198,7 +233,9 @@ Daily Chargify financial transactions (payments, refunds, credits) with amounts 
 | `amount_in_cents` | INTEGER | Transaction amount in cents (positive for charges, negative for credits) |
 | `ending_balance_in_cents` | INTEGER | Subscription balance after this transaction in cents |
 
-***
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

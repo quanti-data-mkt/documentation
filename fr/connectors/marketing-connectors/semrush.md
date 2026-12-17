@@ -60,70 +60,103 @@ Cliquez sur **Next**
 {% endstep %}
 {% endstepper %}
 
-## Schéma des données
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-[Voir le schéma sur dbdiagram.io](https://dbdiagram.io/e/6a905637698f76ad5cd2a902/6a905647698f76ad5cd2a9d7)
+Ce connecteur propose 3 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-### Domain Overview : `domain_ranks`
+### Domain Overview (All Databases)
 
-Instantané quotidien de la visibilité Semrush d'un domaine sur l'ensemble des bases de données régionales : rang, mots-clés organiques et payants, trafic et coût.
+Instantané quotidien de la visibilité Semrush d'un domaine sur toutes les bases régionales : rang, mots-clés naturels et payants, trafic et coût. Suivre dans le temps l'empreinte SEO/SEA globale d'un domaine sur Semrush et comparer sa visibilité entre les bases de données régionales.
 
-```mermaid
-erDiagram
-    domain_ranks {
-        date _quanti_date PK
-        string database PK
-        string domain
-        int rank
-        int organic_keywords
-        int organic_traffic
-        float organic_cost
-        int adwords_keywords
-        int adwords_traffic
-        float adwords_cost
-        int pla_keywords
-        int pla_uniques
-    }
-```
+Table: `domain_ranks`
 
-### Organic Search Keywords : `domain_organic`
+<details>
+<summary>Colonnes</summary>
 
-Instantané quotidien des mots-clés sur lesquels un domaine est positionné dans les premiers résultats organiques de Google, avec position, volume de recherche, CPC et part de trafic.
+#### Dimensions
 
-```mermaid
-erDiagram
-    domain_organic {
-        date _quanti_date PK
-        string phrase PK
-        int position
-        int previous_position
-        int search_volume
-        float cpc
-        string url
-        float traffic_percent
-        float traffic_cost_percent
-        float competition
-        int number_of_results
-    }
-```
+| Colonne | Type | Description |
+|---|---|---|
+| `database` (clé) | STRING | Code de la base de données régionale Semrush (par ex. us, fr, uk). |
+| `domain` | STRING | Domaine analysé. |
+| `rank` | INTEGER | Rang Semrush du domaine dans la base de données régionale indiquée. |
 
-### Organic Competitors : `domain_organic_competitors`
+#### Métriques
 
-Instantané quotidien des domaines concurrents en recherche organique, avec score de pertinence et mots-clés communs.
+| Colonne | Type | Description |
+|---|---|---|
+| `organic_keywords` | INTEGER | Nombre de mots-clés sur lesquels le domaine est classé en recherche naturelle. |
+| `organic_traffic` | INTEGER | Trafic de recherche naturelle mensuel estimé vers le domaine. |
+| `organic_cost` | FLOAT | Valeur monétaire estimée du trafic naturel du domaine. |
+| `adwords_keywords` | INTEGER | Nombre de mots-clés achetés par le domaine en recherche payante. |
+| `adwords_traffic` | INTEGER | Trafic de recherche payante mensuel estimé vers le domaine. |
+| `adwords_cost` | FLOAT | Budget mensuel estimé de recherche payante du domaine. |
+| `pla_keywords` | INTEGER | Nombre de mots-clés que le domaine promeut via des Product Listing Ads. |
+| `pla_uniques` | INTEGER | Nombre de Product Listing Ads uniques pour le domaine. |
 
-```mermaid
-erDiagram
-    domain_organic_competitors {
-        date _quanti_date PK
-        string competitor_domain PK
-        float competitor_relevance
-        int common_keywords
-        int organic_keywords
-        int organic_traffic
-        float organic_cost
-        int adwords_keywords
-    }
-```
+</details>
+
+### Organic Competitors
+
+Instantané quotidien des domaines concurrents du domaine analysé en recherche naturelle, avec pertinence et mots-clés communs. Cartographier le paysage concurrentiel organique d'un domaine : identifier les concurrents, les mots-clés communs et leur poids en trafic.
+
+Table: `domain_organic_competitors`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `competitor_domain` (clé) | STRING | Domaine concurrent en recherche organique. |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `competitor_relevance` | FLOAT | Niveau de concurrence entre le domaine analysé et le concurrent (0-1). |
+| `common_keywords` | INTEGER | Nombre de mots-clés sur lesquels les deux domaines sont classés en recherche naturelle. |
+| `organic_keywords` | INTEGER | Nombre total de mots-clés organiques sur lesquels le concurrent est positionné. |
+| `organic_traffic` | INTEGER | Trafic naturel mensuel estimé du concurrent. |
+| `organic_cost` | FLOAT | Valeur monétaire estimée du trafic naturel du concurrent. |
+| `adwords_keywords` | INTEGER | Nombre de mots-clés payants achetés par le concurrent en recherche payante. |
+
+</details>
+
+### Organic Search Keywords
+
+Instantané quotidien des mots-clés pour lesquels un domaine se classe dans les meilleurs résultats naturels de Google, avec position, volume de recherche, CPC et part de trafic. Suivre le portefeuille de mots-clés organiques d'un domaine : positions, volume de recherche et part de trafic, pour piloter la stratégie SEO.
+
+Table: `domain_organic`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `phrase` (clé) | STRING | Expression de mot-clé sur laquelle le domaine est positionné. |
+| `position` | INTEGER | Position actuelle du domaine dans les résultats naturels pour le mot-clé. |
+| `previous_position` | INTEGER | Position du domaine pour le mot-clé sur la période précédente. |
+| `url` | STRING | URL du domaine classée pour le mot-clé. |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `search_volume` | INTEGER | Nombre moyen de recherches mensuelles pour le mot-clé. |
+| `cpc` | FLOAT | Coût par clic moyen du mot-clé en search payant. |
+| `traffic_percent` | FLOAT | Part du trafic organique du domaine générée par ce mot-clé (%). |
+| `traffic_cost_percent` | FLOAT | Part du coût du trafic organique du domaine générée par ce mot-clé (%). |
+| `competition` | FLOAT | Densité concurrentielle des annonceurs enchérissant sur le mot-clé (0-1). |
+| `number_of_results` | INTEGER | Nombre de résultats naturels renvoyés par le moteur de recherche pour le mot-clé. |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Planification
 

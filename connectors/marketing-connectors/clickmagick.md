@@ -80,15 +80,27 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
+
+This connector comes with 3 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
+
+## Dimension tables
 
 ### Tracking Links
 
 List of all tracking links with their configuration and metadata.
 
+Table: `tracking_links`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
 | Column | Type | Description |
 |---|---|---|
-| `id` | INTEGER | Unique tracking link ID (primary key) |
+| `id` (key) | INTEGER | Unique tracking link ID |
 | `name` | STRING | Tracking link display name |
 | `nickname` | STRING | Short URL slug or nickname for the tracking link |
 | `url` | STRING | Full tracking URL |
@@ -99,17 +111,60 @@ List of all tracking links with their configuration and metadata.
 | `created_at` | TIMESTAMP | Timestamp when the link was created |
 | `updated_at` | TIMESTAMP | Timestamp when the link was last updated |
 
-### Link Stats
+</details>
 
-Daily click and conversion statistics per tracking link.
+## Fact tables
+
+### Campaign Stats
+
+Daily click and conversion statistics per campaign (project), including actions, leads and sales.
+
+Table: `campaign_stats`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `link_id` | INTEGER | Tracking link ID (primary key) |
+| `campaign_id` (key) | INTEGER | Campaign (project) ID |
+| `campaign_name` | STRING | Campaign (project) name |
+| `date` (key) | DATE | Statistics date |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `clicks` | INTEGER | Total number of clicks |
+| `unique_clicks` | INTEGER | Number of unique clicks |
+| `actions` | INTEGER | Number of action conversions (intermediate goals) |
+| `engagements` | INTEGER | Number of engagement (lead/opt-in) conversions |
+| `sales` | INTEGER | Number of sale conversions |
+| `cost` | FLOAT | Total ad spend / cost for the campaign |
+| `revenue` | FLOAT | Total revenue from sales conversions |
+| `profit` | FLOAT | Net profit (revenue minus cost) |
+| `roi` | FLOAT | Return on investment as a decimal |
+| `epc` | FLOAT | Earnings per click |
+
+</details>
+
+### Link Stats
+
+Daily click and conversion statistics per tracking link.
+
+Table: `link_stats`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `link_id` (key) | INTEGER | Tracking link ID |
 | `link_name` | STRING | Tracking link display name |
-| `date` | DATE | Statistics date (primary key) |
+| `date` (key) | DATE | Statistics date |
 
 #### Metrics
 
@@ -127,34 +182,9 @@ Daily click and conversion statistics per tracking link.
 | `epc` | FLOAT | Earnings per click |
 | `ctr` | FLOAT | Click-through rate as a decimal |
 
-### Campaign Stats
+</details>
 
-Daily click and conversion statistics per campaign (project), including actions, leads and sales.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `campaign_id` | INTEGER | Campaign (project) ID (primary key) |
-| `campaign_name` | STRING | Campaign (project) name |
-| `date` | DATE | Statistics date (primary key) |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `clicks` | INTEGER | Total number of clicks |
-| `unique_clicks` | INTEGER | Number of unique clicks |
-| `actions` | INTEGER | Number of action conversions (intermediate goals) |
-| `engagements` | INTEGER | Number of engagement (lead/opt-in) conversions |
-| `sales` | INTEGER | Number of sale conversions |
-| `cost` | FLOAT | Total ad spend / cost for the campaign |
-| `revenue` | FLOAT | Total revenue from sales conversions |
-| `profit` | FLOAT | Net profit (revenue minus cost) |
-| `roi` | FLOAT | Return on investment as a decimal |
-| `epc` | FLOAT | Earnings per click |
-
-***
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

@@ -53,68 +53,97 @@ Donnez au connecteur un nom unique au sein de votre projet QUANTI:, puis cliquez
 
 ***
 
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
 ## Pre-built reports
 
-Le connecteur fournit **3 tables prédéfinies** organisées en deux groupes : offres et performance.
+Ce connecteur propose 3 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-### Modèle de données
+## Tables de dimensions
 
-<a href="https://dbdiagram.io/e/6a9ad9345450bea1bef104c4/6a9ad9435450bea1bef1057b" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+### Offers
 
-```mermaid
-erDiagram
-    offers {
-        integer id PK
-        string name
-        string status
-        string payout_type
-        float default_payout
-    }
-    stats {
-        date stat_date PK
-        integer offer_id PK
-        integer impressions
-        integer clicks
-        integer conversions
-        float payout
-        float cpa
-        float cpc
-        float ctr
-    }
-    conversions {
-        integer id PK
-        timestamp datetime
-        integer offer_id
-        float payout
-        string status
-        string advertiser_info
-        string affiliate_info1
-        timestamp session_datetime
-        string currency
-    }
+Liste des offres approuvées pour ce compte partenaire, avec détail de la rémunération et statut.
 
-    offers ||--o{ stats : "offer_id"
-    offers ||--o{ conversions : "offer_id"
-```
+Table: `offers`
 
-### Offres
+<details>
+<summary>Colonnes</summary>
 
-| Table | Description |
-|---|---|
-| `offers` | Liste des offres approuvées pour ce compte partenaire, avec le nom, le statut, le type de rémunération et la rémunération par défaut. Actualisée à chaque exécution (append-only). |
+#### Dimensions
 
-### Performance
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | ID de l'offre |
+| `name` | STRING | Nom de l'offre |
+| `status` | STRING | Statut de l'offre (active, paused, deleted) |
+| `payout_type` | STRING | Type de rémunération (cpa_flat, cpa_percentage, cpc, cpm) |
+| `default_payout` | FLOAT | Montant de rémunération par défaut |
 
-| Table | Description |
-|---|---|
-| `stats` | Statistiques quotidiennes de performance du partenaire regroupées par offre : impressions, clics, conversions, rémunération, CPA, CPC, CTR. Clé : `stat_date` + `offer_id`. Actualisée en delete-insert. |
-| `conversions` | Enregistrements de conversion individuels avec l'offre, le montant de la rémunération, le statut (approved / pending / rejected), les paramètres de suivi personnalisés et l'horodatage de la session de clic. Clé : `id` (identifiant unique de la conversion). Actualisée en delete-insert sur `datetime`. |
+</details>
 
-***
+## Tables de faits
 
-<a href="https://dbdiagram.io/e/6a9ad9345450bea1bef104c4/6a9ad9435450bea1bef1057b" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+### Conversions
 
-***
+Enregistrements de conversions individuels avec offre, rémunération et détails de tracking.
+
+Table: `conversions`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | ID unique de la conversion |
+| `datetime` | TIMESTAMP | Horodatage de la conversion (YYYY-MM-DD HH:MM:SS) |
+| `offer_id` | INTEGER | ID de l'offre |
+| `status` | STRING | Statut de la conversion (approved, pending, rejected) |
+| `advertiser_info` | STRING | Informations de suivi personnalisées de l'annonceur |
+| `affiliate_info1` | STRING | Paramètre de suivi affilié personnalisé 1 |
+| `session_datetime` | TIMESTAMP | Horodatage de la session de clic |
+| `currency` | STRING | Code de la devise (ISO 4217) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `payout` | FLOAT | Montant versé pour cette conversion |
+
+</details>
+
+### Stats
+
+Statistiques quotidiennes de performance des partenaires, regroupées par offre.
+
+Table: `stats`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `stat_date` | DATE | Date de l'enregistrement des statistiques |
+| `offer_id` (clé) | INTEGER | ID de l'offre |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Nombre d'impressions d'annonces |
+| `clicks` | INTEGER | Nombre de clics |
+| `conversions` | INTEGER | Nombre de conversions |
+| `payout` | FLOAT | Montant total versé aux affiliés |
+| `cpa` | FLOAT | Coût par action |
+| `cpc` | FLOAT | Coût par clic |
+| `ctr` | FLOAT | Taux de clic |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Planification
 

@@ -66,17 +66,95 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Sales Orders
+This connector comes with 3 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-Daily sales orders with contact, status, amounts and shipping data.
+## Dimension tables
+
+### Contacts
+
+Customer and supplier contact list with address and document info.
+
+Table: `contatos`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | INTEGER | Bling internal order identifier (primary key) |
+| `id` (key) | INTEGER | Bling internal contact identifier |
+| `nome` | STRING | Contact full name |
+| `codigo` | STRING | Contact internal code |
+| `situacao` | STRING | Contact status: A=Active, I=Inactive |
+| `numero_documento` | STRING | CPF (individuals) or CNPJ (companies) document number |
+| `telefone` | STRING | Phone number |
+| `celular` | STRING | Mobile phone number |
+| `email` | STRING | Contact email address |
+| `tipo` | STRING | Person type: F=Individual, J=Company |
+| `fantasia` | STRING | Trade name (for companies) |
+| `municipio` | STRING | City of the contact |
+| `uf` | STRING | State abbreviation (e.g. SP, RJ) |
+
+</details>
+
+### Products
+
+Product catalog with pricing, dimensions, stock levels and category.
+
+Table: `produtos`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Bling internal product identifier |
+| `nome` | STRING | Product name |
+| `codigo` | STRING | Product SKU / internal code |
+| `tipo` | STRING | Product type: P=Product, S=Service, E=Composition |
+| `situacao` | STRING | Product status: A=Active, I=Inactive |
+| `formato` | STRING | Product format: S=Simple, C=With variations, V=Variation |
+| `unidade` | STRING | Unit of measure (e.g. UN, KG, CX) |
+| `peso_liquido` | FLOAT | Net weight in kilograms |
+| `peso_bruto` | FLOAT | Gross weight in kilograms |
+| `gtin` | STRING | GTIN/EAN barcode |
+| `marca` | STRING | Product brand |
+| `descricao_curta` | STRING | Short product description |
+| `categoria_id` | INTEGER | Product category identifier |
+| `estoque_minimo` | FLOAT | Minimum stock level threshold |
+| `estoque_maximo` | FLOAT | Maximum stock level threshold |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `preco` | FLOAT | Sale price of the product |
+| `estoque_saldo_virtual_total` | FLOAT | Total virtual stock balance across all warehouses |
+
+</details>
+
+## Fact tables
+
+### Sales Orders
+
+Daily sales orders with contact, status, amounts and shipping data.
+
+Table: `pedidos_vendas`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Bling internal order identifier |
 | `numero` | INTEGER | Sequential sales order number |
 | `numero_loja` | STRING | Order number from the external store |
 | `data` | DATE | Order date (YYYY-MM-DD) |
@@ -103,57 +181,9 @@ Daily sales orders with contact, status, amounts and shipping data.
 | `taxas_custo_frete` | FLOAT | Freight cost from marketplace fees |
 | `taxas_valor_base` | FLOAT | Base value used to calculate commission |
 
-### Contacts
+</details>
 
-Customer and supplier contact list with address and document info.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Bling internal contact identifier (primary key) |
-| `nome` | STRING | Contact full name |
-| `codigo` | STRING | Contact internal code |
-| `situacao` | STRING | Contact status: A=Active, I=Inactive |
-| `numero_documento` | STRING | CPF (individuals) or CNPJ (companies) document number |
-| `telefone` | STRING | Phone number |
-| `celular` | STRING | Mobile phone number |
-| `email` | STRING | Contact email address |
-| `tipo` | STRING | Person type: F=Individual, J=Company |
-| `fantasia` | STRING | Trade name (for companies) |
-| `municipio` | STRING | City of the contact |
-| `uf` | STRING | State abbreviation (e.g. SP, RJ) |
-
-### Products
-
-Product catalog with pricing, dimensions, stock levels and category.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Bling internal product identifier (primary key) |
-| `nome` | STRING | Product name |
-| `codigo` | STRING | Product SKU / internal code |
-| `tipo` | STRING | Product type: P=Product, S=Service, E=Composition |
-| `situacao` | STRING | Product status: A=Active, I=Inactive |
-| `formato` | STRING | Product format: S=Simple, C=With variations, V=Variation |
-| `unidade` | STRING | Unit of measure (e.g. UN, KG, CX) |
-| `peso_liquido` | FLOAT | Net weight in kilograms |
-| `peso_bruto` | FLOAT | Gross weight in kilograms |
-| `gtin` | STRING | GTIN/EAN barcode |
-| `marca` | STRING | Product brand |
-| `descricao_curta` | STRING | Short product description |
-| `categoria_id` | INTEGER | Product category identifier |
-| `estoque_minimo` | FLOAT | Minimum stock level threshold |
-| `estoque_maximo` | FLOAT | Maximum stock level threshold |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `preco` | FLOAT | Sale price of the product |
-| `estoque_saldo_virtual_total` | FLOAT | Total virtual stock balance across all warehouses |
-
-***
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

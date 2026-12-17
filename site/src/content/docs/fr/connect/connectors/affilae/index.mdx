@@ -11,13 +11,21 @@ sidebar:
 
 ***
 
-## <mark style="background-color:blue;">Prérequis</mark>
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">2</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Tables de dimensions</p><ul><li><a href="#partnerships-history">Partnerships history</a> <code>partnerships_history</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Tables de faits</p><ul><li><a href="#commissions">Commissions</a> <code>commissions</code></li></ul></div>
+</div>
+</div>
+
+## Prérequis
 
 Pour connecter Affilae à QUANTI:, il vous faut un compte [Affilae](https://affilae.com/fr/logiciel-affiliation/?utm_source=quanti.io\&utm_medium=partnership).
 
 ***
 
-## <mark style="background-color:blue;">Instructions de configuration</mark>
+## Instructions de configuration
 
 ### Trouvez la clé API
 
@@ -39,11 +47,81 @@ Pour connecter Affilae à QUANTI:, il vous faut un compte [Affilae](https://affi
 
 ***
 
-## <mark style="background-color:blue;">Pre-built reports</mark>
 
-* **partnerships\_history** : contient le détail des partenariats entre annonceurs et éditeurs, notamment les profils d'affiliés, les programmes, le suivi et les informations de statut.
-* **commissions** : enregistre les métriques de performance des partenariats, comme les clics, les conversions, les commissions, les impressions et le chiffre d'affaires, par date et par profil d'affilié.
+## Pre-built reports
 
-***
+Ce connecteur propose 2 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-<a href="https://dbdiagram.io/e/682704361227bdcb4e9c9d5b/6827045e1227bdcb4e9ca579" class="button primary" data-icon="table-tree">Pre-built reports et définitions  </a>
+## Tables de dimensions
+
+### Partnerships history
+
+Contient le détail des partenariats annonceur-éditeur : profils d'affiliés, programmes, suivi et informations de statut. Lister les partenariats annonceur-éditeur avec leurs programmes, leur tracking et leur statut pour l'analyse par dimension.
+
+Table: `partnerships_history`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `partnership_id` (clé) | STRING | Identifiant du partenariat |
+| `advertiser` | STRING | Identifiant de l'annonceur |
+| `publisher` | STRING | Identifiant de l'éditeur |
+| `affiliate_profile_id` | STRING | Identifiant du profil d'affilié |
+| `affiliate_profile_name` | STRING | Nom du profil d'affilié |
+| `program_id` | STRING | Identifiant du programme |
+| `program_name` | STRING | Nom du programme |
+| `program_currency` | STRING | Devise du programme |
+| `group_id` | STRING | Identifiant du groupe |
+| `group_name` | STRING | Nom du groupe |
+| `tracking_id` | STRING | Identifiant de suivi |
+| `weight` | FLOAT | Poids du partenariat |
+| `minimum_amount` | FLOAT | Montant minimal |
+| `has_custom_rules` | STRING | Indique si le partenariat a des règles personnalisées |
+| `created_at` | TIMESTAMP | Date de création |
+| `deleted_at` | TIMESTAMP | Date de suppression |
+| `status_updated_at` | TIMESTAMP | Date de dernière mise à jour du statut |
+| `status` | STRING | Statut du partenariat |
+
+</details>
+
+## Tables de faits
+
+### Commissions
+
+Enregistre les métriques de performances des partenariats (clics, conversions, commissions, impressions et chiffre d'affaires) par date et profil d'affilié. Suivre la performance quotidienne de l'affiliation (clics, conversions, commissions, chiffre d'affaires) par partenariat et par programme.
+
+Table: `commissions`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `affiliate_profile_id` (clé) | STRING | Identifiant du profil d'affilié |
+| `affiliate_profile_name` | STRING | Nom du profil d'affilié |
+| `partnership_id` (clé) | STRING | Identifiant du partenariat |
+| `program_id` (clé) | STRING | Identifiant du programme |
+| `program_name` | STRING | Nom du programme |
+| `currency` (clé) | STRING | Devise des métriques monétaires |
+| `date` | DATE | Date des statistiques |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `clicks` | INTEGER | Nombre de clics |
+| `commissions_cpc` | FLOAT | Montant des commissions au coût par clic |
+| `commissions_total` | FLOAT | Montant total des commissions |
+| `conversions_cpa` | INTEGER | Nombre de conversions au coût par acquisition |
+| `conversions_cpl` | INTEGER | Nombre de conversions au coût par lead |
+| `conversions_total` | INTEGER | Nombre total de conversions |
+| `impressions` | INTEGER | Nombre d'impressions |
+| `revenue` | FLOAT | Chiffre d'affaires généré |
+
+</details>

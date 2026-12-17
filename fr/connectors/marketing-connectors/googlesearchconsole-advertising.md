@@ -64,213 +64,424 @@ La connexion de Google Search Console à QUANTI: nécessite un accès à un comp
 
 ***
 
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
 ## Pre-built reports
 
-### Performances de recherche
-
-**site\_report\_by\_page** : trafic de recherche au niveau du site, avec des métriques agrégées selon la méthode `byPage`. Chaque enregistrement représente un jour pour un pays, un appareil et un type de recherche donnés. Métriques : clics, impressions, CTR, position.
-
-**site\_report\_by\_site** : trafic de recherche au niveau du site, avec des métriques agrégées selon la méthode `byProperty`. Mêmes dimensions que `site_report_by_page`. Métriques : clics, impressions, CTR, position.
+Ce connecteur propose 14 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
 {% hint style="info" %}
 `site_report_by_page` et `site_report_by_site` partagent les mêmes dimensions mais utilisent des méthodes d'agrégation différentes (`byPage` et `byProperty`). Google calcule les métriques différemment entre les deux : les totaux peuvent varier légèrement pour une même date et les mêmes filtres.
 {% endhint %}
 
-**page\_report** : trafic de recherche par page individuelle. Chaque enregistrement montre comment une page précise est apparue dans les résultats de recherche un jour donné. Dimensions : date, type de recherche, site, pays, appareil, page. Métriques : clics, impressions, CTR, position.
-
-**keyword\_site\_report\_by\_page** : trafic de recherche au niveau du mot-clé, à l'échelle du site, agrégé selon la méthode `byPage`. Chaque enregistrement montre comment le site est apparu pour une requête de recherche précise un jour donné. Dimensions : date, type de recherche, site, pays, appareil, requête. Métriques : clics, impressions, CTR, position.
-
-**keyword\_site\_report\_by\_site** : trafic de recherche au niveau du mot-clé, à l'échelle du site, agrégé selon la méthode `byProperty`. Mêmes dimensions que `keyword_site_report_by_page`.
-
 {% hint style="info" %}
 `keyword_site_report_by_page` et `keyword_site_report_by_site` partagent les mêmes dimensions mais utilisent des méthodes d'agrégation différentes. La remarque sur les écarts de métriques faite pour les rapports de site ci-dessus s'applique ici aussi.
 {% endhint %}
 
-**keyword\_page\_report** : la table de recherche la plus granulaire, avec le trafic au niveau du mot-clé par page individuelle. Chaque enregistrement montre comment une page précise est apparue pour une requête précise un jour donné. Dimensions : date, type de recherche, site, pays, appareil, page, requête. Métriques : clics, impressions, CTR, position.
-
-***
-
-### Discover
-
-**discover\_report** : performances quotidiennes de Google Discover au niveau du site. Discover est le flux de recommandation de contenus de Google : cette table suit l'engagement global sur cette surface. Dimensions : date, site. Métriques : clics, impressions, CTR.
-
-**discover\_report\_by\_country** : performances de Google Discover ventilées par pays. Dimensions : date, site, pays. Métriques : clics, impressions, CTR.
-
-**discover\_report\_by\_page** : performances de Google Discover ventilées par page. Dimensions : date, site, page. Métriques : clics, impressions, CTR.
-
-***
-
-### News
-
-**news\_report** : performances quotidiennes de Google News au niveau du site. Suit la façon dont les contenus apparaissent sur la surface Google News. Dimensions : date, site. Métriques : clics, impressions, CTR.
-
-**news\_report\_by\_country** : performances de Google News ventilées par pays. Dimensions : date, site, pays. Métriques : clics, impressions, CTR.
-
-**news\_report\_by\_device** : performances de Google News ventilées par appareil. Dimensions : date, site, appareil. Métriques : clics, impressions, CTR.
-
-**news\_report\_by\_page** : performances de Google News ventilées par page. Dimensions : date, site, page. Métriques : clics, impressions, CTR.
-
-***
+## Tables de dimensions
 
 ### Sitemap
 
-**sitemap** : table de dimensions contenant les métadonnées des fichiers sitemap. Chaque enregistrement représente un sitemap soumis dans Google Search Console : chemin, type, date de dernière soumission, date de dernier téléchargement, nombre d'URL soumises et d'URL indexées.
+Métadonnées et statut des fichiers sitemap.
 
-***
+Table: `sitemap`
 
-```mermaid
-erDiagram
-    site_report_by_page {
-        DATE   _quanti_date PK
-        STRING search_type PK
-        STRING site PK
-        STRING country PK
-        STRING device PK
-        FLOAT  clicks
-        FLOAT  impressions
-        FLOAT  ctr
-        FLOAT  position
-    }
-    site_report_by_site {
-        DATE   _quanti_date PK
-        STRING search_type PK
-        STRING site PK
-        STRING country PK
-        STRING device PK
-        FLOAT  clicks
-        FLOAT  impressions
-        FLOAT  ctr
-        FLOAT  position
-    }
-    page_report {
-        DATE   _quanti_date PK
-        STRING search_type PK
-        STRING site PK
-        STRING country PK
-        STRING device PK
-        STRING page PK
-        FLOAT  clicks
-        FLOAT  impressions
-        FLOAT  ctr
-        FLOAT  position
-    }
-    keyword_site_report_by_page {
-        DATE   _quanti_date PK
-        STRING search_type PK
-        STRING site PK
-        STRING country PK
-        STRING device PK
-        STRING query PK
-        FLOAT  clicks
-        FLOAT  impressions
-        FLOAT  ctr
-        FLOAT  position
-    }
-    keyword_site_report_by_site {
-        DATE   _quanti_date PK
-        STRING search_type PK
-        STRING site PK
-        STRING country PK
-        STRING device PK
-        STRING query PK
-        FLOAT  clicks
-        FLOAT  impressions
-        FLOAT  ctr
-        FLOAT  position
-    }
-    keyword_page_report {
-        DATE   _quanti_date PK
-        STRING search_type PK
-        STRING site PK
-        STRING country PK
-        STRING device PK
-        STRING page PK
-        STRING query PK
-        FLOAT  clicks
-        FLOAT  impressions
-        FLOAT  ctr
-        FLOAT  position
-    }
-    discover_report {
-        DATE   _quanti_date PK
-        STRING site PK
-        FLOAT  clicks
-        FLOAT  impressions
-        FLOAT  ctr
-    }
-    discover_report_by_country {
-        DATE   _quanti_date PK
-        STRING site PK
-        STRING country PK
-        FLOAT  clicks
-        FLOAT  impressions
-        FLOAT  ctr
-    }
-    discover_report_by_page {
-        DATE   _quanti_date PK
-        STRING site PK
-        STRING page PK
-        FLOAT  clicks
-        FLOAT  impressions
-        FLOAT  ctr
-    }
-    news_report {
-        DATE   _quanti_date PK
-        STRING site PK
-        FLOAT  clicks
-        FLOAT  impressions
-        FLOAT  ctr
-    }
-    news_report_by_country {
-        DATE   _quanti_date PK
-        STRING site PK
-        STRING country PK
-        FLOAT  clicks
-        FLOAT  impressions
-        FLOAT  ctr
-    }
-    news_report_by_device {
-        DATE   _quanti_date PK
-        STRING site PK
-        STRING device PK
-        FLOAT  clicks
-        FLOAT  impressions
-        FLOAT  ctr
-    }
-    news_report_by_page {
-        DATE   _quanti_date PK
-        STRING site PK
-        STRING page PK
-        FLOAT  clicks
-        FLOAT  impressions
-        FLOAT  ctr
-    }
-    sitemap {
-        TIMESTAMP _quanti_loaded_at PK
-        STRING    path PK
-        STRING    site PK
-        STRING    type
-        TIMESTAMP last_submitted
-        TIMESTAMP last_downloaded
-        INTEGER   submitted
-        INTEGER   indexed
-    }
+<details>
+<summary>Colonnes</summary>
 
-    site_report_by_page    ||--o{ page_report              : "site"
-    site_report_by_page    ||--o{ keyword_site_report_by_page : "site"
-    keyword_site_report_by_page ||--o{ keyword_page_report : "site"
-    discover_report        ||--o{ discover_report_by_country : "site"
-    discover_report        ||--o{ discover_report_by_page   : "site"
-    news_report            ||--o{ news_report_by_country   : "site"
-    news_report            ||--o{ news_report_by_device    : "site"
-    news_report            ||--o{ news_report_by_page      : "site"
-```
+#### Dimensions
 
-***
+| Colonne | Type | Description |
+|---|---|---|
+| `last_downloaded` | TIMESTAMP | Date du dernier téléchargement |
+| `last_submitted` | TIMESTAMP | Date de la dernière soumission |
+| `path` (clé) | STRING | Chemin du sitemap |
+| `site` (clé) | STRING | URL du site |
+| `type` | STRING | Type de sitemap |
 
-<a href="https://dbdiagram.io/e/68555a41f039ec6d36273bf9/685562ddf039ec6d36286cbf" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+#### Métriques
 
-***
+| Colonne | Type | Description |
+|---|---|---|
+| `submitted` | INTEGER | Nombre d'URL soumises |
+| `indexed` | INTEGER | Nombre d'URL indexées |
+
+</details>
+
+## Tables de faits
+
+### Discover Stats
+
+Métriques quotidiennes de performance Google Discover (clics, impressions, CTR).
+
+Table: `discover_report`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des données |
+| `site` (clé) | STRING | URL de la propriété Search Console |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `clicks` | FLOAT | Nombre de clics depuis Google Discover |
+| `impressions` | FLOAT | Nombre d'apparitions de la page dans les flux Google Discover |
+| `ctr` | FLOAT | Taux de clic (clicks / impressions) |
+
+</details>
+
+### Discover Stats By Country
+
+Métriques quotidiennes de performance Google Discover par pays (clics, impressions, CTR).
+
+Table: `discover_report_by_country`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des données |
+| `site` (clé) | STRING | URL de la propriété Search Console |
+| `country` (clé) | STRING | Code pays ISO |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `clicks` | FLOAT | Nombre de clics depuis Google Discover |
+| `impressions` | FLOAT | Nombre d'apparitions de la page dans les flux Google Discover |
+| `ctr` | FLOAT | Taux de clic (clicks / impressions) |
+
+</details>
+
+### Discover Stats By Page
+
+Métriques quotidiennes de performance Google Discover par page (clics, impressions, CTR).
+
+Table: `discover_report_by_page`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des données |
+| `site` (clé) | STRING | URL de la propriété Search Console |
+| `page` (clé) | STRING | URL de la page |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `clicks` | FLOAT | Nombre de clics depuis Google Discover |
+| `impressions` | FLOAT | Nombre d'apparitions de la page dans les flux Google Discover |
+| `ctr` | FLOAT | Taux de clic (clicks / impressions) |
+
+</details>
+
+### Keyword Page Report
+
+Performance au niveau du mot-clé par page.
+
+Table: `keyword_page_report`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des données |
+| `search_type` (clé) | STRING | Type de recherche (web, image, video, news, discover, googleNews) |
+| `site` (clé) | STRING | URL du site |
+| `country` (clé) | STRING | Code pays ISO |
+| `device` (clé) | STRING | Type d'appareil (desktop, mobile, tablet) |
+| `page` (clé) | STRING | URL de la page |
+| `query` (clé) | STRING | Mot-clé de la requête de recherche |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `clicks` | FLOAT | Nombre de clics |
+| `impressions` | FLOAT | Nombre d'impressions |
+| `ctr` | FLOAT | Taux de clic |
+| `position` | FLOAT | Position moyenne |
+
+</details>
+
+### Keyword Report By Page
+
+Mots-clés agrégés par page sur l'ensemble du site.
+
+Table: `keyword_site_report_by_page`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des données |
+| `search_type` (clé) | STRING | Type de recherche (web, image, video, news, discover, googleNews) |
+| `site` (clé) | STRING | URL du site |
+| `country` (clé) | STRING | Code pays ISO |
+| `device` (clé) | STRING | Type d'appareil (desktop, mobile, tablet) |
+| `query` (clé) | STRING | Mot-clé de la requête de recherche |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `clicks` | FLOAT | Nombre de clics |
+| `impressions` | FLOAT | Nombre d'impressions |
+| `ctr` | FLOAT | Taux de clic |
+| `position` | FLOAT | Position moyenne |
+
+</details>
+
+### Keyword Report By Site
+
+Mots-clés agrégés au niveau du site.
+
+Table: `keyword_site_report_by_site`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des données |
+| `search_type` (clé) | STRING | Type de recherche (web, image, video, news, discover, googleNews) |
+| `site` (clé) | STRING | URL du site |
+| `country` (clé) | STRING | Code pays ISO |
+| `device` (clé) | STRING | Type d'appareil (desktop, mobile, tablet) |
+| `query` (clé) | STRING | Mot-clé de la requête de recherche |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `clicks` | FLOAT | Nombre de clics |
+| `impressions` | FLOAT | Nombre d'impressions |
+| `ctr` | FLOAT | Taux de clic |
+| `position` | FLOAT | Position moyenne |
+
+</details>
+
+### News Stats
+
+Métriques quotidiennes de performance Google News (clics, impressions, CTR, position).
+
+Table: `news_report`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des données |
+| `site` (clé) | STRING | URL de la propriété Search Console |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `clicks` | FLOAT | Nombre de clics depuis Google News |
+| `impressions` | FLOAT | Nombre d'apparitions de la page dans Google News |
+| `ctr` | FLOAT | Taux de clic (clicks / impressions) |
+
+</details>
+
+### News Stats By Country
+
+Métriques quotidiennes de performance Google News par pays (clics, impressions, CTR, position).
+
+Table: `news_report_by_country`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des données |
+| `site` (clé) | STRING | URL de la propriété Search Console |
+| `country` (clé) | STRING | Code pays ISO |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `clicks` | FLOAT | Nombre de clics depuis Google News |
+| `impressions` | FLOAT | Nombre d'apparitions de la page dans Google News |
+| `ctr` | FLOAT | Taux de clic (clicks / impressions) |
+
+</details>
+
+### News Stats By Device
+
+Métriques quotidiennes de performance Google News par appareil (clics, impressions, CTR, position).
+
+Table: `news_report_by_device`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des données |
+| `site` (clé) | STRING | URL de la propriété Search Console |
+| `device` (clé) | STRING | Type d'appareil (desktop, mobile, tablet) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `clicks` | FLOAT | Nombre de clics depuis Google News |
+| `impressions` | FLOAT | Nombre d'apparitions de la page dans Google News |
+| `ctr` | FLOAT | Taux de clic (clicks / impressions) |
+
+</details>
+
+### News Stats By Page
+
+Métriques quotidiennes de performance Google News par page (clics, impressions, CTR, position).
+
+Table: `news_report_by_page`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des données |
+| `site` (clé) | STRING | URL de la propriété Search Console |
+| `page` (clé) | STRING | URL de la page |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `clicks` | FLOAT | Nombre de clics depuis Google News |
+| `impressions` | FLOAT | Nombre d'apparitions de la page dans Google News |
+| `ctr` | FLOAT | Taux de clic (clicks / impressions) |
+
+</details>
+
+### Page Report
+
+Données de performances par page.
+
+Table: `page_report`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des données |
+| `search_type` (clé) | STRING | Type de recherche (web, image, video, news, discover, googleNews) |
+| `site` (clé) | STRING | URL du site |
+| `country` (clé) | STRING | Code pays ISO |
+| `device` (clé) | STRING | Type d'appareil (desktop, mobile, tablet) |
+| `page` (clé) | STRING | URL de la page |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `clicks` | FLOAT | Nombre de clics |
+| `impressions` | FLOAT | Nombre d'impressions |
+| `ctr` | FLOAT | Taux de clic |
+| `position` | FLOAT | Position moyenne |
+
+</details>
+
+### Site Report By Page
+
+Données au niveau du site ventilées par page.
+
+Table: `site_report_by_page`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des données |
+| `search_type` (clé) | STRING | Type de recherche (web, image, video, news, discover, googleNews) |
+| `site` (clé) | STRING | URL du site |
+| `country` (clé) | STRING | Code pays ISO |
+| `device` (clé) | STRING | Type d'appareil (desktop, mobile, tablet) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `clicks` | FLOAT | Nombre de clics |
+| `impressions` | FLOAT | Nombre d'impressions |
+| `ctr` | FLOAT | Taux de clic |
+| `position` | FLOAT | Position moyenne |
+
+</details>
+
+### Site Report By Site
+
+Performances globales au niveau du site.
+
+Table: `site_report_by_site`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des données |
+| `search_type` (clé) | STRING | Type de recherche (web, image, video, news, discover, googleNews) |
+| `site` (clé) | STRING | URL du site |
+| `country` (clé) | STRING | Code pays ISO |
+| `device` (clé) | STRING | Type d'appareil (desktop, mobile, tablet) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `clicks` | FLOAT | Nombre de clics |
+| `impressions` | FLOAT | Nombre d'impressions |
+| `ctr` | FLOAT | Taux de clic |
+| `position` | FLOAT | Position moyenne |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Remarques
 

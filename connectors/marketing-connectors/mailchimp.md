@@ -24,14 +24,68 @@ To connect Mailchimp to Quanti:, you need to access a [Mailchimp](https://login.
 
 ***
 
-## <mark style="background-color:blue;">Prebuilt reports</mark>
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-* **campaigns\_history**: Stores the setup and metadata of email campaigns, including delivery configuration, design options, and scheduling.
-* **campaign\_recipient\_history**: Maps each campaign to its recipients, recording which members received which campaigns and their delivery status.
-* **campaign\_recipient\_activity**: Captures recipient interactions such as opens, clicks, and bounces for detailed engagement tracking.
-* **lists\_history**: Represents the structure and metadata of mailing lists, including list settings, creation details, and subscription management.
-* **members\_history**: Maintains detailed records about individual subscribers, including identifiers, preferences, subscription sources, and status history.
+This connector comes with 5 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-***
+## Dimension tables
 
-<a href="https://dbdiagram.io/e/682704361227bdcb4e9c9d5b/6827045e1227bdcb4e9ca579" class="button primary" data-icon="table-tree">Prebuilt reports and definition  </a>
+### Campaigns history
+
+Table containing the full configuration and metadata of all email campaigns (newsletters, promotions, A/B tests, RSS). Stores attributes including campaign type, sending parameters, tracking options, personalization settings and multivariate test results.
+
+Table: `campaigns_history`
+
+<details>
+<summary>Columns</summary>
+
+</details>
+
+### Lists history
+
+Contains historical information about email lists/audiences including contact details, campaign defaults, and subscription settings.
+
+Table: `lists_history`
+
+<details>
+<summary>Columns</summary>
+
+</details>
+
+## Fact tables
+
+### Campaign recipient activity
+
+Records actions taken by recipients on email campaigns including opens, clicks, bounces with timestamps and IP addresses.
+
+Table: `campaigns_recipient_activity`
+
+<details>
+<summary>Columns</summary>
+
+</details>
+
+### Campaign recipient history
+
+Lists recipients targeted by each campaign with their campaign, member and list associations.
+
+Table: `campaigns_recipient_history`
+
+<details>
+<summary>Columns</summary>
+
+</details>
+
+### Members history
+
+Tracks subscriber details and their list associations including email, location, subscription status and engagement metrics.
+
+Table: `members_history`
+
+<details>
+<summary>Columns</summary>
+
+</details>
+
+<!-- End of the pre-built reports -->

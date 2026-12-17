@@ -78,92 +78,120 @@ erDiagram
 
 ***
 
-## Rapports disponibles
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
+
+Ce connecteur propose 3 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
+
+## Tables de dimensions
 
 ### Customers
 
-État actuel de tous les clients, avec leur statut d'abonnement, leur localisation et leur MRR.
+État actuel de tous les clients avec leur statut d'abonnement, leur localisation et leur MRR.
+
+Table: `customers`
+
+<details>
+<summary>Colonnes</summary>
 
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `uuid` | STRING | UUID du client dans ChartMogul (clé primaire) |
-| `external_id` | STRING | Identifiant externe issu du système de facturation |
+| `uuid` (clé) | STRING | UUID du client ChartMogul |
+| `external_id` | STRING | ID externe issu du système de facturation |
 | `name` | STRING | Nom d'affichage du client |
 | `email` | STRING | Adresse e-mail du client |
 | `company` | STRING | Nom de l'entreprise |
 | `status` | STRING | Statut de l'abonnement (Active, Cancelled, Past_Due, etc.) |
 | `lead_status` | STRING | Statut du lead (New_Lead, Qualified_Lead, etc.) |
-| `customer_since` | TIMESTAMP | Date à laquelle le client est devenu un client payant |
-| `currency` | STRING | Code de la devise du compte |
+| `customer_since` | TIMESTAMP | Date à laquelle le client est devenu client payant |
+| `currency` | STRING | Code de devise du compte |
 | `billing_system_type` | STRING | Type de système de facturation (Stripe, Recurly, Custom, etc.) |
 | `country` | STRING | Code pays du client (ISO 3166-1 Alpha-2) |
 | `city` | STRING | Ville du client |
-| `last_seen` | TIMESTAMP | Date de dernière activité vue dans ChartMogul |
+| `last_seen` | TIMESTAMP | Date de dernière activité dans ChartMogul |
 | `data_source_uuid` | STRING | UUID de la source de données (intégration du système de facturation) |
 
 #### Métriques
 
 | Colonne | Type | Description |
 |---|---|---|
-| `mrr` | FLOAT | Revenu récurrent mensuel (MRR) actuel, dans la devise du compte |
-| `arr` | FLOAT | Revenu récurrent annuel (ARR) actuel, dans la devise du compte |
+| `mrr` | FLOAT | Monthly Recurring Revenue actuel dans la devise du compte |
+| `arr` | FLOAT | Annual Recurring Revenue actuel dans la devise du compte |
+
+</details>
+
+## Tables de faits
 
 ### Key Metrics
 
 Toutes les métriques clés d'abonnement par jour : MRR, ARR, taux de churn, LTV, clients, ASP, ARPA.
 
+Table: `key_metrics`
+
+<details>
+<summary>Colonnes</summary>
+
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `date` | DATE | Date de fin de l'intervalle (clé primaire) |
+| `date` (clé) | DATE | Date de fin de l'intervalle |
 
 #### Métriques
 
 | Colonne | Type | Description |
 |---|---|---|
-| `mrr` | INTEGER | Revenu récurrent mensuel (MRR) en centimes |
-| `mrr_percentage_change` | FLOAT | Variation du MRR en pourcentage par rapport à l'intervalle précédent |
-| `arr` | INTEGER | Revenu récurrent annuel (ARR) en centimes |
-| `arr_percentage_change` | FLOAT | Variation de l'ARR en pourcentage par rapport à l'intervalle précédent |
-| `customer_churn_rate` | FLOAT | Taux de churn des clients, en pourcentage |
-| `customer_churn_rate_percentage_change` | FLOAT | Variation du taux de churn des clients en pourcentage par rapport à l'intervalle précédent |
-| `mrr_churn_rate` | FLOAT | Taux de churn net du MRR, en pourcentage |
-| `mrr_churn_rate_percentage_change` | FLOAT | Variation du taux de churn net du MRR en pourcentage par rapport à l'intervalle précédent |
-| `ltv` | INTEGER | Valeur vie client (LTV) en centimes |
-| `ltv_percentage_change` | FLOAT | Variation de la LTV en pourcentage par rapport à l'intervalle précédent |
+| `mrr` | INTEGER | Monthly Recurring Revenue en centimes |
+| `mrr_percentage_change` | FLOAT | Variation en pourcentage du MRR par rapport à l'intervalle précédent |
+| `arr` | INTEGER | Revenu annuel récurrent (Annual Recurring Revenue) en centimes |
+| `arr_percentage_change` | FLOAT | Variation en pourcentage de l'ARR par rapport à l'intervalle précédent |
+| `customer_churn_rate` | FLOAT | Taux d'attrition des clients en pourcentage |
+| `customer_churn_rate_percentage_change` | FLOAT | Variation en pourcentage du taux d'attrition des clients par rapport à l'intervalle précédent |
+| `mrr_churn_rate` | FLOAT | Taux de churn net du MRR en pourcentage |
+| `mrr_churn_rate_percentage_change` | FLOAT | Variation en pourcentage du taux de churn net du MRR par rapport à l'intervalle précédent |
+| `ltv` | INTEGER | Lifetime Value en centimes |
+| `ltv_percentage_change` | FLOAT | Variation en pourcentage de la LTV par rapport à l'intervalle précédent |
 | `customers` | INTEGER | Nombre de clients actifs à la fin de l'intervalle |
-| `customers_percentage_change` | FLOAT | Variation du nombre de clients en pourcentage par rapport à l'intervalle précédent |
-| `asp` | INTEGER | Prix de vente moyen (ASP) en centimes |
-| `asp_percentage_change` | FLOAT | Variation de l'ASP en pourcentage par rapport à l'intervalle précédent |
-| `arpa` | INTEGER | Revenu moyen par compte (ARPA) en centimes |
-| `arpa_percentage_change` | FLOAT | Variation de l'ARPA en pourcentage par rapport à l'intervalle précédent |
+| `customers_percentage_change` | FLOAT | Variation en pourcentage du nombre de clients par rapport à l'intervalle précédent |
+| `asp` | INTEGER | Prix de vente moyen (Average Sale Price) en centimes |
+| `asp_percentage_change` | FLOAT | Variation en pourcentage de l'ASP par rapport à l'intervalle précédent |
+| `arpa` | INTEGER | Revenu moyen par compte (Average Revenue Per Account) en centimes |
+| `arpa_percentage_change` | FLOAT | Variation en pourcentage de l'ARPA par rapport à l'intervalle précédent |
+
+</details>
 
 ### MRR
 
-Détail quotidien du MRR : nouveaux clients, expansion, contraction, churn, réactivation.
+Ventilation quotidienne du MRR : nouveau business, expansion, contraction, attrition, réactivation.
+
+Table: `mrr`
+
+<details>
+<summary>Colonnes</summary>
 
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `date` | DATE | Date de fin de l'intervalle (clé primaire) |
+| `date` (clé) | DATE | Date de fin de l'intervalle |
 
 #### Métriques
 
 | Colonne | Type | Description |
 |---|---|---|
-| `mrr` | INTEGER | Revenu récurrent mensuel (MRR) en centimes |
-| `percentage_change` | FLOAT | Variation du MRR en pourcentage par rapport à l'intervalle précédent |
-| `mrr_new_business` | INTEGER | MRR des nouveaux clients, en centimes |
+| `mrr` | INTEGER | Monthly Recurring Revenue en centimes |
+| `percentage_change` | FLOAT | Variation en pourcentage du MRR par rapport à l'intervalle précédent |
+| `mrr_new_business` | INTEGER | MRR des nouveaux clients en centimes |
 | `mrr_expansion` | INTEGER | MRR d'expansion en centimes (montées en gamme) |
-| `mrr_contraction` | INTEGER | MRR de contraction en centimes (descentes en gamme) |
-| `mrr_churn` | INTEGER | MRR perdu par churn, en centimes (résiliations) |
-| `mrr_reactivation` | INTEGER | MRR de réactivation en centimes (clients qui reviennent) |
+| `mrr_contraction` | INTEGER | MRR de contraction en centimes (downgrades) |
+| `mrr_churn` | INTEGER | MRR de churn en centimes (résiliations) |
+| `mrr_reactivation` | INTEGER | MRR de réactivation en centimes (clients revenus) |
 
-***
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Planification
 

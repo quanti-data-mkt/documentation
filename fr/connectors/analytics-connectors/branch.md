@@ -73,56 +73,26 @@ erDiagram
 
 ***
 
-## Rapports disponibles
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Clicks
-
-Clics quotidiens regroupés par partenaire publicitaire, campagne, système d'exploitation et pays.
-
-#### Dimensions
-
-| Colonne | Type | Description |
-|---|---|---|
-| `ad_partner` | STRING | Nom du partenaire ou du réseau publicitaire, par exemple Facebook Ads, Google Ads (clé primaire) |
-| `campaign` | STRING | Nom de la campagne tel que communiqué par le réseau publicitaire (clé primaire) |
-| `os` | STRING | Système d'exploitation de l'appareil, IOS ou ANDROID (clé primaire) |
-| `country_code` | STRING | Code pays ISO 3166-1 alpha-2 de l'utilisateur (clé primaire) |
-
-#### Métriques
-
-| Colonne | Type | Description |
-|---|---|---|
-| `total_count` | INTEGER | Nombre total de clics pour cette combinaison de dimensions |
-
-### Installs
-
-Installations attribuées quotidiennes regroupées par partenaire publicitaire, campagne, système d'exploitation et pays.
-
-#### Dimensions
-
-| Colonne | Type | Description |
-|---|---|---|
-| `ad_partner` | STRING | Nom du partenaire ou du réseau publicitaire, par exemple Facebook Ads, Google Ads (clé primaire) |
-| `campaign` | STRING | Nom de la campagne tel que communiqué par le réseau publicitaire (clé primaire) |
-| `os` | STRING | Système d'exploitation de l'appareil, IOS ou ANDROID (clé primaire) |
-| `country_code` | STRING | Code pays ISO 3166-1 alpha-2 de l'utilisateur (clé primaire) |
-
-#### Métriques
-
-| Colonne | Type | Description |
-|---|---|---|
-| `total_count` | INTEGER | Nombre total d'installations attribuées pour cette combinaison de dimensions |
+Ce connecteur propose 3 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
 ### App Opens
 
-Ouvertures d'application quotidiennes regroupées par système d'exploitation et pays.
+Ouvertures d'app quotidiennes regroupées par OS et pays.
+
+Table: `opens`
+
+<details>
+<summary>Colonnes</summary>
 
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `os` | STRING | Système d'exploitation de l'appareil, IOS ou ANDROID (clé primaire) |
-| `country_code` | STRING | Code pays ISO 3166-1 alpha-2 de l'utilisateur (clé primaire) |
+| `os` (clé) | STRING | Système d'exploitation de l'appareil (IOS ou ANDROID) |
+| `country_code` (clé) | STRING | Code pays ISO 3166-1 alpha-2 de l'utilisateur |
 
 #### Métriques
 
@@ -130,7 +100,61 @@ Ouvertures d'application quotidiennes regroupées par système d'exploitation et
 |---|---|---|
 | `total_count` | INTEGER | Nombre total d'ouvertures d'application pour cette combinaison de dimensions |
 
-***
+</details>
+
+### Clicks
+
+Clics quotidiens regroupés par partenaire publicitaire, campagne, OS et pays.
+
+Table: `clicks`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `ad_partner` (clé) | STRING | Nom du partenaire / réseau publicitaire (par ex. Facebook Ads, Google Ads) |
+| `campaign` (clé) | STRING | Nom de la campagne tel que remonté par le réseau publicitaire |
+| `os` (clé) | STRING | Système d'exploitation de l'appareil (IOS ou ANDROID) |
+| `country_code` (clé) | STRING | Code pays ISO 3166-1 alpha-2 de l'utilisateur |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `total_count` | INTEGER | Nombre total de clics pour cette combinaison de dimensions |
+
+</details>
+
+### Installs
+
+Installations attribuées quotidiennes regroupées par partenaire publicitaire, campagne, OS et pays.
+
+Table: `installs`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `ad_partner` (clé) | STRING | Nom du partenaire / réseau publicitaire (par ex. Facebook Ads, Google Ads) |
+| `campaign` (clé) | STRING | Nom de la campagne tel que remonté par le réseau publicitaire |
+| `os` (clé) | STRING | Système d'exploitation de l'appareil (IOS ou ANDROID) |
+| `country_code` (clé) | STRING | Code pays ISO 3166-1 alpha-2 de l'utilisateur |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `total_count` | INTEGER | Nombre total d'installations attribuées pour cette combinaison de dimensions |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Planification
 

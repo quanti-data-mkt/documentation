@@ -43,31 +43,42 @@ Review the available prebuilt reports and select the ones you want to activate.
 
 ***
 
-## Prebuilt reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-**weather\_daily**: Daily weather metrics by country. One row per day per country — designed for direct JOIN with marketing data on `date` and `country`. Dimensions: date, country. Metrics: temperature\_avg, temperature\_min, temperature\_max (°C), precipitation (mm), sunshine\_hours, wind\_speed\_max (km/h). Also includes `is_bad_weather` — a pre-computed boolean flag set to `true` when at least one of the following conditions is met: precipitation > 10 mm, sunshine < 2 hours, or wind speed > 50 km/h.
+This connector comes with one pre-built report: a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-```mermaid
-erDiagram
-    weather_daily {
-        TIMESTAMP _quanti_loaded_at PK
-        DATE      date PK
-        STRING    country PK
-        FLOAT     temperature_avg
-        FLOAT     temperature_min
-        FLOAT     temperature_max
-        FLOAT     precipitation
-        FLOAT     sunshine_hours
-        FLOAT     wind_speed_max
-        BOOLEAN   is_bad_weather
-    }
-```
+### Weather Daily
 
-***
+Daily weather metrics by country: temperature (avg/min/max), precipitation, sunshine hours, wind speed and bad weather indicator. One row per day per country. Designed for easy JOIN with marketing data in MMM analysis. Join weather metrics with marketing data to analyze the impact of climate conditions on campaign performance. Essential for Marketing Mix Modeling (MMM) as an exogenous variable.
 
-<a href="https://dbdiagram.io/e/6a0c7f169f1f8ec47b538ce9/6a0c7f22697f99c167b3bdab" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
+Table: `weather_daily`
 
-***
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Weather observation date |
+| `country` (key) | STRING | Country code (ISO 3166-1 alpha-2) |
+| `is_bad_weather` | BOOLEAN | Whether the day had bad weather conditions (heavy rain >10mm, low sunshine <2h, or strong wind >50km/h) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `temperature_avg` | FLOAT | Average daily temperature in degrees Celsius |
+| `temperature_min` | FLOAT | Minimum daily temperature in degrees Celsius |
+| `temperature_max` | FLOAT | Maximum daily temperature in degrees Celsius |
+| `precipitation` | FLOAT | Total daily precipitation in millimeters |
+| `sunshine_hours` | FLOAT | Total sunshine duration in hours |
+| `wind_speed_max` | FLOAT | Maximum daily wind speed in km/h |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Notes
 

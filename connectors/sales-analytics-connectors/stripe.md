@@ -90,31 +90,631 @@ Before connecting Stripe to QUANTI, ensure you have:
 
 ***
 
-## Prebuilt reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Dimension Tables
+This connector comes with 15 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-* **customers**: Customer master data including billing information, shipping addresses, discounts, and balance. Contains customer profile, contact details, default payment methods, and tax information.
-* **products**: Product catalog with descriptions, pricing information, shipping dimensions, and tax codes. Includes product images, URLs, and metadata for flexible categorization.
-* **prices**: Pricing plans for products, including one-time and recurring billing schemes. Defines currency, billing intervals, tiers, and trial periods for subscription products.
-* **shipping\_rates**: Configured shipping rates with delivery estimates, pricing (fixed or dynamic), and tax behavior. Used for e-commerce order fulfillment.
-* **subscription\_items**: Individual line items within subscriptions, linking prices to subscriptions. Tracks quantity, billing thresholds, and usage-based billing configuration.
+## Dimension tables
 
-### Fact Tables
+### Customers
 
-* **payment\_intents**: Complete payment transaction lifecycle including amounts, statuses (succeeded, failed, canceled), payment methods, and customer references. Core table for revenue analysis and payment tracking.
-* **refunds**: Refund transactions with amounts, reasons, statuses, and references to original payment intents. Essential for refund analysis and revenue adjustments.
-* **disputes**: Payment disputes and chargebacks with amounts, reasons, statuses, evidence submission deadlines, and associated charges. Critical for fraud monitoring and dispute management.
-* **subscriptions**: Subscription lifecycle data including billing cycles, trial periods, cancellation dates, and renewal information. Key for MRR (Monthly Recurring Revenue) analysis.
-* **setup\_intents**: Payment method setup attempts for future charges, including status tracking and error details. Used to analyze payment method onboarding success rates.
-* **order\_returns**: Product returns linked to orders (Beta API), including amounts, currencies, and refund references. For e-commerce return analysis.
-* **usage\_record\_summaries**: Aggregated usage data for metered billing subscriptions, tracking total usage per billing period. Essential for usage-based revenue reporting.
+Stripe customers with their billing, shipping and discount details.
 
-***
+Table: `customers`
 
-<a href="https://dbdiagram.io/e/698c5794bd82f5fce25fed7f/698c5875bd82f5fce26009fe" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
+<details>
+<summary>Columns</summary>
 
-***
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique customer identifier |
+| `name` | STRING | Customer name |
+| `email` | STRING | Customer email |
+| `phone` | STRING | Phone number |
+| `currency` | STRING | Default currency |
+| `description` | STRING | Description |
+| `delinquent` | BOOLEAN | Customer has an overdue payment |
+| `livemode` | BOOLEAN | Live mode versus test mode |
+| `created` | TIMESTAMP | Creation date |
+| `address_city` | STRING | City |
+| `address_country` | STRING | Country (ISO code) |
+| `address_line1` | STRING | Address line 1 |
+| `address_line2` | STRING | Address line 2 |
+| `address_postal_code` | STRING | Postal code |
+| `address_state` | STRING | State or region |
+| `default_source` | STRING | Default payment source ID |
+| `invoice_prefix` | STRING | Invoice number prefix |
+| `invoice_settings_default_payment_method` | STRING | Default payment method for invoices |
+| `invoice_settings_footer` | STRING | Invoice footer |
+| `next_invoice_sequence` | INTEGER | Next invoice sequence number |
+| `preferred_locales` | STRING | Preferred locales (JSON) |
+| `shipping_name` | STRING | Shipping recipient name |
+| `shipping_phone` | STRING | Shipping phone number |
+| `shipping_address_city` | STRING | Shipping city |
+| `shipping_address_country` | STRING | Shipping country |
+| `shipping_address_line1` | STRING | Shipping address line 1 |
+| `shipping_address_line2` | STRING | Shipping address line 2 |
+| `shipping_address_postal_code` | STRING | Shipping postal code |
+| `shipping_address_state` | STRING | Shipping state or region |
+| `tax_exempt` | STRING | Tax exemption status |
+| `test_clock` | STRING | Test clock ID |
+| `discount_id` | STRING | Discount ID |
+| `discount_coupon_id` | STRING | Coupon ID |
+| `discount_start` | TIMESTAMP | Discount start |
+| `discount_end` | TIMESTAMP | Discount end |
+| `discount_promotion_code` | STRING | Applied promotion code |
+| `metadata` | STRING | Metadata |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `balance` | INTEGER | Current balance in cents |
+| `discount_coupon_percent_off` | FLOAT | Discount percentage |
+| `discount_coupon_amount_off` | INTEGER | Discount amount in cents |
+
+</details>
+
+### Prices
+
+Product prices (replaces SKU).
+
+Table: `prices`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique identifier |
+| `product` | STRING | Related product ID |
+| `unit_amount_decimal` | STRING | Decimal unit amount |
+| `currency` | STRING | Currency |
+| `active` | BOOLEAN | Active |
+| `type` | STRING | Type (one_time, recurring) |
+| `billing_scheme` | STRING | Billing scheme (per_unit, tiered) |
+| `lookup_key` | STRING | Lookup key |
+| `nickname` | STRING | Internal nickname |
+| `recurring_interval` | STRING | Recurring interval |
+| `recurring_interval_count` | INTEGER | Number of intervals |
+| `recurring_usage_type` | STRING | Usage type (licensed, metered) |
+| `recurring_meter` | STRING | Usage meter ID |
+| `tax_behavior` | STRING | Tax behavior |
+| `tiers_mode` | STRING | Pricing tiers mode |
+| `transform_quantity_divide_by` | INTEGER | Quantity divider |
+| `transform_quantity_round` | STRING | Rounding mode |
+| `livemode` | BOOLEAN | Live mode |
+| `created` | TIMESTAMP | Creation date |
+| `metadata` | STRING | Metadata |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `unit_amount` | INTEGER | Unit amount in cents |
+
+</details>
+
+### Products
+
+Stripe product catalog.
+
+Table: `products`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique identifier |
+| `name` | STRING | Product name |
+| `description` | STRING | Description |
+| `active` | BOOLEAN | Active |
+| `type` | STRING | Type (good, service) |
+| `default_price` | STRING | Default price ID |
+| `images` | STRING | Image URLs (JSON) |
+| `marketing_features` | STRING | Marketing features (JSON) |
+| `package_dimensions_height` | FLOAT | Package height (inches) |
+| `package_dimensions_length` | FLOAT | Package length (inches) |
+| `package_dimensions_weight` | FLOAT | Package weight (ounces) |
+| `package_dimensions_width` | FLOAT | Package width (inches) |
+| `shippable` | BOOLEAN | Shippable physical good |
+| `statement_descriptor` | STRING | Statement descriptor |
+| `tax_code` | STRING | Tax code |
+| `unit_label` | STRING | Unit label |
+| `url` | STRING | Public product URL |
+| `livemode` | BOOLEAN | Live mode |
+| `created` | TIMESTAMP | Creation date |
+| `updated` | TIMESTAMP | Update date |
+| `metadata` | STRING | Metadata |
+
+</details>
+
+### Shipping Rates
+
+Shipping rates configured on the account.
+
+Table: `shipping_rates`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique identifier |
+| `display_name` | STRING | Display name |
+| `active` | BOOLEAN | Active |
+| `type` | STRING | Calculation type |
+| `fixed_amount_currency` | STRING | Currency |
+| `delivery_estimate_minimum_unit` | STRING | Minimum delivery estimate unit |
+| `delivery_estimate_minimum_value` | INTEGER | Minimum delivery estimate value |
+| `delivery_estimate_maximum_unit` | STRING | Maximum delivery estimate unit |
+| `delivery_estimate_maximum_value` | INTEGER | Maximum delivery estimate value |
+| `tax_behavior` | STRING | Tax behavior |
+| `tax_code` | STRING | Tax code |
+| `livemode` | BOOLEAN | Live mode |
+| `created` | TIMESTAMP | Creation date |
+| `metadata` | STRING | Metadata |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `fixed_amount_amount` | INTEGER | Amount in cents |
+
+</details>
+
+### Subscription Items
+
+Individual items making up each subscription.
+
+Table: `subscription_items`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique identifier |
+| `subscription` | STRING | Parent subscription ID |
+| `price_id` | STRING | Price ID |
+| `price_product` | STRING | Product ID |
+| `price_active` | BOOLEAN | Price is active |
+| `price_currency` | STRING | Price currency |
+| `price_type` | STRING | Price type |
+| `price_recurring_interval` | STRING | Recurring interval |
+| `price_recurring_interval_count` | INTEGER | Number of intervals |
+| `price_recurring_usage_type` | STRING | Usage type |
+| `billing_thresholds_usage_gte` | INTEGER | Usage threshold triggering an invoice |
+| `current_period_start` | TIMESTAMP | Current period start |
+| `current_period_end` | TIMESTAMP | Current period end |
+| `discounts` | STRING | Applied discounts (JSON) |
+| `created` | TIMESTAMP | Creation date |
+| `metadata` | STRING | Metadata |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `price_unit_amount` | INTEGER | Unit amount in cents |
+| `quantity` | INTEGER | Quantity |
+
+</details>
+
+## Fact tables
+
+### Disputes
+
+Payment disputes and chargebacks.
+
+Table: `disputes`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique identifier |
+| `currency` | STRING | Currency |
+| `status` | STRING | Dispute status |
+| `reason` | STRING | Dispute reason |
+| `charge` | STRING | Disputed charge ID |
+| `payment_intent` | STRING | PaymentIntent ID |
+| `is_charge_refundable` | BOOLEAN | Charge is refundable |
+| `balance_transactions` | STRING | Balance transactions (JSON) |
+| `evidence_due_by` | TIMESTAMP | Evidence submission deadline |
+| `evidence_has_evidence` | BOOLEAN | Evidence submitted |
+| `evidence_past_due` | BOOLEAN | Evidence deadline passed |
+| `evidence_submission_count` | INTEGER | Evidence submission count |
+| `network_reason_code` | STRING | Card network reason code |
+| `livemode` | BOOLEAN | Live mode |
+| `created` | TIMESTAMP | Creation date |
+| `metadata` | STRING | Metadata |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `amount` | INTEGER | Disputed amount in cents |
+
+</details>
+
+### Invoice Payments
+
+Stripe invoice payments, one per payment attempt linked to an invoice.
+
+Table: `invoice_payments`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique identifier |
+| `invoice` | STRING | Invoice ID |
+| `status` | STRING | Status: open, paid or canceled |
+| `currency` | STRING | Three-letter ISO currency code |
+| `is_default` | BOOLEAN | Whether this is the invoice's default payment |
+| `payment_type` | STRING | Payment type: charge, payment_intent or payment_record |
+| `payment_intent` | STRING | PaymentIntent ID |
+| `charge` | STRING | Charge ID, set only when the charge has no PaymentIntent |
+| `payment_record` | STRING | Payment record ID |
+| `paid_at` | TIMESTAMP | Payment date |
+| `canceled_at` | TIMESTAMP | Cancellation date |
+| `livemode` | BOOLEAN | Live mode |
+| `created` | TIMESTAMP | Creation date |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `amount_requested` | INTEGER | Amount requested in cents |
+| `amount_paid` | INTEGER | Amount paid in cents, empty until paid |
+
+</details>
+
+### Invoices
+
+Stripe invoices, one per invoice.
+
+Table: `invoices`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique identifier |
+| `number` | STRING | Invoice number shown to the customer |
+| `customer` | STRING | Customer ID |
+| `customer_email` | STRING | Customer email at finalization |
+| `customer_name` | STRING | Customer name at finalization |
+| `status` | STRING | Status: draft, open, paid, uncollectible or void |
+| `billing_reason` | STRING | Reason the invoice was created |
+| `collection_method` | STRING | Collection method: charge_automatically or send_invoice |
+| `currency` | STRING | Three-letter ISO currency code |
+| `starting_balance` | INTEGER | Customer balance before the invoice in cents |
+| `ending_balance` | INTEGER | Customer balance after the invoice in cents |
+| `attempt_count` | INTEGER | Number of payment attempts |
+| `attempted` | BOOLEAN | Whether a payment attempt was made |
+| `auto_advance` | BOOLEAN | Whether Stripe advances the invoice automatically |
+| `description` | STRING | Description |
+| `subscription` | STRING | Parent subscription ID |
+| `quote` | STRING | Parent quote ID |
+| `parent_type` | STRING | Parent type: subscription_details or quote_details |
+| `default_payment_method` | STRING | Default payment method ID |
+| `on_behalf_of` | STRING | Account the invoice is issued for |
+| `discounts` | STRING | Discount IDs |
+| `total_taxes` | STRING | Taxes applied, as JSON |
+| `hosted_invoice_url` | STRING | Hosted invoice page URL |
+| `invoice_pdf` | STRING | Invoice PDF URL |
+| `period_start` | TIMESTAMP | Usage period start |
+| `period_end` | TIMESTAMP | Usage period end |
+| `due_date` | TIMESTAMP | Due date |
+| `effective_at` | TIMESTAMP | Date the invoice takes effect |
+| `finalized_at` | TIMESTAMP | Finalization date |
+| `paid_at` | TIMESTAMP | Payment date |
+| `voided_at` | TIMESTAMP | Void date |
+| `marked_uncollectible_at` | TIMESTAMP | Date marked uncollectible |
+| `livemode` | BOOLEAN | Live mode |
+| `created` | TIMESTAMP | Creation date |
+| `metadata` | STRING | Metadata |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `amount_due` | INTEGER | Amount due in cents |
+| `amount_paid` | INTEGER | Amount paid in cents |
+| `amount_remaining` | INTEGER | Amount remaining in cents |
+| `amount_overpaid` | INTEGER | Amount overpaid in cents |
+| `amount_shipping` | INTEGER | Shipping amount in cents |
+| `subtotal` | INTEGER | Subtotal before discounts and taxes in cents |
+| `subtotal_excluding_tax` | INTEGER | Subtotal excluding tax in cents |
+| `total` | INTEGER | Total after discounts and taxes in cents |
+| `total_excluding_tax` | INTEGER | Total excluding tax in cents |
+
+</details>
+
+### Meter Event Summaries
+
+Usage summaries for subscriptions billed through Billing Meters, the system that replaced usage records.
+
+Table: `meter_event_summaries`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique identifier |
+| `meter` | STRING | Usage meter ID |
+| `customer` | STRING | Billed customer ID |
+| `subscription_item` | STRING | Parent subscription item ID |
+| `subscription` | STRING | Parent subscription ID |
+| `start_time` | TIMESTAMP | Aggregation window start |
+| `end_time` | TIMESTAMP | Aggregation window end |
+| `livemode` | BOOLEAN | Live mode |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `aggregated_value` | FLOAT | Usage aggregated over the window |
+
+</details>
+
+### Order Returns
+
+Order returns (beta API).
+
+Table: `order_returns`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique identifier |
+| `order` | STRING | Order ID |
+| `currency` | STRING | Currency |
+| `refund` | STRING | Refund ID |
+| `livemode` | BOOLEAN | Live mode |
+| `created` | TIMESTAMP | Creation date |
+| `items` | STRING | Returned items (JSON) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `amount` | INTEGER | Returned amount in cents |
+
+</details>
+
+### Payment Intents
+
+Stripe payment intents, one per transaction.
+
+Table: `payment_intents`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique identifier |
+| `currency` | STRING | Currency |
+| `status` | STRING | Status |
+| `customer` | STRING | Customer ID |
+| `payment_method` | STRING | Payment method ID |
+| `description` | STRING | Description |
+| `application` | STRING | Connect application ID |
+| `canceled_at` | TIMESTAMP | Cancellation date |
+| `cancellation_reason` | STRING | Cancellation reason |
+| `capture_method` | STRING | Capture method |
+| `confirmation_method` | STRING | Confirmation method |
+| `latest_charge` | STRING | Latest charge ID |
+| `on_behalf_of` | STRING | Account the charge is made on behalf of |
+| `receipt_email` | STRING | Receipt email |
+| `setup_future_usage` | STRING | Intended future usage |
+| `statement_descriptor` | STRING | Statement descriptor |
+| `statement_descriptor_suffix` | STRING | Statement descriptor suffix |
+| `transfer_group` | STRING | Transfer group |
+| `shipping_name` | STRING | Recipient name |
+| `shipping_phone` | STRING | Shipping phone number |
+| `shipping_address_city` | STRING | Shipping city |
+| `shipping_address_country` | STRING | Shipping country |
+| `shipping_address_line1` | STRING | Shipping address line 1 |
+| `shipping_address_postal_code` | STRING | Shipping postal code |
+| `livemode` | BOOLEAN | Live mode |
+| `created` | TIMESTAMP | Creation date |
+| `metadata` | STRING | Metadata |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `amount` | INTEGER | Total amount in cents |
+| `amount_capturable` | INTEGER | Capturable amount |
+| `amount_received` | INTEGER | Amount received |
+| `application_fee_amount` | INTEGER | Application fee in cents |
+
+</details>
+
+### Refunds
+
+Refunds issued to customers.
+
+Table: `refunds`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique identifier |
+| `currency` | STRING | Currency |
+| `status` | STRING | Status |
+| `charge` | STRING | Refunded charge ID |
+| `payment_intent` | STRING | PaymentIntent ID |
+| `reason` | STRING | Refund reason |
+| `description` | STRING | Description |
+| `balance_transaction` | STRING | Balance transaction ID |
+| `failure_balance_transaction` | STRING | Adjustment balance transaction after failure |
+| `failure_reason` | STRING | Failure reason |
+| `instructions_email` | STRING | Email the refund instructions are sent to |
+| `receipt_number` | STRING | Receipt number |
+| `source_transfer_reversal` | STRING | Source transfer reversal ID |
+| `transfer_reversal` | STRING | Transfer reversal ID |
+| `created` | TIMESTAMP | Creation date |
+| `metadata` | STRING | Metadata |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `amount` | INTEGER | Refunded amount in cents |
+
+</details>
+
+### Setup Intents
+
+Payment methods being saved for later use, one record per setup.
+
+Table: `setup_intents`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique identifier |
+| `status` | STRING | Status |
+| `customer` | STRING | Customer ID |
+| `payment_method` | STRING | Payment method ID |
+| `usage` | STRING | Usage (on_session, off_session) |
+| `description` | STRING | Description |
+| `application` | STRING | Connect application ID |
+| `attach_to_self` | BOOLEAN | Attached to the Stripe account itself |
+| `cancellation_reason` | STRING | Cancellation reason |
+| `latest_attempt` | STRING | Latest attempt ID |
+| `mandate` | STRING | Mandate ID |
+| `on_behalf_of` | STRING | The account the setup is intended for |
+| `single_use_mandate` | STRING | Single-use mandate ID |
+| `livemode` | BOOLEAN | Live mode |
+| `created` | TIMESTAMP | Creation date |
+| `metadata` | STRING | Metadata |
+
+</details>
+
+### Subscriptions
+
+Customer subscriptions and their billing cycle.
+
+Table: `subscriptions`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique identifier |
+| `customer` | STRING | Customer ID |
+| `status` | STRING | Subscription status |
+| `currency` | STRING | Currency |
+| `description` | STRING | Description |
+| `application` | STRING | Connect application ID |
+| `automatic_tax_enabled` | BOOLEAN | Automatic tax enabled |
+| `billing_cycle_anchor` | TIMESTAMP | Billing cycle anchor |
+| `collection_method` | STRING | Collection method |
+| `days_until_due` | INTEGER | Days until due |
+| `default_payment_method` | STRING | Default payment method |
+| `default_source` | STRING | Default payment source |
+| `cancel_at` | TIMESTAMP | Scheduled cancellation date |
+| `cancel_at_period_end` | BOOLEAN | Cancel at period end |
+| `canceled_at` | TIMESTAMP | Cancellation date |
+| `cancellation_details_reason` | STRING | Cancellation reason |
+| `cancellation_details_feedback` | STRING | Customer cancellation feedback |
+| `cancellation_details_comment` | STRING | Cancellation comment |
+| `ended_at` | TIMESTAMP | End date |
+| `latest_invoice` | STRING | Latest invoice ID |
+| `on_behalf_of` | STRING | Account the charge is made on behalf of |
+| `pending_setup_intent` | STRING | Pending SetupIntent |
+| `schedule` | STRING | Attached schedule ID |
+| `start_date` | TIMESTAMP | Start date |
+| `trial_start` | TIMESTAMP | Trial start |
+| `trial_end` | TIMESTAMP | Trial end |
+| `test_clock` | STRING | Test clock ID |
+| `livemode` | BOOLEAN | Live mode |
+| `created` | TIMESTAMP | Creation date |
+| `metadata` | STRING | Metadata |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `application_fee_percent` | FLOAT | Application fee percentage |
+
+</details>
+
+### Usage Record Summaries
+
+Usage summaries for metered subscriptions.
+
+Table: `usage_record_summaries`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique identifier |
+| `subscription_item` | STRING | Parent subscription item ID |
+| `invoice` | STRING | Invoice ID |
+| `period_start` | TIMESTAMP | Period start |
+| `period_end` | TIMESTAMP | Period end |
+| `livemode` | BOOLEAN | Live mode |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `total_usage` | INTEGER | Total usage for the period |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Notes
 

@@ -60,31 +60,52 @@ erDiagram
 
 ***
 
-## Rapports disponibles
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
+
+Ce connecteur propose 2 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
 ### Bases
 
-Une ligne par base Airtable accessible avec le jeton.
+Table de dimensions listant toutes les bases Airtable accessibles par le jeton authentifié.
+
+Table: `bases`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `id` | STRING | Identifiant unique de la base (appXXXXXXXX) (clé primaire) |
-| `name` | STRING | Nom de la base |
+| `id` (clé) | STRING | Identifiant unique de la base (appXXXXXXXX) |
+| `name` | STRING | Nom de base |
 | `permission_level` | STRING | Niveau d'autorisation de l'utilisateur authentifié (none, read, comment, edit, create) |
+
+</details>
 
 ### Tables
 
-Une ligne par table, toutes bases accessibles confondues.
+Table de dimensions listant toutes les tables de toutes les bases Airtable accessibles, avec le nombre de champs et de vues.
+
+Table: `tables`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `id` | STRING | Identifiant unique de la table (tblXXXXXXXX) (clé primaire) |
-| `base_id` | STRING | Identifiant de la base parente (appXXXXXXXX) (clé primaire) |
+| `id` (clé) | STRING | Identifiant unique de la table (tblXXXXXXXX) |
+| `base_id` (clé) | STRING | Identifiant de la base parente (appXXXXXXXX) |
 | `name` | STRING | Nom de la table |
 | `description` | STRING | Description de la table |
 | `primary_field_id` | STRING | Identifiant du champ principal de cette table |
 
-***
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Planification
 

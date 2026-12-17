@@ -65,16 +65,69 @@ Sélectionnez les pre-built reports que vous souhaitez activer, et/ou créez vos
 
 ***
 
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
 ## Pre-built reports
 
-* **campaign\_performance** : visites, visiteurs, rebonds, chiffre d'affaires, commandes et pages vues par code de suivi (campagne).
-* **pages\_performance** : pages vues, visiteurs, visites, sorties et rebonds par page.
+Ce connecteur propose 2 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-***
+### Campaign Performance
 
-<a href="https://dbdiagram.io/e/69cd3699fb2db18e3b5a416b/69cd36b5fb2db18e3b5a42d9" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+Visites, visiteurs, rebonds, chiffre d'affaires et commandes par code de suivi (campagne). Analyser la performance des campagnes : visites, visiteurs, rebonds, chiffre d'affaires et commandes par code de suivi.
 
-***
+Table: `campaign_performance`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date du rapport |
+| `campaign` (clé) | STRING | Code de suivi / Campagne |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `visits` | FLOAT | Nombre de visites |
+| `visitors` | FLOAT | Visiteurs uniques |
+| `bounces` | FLOAT | Nombre de rebonds |
+| `revenue` | FLOAT | Chiffre d'affaires total |
+| `orders` | FLOAT | Nombre de commandes |
+| `pageviews` | FLOAT | Nombre de pages vues |
+
+</details>
+
+### Pages Performance
+
+Pages vues, visiteurs, visites, sorties et rebonds par page. Analyser la performance des pages : pages vues, visiteurs, visites, sorties et rebonds par nom de page.
+
+Table: `pages_performance`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date du rapport |
+| `page` (clé) | STRING | Nom de la page |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `pageviews` | FLOAT | Nombre de pages vues |
+| `visitors` | FLOAT | Visiteurs uniques |
+| `visits` | FLOAT | Nombre de visites |
+| `exits` | FLOAT | Nombre de sorties |
+| `bounces` | FLOAT | Nombre de rebonds |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Rapports personnalisés
 

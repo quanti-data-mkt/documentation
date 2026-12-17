@@ -83,17 +83,74 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Calls
+This connector comes with 4 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-Daily inbound and outbound call records with attribution, duration and customer details.
+## Dimension tables
+
+### Companies
+
+List of companies (sub-accounts) within the CallRail account.
+
+Table: `companies`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Unique call identifier, prefix CAL (primary key) |
+| `id` (key) | STRING | Unique company identifier (prefix COM) |
+| `name` | STRING | Company name |
+| `status` | STRING | Company status (active, disabled) |
+| `created_at` | TIMESTAMP | Company creation timestamp (ISO 8601) |
+| `disabled_at` | TIMESTAMP | Timestamp when the company was disabled (ISO 8601), null if active |
+
+</details>
+
+### Trackers
+
+List of call tracking numbers (source and session trackers) configured in the account.
+
+Table: `trackers`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique tracker identifier (prefix TRK) |
+| `name` | STRING | Tracker name |
+| `type` | STRING | Tracker type: source (static) or session (dynamic pool) |
+| `status` | STRING | Tracker status (active, disabled) |
+| `company_id` | STRING | ID of the company this tracker belongs to (prefix COM) |
+| `company_name` | STRING | Name of the company this tracker belongs to |
+| `source_name` | STRING | Name of the tracking source associated with this tracker |
+| `created_at` | TIMESTAMP | Tracker creation timestamp (ISO 8601) |
+
+</details>
+
+## Fact tables
+
+### Calls
+
+Daily inbound and outbound call records with attribution, duration, and customer details.
+
+Table: `calls`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique call identifier (prefix CAL) |
 | `answered` | BOOLEAN | Whether the call was answered |
 | `direction` | STRING | Call direction: inbound or outbound |
 | `start_time` | TIMESTAMP | Call start timestamp (ISO 8601 with timezone) |
@@ -111,9 +168,9 @@ Daily inbound and outbound call records with attribution, duration and customer 
 | `campaign` | STRING | Campaign name associated with the call |
 | `keywords` | STRING | Search keywords that triggered the call |
 | `lead_status` | STRING | Lead qualification status (good_lead, not_a_lead, not_scored) |
-| `tracker_id` | STRING | ID of the tracking number, prefix TRK |
-| `company_id` | STRING | ID of the company associated with the call, prefix COM |
-| `first_call` | BOOLEAN | Whether this is the caller's first call to this number |
+| `tracker_id` | STRING | ID of the tracking number (prefix TRK) |
+| `company_id` | STRING | ID of the company associated with the call (prefix COM) |
+| `first_call` | BOOLEAN | Whether this is the caller first call to this number |
 
 #### Metrics
 
@@ -121,14 +178,23 @@ Daily inbound and outbound call records with attribution, duration and customer 
 |---|---|---|
 | `duration` | INTEGER | Call duration in seconds |
 
+</details>
+
 ### Form Submissions
 
 Daily form submission records with attribution and customer details.
 
+Table: `form_submissions`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Unique form submission identifier (primary key) |
-| `company_id` | STRING | ID of the company associated with the form submission, prefix COM |
+| `id` (key) | STRING | Unique form submission identifier |
+| `company_id` | STRING | ID of the company associated with the form submission (prefix COM) |
 | `company_name` | STRING | Name of the associated company |
 | `start_time` | TIMESTAMP | Form submission timestamp (ISO 8601 with timezone) |
 | `customer_name` | STRING | Submitter name |
@@ -146,36 +212,11 @@ Daily form submission records with attribution and customer details.
 | `utm_source` | STRING | UTM source parameter from the form submission URL |
 | `utm_medium` | STRING | UTM medium parameter from the form submission URL |
 | `utm_campaign` | STRING | UTM campaign parameter from the form submission URL |
-| `tracker_id` | STRING | ID of the tracking number associated with the form, prefix TRK |
+| `tracker_id` | STRING | ID of the tracking number associated with the form (prefix TRK) |
 
-### Companies
+</details>
 
-Companies (sub-accounts) within the CallRail account.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Unique company identifier, prefix COM (primary key) |
-| `name` | STRING | Company name |
-| `status` | STRING | Company status (active, disabled) |
-| `created_at` | TIMESTAMP | Company creation timestamp (ISO 8601) |
-| `disabled_at` | TIMESTAMP | Timestamp when the company was disabled (ISO 8601), null if active |
-
-### Trackers
-
-Call tracking numbers (source and session trackers) configured in the account.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Unique tracker identifier, prefix TRK (primary key) |
-| `name` | STRING | Tracker name |
-| `type` | STRING | Tracker type: source (static) or session (dynamic pool) |
-| `status` | STRING | Tracker status (active, disabled) |
-| `company_id` | STRING | ID of the company this tracker belongs to, prefix COM |
-| `company_name` | STRING | Name of the company this tracker belongs to |
-| `source_name` | STRING | Name of the tracking source associated with this tracker |
-| `created_at` | TIMESTAMP | Tracker creation timestamp (ISO 8601) |
-
-***
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

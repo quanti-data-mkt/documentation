@@ -13,6 +13,13 @@ Sync your Captain Data workflows and job executions into your warehouse for exec
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">2</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Pre-built reports</p><ul><li><a href="#jobs">Jobs</a> <code>jobs</code></li><li><a href="#workflows">Workflows</a> <code>workflows</code></li></ul></div>
+</div>
+</div>
+
 ## Prerequisites
 
 * A Captain Data account with access to **Settings > Developers**.
@@ -67,30 +74,25 @@ erDiagram
 
 ***
 
-## Available Reports
 
-### Workflows
+## Pre-built reports
 
-Captain Data workflow definitions in the project.
-
-| Column | Type | Description |
-|---|---|---|
-| `uid` | STRING | Workflow unique identifier (primary key) |
-| `name` | STRING | Workflow name |
-| `created_at` | TIMESTAMP | Workflow creation timestamp |
-| `project_id` | STRING | Associated project identifier |
-| `template_uid` | STRING | Template unique identifier used to create this workflow |
-| `steps` | STRING | Workflow steps as JSON array |
+This connector comes with 2 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
 ### Jobs
 
-Job executions across all Captain Data workflows, with status and row counts.
+List of job executions across all Captain Data workflows with status and row counts.
+
+Table: `jobs`
+
+<details open>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `uid` | STRING | Job unique identifier (primary key) |
+| `uid` (key) | STRING | Job unique identifier |
 | `name` | STRING | Job name |
 | `status` | STRING | Job execution status (e.g. running, finished, failed) |
 | `workflow_uid` | STRING | UID of the workflow that triggered this job |
@@ -111,7 +113,31 @@ Job executions across all Captain Data workflows, with status and row counts.
 | `row_count` | INTEGER | Number of rows extracted in this step |
 | `number_inputs` | INTEGER | Number of input rows provided to the job |
 
-***
+</details>
+
+### Workflows
+
+List of Captain Data workflow definitions in the project.
+
+Table: `workflows`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `uid` (key) | STRING | Workflow unique identifier |
+| `name` | STRING | Workflow name |
+| `created_at` | TIMESTAMP | Workflow creation timestamp |
+| `project_id` | STRING | Associated project identifier |
+| `template_uid` | STRING | Template unique identifier used to create this workflow |
+| `steps` | STRING | Workflow steps as JSON array |
+
+</details>
+
+
 
 ## Scheduling
 

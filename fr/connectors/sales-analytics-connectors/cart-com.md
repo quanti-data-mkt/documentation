@@ -81,77 +81,65 @@ erDiagram
 
 ***
 
-## Rapports disponibles
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Orders
+Ce connecteur propose 3 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-Commandes passées dans la boutique, avec une partition par date de commande.
-
-#### Dimensions
-
-| Colonne | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Identifiant unique de la commande (clé primaire) |
-| `order_number` | STRING | Numéro de commande lisible |
-| `customer_id` | INTEGER | Identifiant du client associé à la commande |
-| `order_status_id` | INTEGER | Identifiant du statut de la commande |
-| `ordered_at` | TIMESTAMP | Horodatage de la passation de la commande |
-| `coupon_code` | STRING | Code promo appliqué à la commande |
-| `channel` | STRING | Canal de vente par lequel la commande a été passée |
-| `device` | STRING | Type d'appareil utilisé pour passer la commande |
-| `is_gift` | BOOLEAN | Indique si la commande est un cadeau |
-| `is_ppc` | BOOLEAN | Indique si la commande provient d'une campagne au paiement par clic |
-| `selected_shipping_method` | STRING | Nom du mode de livraison sélectionné |
-| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour de la commande |
-
-#### Métriques
-
-| Colonne | Type | Description |
-|---|---|---|
-| `subtotal` | FLOAT | Sous-total de la commande avant taxes et livraison |
-| `tax_total` | FLOAT | Montant total des taxes de la commande |
-| `shipping_total` | FLOAT | Coût total de livraison de la commande |
-| `discount_total` | FLOAT | Montant total des remises appliquées à la commande |
-| `grand_total` | FLOAT | Total général de la commande, tous frais compris |
+## Tables de dimensions
 
 ### Customers
 
-Liste des clients avec leur inscription, leurs coordonnées et leur statut.
+Liste des clients avec inscription, coordonnées et statut.
 
-| Colonne | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Identifiant unique du client (clé primaire) |
-| `customer_number` | STRING | Numéro de client lisible |
-| `first_name` | STRING | Prénom du client |
-| `last_name` | STRING | Nom du client |
-| `email` | STRING | Adresse e-mail du client |
-| `phone_number` | STRING | Numéro de téléphone du client |
-| `company` | STRING | Nom de l'entreprise associée au client |
-| `customer_type_id` | INTEGER | Identifiant du type / segment de client |
-| `registered_at` | TIMESTAMP | Horodatage de l'inscription du client |
-| `last_visit_at` | TIMESTAMP | Horodatage de la dernière visite du client |
-| `is_inactive` | BOOLEAN | Indique si le compte client est inactif |
-| `is_affiliate_customer` | BOOLEAN | Indique si le client est un affilié |
-| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour de la fiche client |
+Table: `customers`
 
-### Products
-
-Catalogue produits complet avec les prix, les niveaux de stock et le statut.
+<details>
+<summary>Colonnes</summary>
 
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `id` | INTEGER | Identifiant unique du produit (clé primaire) |
-| `item_number` | STRING | SKU / référence du produit |
+| `id` (clé) | INTEGER | ID unique du client |
+| `customer_number` | STRING | Numéro client lisible |
+| `first_name` | STRING | Prénom du client |
+| `last_name` | STRING | Nom de famille du client |
+| `email` | STRING | Adresse e-mail du client |
+| `phone_number` | STRING | Numéro de téléphone du client |
+| `company` | STRING | Nom de l'entreprise associée au client |
+| `customer_type_id` | INTEGER | ID du type / segment de client |
+| `registered_at` | TIMESTAMP | Horodatage d'inscription du client |
+| `last_visit_at` | TIMESTAMP | Horodatage de la dernière visite du client |
+| `is_inactive` | BOOLEAN | Indique si le compte client est inactif |
+| `is_affiliate_customer` | BOOLEAN | Indique si le client est un affilié |
+| `updated_at` | TIMESTAMP | Horodatage de dernière mise à jour de la fiche client |
+
+</details>
+
+### Products
+
+Catalogue produits complet avec prix, niveaux de stock et statut.
+
+Table: `products`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | ID unique du produit |
+| `item_number` | STRING | SKU / numéro d'article du produit |
 | `item_name` | STRING | Nom du produit |
-| `product_status_id` | INTEGER | Identifiant du statut du produit (actif, inactif, etc.) |
-| `primary_category_id` | INTEGER | Identifiant de la catégorie principale |
-| `manufacturer_id` | INTEGER | Identifiant du fabricant |
-| `is_hidden` | BOOLEAN | Indique si le produit est masqué sur la boutique |
-| `is_discontinued` | BOOLEAN | Indique si le produit a été arrêté |
-| `created_at` | TIMESTAMP | Horodatage de la création du produit |
-| `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour du produit |
+| `product_status_id` | INTEGER | ID du statut du produit (active, inactive, etc.) |
+| `primary_category_id` | INTEGER | ID de la catégorie principale |
+| `manufacturer_id` | INTEGER | ID du fabricant |
+| `is_hidden` | BOOLEAN | Indique si le produit est masqué sur la vitrine de la boutique |
+| `is_discontinued` | BOOLEAN | Indique si le produit n'est plus commercialisé |
+| `created_at` | TIMESTAMP | Horodatage de création du produit |
+| `updated_at` | TIMESTAMP | Horodatage de dernière mise à jour du produit |
 
 #### Métriques
 
@@ -159,10 +147,52 @@ Catalogue produits complet avec les prix, les niveaux de stock et le statut.
 |---|---|---|
 | `price` | FLOAT | Prix de vente au détail |
 | `cost` | FLOAT | Coût du produit (prix d'achat) |
-| `retail` | FLOAT | MSRP / prix de vente conseillé |
-| `quantity_on_hand` | INTEGER | Quantité actuellement en stock |
+| `retail` | FLOAT | PVC / prix de vente conseillé |
+| `quantity_on_hand` | INTEGER | Quantité actuelle en stock |
 
-***
+</details>
+
+## Tables de faits
+
+### Orders
+
+Instantané quotidien des commandes passées dans la boutique, filtrées par date de commande.
+
+Table: `orders`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | ID unique de la commande |
+| `order_number` | STRING | Numéro de commande lisible |
+| `customer_id` | INTEGER | ID du client associé à la commande |
+| `order_status_id` | INTEGER | ID du statut de la commande |
+| `ordered_at` | TIMESTAMP | Horodatage de passage de la commande |
+| `coupon_code` | STRING | Code de coupon appliqué à la commande |
+| `channel` | STRING | Canal de vente par lequel la commande a été passée |
+| `device` | STRING | Type d'appareil utilisé pour passer la commande |
+| `is_gift` | BOOLEAN | Indique si la commande est un cadeau |
+| `is_ppc` | BOOLEAN | Indique si la commande provient d'une campagne au paiement par clic |
+| `selected_shipping_method` | STRING | Nom du mode de livraison choisi |
+| `updated_at` | TIMESTAMP | Horodatage de dernière mise à jour de la commande |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `subtotal` | FLOAT | Sous-total de la commande hors taxe et livraison |
+| `tax_total` | FLOAT | Montant total des taxes de la commande |
+| `shipping_total` | FLOAT | Coût total de la livraison de la commande |
+| `discount_total` | FLOAT | Montant total des remises appliquées à la commande |
+| `grand_total` | FLOAT | Montant total de la commande, tous frais compris |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Planification
 

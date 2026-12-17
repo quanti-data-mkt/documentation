@@ -68,60 +68,77 @@ erDiagram
 
 ***
 
-## Rapports disponibles
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Campaign Performance
-
-Performances quotidiennes par campagne, plateforme et pays.
-
-#### Dimensions
-
-| Colonne | Type | Description |
-|---|---|---|
-| `day` | DATE | Date du rapport (YYYY-MM-DD) |
-| `campaign` | STRING | Nom de la campagne |
-| `campaign_id_external` | STRING | Identifiant de référence unique de la campagne (clé primaire) |
-| `platform` | STRING | Plateforme cible (android, fireos, ios, tvos) (clé primaire) |
-| `country` | STRING | Code pays ISO 3166-1 alpha-2 (clé primaire) |
-
-#### Métriques
-
-| Colonne | Type | Description |
-|---|---|---|
-| `impressions` | INTEGER | Nombre d'impressions publicitaires diffusées |
-| `clicks` | INTEGER | Nombre de clics sur les annonces |
-| `conversions` | INTEGER | Nombre d'installations ou de conversions attribuées |
-| `cost` | FLOAT | Dépense totale de l'annonceur en USD |
-| `ctr` | FLOAT | Taux de clics (clics / impressions) |
-| `conversion_rate` | FLOAT | Taux de conversion (conversions / clics) |
-| `average_cpa` | FLOAT | Coût moyen par conversion en USD |
+Ce connecteur propose 2 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
 ### Ad Performance
 
-Performances quotidiennes au niveau de la création, par campagne, ensemble de créations, type d'annonce, plateforme et pays.
+Métriques quotidiennes de performance par création, ventilées par annonce, type d'annonce, plateforme et pays.
+
+Table: `ad_performance`
+
+<details>
+<summary>Colonnes</summary>
 
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `day` | DATE | Date du rapport (YYYY-MM-DD) |
-| `campaign_id_external` | STRING | Identifiant de référence unique de la campagne (clé primaire) |
-| `creative_set_id` | STRING | Identifiant unique de l'ensemble de créations (clé primaire) |
+| `day` | DATE | Date de reporting (YYYY-MM-DD) |
+| `campaign_id_external` (clé) | STRING | ID de référence unique de la campagne |
+| `creative_set_id` (clé) | STRING | Identifiant unique de l'ensemble de créations |
 | `ad` | STRING | Nom de l'annonce |
-| `ad_type` | STRING | Type d'annonce (APPOPEN, GRAPHIC, PLAY, REWARD, VIDEO) (clé primaire) |
-| `platform` | STRING | Plateforme cible (android, fireos, ios, tvos) (clé primaire) |
-| `country` | STRING | Code pays ISO 3166-1 alpha-2 (clé primaire) |
+| `ad_type` (clé) | STRING | Type d'annonce (APPOPEN, GRAPHIC, PLAY, REWARD, VIDEO) |
+| `platform` (clé) | STRING | Plateforme cible (android, fireos, ios, tvos) |
+| `country` (clé) | STRING | Code pays ISO 3166-1 alpha-2 |
 
 #### Métriques
 
 | Colonne | Type | Description |
 |---|---|---|
-| `impressions` | INTEGER | Nombre d'impressions publicitaires diffusées |
+| `impressions` | INTEGER | Nombre d'impressions d'annonces diffusées |
 | `clicks` | INTEGER | Nombre de clics sur les annonces |
-| `cost` | FLOAT | Dépense totale de l'annonceur en USD |
-| `ctr` | FLOAT | Taux de clics (clics / impressions) |
+| `cost` | FLOAT | Dépenses totales de l'annonceur en USD |
+| `ctr` | FLOAT | Taux de clic (clicks / impressions) |
 
-***
+</details>
+
+### Campaign Performance
+
+Métriques quotidiennes de performance des campagnes, ventilées par campagne, plateforme et pays.
+
+Table: `campaign_performance`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `day` | DATE | Date de reporting (YYYY-MM-DD) |
+| `campaign` | STRING | Nom de la campagne |
+| `campaign_id_external` (clé) | STRING | ID de référence unique de la campagne |
+| `platform` (clé) | STRING | Plateforme cible (android, fireos, ios, tvos) |
+| `country` (clé) | STRING | Code pays ISO 3166-1 alpha-2 |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Nombre d'impressions d'annonces diffusées |
+| `clicks` | INTEGER | Nombre de clics sur les annonces |
+| `conversions` | INTEGER | Nombre d'installations ou de conversions attribuées |
+| `cost` | FLOAT | Dépenses totales de l'annonceur en USD |
+| `ctr` | FLOAT | Taux de clic (clicks / impressions) |
+| `conversion_rate` | FLOAT | Taux de conversion (conversions / clics) |
+| `average_cpa` | FLOAT | Coût moyen par conversion en USD |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Planification
 

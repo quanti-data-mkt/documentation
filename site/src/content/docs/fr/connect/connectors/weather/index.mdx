@@ -42,31 +42,42 @@ Aucune authentification n'est requise.
 
 ***
 
+
 ## Pre-built reports
 
-**weather\_daily** : métriques météorologiques quotidiennes par pays. Une ligne par jour et par pays, conçue pour un JOIN direct avec les données marketing sur `date` et `country`. Dimensions : date, country. Métriques : temperature\_avg, temperature\_min, temperature\_max (°C), precipitation (mm), sunshine\_hours, wind\_speed\_max (km/h). Inclut aussi `is_bad_weather`, un indicateur booléen précalculé qui vaut `true` lorsqu'au moins une des conditions suivantes est remplie : précipitations > 10 mm, ensoleillement &lt; 2 heures ou vitesse du vent > 50 km/h.
+Ce connecteur propose un pre-built report : une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-```mermaid
-erDiagram
-    weather_daily {
-        TIMESTAMP _quanti_loaded_at PK
-        DATE      date PK
-        STRING    country PK
-        FLOAT     temperature_avg
-        FLOAT     temperature_min
-        FLOAT     temperature_max
-        FLOAT     precipitation
-        FLOAT     sunshine_hours
-        FLOAT     wind_speed_max
-        BOOLEAN   is_bad_weather
-    }
-```
+### Weather Daily
 
-***
+Métriques météo quotidiennes par pays : température (moy./min./max.), précipitations, heures d'ensoleillement, vitesse du vent et indicateur de mauvais temps. Une ligne par jour et par pays. Conçu pour une jointure facile avec les données marketing en analyse MMM. Croiser les métriques météo avec les données marketing pour analyser l'impact des conditions climatiques sur la performance des campagnes. Indispensable pour le Marketing Mix Modeling (MMM) comme variable exogène.
 
-<a href="https://dbdiagram.io/e/6a0c7f169f1f8ec47b538ce9/6a0c7f22697f99c167b3bdab" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+Table: `weather_daily`
 
-***
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date de l'observation météo |
+| `country` (clé) | STRING | Code pays (ISO 3166-1 alpha-2) |
+| `is_bad_weather` | BOOLEAN | Indique si le jour a connu de mauvaises conditions météo (fortes pluies >10mm, faible ensoleillement &lt;2h ou vent fort >50km/h) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `temperature_avg` | FLOAT | Température quotidienne moyenne en degrés Celsius |
+| `temperature_min` | FLOAT | Température minimale du jour en degrés Celsius |
+| `temperature_max` | FLOAT | Température maximale du jour en degrés Celsius |
+| `precipitation` | FLOAT | Précipitations journalières totales en millimètres |
+| `sunshine_hours` | FLOAT | Durée totale d'ensoleillement en heures |
+| `wind_speed_max` | FLOAT | Vitesse maximale du vent du jour en km/h |
+
+</details>
+
+
 
 ## Notes
 

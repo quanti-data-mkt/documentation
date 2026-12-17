@@ -11,6 +11,14 @@ import { Steps } from '@astrojs/starlight/components';
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">3</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Tables de dimensions</p><ul><li><a href="#product-issues">Product Issues</a> <code>item_issue</code></li><li><a href="#products">Products</a> <code>product</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Tables de faits</p><ul><li><a href="#product-performance">Product Performance</a> <code>product_performance</code></li></ul></div>
+</div>
+</div>
+
 ## Prérequis
 
 Avant de connecter Google Merchant Center à QUANTI:, assurez-vous de disposer des éléments suivants :
@@ -64,16 +72,10 @@ Avant de connecter Google Merchant Center à QUANTI:, assurez-vous de disposer d
 
 ***
 
+
 ## Pre-built reports
 
-### Tables de dimensions
-
-* **product** : catalogue de produits complet, avec suivi des changements d'attributs. Contient le détail des produits : ID, offer ID, titre, marque, disponibilité, état, prix, langue, libellé de flux, liens et dates Merchant Center. Cette table est historisée pour suivre les changements d'attributs des produits dans le temps.
-* **item\_issue** : table enfant des problèmes de produits, liée à la table product. Recense tous les problèmes qui touchent les produits : code du problème, attribut concerné, description, type de résolution, niveau de gravité, liens vers la documentation et lien vers la vignette du produit. Chaque produit peut avoir plusieurs problèmes.
-
-### Tables de métriques
-
-* **product\_performance** : métriques quotidiennes de performance des produits : clics, impressions, taux de clics, conversions, taux de conversion et valeur de conversion. Les données sont segmentées par méthode marketing (Shopping Ads, Free Listings, etc.) et par pays du client. Inclut une catégorisation hiérarchique avec les catégories Google (5 niveaux), les types de produits (5 niveaux) et les libellés personnalisés (5 libellés).
+Ce connecteur propose 3 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
 :::note
 ### **La relation parent-enfant entre `product` et `item_issue`**
@@ -81,11 +83,148 @@ Avant de connecter Google Merchant Center à QUANTI:, assurez-vous de disposer d
 `item_issues` est un objet imbriqué dans la table `product`, qui représente une relation un-à-plusieurs entre les produits et leurs problèmes. Chaque produit peut avoir plusieurs problèmes associés. Pour relier les problèmes à leurs produits respectifs, utilisez le champ `_quanti_id` présent dans les deux tables : ce champ permet la jointure entre les deux tables et garantit que chaque problème est correctement associé à l'enregistrement de son produit parent.
 :::
 
-***
+## Tables de dimensions
 
-<a href="https://dbdiagram.io/e/698b4b39bd82f5fce2470793/698b4dddbd82f5fce2476a9a" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+### Product Issues
 
-***
+Diagnostics et problèmes produits issus de Merchant Center. Chaque problème produit est dénormalisé dans une ligne distincte pour une analyse détaillée.
+
+Table: `item_issue`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `today` (clé) | STRING | Date de l'instantané |
+| `account_id` | STRING | ID du compte Merchant Center |
+| `account_name` | STRING | Nom du compte Merchant Center |
+| `product_id` | STRING | Identifiant du produit |
+| `id` (clé) | STRING | ID du produit |
+| `title` | STRING | Titre du produit |
+| `thumbnail_link` | STRING | URL de la miniature du produit |
+| `status` | STRING | Statut du contexte de reporting agrégé |
+| `issue_code` (clé) | STRING | Code du type de problème |
+| `issue_attribute_name` | STRING | Attribut à l'origine du problème |
+| `issue_description` | STRING | Description du problème |
+| `issue_detail` | STRING | Informations détaillées sur le problème |
+| `issue_resolution` | STRING | Type de résolution du problème |
+| `issue_servability` | STRING | Gravité agrégée du problème |
+| `issue_documentation` | STRING | URL de la documentation Google sur ce problème |
+| `issue_destination` | STRING | Contexte de reporting concerné |
+| `issue_applicable_countries` | STRING | Pays concernés par le problème (tableau JSON) |
+| `creation_date` | STRING | Date de création du produit |
+| `last_update_date` (clé) | STRING | Date de l'instantané (identique à aujourd'hui) |
+| `google_expiration_date` | STRING | Date d'expiration du produit dans Google |
+
+</details>
+
+### Products
+
+Catalogue produits avec historisation des changements d'attributs (SCD Type 2). Chaque modification d'un produit crée une nouvelle ligne avec le last_update_date mis à jour.
+
+Table: `product`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `account_id` | STRING | ID du compte Merchant Center |
+| `account_name` | STRING | Nom du compte Merchant Center |
+| `product_id` (clé) | STRING | Identifiant unique du produit dans Merchant Center |
+| `item_id` | STRING | ID de l'article (identique à product_id) |
+| `offer_id` | STRING | ID unique de l'offre produit du marchand |
+| `title` | STRING | Titre du produit |
+| `brand` | STRING | Marque du produit |
+| `description` | STRING | Description du produit |
+| `availability` | STRING | Statut de disponibilité du produit (en stock, en rupture, en précommande) |
+| `condition` | STRING | État du produit (new, refurbished, used) |
+| `price` | STRING | Prix du produit en JSON (valeur + devise) |
+| `channel` | STRING | Canal du produit (online, local) |
+| `language` | STRING | Code de langue du contenu produit |
+| `target_country` | STRING | Pays cible du produit |
+| `product_link` | STRING | URL du produit sur le site du marchand |
+| `image_link` | STRING | URL de l'image du produit |
+| `google_product_category` | STRING | Catégorie de la taxonomie produit Google |
+| `product_type` | STRING | Type de produit du marchand (premier niveau) |
+| `gtin` | STRING | Global Trade Item Number |
+| `mpn` | STRING | Référence fabricant (MPN) |
+| `item_group_id` | STRING | ID de groupe d'articles pour les variantes de produit |
+| `custom_label_zero` | STRING | Libellé personnalisé 0 |
+| `custom_label_one` | STRING | Libellé personnalisé 1 |
+| `custom_label_two` | STRING | Libellé personnalisé 2 |
+| `custom_label_three` | STRING | Libellé personnalisé 3 |
+| `custom_label_four` | STRING | Libellé personnalisé 4 |
+| `shipping_label` | STRING | Étiquette d'expédition |
+| `feed_label` | STRING | Libellé du flux |
+| `tax_category` | STRING | Catégorie fiscale |
+| `source` | STRING | Source de données du produit |
+| `currency` | STRING | Code de devise du prix |
+| `creation_date` | STRING | Date de création du produit dans Merchant Center |
+| `last_update_date` (clé) | STRING | Date de dernière mise à jour du produit (utilisée pour le partitionnement SCD Type 2) |
+| `google_expiration_date` | STRING | Date d'expiration du produit dans Google |
+
+</details>
+
+## Tables de faits
+
+### Product Performance
+
+Métriques quotidiennes de performance des produits, avec clics, impressions, conversions et chiffre d'affaires ventilés par produit, catégorie et méthode marketing.
+
+Table: `product_performance`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date du rapport |
+| `account_id` (clé) | STRING | ID du compte Merchant Center |
+| `account_name` | STRING | Nom du compte Merchant Center |
+| `product_id` (clé) | STRING | ID de l'offre produit |
+| `title` | STRING | Titre du produit |
+| `brand` | STRING | Marque du produit |
+| `currency_code` | STRING | Code de la devise |
+| `program` (clé) | STRING | Méthode marketing (SHOPPING_ADS, FREE_LISTINGS, etc.) |
+| `customer_country_code` | STRING | Code pays du client |
+| `product_category_one` | STRING | Catégorie du produit, niveau 1 |
+| `product_category_two` | STRING | Catégorie du produit, niveau 2 |
+| `product_category_three` | STRING | Catégorie du produit, niveau 3 |
+| `product_category_four` | STRING | Catégorie du produit, niveau 4 |
+| `product_category_five` | STRING | Catégorie du produit, niveau 5 |
+| `product_type_one` | STRING | Type de produit du marchand, niveau 1 |
+| `product_type_two` | STRING | Type de produit du marchand, niveau 2 |
+| `product_type_three` | STRING | Type de produit du marchand, niveau 3 |
+| `product_type_four` | STRING | Type de produit du marchand, niveau 4 |
+| `product_type_five` | STRING | Type de produit du marchand, niveau 5 |
+| `custom_label_zero` | STRING | Libellé personnalisé 0 |
+| `custom_label_one` | STRING | Libellé personnalisé 1 |
+| `custom_label_two` | STRING | Libellé personnalisé 2 |
+| `custom_label_three` | STRING | Libellé personnalisé 3 |
+| `custom_label_four` | STRING | Libellé personnalisé 4 |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `clicks` | INTEGER | Nombre de clics |
+| `impressions` | INTEGER | Nombre d'impressions |
+| `click_through_rate` | FLOAT | Taux de clic |
+| `conversions` | INTEGER | Nombre de conversions |
+| `conversion_rate` | FLOAT | Taux de conversion |
+| `conversion_value` | FLOAT | Valeur de conversion (chiffre d'affaires) |
+
+</details>
+
+
 
 ## Notes
 

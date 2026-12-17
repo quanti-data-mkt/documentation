@@ -72,81 +72,41 @@ Une fois le connecteur créé, ouvrez son onglet **Share** pour voir le dataset 
 
 ***
 
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
 ## Pre-built reports
 
-**creative\_stats** : une ligne par annonce, avec une entrée par pays de diffusion dans `region_stats`. La table est un instantané : Google réécrit l'intégralité de son jeu de données chaque jour, et QUANTI: remplace la table à chaque chargement. Votre vue n'affiche que les annonces des annonceurs que vous suivez.
+Ce connecteur propose un pre-built report : une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
+
+### Creative Stats
+
+Instantané des annonces diffusées via Google dans l'Espace économique européen et en Turquie (jeu de données public du Google Ads Transparency Center), réécrit chaque jour par Google. Une ligne par annonce. Suivre les annonces Google des concurrents : quels formats ils diffusent, dans quels pays, depuis quand et avec quels critères d'audience.
+
+Table: `creative_stats`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `advertiser_id` | STRING | Identifiant unique de l'annonceur (`AR…`). |
-| `creative_id` | STRING | Identifiant unique de l'annonce. |
-| `creative_page_url` | STRING | Lien vers la page de l'annonce dans le Google Ads Transparency Center. L'annonce elle-même (texte, image, vidéo) n'est visible que là. |
+| `advertiser_id` (clé) | STRING | Identifiant unique de l'annonceur. Colonne de clustering de la table. |
+| `creative_id` (clé) | STRING | Identifiant unique de l'annonce. |
+| `creative_page_url` | STRING | Lien vers la page de l'annonce dans le Centre de transparence des annonces Google Ads. |
 | `ad_format_type` | STRING | Format de l'annonce (texte, image, vidéo). |
 | `advertiser_disclosed_name` | STRING | Nom de l'annonceur utilisé pour les mentions de transparence. |
-| `advertiser_legal_name` | STRING | Dénomination légale de l'annonceur. |
-| `advertiser_location` | STRING | Pays de l'annonceur (code ISO 3166-1 alpha-2, par exemple `FR`). |
-| `advertiser_verification_status` | STRING | Indique si l'annonceur a fait vérifier son identité par Google. |
-| `region_stats` | RECORD (repeated) | Une entrée par région de diffusion. Voir ci-dessous. |
-| `audience_selection_approach_info` | RECORD | Manière dont l'audience a été sélectionnée. Voir ci-dessous. |
-| `topic` | STRING | Thématique de l'annonce. |
+| `advertiser_legal_name` | STRING | Raison sociale de l'annonceur. |
+| `advertiser_location` | STRING | Pays de l'annonceur (code ISO 3166-2, par ex. FR). |
+| `advertiser_verification_status` | STRING | Indique si l'annonceur a validé son identité auprès de Google. |
+| `region_stats` | JSON | Record répété dans le data warehouse (à lire avec UNNEST) : une entrée par région de diffusion avec region_code, first_shown, last_shown, les bornes inférieure/supérieure de times_shown et leur plage de dates, et surface_serving_stats. |
+| `audience_selection_approach_info` | JSON | Record dans le data warehouse : comment demographic_info, geo_location, contextual_signals, customer_lists et topics_of_interest ont servi à sélectionner l'audience (CRITERIA_INCLUDED, CRITERIA_EXCLUDED, CRITERIA_INCLUDED_AND_EXCLUDED, CRITERIA_UNUSED). |
+| `topic` | STRING | Thème de l'annonce. |
 | `is_funded_by_google_ad_grants` | BOOLEAN | True si l'annonce est financée par un don en nature Google Ad Grants. |
-| `ad_funded_by` | STRING | Payeur de l'annonce lorsqu'il diffère du nom déclaré de l'annonceur. |
+| `ad_funded_by` | STRING | Payeur de l'annonce lorsqu'il diffère du nom d'annonceur déclaré. |
 
-**region\_stats** (une entrée par région, à lire avec `UNNEST`) :
+</details>
 
-| Champ | Type | Description |
-|---|---|---|
-| `region_code` | STRING | Pays de diffusion (code ISO 3166-1 alpha-2, par exemple `FR`), ou `EEA` pour l'ensemble de l'Espace économique européen. |
-| `first_shown` | STRING | Premier jour de diffusion de l'annonce dans la région (`YYYY-MM-DD`). |
-| `last_shown` | STRING | Dernier jour de diffusion de l'annonce dans la région (`YYYY-MM-DD`). |
-| `times_shown_lower_bound` | INTEGER | Borne inférieure du nombre d'impressions dans la région. |
-| `times_shown_upper_bound` | INTEGER | Borne supérieure du nombre d'impressions dans la région. |
-| `times_shown_start_date` | STRING | Début de la période couverte par la fourchette d'impressions. |
-| `times_shown_end_date` | STRING | Fin de la période couverte par la fourchette d'impressions. |
-| `times_shown_availability_date` | STRING | Date à partir de laquelle la fourchette d'impressions est publiée. |
-| `surface_serving_stats.surface_serving_stats` | RECORD (repeated) | Fourchettes d'impressions par surface Google : `surface`, `times_shown_lower_bound`, `times_shown_upper_bound`, `times_shown_availability_date`. |
-
-**audience\_selection\_approach\_info** : pour chaque critère (`demographic_info`, `geo_location`, `contextual_signals`, `customer_lists`, `topics_of_interest`), l'une des valeurs `CRITERIA_INCLUDED`, `CRITERIA_EXCLUDED`, `CRITERIA_INCLUDED_AND_EXCLUDED` ou `CRITERIA_UNUSED`.
-
-```mermaid
-erDiagram
-    creative_stats {
-        STRING  advertiser_id PK
-        STRING  creative_id PK
-        STRING  creative_page_url
-        STRING  ad_format_type
-        STRING  advertiser_disclosed_name
-        STRING  advertiser_legal_name
-        STRING  advertiser_location
-        STRING  advertiser_verification_status
-        RECORD  region_stats "repeated, one entry per region"
-        RECORD  audience_selection_approach_info
-        STRING  topic
-        BOOLEAN is_funded_by_google_ad_grants
-        STRING  ad_funded_by
-    }
-```
-
-### Exemple : annonces actives par annonceur et par pays
-
-```sql
-SELECT
-  advertiser_disclosed_name,
-  r.region_code,
-  COUNT(DISTINCT creative_id) AS active_ads
-FROM `your_dataset.creative_stats`,
-  UNNEST(region_stats) AS r
-WHERE r.region_code != 'EEA'
-  AND DATE(r.last_shown) >= DATE_SUB(CURRENT_DATE(), INTERVAL 7 DAY)
-GROUP BY 1, 2
-ORDER BY active_ads DESC
-```
-
-***
-
-<a href="https://dbdiagram.io/d/[Google-Ad-Transparency-Center]-6afec9dc03a79fafab019113" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
-
-***
+<!-- End of the pre-built reports -->
 
 ## Notes
 

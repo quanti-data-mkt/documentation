@@ -13,6 +13,14 @@ Sync your Apsis One audience data (sections, segments and daily segment profile 
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">3</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Dimension tables</p><ul><li><a href="#sections">Sections</a> <code>sections</code></li><li><a href="#segments">Segments</a> <code>segments</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Fact tables</p><ul><li><a href="#segment-trends">Segment Trends</a> <code>segment_trends</code></li></ul></div>
+</div>
+</div>
+
 ## Prerequisites
 
 * An Apsis One user with **Admin** rights.
@@ -66,18 +74,69 @@ erDiagram
 
 ***
 
-## Available Reports
 
-### Segment Trends
+## Pre-built reports
 
-Daily snapshot of matching profile counts, one row per section and segment per day.
+This connector comes with 3 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
+
+## Dimension tables
+
+### Sections
+
+List of Apsis One audience sections (subscription groups / workspaces).
+
+Table: `sections`
+
+<details open>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `section_discriminator` | STRING | Section identifier the segment trend was measured in (primary key) |
-| `segment_discriminator` | STRING | Segment identifier (primary key) |
+| `discriminator` (key) | STRING | Unique section identifier (slug) |
+| `name` | STRING | Section display name |
+| `description` | STRING | Section description |
+| `id` | STRING | Section numeric identifier |
+
+</details>
+
+### Segments
+
+List of Apsis One audience segments (dynamic audience subsets).
+
+Table: `segments`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `discriminator` (key) | STRING | Unique segment identifier (slug) |
+| `name` | STRING | Segment display name |
+| `description` | STRING | Segment description |
+
+</details>
+
+## Fact tables
+
+### Segment Trends
+
+Daily snapshot of matching profile counts per section and segment.
+
+Table: `segment_trends`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `section_discriminator` (key) | STRING | Section identifier the segment trend was measured in |
+| `segment_discriminator` (key) | STRING | Segment identifier |
 | `segment_name` | STRING | Segment display name |
 
 #### Metrics
@@ -87,28 +146,9 @@ Daily snapshot of matching profile counts, one row per section and segment per d
 | `known_profiles` | INTEGER | Number of identified profiles matching the segment in this section |
 | `unknown_profiles` | INTEGER | Number of anonymous profiles matching the segment in this section |
 
-### Sections
+</details>
 
-One row per audience section.
 
-| Column | Type | Description |
-|---|---|---|
-| `discriminator` | STRING | Unique section identifier (slug) (primary key) |
-| `name` | STRING | Section display name |
-| `description` | STRING | Section description |
-| `id` | STRING | Section numeric identifier |
-
-### Segments
-
-One row per audience segment.
-
-| Column | Type | Description |
-|---|---|---|
-| `discriminator` | STRING | Unique segment identifier (slug) (primary key) |
-| `name` | STRING | Segment display name |
-| `description` | STRING | Segment description |
-
-***
 
 ## Scheduling
 

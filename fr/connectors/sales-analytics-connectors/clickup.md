@@ -80,79 +80,111 @@ erDiagram
 
 ***
 
-## Rapports disponibles
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
+
+Ce connecteur propose 3 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
+
+## Tables de dimensions
 
 ### Spaces
 
-Liste des espaces non archivés de votre premier espace de travail ClickUp.
+Liste de tous les espaces de l'espace de travail.
+
+Table: `spaces`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `id` | STRING | Identifiant unique de l'espace (clé primaire) |
+| `id` (clé) | STRING | Identifiant unique de l'espace |
 | `name` | STRING | Nom de l'espace |
 | `color` | STRING | Couleur hexadécimale attribuée à l'espace (null si non définie) |
 | `private` | BOOLEAN | Indique si l'espace est privé |
 | `archived` | BOOLEAN | Indique si l'espace est archivé |
 | `admin_can_manage` | BOOLEAN | Indique si les administrateurs peuvent gérer cet espace |
 
+</details>
+
+## Tables de faits
+
 ### Tasks
 
 Instantané quotidien des tâches mises à jour au cours des 30 derniers jours dans l'espace de travail.
 
-| Colonne | Type | Description |
-|---|---|---|
-| `id` | STRING | Identifiant unique de la tâche (clé primaire) |
-| `name` | STRING | Nom de la tâche |
-| `status_status` | STRING | Nom du statut de la tâche (par exemple Open, In Progress, Done) |
-| `status_type` | STRING | Type de catégorie du statut (open, in_progress, done, closed) |
-| `status_color` | STRING | Couleur hexadécimale du statut |
-| `orderindex` | STRING | Position de la tâche dans sa liste |
-| `date_created` | STRING | Horodatage de la création de la tâche, en millisecondes Unix |
-| `date_updated` | STRING | Horodatage de la dernière mise à jour de la tâche, en millisecondes Unix |
-| `date_closed` | STRING | Horodatage de la clôture de la tâche, en millisecondes Unix (null si elle n'est pas clôturée) |
-| `due_date` | STRING | Date d'échéance de la tâche, en millisecondes Unix (null si non définie) |
-| `start_date` | STRING | Date de début de la tâche, en millisecondes Unix (null si non définie) |
-| `time_estimate` | STRING | Temps estimé pour réaliser la tâche, en millisecondes (null si non défini) |
-| `priority_priority` | STRING | Nom du niveau de priorité (urgent, high, normal, low), null si non défini |
-| `priority_color` | STRING | Couleur hexadécimale du niveau de priorité, null si non défini |
-| `list_id` | STRING | Identifiant de la liste à laquelle la tâche appartient |
-| `list_name` | STRING | Nom de la liste à laquelle la tâche appartient |
-| `folder_id` | STRING | Identifiant du dossier qui contient la liste |
-| `folder_name` | STRING | Nom du dossier qui contient la liste |
-| `space_id` | STRING | Identifiant de l'espace qui contient la tâche |
-| `creator_id` | INTEGER | Identifiant utilisateur du créateur de la tâche |
-| `creator_username` | STRING | Nom d'utilisateur du créateur de la tâche |
-| `url` | STRING | URL directe de la tâche dans ClickUp |
+Table: `tasks`
 
-### Time Entries
-
-Entrées de suivi du temps du propriétaire du jeton, par jour.
+<details>
+<summary>Colonnes</summary>
 
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `id` | STRING | Identifiant unique de l'entrée de temps (clé primaire) |
-| `wid` | STRING | Identifiant de l'espace de travail (team) auquel l'entrée de temps appartient |
-| `user_id` | INTEGER | Identifiant de l'utilisateur qui a saisi le temps |
-| `user_username` | STRING | Nom d'utilisateur de l'utilisateur qui a saisi le temps |
+| `id` (clé) | STRING | Identifiant unique de la tâche |
+| `name` | STRING | Nom de la tâche |
+| `status_status` | STRING | Nom du statut de la tâche (par ex. Open, In Progress, Done) |
+| `status_type` | STRING | Type de catégorie de statut (open, in_progress, done, closed) |
+| `status_color` | STRING | Couleur hexadécimale du statut |
+| `orderindex` | STRING | Position de la tâche dans sa liste |
+| `date_created` | STRING | Horodatage de création de la tâche en millisecondes Unix |
+| `date_updated` | STRING | Horodatage de dernière mise à jour de la tâche en millisecondes Unix |
+| `date_closed` | STRING | Horodatage de clôture de la tâche en millisecondes Unix (null si non clôturée) |
+| `due_date` | STRING | Date d'échéance de la tâche en millisecondes Unix (null si non définie) |
+| `start_date` | STRING | Date de début de la tâche en millisecondes Unix (null si non définie) |
+| `time_estimate` | STRING | Temps estimé pour terminer la tâche en millisecondes (null si non défini) |
+| `priority_priority` | STRING | Nom du niveau de priorité (urgent, high, normal, low), null si non défini |
+| `priority_color` | STRING | Couleur hexadécimale du niveau de priorité, null si non définie |
+| `list_id` | STRING | ID de la liste à laquelle appartient la tâche |
+| `list_name` | STRING | Nom de la liste à laquelle appartient la tâche |
+| `folder_id` | STRING | ID du dossier contenant la liste |
+| `folder_name` | STRING | Nom du dossier contenant la liste |
+| `space_id` | STRING | ID de l'espace contenant la tâche |
+| `creator_id` | INTEGER | ID utilisateur du créateur de la tâche |
+| `creator_username` | STRING | Nom d'utilisateur du créateur de la tâche |
+| `url` | STRING | URL directe de la tâche dans ClickUp |
+
+</details>
+
+### Time Entries
+
+Entrées de suivi du temps enregistrées par jour sur l'ensemble de l'espace de travail.
+
+Table: `time_entries`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | STRING | Identifiant unique de la saisie de temps |
+| `wid` | STRING | ID de l'espace de travail (équipe) auquel appartient la saisie de temps |
+| `user_id` | INTEGER | ID de l'utilisateur qui a saisi le temps |
+| `user_username` | STRING | Nom d'utilisateur de la personne ayant saisi le temps |
 | `user_email` | STRING | Adresse e-mail de l'utilisateur qui a saisi le temps |
-| `task_id` | STRING | Identifiant de la tâche associée (null si l'entrée n'est liée à aucune tâche) |
-| `task_name` | STRING | Nom de la tâche associée (null si l'entrée n'est liée à aucune tâche) |
+| `task_id` | STRING | ID de la tâche associée (null si non liée à une tâche) |
+| `task_name` | STRING | Nom de la tâche associée (null si non liée à une tâche) |
 | `start` | STRING | Horodatage de début de l'entrée de temps, en millisecondes Unix |
-| `end` | STRING | Horodatage de fin de l'entrée de temps, en millisecondes Unix |
-| `billable` | BOOLEAN | Indique si l'entrée de temps est facturable |
+| `end` | STRING | Horodatage de fin de l'entrée de temps en millisecondes Unix |
+| `billable` | BOOLEAN | Indique si la saisie de temps est facturable |
 | `description` | STRING | Description ou note de l'entrée de temps |
 | `source` | STRING | Source de l'entrée de temps (clickup, chrome, etc.) |
-| `at` | STRING | Horodatage de la dernière modification de cette entrée de temps, en millisecondes Unix |
+| `at` | STRING | Horodatage de dernière modification de cette entrée de temps, en millisecondes Unix |
 
 #### Métriques
 
 | Colonne | Type | Description |
 |---|---|---|
-| `duration` | STRING | Durée de l'entrée de temps, en millisecondes |
+| `duration` | STRING | Durée de l'entrée de temps en millisecondes |
 
-***
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Planification
 

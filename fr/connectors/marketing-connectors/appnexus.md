@@ -65,22 +65,30 @@ erDiagram
 
 ***
 
-## Rapports disponibles
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
+
+Ce connecteur propose un pre-built report : une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
 ### Network Analytics
 
-Performances quotidiennes par annonceur, line item et campagne : impressions, clics, coût, revenu et conversions.
+Rapport quotidien de performance publicitaire au niveau de la campagne : impressions, clics, coût, chiffre d'affaires et conversions regroupés par annonceur, ligne de commande et campagne.
+
+Table: `network_analytics`
+
+<details>
+<summary>Colonnes</summary>
 
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `day` | DATE | Date du rapport (YYYY-MM-DD) (clé primaire) |
-| `advertiser_id` | INTEGER | ID de l'annonceur (clé primaire) |
+| `day` (clé) | DATE | Date du rapport (YYYY-MM-DD) |
+| `advertiser_id` (clé) | INTEGER | ID de l'annonceur |
 | `advertiser_name` | STRING | Nom de l'annonceur |
-| `line_item_id` | INTEGER | ID du line item (clé primaire) |
+| `line_item_id` (clé) | INTEGER | ID du line item |
 | `line_item_name` | STRING | Nom du line item |
-| `campaign_id` | INTEGER | ID de la campagne (clé primaire) |
+| `campaign_id` (clé) | INTEGER | ID de la campagne |
 | `campaign_name` | STRING | Nom de la campagne |
 
 #### Métriques
@@ -89,16 +97,18 @@ Performances quotidiennes par annonceur, line item et campagne : impressions, cl
 |---|---|---|
 | `imps` | INTEGER | Nombre total d'impressions diffusées |
 | `clicks` | INTEGER | Nombre total de clics |
-| `ctr` | FLOAT | Taux de clics (clicks / imps) |
-| `cost` | FLOAT | Coût média payé aux éditeurs (dans la devise du membre) |
-| `booked_revenue` | FLOAT | Revenu enregistré par l'acheteur |
-| `reseller_revenue` | FLOAT | Revenu perçu par le membre revendeur |
-| `profit` | FLOAT | Profit (booked_revenue moins cost) |
-| `total_convs` | INTEGER | Nombre total de conversions post-clic et post-vue |
-| `convs_rate` | FLOAT | Taux de conversion (total_convs / clicks) |
+| `ctr` | FLOAT | Taux de clic (clicks / imps) |
+| `cost` | FLOAT | Coût média versé aux éditeurs (dans la devise du membre) |
+| `booked_revenue` | FLOAT | Chiffre d'affaires enregistré via l'acheteur |
+| `reseller_revenue` | FLOAT | Chiffre d'affaires réalisé par le membre revendeur |
+| `profit` | FLOAT | Bénéfice (booked_revenue moins le coût) |
+| `total_convs` | INTEGER | Nombre total de conversions post-clic et post-view |
+| `convs_rate` | FLOAT | Taux de conversion (total_convs / clics) |
 | `cpm` | FLOAT | Coût pour mille impressions (cost / imps * 1000) |
 
-***
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Planification
 

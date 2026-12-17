@@ -65,18 +65,69 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Segment Trends
+This connector comes with 3 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-Daily snapshot of matching profile counts, one row per section and segment per day.
+## Dimension tables
+
+### Sections
+
+List of Apsis One audience sections (subscription groups / workspaces).
+
+Table: `sections`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `section_discriminator` | STRING | Section identifier the segment trend was measured in (primary key) |
-| `segment_discriminator` | STRING | Segment identifier (primary key) |
+| `discriminator` (key) | STRING | Unique section identifier (slug) |
+| `name` | STRING | Section display name |
+| `description` | STRING | Section description |
+| `id` | STRING | Section numeric identifier |
+
+</details>
+
+### Segments
+
+List of Apsis One audience segments (dynamic audience subsets).
+
+Table: `segments`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `discriminator` (key) | STRING | Unique segment identifier (slug) |
+| `name` | STRING | Segment display name |
+| `description` | STRING | Segment description |
+
+</details>
+
+## Fact tables
+
+### Segment Trends
+
+Daily snapshot of matching profile counts per section and segment.
+
+Table: `segment_trends`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `section_discriminator` (key) | STRING | Section identifier the segment trend was measured in |
+| `segment_discriminator` (key) | STRING | Segment identifier |
 | `segment_name` | STRING | Segment display name |
 
 #### Metrics
@@ -86,28 +137,9 @@ Daily snapshot of matching profile counts, one row per section and segment per d
 | `known_profiles` | INTEGER | Number of identified profiles matching the segment in this section |
 | `unknown_profiles` | INTEGER | Number of anonymous profiles matching the segment in this section |
 
-### Sections
+</details>
 
-One row per audience section.
-
-| Column | Type | Description |
-|---|---|---|
-| `discriminator` | STRING | Unique section identifier (slug) (primary key) |
-| `name` | STRING | Section display name |
-| `description` | STRING | Section description |
-| `id` | STRING | Section numeric identifier |
-
-### Segments
-
-One row per audience segment.
-
-| Column | Type | Description |
-|---|---|---|
-| `discriminator` | STRING | Unique segment identifier (slug) (primary key) |
-| `name` | STRING | Segment display name |
-| `description` | STRING | Segment description |
-
-***
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

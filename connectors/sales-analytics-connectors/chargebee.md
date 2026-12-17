@@ -89,17 +89,27 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
+
+This connector comes with 4 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
+
+## Dimension tables
 
 ### Customers
 
 Full list of Chargebee customers with their billing and account attributes.
 
+Table: `customers`
+
+<details>
+<summary>Columns</summary>
+
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Unique identifier of the customer (primary key) |
+| `id` (key) | STRING | Unique identifier of the customer |
 | `first_name` | STRING | First name of the customer |
 | `last_name` | STRING | Last name of the customer |
 | `email` | STRING | Email address of the customer |
@@ -121,15 +131,53 @@ Full list of Chargebee customers with their billing and account attributes.
 | `refundable_credits` | INTEGER | Total refundable credits in the lowest denomination |
 | `excess_payments` | INTEGER | Total excess payments in the lowest denomination |
 
-### Subscriptions
+</details>
 
-Full list of Chargebee subscriptions with status, billing cycle and revenue metrics.
+### Plans
+
+List of Chargebee billing plans with pricing and period details.
+
+Table: `plans`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Unique identifier of the subscription (primary key) |
+| `id` (key) | STRING | Unique identifier of the plan |
+| `name` | STRING | Display name of the plan |
+| `currency_code` | STRING | ISO 4217 currency code for the plan |
+| `period` | INTEGER | Billing frequency (number of period_units between charges) |
+| `period_unit` | STRING | Unit of the billing period (day/week/month/year) |
+| `pricing_model` | STRING | Pricing model (flat_fee/per_unit/tiered/volume/stairstep) |
+| `trial_period` | INTEGER | Duration of the free trial |
+| `trial_period_unit` | STRING | Unit of the trial period (day/month) |
+| `status` | STRING | Plan status (active/archived/deleted) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `price` | INTEGER | Plan price in the lowest denomination |
+
+</details>
+
+### Subscriptions
+
+Full list of Chargebee subscriptions with status, billing cycle and revenue metrics.
+
+Table: `subscriptions`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique identifier of the subscription |
 | `customer_id` | STRING | Identifier of the customer owning this subscription |
 | `currency_code` | STRING | ISO 4217 currency code for the subscription |
 | `status` | STRING | Subscription status (future/in_trial/active/non_renewing/paused/cancelled/transferred) |
@@ -149,15 +197,24 @@ Full list of Chargebee subscriptions with status, billing cycle and revenue metr
 | `mrr` | INTEGER | Monthly recurring revenue in the lowest denomination |
 | `total_dues` | INTEGER | Total outstanding dues in the lowest denomination |
 
+</details>
+
+## Fact tables
+
 ### Invoices
 
 Daily Chargebee invoices with amounts, status and payment details.
+
+Table: `invoices`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Unique identifier of the invoice (primary key) |
+| `id` (key) | STRING | Unique identifier of the invoice |
 | `customer_id` | STRING | Identifier of the customer this invoice belongs to |
 | `subscription_id` | STRING | Identifier of the subscription this invoice is for (null for consolidated invoices) |
 | `status` | STRING | Invoice status (paid/posted/payment_due/not_paid/voided/pending) |
@@ -178,31 +235,9 @@ Daily Chargebee invoices with amounts, status and payment details.
 | `amount_due` | INTEGER | Outstanding balance in the lowest denomination |
 | `credits_applied` | INTEGER | Total credits applied to this invoice in the lowest denomination |
 
-### Plans
+</details>
 
-List of Chargebee billing plans with pricing and period details.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Unique identifier of the plan (primary key) |
-| `name` | STRING | Display name of the plan |
-| `currency_code` | STRING | ISO 4217 currency code for the plan |
-| `period` | INTEGER | Billing frequency (number of period_units between charges) |
-| `period_unit` | STRING | Unit of the billing period (day/week/month/year) |
-| `pricing_model` | STRING | Pricing model (flat_fee/per_unit/tiered/volume/stairstep) |
-| `trial_period` | INTEGER | Duration of the free trial |
-| `trial_period_unit` | STRING | Unit of the trial period (day/month) |
-| `status` | STRING | Plan status (active/archived/deleted) |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `price` | INTEGER | Plan price in the lowest denomination |
-
-***
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

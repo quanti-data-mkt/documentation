@@ -53,11 +53,103 @@ Pour connecter Criteo à QUANTI:, vous devez avoir accès à un compte [Criteo](
 
 ***
 
-## <mark style="background-color:blue;">Pre-built reports</mark>
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-* AdSet Stats Report : performance publicitaire au niveau de l'adset (**Impressions, Clicks, Spend**)
-* AdSet Transactions Report : performance de conversion au niveau de l'adset (**Transaction ID, amount**)
+Ce connecteur propose 2 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-***
+### AdSet Stats Report
 
-<a href="https://dbdiagram.io/e/682704361227bdcb4e9c9d5b/6827045e1227bdcb4e9ca579" class="button primary" data-icon="table-tree">Pre-built reports et définitions  </a>
+Performance publicitaire au niveau des ensembles de publicités.
+
+Table: `adset_stats_report`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `_quanti_currency` | STRING | Devise |
+| `adset` | STRING | Nom de l'ensemble de publicités |
+| `adset_id` (clé) | STRING | ID de l'ensemble de publicités |
+| `advertiser` | STRING | Nom de l'annonceur |
+| `advertiser_id` (clé) | STRING | ID de l'annonceur |
+| `campaign` | STRING | Nom de la campagne |
+| `campaign_id` (clé) | STRING | ID de la campagne |
+| `category` | STRING | Nom de la catégorie |
+| `category_id` (clé) | STRING | ID de la catégorie |
+| `day` (clé) | DATE | Date du rapport |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `advertiser_all_value` | FLOAT | Valeur totale générée par l'annonceur |
+| `advertiser_cost` | FLOAT | Coût total supporté par l'annonceur |
+| `audience` | FLOAT | Utilisateurs potentiels pouvant recevoir une annonce |
+| `average_cart_all_client_attribution` | FLOAT | Valeur moyenne du panier pour toute l'attribution client |
+| `clicks` | INTEGER | Nombre de clics générés par les annonces |
+| `click_through_rate` | FLOAT | Taux auquel les utilisateurs cliquent depuis une annonce vers une page de destination |
+| `conversion_rate_all_client_attribution` | FLOAT | Taux de conversion pour toute l'attribution client |
+| `cpc` | FLOAT | Coût par clic |
+| `cost_of_advertiser_value_all` | FLOAT | Coût de la valeur annonceur pour toutes les métriques |
+| `cost_per_order_all_client_attribution` | FLOAT | Coût par commande pour toute l'attribution client |
+| `cost_per_order_all_pc_30d_pv_24h` | FLOAT | Coût par commande combinant les vues à 30 jours et à 24 heures |
+| `cost_per_order_all_pv_24h` | FLOAT | Coût par commande sur les dernières 24 heures |
+| `displays` | INTEGER | Nombre de fois où vos annonces ont été affichées à l'écran |
+| `e_cos_all_client_attribution` | FLOAT | Coût effectif des ventes pour toute l'attribution client |
+| `e_cos_all_pc_30d_pv_24h` | FLOAT | Coût effectif des ventes combinant les vues à 30 jours et à 24 heures |
+| `e_cos_all_pv_24h` | FLOAT | Coût effectif des ventes sur les dernières 24 heures |
+| `exposed_users` | FLOAT | Nombre d'utilisateurs exposés à une annonce |
+| `overall_competition_win` | FLOAT | Pourcentage d'enchères remportées face à la concurrence |
+| `reach` | FLOAT | Part des utilisateurs potentiels à qui une annonce a été diffusée |
+| `revenue_generated_all_client_attribution` | FLOAT | Chiffre d'affaires généré par toutes les sources d'attribution client |
+| `revenue_generated_all_pc_30d` | FLOAT | Chiffre d'affaires généré en post-clic sur 30 jours |
+| `revenue_generated_all_pc_30d_pv_24h` | FLOAT | Chiffre d'affaires combinant les vues sur 30 jours et sur 24 heures |
+| `revenue_generated_all_pv_24h` | FLOAT | Chiffre d'affaires généré au cours des dernières 24 heures |
+| `roas_all_client_attribution` | FLOAT | Retour sur dépenses publicitaires pour toute l'attribution client |
+| `sales_all_client_attribution` | FLOAT | Ventes attribuées à tous les canaux client, métriques modélisées comprises |
+| `sales_all_pc_30d` | INTEGER | Ventes en post-clic sur 30 jours |
+| `sales_all_pc_30d_pv_24h` | INTEGER | Ventes combinant le post-clic sur 30 jours et le post-vue sur 24 heures |
+| `sales_all_pv_24h` | INTEGER | Ventes en post-vue sur 24 heures |
+| `sales_client_attribution` | INTEGER | Ventes issues de l'attribution client |
+
+</details>
+
+### AdSet Transactions Report
+
+Performance des conversions au niveau de l'ensemble de publicités.
+
+Table: `adset_transactions_report`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `_quanti_currency` | STRING | Devise |
+| `adset_name` | STRING | Nom de l'ensemble de publicités |
+| `adset_id` (clé) | STRING | ID de l'ensemble de publicités |
+| `advertiser_id` (clé) | STRING | ID de l'annonceur |
+| `advertiser_name` | STRING | Nom de l'annonceur |
+| `attributed_transaction` | STRING | Indicateur de transaction attribuée |
+| `cross_device_transaction` | STRING | Indicateur de transaction multi-appareils |
+| `currency` | STRING | Code de la devise |
+| `event_date` | STRING | Date de l'événement |
+| `event_type` | STRING | Type d'événement |
+| `transaction_date` (clé) | STRING | Date de la transaction |
+| `transaction_id` (clé) | STRING | ID de la transaction |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `amount` | FLOAT | Montant de la transaction |
+
+</details>
+
+<!-- End of the pre-built reports -->

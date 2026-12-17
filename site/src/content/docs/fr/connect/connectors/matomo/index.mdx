@@ -11,6 +11,13 @@ sidebar:
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">8</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Pre-built reports</p><ul><li><a href="#acquisition-campaign">Acquisition Campaign</a> <code>acquisition_campaign</code></li><li><a href="#acquisition-channel-type">Acquisition Channel Type</a> <code>acquisition_channel_type</code></li><li><a href="#acquisition-referrer">Acquisition Referrer</a> <code>acquisition_referrer</code></li><li><a href="#behaviour-event">Behaviour Event</a> <code>behaviour_event</code></li><li><a href="#behaviour-page">Behaviour Page</a> <code>behaviour_page</code></li><li><a href="#visitor-country">Visitor Country</a> <code>visitor_country</code></li><li><a href="#visitor-device-type">Visitor Device Type</a> <code>visitor_device_type</code></li><li><a href="#visitor-language">Visitor Language</a> <code>visitor_language</code></li></ul></div>
+</div>
+</div>
+
 ## Prérequis
 
 Pour connecter Matomo à QUANTI:, vous avez besoin d'un compte [Matomo](https://fr.matomo.org/login/).
@@ -43,132 +50,280 @@ Pour connecter Matomo à QUANTI:, vous avez besoin d'un compte [Matomo](https://
 
 ***
 
+
 ## Pre-built reports
 
-### Visitor
+Ce connecteur propose 8 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-**visitor\_country** : visites du site, actions des utilisateurs et conversions segmentées par pays du visiteur. Dimensions : date, country. Métriques : visits, users, actions, bounces, conversions, converted\_visits, total\_visit\_length, revenue.
+### Acquisition Campaign
 
-**visitor\_device\_type** : activité du site ventilée par type d'appareil (ordinateur, mobile, tablette). Dimensions : date, device\_type. Métriques : visits, users, actions, bounces, conversions, converted\_visits, total\_visit\_length, revenue.
+Capture les métriques visiteurs regroupées par nom de campagne marketing.
 
-**visitor\_language** : métriques d'engagement segmentées par langue du navigateur du visiteur. Dimensions : date, language. Métriques : visits, users, actions, bounces, converted\_visits, total\_visit\_length, revenue.
+Table: `acquisition_campaign`
 
-***
+<details open>
+<summary>Colonnes</summary>
 
-### Behaviour
+#### Dimensions
 
-**behaviour\_page** : engagement au niveau de la page (entrées, sorties, pages vues et temps passé par URL). Dimensions : date, page\_title, page\_url. Métriques : pageviews, entrances, entry\_actions, entry\_bounces, exits, total\_time\_spent, visits\_following\_search.
+| Colonne | Type | Description |
+|---|---|---|
+| `date` | DATE | Date du rapport |
+| `campaign_name` (clé) | STRING | Nom de la campagne marketing |
+| `website_id` | STRING | Identifiant du site Matomo |
+| `website_name` | STRING | Nom du site Matomo |
 
-**behaviour\_event** : suivi des événements par catégorie (nombre d'événements, événements uniques et valeur totale/moyenne des événements). Dimensions : date, event\_category. Métriques : events, unique\_events, event\_value\_sum, event\_value\_avg.
+#### Métriques
 
-***
+| Colonne | Type | Description |
+|---|---|---|
+| `visits` | INTEGER | Nombre de visites |
+| `users` | INTEGER | Nombre de visiteurs uniques |
+| `actions` | INTEGER | Nombre d'actions effectuées au cours des visites |
+| `bounces` | INTEGER | Nombre de visites avec une seule action (rebonds) |
+| `conversions` | INTEGER | Nombre de conversions |
+| `converted_visits` | INTEGER | Nombre de visites ayant abouti à au moins une conversion |
+| `max_actions` | INTEGER | Nombre maximal d'actions au cours d'une seule visite |
+| `total_visit_length` | INTEGER | Durée totale de toutes les visites en secondes |
+| `revenue` | FLOAT | Chiffre d'affaires total généré |
 
-### Acquisition
+</details>
 
-**acquisition\_campaign** : métriques des visiteurs regroupées par nom de campagne marketing. Dimensions : date, campaign\_name. Métriques : visits, users, actions, bounces, conversions, converted\_visits, total\_visit\_length, revenue.
+### Acquisition Channel Type
 
-**acquisition\_channel\_type** : performance du site agrégée par grand canal marketing (organique, payant, social, direct…). Dimensions : date, channel\_type. Métriques : visits, users, actions, bounces, conversions, converted\_visits, total\_visit\_length, revenue.
+Agrège la performance du site web par grand type de canal marketing.
 
-**acquisition\_referrer** : visites et conversions par source référente, type et URL. Dimensions : date, referrer, referrer\_type. Métriques : visits, users, actions, bounces, conversions, converted\_visits, total\_visit\_length, revenue.
+Table: `acquisition_channel_type`
 
-***
+<details open>
+<summary>Colonnes</summary>
 
-```mermaid
-erDiagram
-    visitor_country {
-        DATE    _quanti_date PK
-        STRING  country PK
-        DATE    date
-        INTEGER visits
-        INTEGER users
-        INTEGER actions
-        INTEGER bounces
-        INTEGER conversions
-        FLOAT   revenue
-        STRING  website_id
-    }
-    visitor_device_type {
-        DATE    _quanti_date PK
-        STRING  device_type PK
-        DATE    date
-        INTEGER visits
-        INTEGER users
-        INTEGER actions
-        INTEGER bounces
-        INTEGER conversions
-        FLOAT   revenue
-        STRING  website_id
-    }
-    visitor_language {
-        DATE    _quanti_date PK
-        STRING  language PK
-        DATE    date
-        INTEGER visits
-        INTEGER users
-        INTEGER actions
-        INTEGER bounces
-        FLOAT   revenue
-        STRING  website_id
-    }
-    behaviour_page {
-        DATE    _quanti_date PK
-        STRING  page_title PK
-        STRING  page_url PK
-        DATE    date
-        INTEGER pageviews
-        INTEGER entrances
-        INTEGER exits
-        INTEGER total_time_spent
-        STRING  website_id
-    }
-    behaviour_event {
-        DATE    _quanti_date PK
-        STRING  event_category PK
-        DATE    date
-        INTEGER events
-        INTEGER unique_events
-        FLOAT   event_value_sum
-        FLOAT   event_value_avg
-        STRING  website_id
-    }
-    acquisition_campaign {
-        DATE    _quanti_date PK
-        STRING  campaign_name PK
-        DATE    date
-        INTEGER visits
-        INTEGER users
-        INTEGER conversions
-        FLOAT   revenue
-        STRING  website_id
-    }
-    acquisition_channel_type {
-        DATE    _quanti_date PK
-        STRING  channel_type PK
-        DATE    date
-        INTEGER visits
-        INTEGER users
-        INTEGER conversions
-        FLOAT   revenue
-        STRING  website_id
-    }
-    acquisition_referrer {
-        DATE    _quanti_date PK
-        STRING  referrer PK
-        STRING  referrer_type PK
-        DATE    date
-        INTEGER visits
-        INTEGER users
-        INTEGER conversions
-        FLOAT   revenue
-        STRING  website_id
-    }
-```
+#### Dimensions
 
-***
+| Colonne | Type | Description |
+|---|---|---|
+| `date` | DATE | Date du rapport |
+| `channel_type` (clé) | STRING | Type de canal marketing de haut niveau (par ex. Direct, Search, Social) |
+| `website_id` | STRING | Identifiant du site Matomo |
+| `website_name` | STRING | Nom du site Matomo |
 
-<a href="https://dbdiagram.io/e/689b41c01d75ee360a3d6e88/689b474e1d75ee360a3e98a0" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+#### Métriques
 
-***
+| Colonne | Type | Description |
+|---|---|---|
+| `visits` | INTEGER | Nombre de visites |
+| `users` | INTEGER | Nombre de visiteurs uniques |
+| `actions` | INTEGER | Nombre d'actions effectuées au cours des visites |
+| `bounces` | INTEGER | Nombre de visites avec une seule action (rebonds) |
+| `conversions` | INTEGER | Nombre de conversions |
+| `converted_visits` | INTEGER | Nombre de visites ayant abouti à au moins une conversion |
+| `max_actions` | INTEGER | Nombre maximal d'actions au cours d'une seule visite |
+| `total_visit_length` | INTEGER | Durée totale de toutes les visites en secondes |
+| `revenue` | FLOAT | Chiffre d'affaires total généré |
+
+</details>
+
+### Acquisition Referrer
+
+Enregistre les visites et les conversions par source référente, type et URL.
+
+Table: `acquisition_referrer`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` | DATE | Date du rapport |
+| `referrer` (clé) | STRING | Nom de la source référente |
+| `referrer_type` (clé) | STRING | Type de source référente (par exemple search, social, direct) |
+| `referrer_url` | STRING | URL complète de la source référente |
+| `website_id` | STRING | Identifiant du site Matomo |
+| `website_name` | STRING | Nom du site Matomo |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `visits` | INTEGER | Nombre de visites |
+| `users` | INTEGER | Nombre de visiteurs uniques |
+| `actions` | INTEGER | Nombre d'actions effectuées au cours des visites |
+| `bounces` | INTEGER | Nombre de visites avec une seule action (rebonds) |
+| `conversions` | INTEGER | Nombre de conversions |
+| `converted_visits` | INTEGER | Nombre de visites ayant abouti à au moins une conversion |
+| `max_actions` | INTEGER | Nombre maximal d'actions au cours d'une seule visite |
+| `total_visit_length` | INTEGER | Durée totale de toutes les visites en secondes |
+| `revenue` | FLOAT | Chiffre d'affaires total généré |
+
+</details>
+
+### Behaviour Event
+
+Suit les catégories d'événements avec le nombre d'événements, les événements uniques et la valeur des événements.
+
+Table: `behaviour_event`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` | DATE | Date du rapport |
+| `event_category` (clé) | STRING | Libellé de la catégorie de l'événement |
+| `website_id` | STRING | Identifiant du site Matomo |
+| `website_name` | STRING | Nom du site Matomo |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `events` | INTEGER | Nombre total d'événements |
+| `unique_events` | INTEGER | Nombre d'événements uniques |
+| `event_value_sum` | FLOAT | Somme des valeurs des événements |
+| `event_value_avg` | FLOAT | Valeur moyenne de l'événement |
+
+</details>
+
+### Behaviour Page
+
+Suit le comportement au niveau des pages : entrées, sorties, pages vues et temps passé.
+
+Table: `behaviour_page`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` | DATE | Date du rapport |
+| `page_title` (clé) | STRING | Titre de la page |
+| `page_url` (clé) | STRING | URL de la page |
+| `website_id` | STRING | Identifiant du site Matomo |
+| `website_name` | STRING | Nom du site Matomo |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `pageviews` | INTEGER | Nombre de vues de la page |
+| `entrances` | INTEGER | Nombre de visites ayant commencé sur cette page |
+| `entry_actions` | INTEGER | Nombre d'actions au cours des visites ayant commencé sur cette page |
+| `entry_bounces` | INTEGER | Nombre de rebonds des visites ayant commencé sur cette page |
+| `entry_visit_length` | INTEGER | Durée totale en secondes des visites ayant commencé sur cette page |
+| `exits` | INTEGER | Nombre de visites terminées sur cette page |
+| `total_time_spent` | INTEGER | Temps total passé sur cette page sur l'ensemble des vues, en secondes |
+| `visits_following_search` | INTEGER | Nombre de visites de cette page faisant suite à une recherche interne |
+
+</details>
+
+### Visitor Country
+
+Suit les visites du site, les actions des utilisateurs et les conversions, ventilées par pays du visiteur.
+
+Table: `visitor_country`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` | DATE | Date du rapport |
+| `country` (clé) | STRING | Pays du visiteur |
+| `website_id` | STRING | Identifiant du site Matomo |
+| `website_name` | STRING | Nom du site Matomo |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `visits` | INTEGER | Nombre de visites |
+| `users` | INTEGER | Nombre de visiteurs uniques |
+| `actions` | INTEGER | Nombre d'actions effectuées au cours des visites |
+| `bounces` | INTEGER | Nombre de visites avec une seule action (rebonds) |
+| `conversions` | INTEGER | Nombre de conversions |
+| `converted_visits` | INTEGER | Nombre de visites ayant abouti à au moins une conversion |
+| `max_actions` | INTEGER | Nombre maximal d'actions au cours d'une seule visite |
+| `total_visit_length` | INTEGER | Durée totale de toutes les visites en secondes |
+| `revenue` | FLOAT | Chiffre d'affaires total généré |
+
+</details>
+
+### Visitor Device Type
+
+Mesure l'activité du site web par type d'appareil utilisé (par ex. ordinateur, mobile, tablette).
+
+Table: `visitor_device_type`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` | DATE | Date du rapport |
+| `device_type` (clé) | STRING | Type d'appareil utilisé par le visiteur (par exemple desktop, mobile, tablet) |
+| `website_id` | STRING | Identifiant du site Matomo |
+| `website_name` | STRING | Nom du site Matomo |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `visits` | INTEGER | Nombre de visites |
+| `users` | INTEGER | Nombre de visiteurs uniques |
+| `actions` | INTEGER | Nombre d'actions effectuées au cours des visites |
+| `bounces` | INTEGER | Nombre de visites avec une seule action (rebonds) |
+| `conversions` | INTEGER | Nombre de conversions |
+| `converted_visits` | INTEGER | Nombre de visites ayant abouti à au moins une conversion |
+| `max_actions` | INTEGER | Nombre maximal d'actions au cours d'une seule visite |
+| `total_visit_length` | INTEGER | Durée totale de toutes les visites en secondes |
+| `revenue` | FLOAT | Chiffre d'affaires total généré |
+
+</details>
+
+### Visitor Language
+
+Enregistre les métriques d'engagement du site selon la langue préférée du visiteur.
+
+Table: `visitor_language`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` | DATE | Date du rapport |
+| `language` (clé) | STRING | Langue préférée du visiteur |
+| `website_id` | STRING | Identifiant du site Matomo |
+| `website_name` | STRING | Nom du site Matomo |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `visits` | INTEGER | Nombre de visites |
+| `users` | INTEGER | Nombre de visiteurs uniques |
+| `actions` | INTEGER | Nombre d'actions effectuées au cours des visites |
+| `bounces` | INTEGER | Nombre de visites avec une seule action (rebonds) |
+| `converted_visits` | INTEGER | Nombre de visites ayant abouti à au moins une conversion |
+| `max_actions` | INTEGER | Nombre maximal d'actions au cours d'une seule visite |
+| `total_visit_length` | INTEGER | Durée totale de toutes les visites en secondes |
+| `revenue` | FLOAT | Chiffre d'affaires total généré |
+
+</details>
+
+
 
 ## Rapports personnalisés
 

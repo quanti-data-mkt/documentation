@@ -65,49 +65,81 @@ erDiagram
 
 ***
 
-## Rapports disponibles
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Segment Trends
+Ce connecteur propose 3 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-Instantané quotidien du nombre de profils correspondants, une ligne par section et par segment, par jour.
+## Tables de dimensions
+
+### Sections
+
+Liste des sections d'audience Apsis One (groupes d'abonnement / espaces de travail).
+
+Table: `sections`
+
+<details>
+<summary>Colonnes</summary>
 
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `section_discriminator` | STRING | Identifiant de la section dans laquelle la tendance du segment a été mesurée (clé primaire) |
-| `segment_discriminator` | STRING | Identifiant du segment (clé primaire) |
+| `discriminator` (clé) | STRING | Identifiant unique de la section (slug) |
+| `name` | STRING | Nom d'affichage de la rubrique |
+| `description` | STRING | Description de la rubrique |
+| `id` | STRING | Identifiant numérique de la rubrique |
+
+</details>
+
+### Segments
+
+Liste des segments d'audience Apsis One (sous-ensembles d'audience dynamiques).
+
+Table: `segments`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `discriminator` (clé) | STRING | Identifiant unique du segment (slug) |
+| `name` | STRING | Nom d'affichage du segment |
+| `description` | STRING | Description du segment |
+
+</details>
+
+## Tables de faits
+
+### Segment Trends
+
+Instantané quotidien du nombre de profils correspondants par section et segment.
+
+Table: `segment_trends`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `section_discriminator` (clé) | STRING | Identifiant de la rubrique dans laquelle la tendance du segment a été mesurée |
+| `segment_discriminator` (clé) | STRING | Identifiant du segment |
 | `segment_name` | STRING | Nom d'affichage du segment |
 
 #### Métriques
 
 | Colonne | Type | Description |
 |---|---|---|
-| `known_profiles` | INTEGER | Nombre de profils identifiés correspondant au segment dans cette section |
+| `known_profiles` | INTEGER | Nombre de profils identifiés correspondant au segment dans cette rubrique |
 | `unknown_profiles` | INTEGER | Nombre de profils anonymes correspondant au segment dans cette section |
 
-### Sections
+</details>
 
-Une ligne par section d'audience.
-
-| Colonne | Type | Description |
-|---|---|---|
-| `discriminator` | STRING | Identifiant unique de la section (slug) (clé primaire) |
-| `name` | STRING | Nom d'affichage de la section |
-| `description` | STRING | Description de la section |
-| `id` | STRING | Identifiant numérique de la section |
-
-### Segments
-
-Une ligne par segment d'audience.
-
-| Colonne | Type | Description |
-|---|---|---|
-| `discriminator` | STRING | Identifiant unique du segment (slug) (clé primaire) |
-| `name` | STRING | Nom d'affichage du segment |
-| `description` | STRING | Description du segment |
-
-***
+<!-- End of the pre-built reports -->
 
 ## Planification
 

@@ -66,52 +66,75 @@ erDiagram
 
 ***
 
-## Rapports disponibles
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Broadcasts
+Ce connecteur propose 2 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-Instantané quotidien de toutes les diffusions, avec leurs métriques de visionnage cumulées.
-
-#### Dimensions
-
-| Colonne | Type | Description |
-|---|---|---|
-| `id` | STRING | Identifiant unique de la diffusion (clé primaire) |
-| `name` | STRING | Titre de la diffusion |
-| `channel_id` | STRING | Identifiant de la chaîne à laquelle appartient cette diffusion |
-| `stream_source` | STRING | Source du flux de la diffusion (par exemple rtmp, upload) |
-| `boxcaster_id` | STRING | Identifiant de l'encodeur (BoxCaster) utilisé pour la diffusion |
-| `boxcaster_name` | STRING | Nom de l'encodeur utilisé pour la diffusion |
-| `starts_at` | TIMESTAMP | Heure de début prévue ou réelle de la diffusion (ISO 8601) |
-| `stops_at` | TIMESTAMP | Heure de fin prévue ou réelle de la diffusion (ISO 8601) |
-| `timeframe` | STRING | Statut temporel de la diffusion : past, future ou current |
-| `is_private` | BOOLEAN | Indique si la diffusion est privée (non listée publiquement) |
-| `is_ticketed` | BOOLEAN | Indique si la diffusion nécessite un billet pour être regardée |
-| `ticket_price` | FLOAT | Prix du billet dans la devise du compte (0 si gratuit) |
-| `viewer_url` | STRING | URL publique où les spectateurs peuvent regarder la diffusion |
-
-#### Métriques
-
-| Colonne | Type | Description |
-|---|---|---|
-| `total_view_count` | INTEGER | Nombre total de vues (direct et enregistrement) depuis la création de la diffusion |
-| `total_minutes_viewed` | FLOAT | Temps de visionnage total en minutes, tous spectateurs confondus |
-| `total_active_viewer_count` | INTEGER | Pic du nombre de spectateurs actifs simultanés pendant la diffusion |
+## Tables de dimensions
 
 ### Channels
 
 Liste des chaînes avec leur configuration.
 
+Table: `channels`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
 | Colonne | Type | Description |
 |---|---|---|
-| `id` | STRING | Identifiant unique de la chaîne (clé primaire) |
-| `name` | STRING | Nom d'affichage de la chaîne |
-| `description` | STRING | Texte de description de la chaîne |
-| `is_ticketed` | BOOLEAN | Indique si l'accès à la chaîne nécessite un billet |
-| `ticket_price` | FLOAT | Prix du billet d'accès à la chaîne dans la devise du compte |
-| `static_playlist_url` | STRING | URL statique de la playlist HLS de la chaîne |
+| `id` (clé) | STRING | Identifiant unique de la chaîne. |
+| `name` | STRING | Nom d'affichage de la chaîne. |
+| `description` | STRING | Texte de description de la chaîne. |
+| `is_ticketed` | BOOLEAN | Indique si la chaîne nécessite un billet pour y accéder. |
+| `ticket_price` | FLOAT | Prix du billet d'accès à la chaîne, dans la devise du compte. |
+| `static_playlist_url` | STRING | URL de la playlist HLS statique de la chaîne. |
 
-***
+</details>
+
+## Tables de faits
+
+### Broadcasts
+
+Instantané quotidien de toutes les diffusions avec les métriques de vues cumulées.
+
+Table: `broadcasts`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | STRING | Identifiant unique de la diffusion. |
+| `name` | STRING | Titre de la diffusion. |
+| `channel_id` | STRING | ID de la chaîne à laquelle appartient cette diffusion. |
+| `stream_source` | STRING | Source du flux de diffusion (par ex. rtmp, upload). |
+| `boxcaster_id` | STRING | ID de l'encodeur (BoxCaster) utilisé pour la diffusion. |
+| `boxcaster_name` | STRING | Nom de l'encodeur utilisé pour la diffusion. |
+| `starts_at` | TIMESTAMP | Heure de début programmée ou réelle de la diffusion (ISO 8601). |
+| `stops_at` | TIMESTAMP | Heure de fin programmée ou réelle de la diffusion (ISO 8601). |
+| `timeframe` | STRING | Statut temporel de la diffusion : past, future ou current. |
+| `is_private` | BOOLEAN | Indique si la diffusion est privée (non répertoriée publiquement). |
+| `is_ticketed` | BOOLEAN | Indique si la diffusion nécessite un billet pour être regardée. |
+| `ticket_price` | FLOAT | Prix du billet dans la devise du compte (0 si gratuit). |
+| `viewer_url` | STRING | URL publique où les spectateurs peuvent regarder la diffusion. |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `total_view_count` | INTEGER | Nombre total de vues (en direct + enregistrées) depuis la création de la diffusion. |
+| `total_minutes_viewed` | FLOAT | Durée totale de visionnage en minutes, tous spectateurs confondus. |
+| `total_active_viewer_count` | INTEGER | Pic du nombre de spectateurs actifs simultanés pendant la diffusion. |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Planification
 

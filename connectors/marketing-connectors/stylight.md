@@ -39,10 +39,35 @@ To connect Stylight to QUANTI, you need a [Stylight](https://partner.stylight.co
 
 ***
 
-## <mark style="background-color:blue;">Prebuilt reports</mark>
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-* Statistics : Aggregates statistics per vertical and device.
+This connector comes with one pre-built report: a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-***
+### PPC Performance Report
 
-<a href="https://dbdiagram.io/e/65c0b938ac844320ae75cb9c/65ce2459ac844320ae3a1803" class="button primary" data-icon="table-tree">Prebuilt reports and definition  </a>
+Daily Stylight PPC performance: clickout volume and commission, broken down by product vertical and device type. Affiliate performance analysis on Stylight: track clickout volume and commission revenue per vertical and device over time.
+
+Table: `ppc_performance`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `vertical` (key) | STRING | Product vertical (e.g. Fashion, Home, Beauty). |
+| `device_type` (key) | STRING | Device type of the clickout (e.g. Desktop, Mobile, Tablet). |
+| `currency` (key) | STRING | ISO currency code of the commission amount (may be empty for some partners). |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `ppc_clickout_count` | INTEGER | Number of PPC clickouts (clicks sent to the advertiser) on this date for this vertical/device. |
+| `ppc_commission` | FLOAT | PPC commission amount generated on this date for this vertical/device. |
+
+</details>
+
+<!-- End of the pre-built reports -->

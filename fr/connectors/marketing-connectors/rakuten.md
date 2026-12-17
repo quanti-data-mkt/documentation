@@ -104,10 +104,49 @@ date_range=this-month&include_summary=Y&tz=GMT&date_type=transaction&token=[<API
 
 ***
 
-## <mark style="background-color:blue;">Pre-built reports</mark>
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-* Affiliate report : suivi des performances publicitaires avec les métriques de campagne et les détails d'attribution
+Ce connecteur propose un pre-built report : une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-***
+### Affiliate Report
 
-<a href="https://dbdiagram.io/e/68371607c07db17e778a23a0/68371711c07db17e778a5f0a" class="button primary" data-icon="table-tree">Pre-built reports et définitions  </a>
+Rapport de performances d'affiliation Rakuten avec impressions, clics, commandes, commissions et détails des éditeurs. Analyser la performance d'affiliation Rakuten (impressions, clics, commandes, commissions). Comparer la performance par éditeur, offre et lien de suivi.
+
+Table: `affiliate_report`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `transactionDate` (clé) | DATE | Date du rapport |
+| `linkId` (clé) | STRING | ID du lien de suivi |
+| `linkName` | STRING | Nom du lien de suivi |
+| `offerId` (clé) | INTEGER | ID de l'offre |
+| `orderId` (clé) | STRING | ID de la commande |
+| `publisherGroupId` (clé) | INTEGER | ID du groupe d'éditeurs |
+| `publisherGroupName` | STRING | Nom du groupe d'éditeurs |
+| `publisherId` (clé) | INTEGER | ID de l'éditeur |
+| `publisherName` | STRING | Nom de l'éditeur |
+| `publisherUrl` | STRING | URL de l'éditeur |
+| `subPublisherId` (clé) | STRING | ID du sous-éditeur |
+| `subPublisherName` | STRING | Nom du sous-éditeur |
+| `subPublisherUrl` | STRING | URL du sous-éditeur |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Nombre d'impressions |
+| `clicks` | INTEGER | Nombre de clics |
+| `orders` | INTEGER | Nombre de commandes |
+| `sales` | FLOAT | Montant des ventes |
+| `grossCommissions` | FLOAT | Montant brut des commissions |
+| `totalCommission` | FLOAT | Montant total de la commission |
+
+</details>
+
+<!-- End of the pre-built reports -->

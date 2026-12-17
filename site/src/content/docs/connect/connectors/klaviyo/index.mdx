@@ -11,6 +11,14 @@ import { Steps } from '@astrojs/starlight/components';
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">5</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Dimension tables</p><ul><li><a href="#campaigns">Campaigns</a> <code>campaign</code></li><li><a href="#lists">Lists</a> <code>list</code></li><li><a href="#profiles">Profiles</a> <code>profile</code></li><li><a href="#segments">Segments</a> <code>segment</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Fact tables</p><ul><li><a href="#campaign-performance">Campaign Performance</a> <code>campaign_performance_stats</code></li></ul></div>
+</div>
+</div>
+
 ## Prerequisites
 
 Before connecting Klaviyo to QUANTI, ensure you have:
@@ -52,19 +60,154 @@ Before connecting Klaviyo to QUANTI, ensure you have:
 
 ***
 
-## Prebuilt reports
 
-### Dimensions
+## Pre-built reports
 
-* **Campaign** : Email campaigns with status (Draft, Scheduled, Sending, Sent, Paused, Canceled), channel, send timestamps, targeted audiences, and send/tracking options as JSON.
-* **List** : Contact lists used for campaign targeting, with opt-in process type (single or double opt-in).
-* **Segment** : Dynamic segments with their segmentation rule definition (JSON), active status, and processing state.
-* **Profile** : Contact profiles with email, phone, external ID, demographics, location details, custom properties, and subscription status per channel — all stored as JSON objects.
+This connector comes with 5 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-### Facts
+## Dimension tables
 
-* **Campaign\_performance\_stats** : Aggregated performance metrics per campaign: recipients, deliveries, opens, clicks, unsubscribes, spam complaints, and derived rates (open rate, click rate, bounce rate, unsubscribe rate).
+### Campaigns
 
-***
+Email marketing campaigns with targeting and scheduling details. Track email campaigns, their configuration, audiences, and send status for marketing performance analysis.
 
-<a href="https://dbdiagram.io/e/69a05c95a3f0aa31e132e756/69a05df0a3f0aa31e13313b7" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
+Table: `campaign`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `account_id` (key) | STRING | Klaviyo account ID |
+| `id` (key) | STRING | Campaign unique identifier |
+| `name` | STRING | Campaign name |
+| `status` | STRING | Campaign status (Draft, Scheduled, Sending, Sent, Paused, Canceled) |
+| `archived` | BOOLEAN | Whether the campaign is archived |
+| `channel` | STRING | Communication channel (email) |
+| `created_at` | TIMESTAMP | Campaign creation timestamp |
+| `scheduled_at` | TIMESTAMP | Scheduled send timestamp |
+| `send_time` | TIMESTAMP | Actual send timestamp |
+| `updated_at` | TIMESTAMP | Last update timestamp |
+| `audiences` | STRING | JSON array of targeted lists and segments |
+| `send_options` | STRING | JSON object with send configuration details |
+| `tracking_options` | STRING | JSON object with tracking settings |
+
+</details>
+
+### Lists
+
+Contact lists for email marketing segmentation. Organize and manage contact lists for targeted email campaigns.
+
+Table: `list`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `account_id` (key) | STRING | Klaviyo account ID |
+| `id` (key) | STRING | List unique identifier |
+| `name` | STRING | List name |
+| `created` | TIMESTAMP | List creation timestamp |
+| `updated` | TIMESTAMP | Last update timestamp |
+| `opt_in_process` | STRING | Opt-in process type (single_opt_in or double_opt_in) |
+
+</details>
+
+### Profiles
+
+Customer profiles with contact information and attributes. Store and manage customer contact data, preferences and custom attributes for personalization.
+
+Table: `profile`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `account_id` (key) | STRING | Klaviyo account ID |
+| `id` (key) | STRING | Profile unique identifier |
+| `email` | STRING | Email address |
+| `phone_number` | STRING | Phone number |
+| `external_id` | STRING | External system identifier |
+| `first_name` | STRING | First name |
+| `last_name` | STRING | Last name |
+| `organization` | STRING | Organization name |
+| `title` | STRING | Job title |
+| `image` | STRING | Profile image URL |
+| `created` | TIMESTAMP | Profile creation timestamp |
+| `updated` | TIMESTAMP | Last update timestamp |
+| `location` | STRING | JSON object with location details |
+| `properties` | STRING | JSON object with custom profile attributes |
+| `subscriptions` | STRING | JSON object with subscription status by channel |
+
+</details>
+
+### Segments
+
+Dynamic audience segments based on rules and conditions. Define and manage dynamic segments for automated targeting and personalization.
+
+Table: `segment`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `account_id` (key) | STRING | Klaviyo account ID |
+| `id` (key) | STRING | Segment unique identifier |
+| `name` | STRING | Segment name |
+| `created` | TIMESTAMP | Segment creation timestamp |
+| `updated` | TIMESTAMP | Last update timestamp |
+| `definition` | STRING | JSON object with segmentation rules |
+| `is_active` | BOOLEAN | Whether the segment is active |
+| `is_processing` | BOOLEAN | Whether the segment is currently processing |
+
+</details>
+
+## Fact tables
+
+### Campaign Performance
+
+Aggregated campaign metrics with delivery and engagement rates. Analyze campaign effectiveness with aggregated performance metrics and calculated rates.
+
+Table: `campaign_performance_stats`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `account_id` (key) | STRING | Klaviyo account ID |
+| `campaign_id` (key) | STRING | Campaign unique identifier |
+| `campaign_name` | STRING | Campaign name |
+| `send_date` | DATE | Campaign send date |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `recipients` | INTEGER | Total recipients (sent to) |
+| `delivered` | INTEGER | Successfully delivered |
+| `opened` | INTEGER | Email opens + Push opens |
+| `opened_unique` | INTEGER | Unique email opens + Unique push opens |
+| `clicked` | INTEGER | Email clicks + SMS clicks |
+| `clicked_unique` | INTEGER | Unique email clicks + Unique SMS clicks |
+| `unsubscribed` | INTEGER | Unique unsubscribes |
+| `spam_complaints` | INTEGER | Spam complaints |
+| `open_rate` | FLOAT | Open rate (opened / delivered) |
+| `click_rate` | FLOAT | Click rate (clicked / delivered) |
+| `bounce_rate` | FLOAT | Bounce rate (bounced / recipients) |
+| `unsubscribe_rate` | FLOAT | Unsubscribe rate (unsubscribed / delivered) |
+
+</details>

@@ -11,13 +11,13 @@ sidebar:
 
 ***
 
-## <mark style="background-color:blue;">Prérequis</mark>
+## Prérequis
 
 Pour connecter Stylight à QUANTI:, vous devez disposer d'un compte [Stylight](https://partner.stylight.com/?utm_source=quanti.io\&utm_medium=partnership) avec accès à l'API.
 
 ***
 
-## <mark style="background-color:blue;">Instructions de configuration</mark>
+## Instructions de configuration
 
 ### Trouvez l'e-mail et le mot de passe
 
@@ -31,10 +31,33 @@ Pour connecter Stylight à QUANTI:, vous devez disposer d'un compte [Stylight](h
 
 ***
 
-## <mark style="background-color:blue;">Pre-built reports</mark>
 
-* Statistics : agrège les statistiques par verticale et par appareil.
+## Pre-built reports
 
-***
+Ce connecteur propose un pre-built report : une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-<a href="https://dbdiagram.io/e/65c0b938ac844320ae75cb9c/65ce2459ac844320ae3a1803" class="button primary" data-icon="table-tree">Pre-built reports et définitions  </a>
+### PPC Performance Report
+
+Performance PPC Stylight quotidienne : volume de clickouts et commission, ventilés par verticale produit et type d'appareil. Analyse de la performance d'affiliation sur Stylight : suivre le volume de clickouts et le chiffre d'affaires des commissions par verticale et par appareil dans le temps.
+
+Table: `ppc_performance`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `vertical` (clé) | STRING | Secteur du produit (par ex. Mode, Maison, Beauté). |
+| `device_type` (clé) | STRING | Type d'appareil du clickout (ex. Desktop, Mobile, Tablet). |
+| `currency` (clé) | STRING | Code devise ISO du montant de la commission (peut être vide pour certains partenaires). |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `ppc_clickout_count` | INTEGER | Nombre de clickouts PPC (clics envoyés à l'annonceur) à cette date pour ce vertical/appareil. |
+| `ppc_commission` | FLOAT | Montant de commission PPC généré à cette date pour ce secteur/cet appareil. |
+
+</details>

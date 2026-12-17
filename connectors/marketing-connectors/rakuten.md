@@ -104,10 +104,49 @@ date_range=this-month&include_summary=Y&tz=GMT&date_type=transaction&token=[<API
 
 ***
 
-## <mark style="background-color:blue;">Prebuilt reports</mark>
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-* Affiliate report : Ad performance tracking with campaign metrics and attribution details
+This connector comes with one pre-built report: a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-***
+### Affiliate Report
 
-<a href="https://dbdiagram.io/e/68371607c07db17e778a23a0/68371711c07db17e778a5f0a" class="button primary" data-icon="table-tree">Prebuilt reports and definition  </a>
+Rakuten affiliate performance report with impressions, clicks, orders, commissions and publisher details. Analyze Rakuten affiliate performance (impressions, clicks, orders, commissions). Compare performance by publisher, offer and tracking link.
+
+Table: `affiliate_report`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `transactionDate` (key) | DATE | Report date |
+| `linkId` (key) | STRING | Tracking link ID |
+| `linkName` | STRING | Tracking link name |
+| `offerId` (key) | INTEGER | Offer ID |
+| `orderId` (key) | STRING | Order ID |
+| `publisherGroupId` (key) | INTEGER | Publisher group ID |
+| `publisherGroupName` | STRING | Publisher group name |
+| `publisherId` (key) | INTEGER | Publisher ID |
+| `publisherName` | STRING | Publisher name |
+| `publisherUrl` | STRING | Publisher URL |
+| `subPublisherId` (key) | STRING | Sub-publisher ID |
+| `subPublisherName` | STRING | Sub-publisher name |
+| `subPublisherUrl` | STRING | Sub-publisher URL |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Number of impressions |
+| `clicks` | INTEGER | Number of clicks |
+| `orders` | INTEGER | Number of orders |
+| `sales` | FLOAT | Sales amount |
+| `grossCommissions` | FLOAT | Gross commissions amount |
+| `totalCommission` | FLOAT | Total commission amount |
+
+</details>
+
+<!-- End of the pre-built reports -->

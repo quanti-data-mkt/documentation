@@ -11,6 +11,14 @@ import { Steps } from '@astrojs/starlight/components';
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">25</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Dimension tables</p><ul><li><a href="#accounts">Accounts</a> <code>accounts</code></li><li><a href="#conversion-events">Conversion Events</a> <code>conversion_events</code></li><li><a href="#custom-dimensions">Custom Dimensions</a> <code>custom_dimensions</code></li><li><a href="#google-ads-links">Google Ads Links</a> <code>google_ads_links</code></li><li><a href="#properties">Properties</a> <code>properties</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Fact tables</p><ul><li><a href="#ai-traffic-stats">AI Traffic Stats</a> <code>ai_traffic_stats</code></li><li><a href="#conversion-attribution-stats">Conversion Attribution Stats</a> <code>conversion_attribution_stats</code></li><li><a href="#daily-global-report">Daily Global Report</a> <code>daily_global_report</code></li><li><a href="#daily-source-medium-campaign-report">Daily Source Medium Campaign Report</a> <code>daily_source_medium_campaign_report</code></li><li><a href="#daily-source-medium-report">Daily Source Medium Report</a> <code>daily_source_medium_report</code></li><li><a href="#data-driven-key-events-report">Data Driven Key Events Report</a> <code>data_driven_key_events_report</code></li><li><a href="#data-driven-transaction-ids">Data Driven Transaction IDs</a> <code>data_driven_transaction_ids</code></li><li><a href="#ecommerce-item-report">Ecommerce Item Report</a> <code>ecommerce_item_report</code></li><li><a href="#ecommerce-purchase-item-report">Ecommerce Purchase Item Report</a> <code>ecommerce_purchase_item_report</code></li><li><a href="#events-reports">Events Reports</a> <code>events_report</code></li><li><a href="#first-user-acquisition-report">First User Acquisition Report</a> <code>first_user_acquisition_report</code></li><li><a href="#funnel-tech-report">Funnel Tech Report</a> <code>funnel_tech_report</code></li><li><a href="#landing-page-device-report">Landing Page Device Report</a> <code>landing_page_device_report</code></li><li><a href="#pages-path-report">Pages Path Report</a> <code>pages_path_report</code></li><li><a href="#pages-screen-name-report">Pages Screen Name Report</a> <code>pages_screen_name_report</code></li><li><a href="#session-acquisition-by-geo-report">Session Acquisition By Geo Report</a> <code>session_acquisition_by_geo_report</code></li><li><a href="#session-acquisition-report">Session Acquisition Report</a> <code>session_acquisition_report</code></li><li><a href="#tech-browser-report">Tech Browser Report</a> <code>tech_browser_report</code></li><li><a href="#tech-device-report">Tech Device Report</a> <code>tech_device_report</code></li><li><a href="#unified-screen-class-report">Unified Screen Class Report</a> <code>unified_screen_class_report</code></li></ul></div>
+</div>
+</div>
+
 ## Prerequisites
 
 Before connecting Google Analytics 4 to QUANTI, ensure you have:
@@ -76,399 +84,785 @@ Before connecting Google Analytics 4 to QUANTI, ensure you have:
 
 ***
 
+
 ## Pre-built reports
 
-### Dimension Tables (Configuration & History)
+This connector comes with 25 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-* **accounts**: List of accessible Google Analytics 4 accounts with basic information and settings.
-* **conversion\_events**: List of conversion events configured in GA4 with counting methods.
-* **custom\_dimensions**: List of custom dimensions configured in GA4 with their scope and parameter names.
-* **google\_ads\_links**: List of Google Ads links configured in GA4 properties.
-* **properties**: List of GA4 properties with their configuration settings.
+## Dimension tables
 
-```mermaid
-erDiagram
-    accounts {
-        string name PK
-        string display_name PK
-        string gmp_organization PK
-        string region_code PK
-        timestamp create_time PK
-        timestamp update_time
-    }
-    conversion_events {
-        string name PK
-        string event_name PK
-        string property PK
-        string counting_method PK
-        timestamp create_time
-    }
-    custom_dimensions {
-        string name PK
-        string display_name PK
-        string parameter_name PK
-        string property PK
-        string scope PK
-    }
-    google_ads_links {
-        string name PK
-        string property PK
-        string customer_id PK
-        string creator_email_address PK
-        boolean ads_personalization_enabled PK
-        timestamp update_time PK
-        timestamp create_time
-    }
-    properties {
-        string name PK
-        string account PK
-        string display_name PK
-        string parent PK
-        string property_type PK
-        string service_level PK
-        string currency_code PK
-        string time_zone PK
-        timestamp create_time
-        timestamp update_time
-    }
-```
+### Accounts
 
-### Attribution & Campaign Performance
+List of accessible Google Analytics 4 accounts.
 
-* **data\_driven\_key\_events\_report**: Key events attributed to marketing campaigns with data-driven attribution model.
-* **data\_driven\_transaction\_ids**: Transaction-level data with data-driven attribution to campaigns.
-* **session\_acquisition\_report**: Session metrics by acquisition source, medium, and campaign.
-* **first\_user\_acquisition\_report**: New user metrics by first acquisition source and campaign.
-* **conversion\_attribution\_stats**: Attributed conversions and revenue compared across DATA\_DRIVEN and LAST\_CLICK models, with ad spend metrics (cost, clicks, impressions, CPA).
+Table: `accounts`
 
-```mermaid
-erDiagram
-    data_driven_key_events_report {
-        date date
-        string campaign_id PK
-        string campaign_name PK
-        string event_name PK
-        string manual_ad_content PK
-        string manual_term PK
-        string source_medium PK
-        string source_platform PK
-        float key_events
-        float total_revenue
-        int total_users
-    }
-    data_driven_transaction_ids {
-        date date
-        string campaign_id PK
-        string campaign_name PK
-        string manual_ad_content PK
-        string manual_creative_format PK
-        string manual_term PK
-        string source_medium PK
-        string source_platform PK
-        string transaction_id PK
-        float key_events
-        float purchase_revenue
-    }
-    session_acquisition_report {
-        date date
-        string session_campaign_id PK
-        string session_campaign_name PK
-        string session_manual_ad_content PK
-        string session_manual_term PK
-        string session_source_medium PK
-        string session_source_platform PK
-        string sessionmanual_creative_format PK
-        string sessionmanual_marketing_tactic PK
-        int ecommerce_purchases
-        int engaged_sessions
-        int event_count
-        float events_per_session
-        float key_events
-        float purchase_revenue
-        int sessions
-        float total_revenue
-        int total_users
-        int user_engagement_duration
-    }
-    first_user_acquisition_report {
-        date date
-        string first_user_campaign_id PK
-        string first_user_campaign_name PK
-        string first_user_manual_ad_content PK
-        string first_user_manual_creative_format PK
-        string first_user_manual_marketing_tactic PK
-        string first_user_manual_term PK
-        string first_user_source_medium PK
-        string first_user_source_platform PK
-        int ecommerce_purchases
-        int engaged_sessions
-        int event_count
-        float events_per_session
-        float key_events
-        float purchase_revenue
-        int sessions
-        float total_revenue
-        int total_users
-        int user_engagement_duration
-    }
-    conversion_attribution_stats {
-        date date
-        string attribution_model PK
-        string campaign_name PK
-        string channel_group PK
-        string medium PK
-        string primary_channel_group PK
-        string source PK
-        string source_medium PK
-        string source_platform PK
-        float conversions_by_conversion_date
-        float conversions_by_interaction_date
-        float attributed_revenue_by_conversion_date
-        float attributed_revenue_by_interaction_date
-        float ad_cost
-        int ad_clicks
-        int ad_impressions
-        float ad_cost_per_click
-        float ad_cost_per_conversion_by_conversion_date
-        float ad_cost_per_conversion_by_interaction_date
-    }
-```
+<details open>
+<summary>Columns</summary>
 
-### Traffic & Source Analysis
+#### Dimensions
 
-* **daily\_global\_report**: Daily aggregated statistics across all traffic sources (overview).
-* **daily\_source\_medium\_report**: Daily statistics by source/medium combination.
-* **daily\_source\_medium\_campaign\_report**: Daily statistics by source/medium/campaign combination.
-* **ai\_traffic\_stats**: Session acquisition filtered to AI assistant referral traffic (medium = ai-assistant), broken down by source (chatgpt.com, gemini.google.com, etc.).
-* **session\_acquisition\_by\_geo\_report**: Session acquisition report broken down by country, language and campaign.
+| Column | Type | Description |
+|---|---|---|
+| `create_time` (key) | DATETIME | Account creation date and time |
+| `display_name` (key) | STRING | Account display name |
+| `gmp_organization` (key) | STRING | Google Marketing Platform organization associated with the account |
+| `name` (key) | STRING | Unique resource name of the account in the API (format: accounts/&#123;account_id&#125;) |
+| `region_code` (key) | STRING | Country/region code of the account (CLDR format) |
+| `update_time` | DATETIME | Last update date and time of the account |
 
-```mermaid
-erDiagram
-    daily_global_report {
-        date date
-        int conversions
-        int engaged_sessions
-        float engagement_rate
-        int sessions
-        float total_revenue
-        int total_users
-    }
-    daily_source_medium_report {
-        date date
-        string session_source_medium PK
-        int conversions
-        int engaged_sessions
-        float engagement_rate
-        int sessions
-        float total_revenue
-        int total_users
-    }
-    daily_source_medium_campaign_report {
-        date date
-        string session_source_medium PK
-        string session_campaign_name PK
-        string session_campaign_id
-        int conversions
-        int engaged_sessions
-        float engagement_rate
-        int sessions
-        float total_revenue
-        int total_users
-    }
-    ai_traffic_stats {
-        date date
-        string channel_group PK
-        string medium PK
-        string source PK
-        int engaged_sessions
-        float key_events
-        float purchase_revenue
-        int sessions
-        float total_revenue
-        int total_users
-    }
-    session_acquisition_by_geo_report {
-        date date
-        string country PK
-        string language PK
-        string session_campaign_id PK
-        string session_campaign_name PK
-        string session_manual_ad_content PK
-        string session_manual_term PK
-        string session_source_medium PK
-        string session_source_platform PK
-        int engaged_sessions
-        float engagement_rate
-        float key_events
-        float purchase_revenue
-        int sessions
-        float total_revenue
-        int total_users
-    }
-```
+</details>
 
-### Content & Engagement
+### Conversion Events
 
-* **events\_report**: Event-level metrics showing user interactions and key events.
-* **pages\_path\_report**: Page-level metrics by URL path.
-* **pages\_screen\_name\_report**: Page/screen metrics by title and name.
-* **unified\_screen\_class\_report**: Screen class metrics for mobile apps and web pages.
-* **landing\_page\_device\_report**: Daily performance metrics by landing page path and device category (desktop, mobile, tablet). Includes sessions, engaged sessions, total users, screen/page views, event count, key events, total revenue, and session source/medium and campaign ID. Useful for analyzing how entry pages perform across different devices and traffic sources.
+List of conversion events configured in GA4.
 
-```mermaid
-erDiagram
-    events_report {
-        date date
-        string event_name PK
-        int event_count
-        float event_count_per_user
-        float total_revenue
-        int total_users
-    }
-    pages_path_report {
-        date date
-        string page_path PK
-        string page_title PK
-        float bounce_rate
-        int event_count
-        float key_events
-        int screen_page_views
-        float screen_page_views_per_session
-        int sessions
-        float total_revenue
-        int total_users
-        int user_engagement_duration
-    }
-    pages_screen_name_report {
-        date date
-        string page_path PK
-        string page_title PK
-        string unified_screen_name PK
-        float bounce_rate
-        int event_count
-        float key_events
-        int screen_page_views
-        float screen_page_views_per_session
-        int sessions
-        float total_revenue
-        int total_users
-        int user_engagement_duration
-    }
-    unified_screen_class_report {
-        date date
-        string unified_screen_class PK
-        float average_session_duration
-        float bounce_rate
-        int conversions
-        int screen_page_views
-        float total_revenue
-        int total_users
-        float user_engagement_duration
-    }
-    landing_page_device_report {
-        date date
-        string device_category PK
-        string landing_page PK
-        string session_campaign_id PK
-        string session_source_medium PK
-        int engaged_sessions
-        int event_count
-        float key_events
-        int screen_page_views
-        int sessions
-        float total_revenue
-        int total_users
-    }
-```
+Table: `conversion_events`
 
-### E-commerce
+<details open>
+<summary>Columns</summary>
 
-* **ecommerce\_item\_report**: Product-level metrics including views, views in list, cart additions, and purchases.
-* **ecommerce\_purchase\_item\_report**: Purchase transaction details by item and transaction ID.
+#### Dimensions
 
-```mermaid
-erDiagram
-    ecommerce_item_report {
-        date date
-        string item_brand PK
-        string item_category PK
-        string item_category2 PK
-        string item_category3 PK
-        string item_category4 PK
-        string item_category5 PK
-        string item_id PK
-        string item_name PK
-        float item_revenue
-        int items_added_to_cart
-        int items_checked_out
-        int items_purchased
-        int items_viewed
-        int items_viewed_in_list
-    }
-    ecommerce_purchase_item_report {
-        date date
-        string item_id PK
-        string transaction_id PK
-        float item_revenue
-        int items_purchased
-    }
-```
+| Column | Type | Description |
+|---|---|---|
+| `counting_method` (key) | STRING | Conversion counting method (once_per_session, once_per_event) |
+| `create_time` | DATETIME | Conversion event creation date and time |
+| `event_name` (key) | STRING | Name of the event marked as conversion |
+| `name` (key) | STRING | Unique resource name of the conversion event in the API |
+| `property` (key) | STRING | GA4 property identifier |
 
-### Technology & Devices
+</details>
 
-* **tech\_device\_report**: User metrics by device category, model, and operating system.
-* **tech\_browser\_report**: User metrics by browser type.
-* **funnel\_tech\_report**: Funnel steps (event\_name) crossed with technical segments (platform, OS version, browser version, screen resolution, device model) to detect conversion drop-offs isolated to a specific technical segment.
+### Custom Dimensions
 
-```mermaid
-erDiagram
-    tech_device_report {
-        date date
-        string device_category PK
-        string device_model PK
-        string mobile_device_branding PK
-        string mobile_device_model PK
-        string operating_system PK
-        string operating_system_version PK
-        int engaged_sessions
-        int event_count
-        float key_events
-        int sessions
-        int total_users
-    }
-    tech_browser_report {
-        date date
-        string browser PK
-        int engaged_sessions
-        float engagement_rate
-        int event_count
-        float key_events
-        int new_users
-        float total_revenue
-        int total_users
-    }
-    funnel_tech_report {
-        date date
-        string browser PK
-        string browser_version PK
-        string device_category PK
-        string event_name PK
-        string mobile_device_model PK
-        string operating_system_with_version PK
-        string platform PK
-        string screen_resolution PK
-        int event_count
-        float key_events
-        float total_revenue
-        int total_users
-    }
-```
+List of custom dimensions configured in GA4.
 
-***
+Table: `custom_dimensions`
 
-<a href="https://dbdiagram.io/e/67a9ceb2263d6cf9a09b868e/67a9d214263d6cf9a09c02c9" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
+<details open>
+<summary>Columns</summary>
 
-***
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `display_name` (key) | STRING | Display name of the custom dimension |
+| `name` (key) | STRING | Unique resource name of the custom dimension in the API |
+| `parameter_name` (key) | STRING | Event parameter name associated with this dimension |
+| `property` (key) | STRING | GA4 property identifier |
+| `scope` (key) | STRING | Dimension scope (EVENT, USER, ITEM) |
+
+</details>
+
+### Google Ads Links
+
+List of links between GA4 properties and Google Ads accounts.
+
+Table: `google_ads_links`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `ads_personalization_enabled` (key) | BOOLEAN | Indicates whether ad personalization is enabled |
+| `create_time` | DATETIME | Link creation date and time |
+| `creator_email_address` (key) | STRING | Email of the link creator |
+| `customer_id` (key) | STRING | Linked Google Ads customer ID |
+| `name` (key) | STRING | Unique resource name of the link in the API |
+| `property` (key) | STRING | GA4 property identifier |
+| `update_time` (key) | DATETIME | Last update date and time of the link |
+
+</details>
+
+### Properties
+
+List of GA4 properties.
+
+Table: `properties`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `account` (key) | STRING | Parent account resource name (accounts/&#123;id&#125;) |
+| `create_time` | DATETIME | Creation date and time |
+| `currency_code` (key) | STRING | Default reporting currency (ISO 4217) |
+| `display_name` (key) | STRING | User-readable name |
+| `name` (key) | STRING | Unique resource name of the object in the API |
+| `parent` (key) | STRING | Parent resource (account/property) |
+| `property_type` (key) | STRING | Property type (standard, subproperty, rollup) |
+| `service_level` (key) | STRING | Service level (Standard or 360) |
+| `time_zone` (key) | STRING | Property time zone |
+| `update_time` | DATETIME | Last update date and time |
+
+</details>
+
+## Fact tables
+
+### AI Traffic Stats
+
+Session acquisition filtered to AI assistant referral traffic (medium = ai-assistant).
+
+Table: `ai_traffic_stats`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Event date in YYYYMMDD format |
+| `channel_group` (key) | STRING | Session default channel group (e.g. AI Assistant) |
+| `source` (key) | STRING | Session source (e.g. chatgpt.com, gemini.google.com) |
+| `medium` (key) | STRING | Session medium (always 'ai-assistant' on this report, filtered at the API level) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `sessions` | INTEGER | Number of sessions |
+| `total_users` | INTEGER | Total number of users |
+| `engaged_sessions` | INTEGER | Number of engaged sessions |
+| `key_events` | FLOAT | Number of key events |
+| `purchase_revenue` | FLOAT | Purchase revenue (net of refunds) |
+| `total_revenue` | FLOAT | Total revenue (purchases, subscriptions, ads, net of refunds) |
+
+</details>
+
+### Conversion Attribution Stats
+
+Attributed conversions compared across DATA_DRIVEN and LAST_CLICK models (v1alpha Conversion Reporting API). No per-event breakdown in this V1 — the Conversions schema has no eventName dimension. No geo/device breakdown either — those dimensions are incompatible with the advertiser-cost metrics used here.
+
+Table: `conversion_attribution_stats`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Event date (scoped via dateRanges, not requested as an API dimension — invalid on the Conversions schema) |
+| `channel_group` (key) | STRING | Conversion's default channel group (Conversions schema dimension — not sessionDefaultChannelGroup) |
+| `attribution_model` (key) | STRING | DATA_DRIVEN or LAST_CLICK - injected by the connector, not returned by the API (one call per model) |
+| `campaign_name` (key) | STRING | Marketing campaign name, present only for conversion events |
+| `source_medium` (key) | STRING | Combined source and medium attributed to the conversion event |
+| `source_platform` (key) | STRING | Campaign source platform attributed to the conversion event |
+| `medium` (key) | STRING | Medium attributed to the conversion event |
+| `primary_channel_group` (key) | STRING | Primary channel group attributed to the conversion event |
+| `source` (key) | STRING | Source attributed to the conversion event |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `conversions_by_conversion_date` | FLOAT | Conversions attributed on their completion date (fractional under DATA_DRIVEN) |
+| `conversions_by_interaction_date` | FLOAT | Conversions attributed on the day the interaction occurred (fractional under DATA_DRIVEN) |
+| `attributed_revenue_by_conversion_date` | FLOAT | Revenue attributed on conversion completion date |
+| `attributed_revenue_by_interaction_date` | FLOAT | Revenue attributed on interaction date |
+| `ad_cost` | FLOAT | Total ad spend from linked accounts and imports |
+| `ad_clicks` | INTEGER | Total ad clicks from linked accounts and imports |
+| `ad_impressions` | INTEGER | Total ad impressions from linked accounts and imports |
+| `ad_cost_per_click` | FLOAT | Ad cost per click (CPC) |
+| `ad_cost_per_conversion_by_conversion_date` | FLOAT | Ad cost per attributed conversion (CPA), conversion date range |
+| `ad_cost_per_conversion_by_interaction_date` | FLOAT | Ad cost per attributed conversion (CPA), interaction date range |
+
+</details>
+
+### Daily Global Report
+
+Daily aggregated statistics across all sources.
+
+Table: `daily_global_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Report date |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `sessions` | INTEGER | Total number of sessions (all sources) |
+| `total_users` | INTEGER | Total number of users (all sources) |
+| `engaged_sessions` | INTEGER | Total engaged sessions |
+| `engagement_rate` | FLOAT | Overall engagement rate |
+| `conversions` | INTEGER | Total conversions (all sources) |
+| `total_revenue` | FLOAT | Total revenue (all sources) |
+
+</details>
+
+### Daily Source Medium Campaign Report
+
+Daily statistics by source/medium/campaign.
+
+Table: `daily_source_medium_campaign_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Report date |
+| `session_source_medium` (key) | STRING | Combined source/medium |
+| `session_campaign_name` (key) | STRING | Campaign name |
+| `session_campaign_id` (key) | STRING | Campaign ID (numeric, can be null) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `sessions` | INTEGER | Total number of sessions |
+| `total_users` | INTEGER | Total number of users |
+| `engaged_sessions` | INTEGER | Sessions with engagement |
+| `engagement_rate` | FLOAT | Engagement rate (engaged_sessions / sessions) |
+| `conversions` | INTEGER | Total number of conversions |
+| `total_revenue` | FLOAT | Total revenue |
+
+</details>
+
+### Daily Source Medium Report
+
+Daily statistics by source/medium combination.
+
+Table: `daily_source_medium_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Report date |
+| `session_source_medium` (key) | STRING | Combined source/medium (e.g., 'google / organic') |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `sessions` | INTEGER | Total number of sessions |
+| `total_users` | INTEGER | Total number of users |
+| `engaged_sessions` | INTEGER | Sessions with engagement (>10s or conversion or 2+ pages) |
+| `engagement_rate` | FLOAT | Engagement rate (engaged_sessions / sessions) |
+| `conversions` | INTEGER | Total number of conversions |
+| `total_revenue` | FLOAT | Total revenue (in property currency) |
+
+</details>
+
+### Data Driven Key Events Report
+
+Report of key events attributed by data-driven model.
+
+Table: `data_driven_key_events_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `campaign_id` (key) | STRING | Marketing campaign identifier |
+| `campaign_name` (key) | STRING | Marketing campaign name |
+| `date` | DATE | Event date in YYYYMMDD format |
+| `event_name` (key) | STRING | Event name |
+| `manual_ad_content` (key) | STRING | Ad content (utm_content) |
+| `manual_term` (key) | STRING | Search term (utm_term) |
+| `source_medium` (key) | STRING | Traffic source / medium (e.g., google / organic) |
+| `source_platform` (key) | STRING | Campaign source platform (utm_source_platform) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `key_events` | FLOAT | Number of key events |
+| `total_revenue` | FLOAT | Total revenue (purchases, subscriptions, ads, net of refunds) |
+| `total_users` | INTEGER | Total number of users |
+
+</details>
+
+### Data Driven Transaction IDs
+
+Report of transactions with IDs attributed by data-driven model.
+
+Table: `data_driven_transaction_ids`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `campaign_id` (key) | STRING | Marketing campaign identifier |
+| `campaign_name` (key) | STRING | Marketing campaign name |
+| `date` | DATE | Event date in YYYYMMDD format |
+| `manual_ad_content` (key) | STRING | Ad content (utm_content) |
+| `manual_creative_format` (key) | STRING | Creative format (utm_creative_format). GA4 does not serve this dimension on older dates: on those dates, the whole report returns no rows (DATA_TRUNCATION_TYPE_DATE_RANGE). Remove it from the report to load history. |
+| `manual_term` (key) | STRING | Search term (utm_term) |
+| `source_medium` (key) | STRING | Traffic source / medium (e.g., google / organic) |
+| `source_platform` (key) | STRING | Campaign source platform (utm_source_platform). GA4 does not serve this dimension on older dates: on those dates, the whole report returns no rows (DATA_TRUNCATION_TYPE_DATE_RANGE). Remove it from the report to load history. |
+| `transaction_id` (key) | STRING | Transaction identifier |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `key_events` | FLOAT | Number of key events |
+| `purchase_revenue` | FLOAT | Purchase revenue (net of refunds) |
+
+</details>
+
+### Ecommerce Item Report
+
+E-commerce item performance report.
+
+Table: `ecommerce_item_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Event date in YYYYMMDD format |
+| `item_brand` (key) | STRING | Item brand |
+| `item_category` (key) | STRING | Item category (level 1) |
+| `item_category2` (key) | STRING | Item category (level 2) |
+| `item_category3` (key) | STRING | Item category (level 3) |
+| `item_category4` (key) | STRING | Item category (level 4) |
+| `item_category5` (key) | STRING | Item category (level 5) |
+| `item_id` (key) | STRING | Item identifier |
+| `item_name` (key) | STRING | Item name |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `item_revenue` | FLOAT | Revenue generated by the item |
+| `items_added_to_cart` | INTEGER | Number of items added to cart |
+| `items_checked_out` | INTEGER | Number of items checked out |
+| `items_purchased` | INTEGER | Number of items purchased |
+| `items_viewed` | INTEGER | Number of items viewed |
+| `items_viewed_in_list` | INTEGER | Number of items viewed in list |
+
+</details>
+
+### Ecommerce Purchase Item Report
+
+Detailed report of purchased items by transaction.
+
+Table: `ecommerce_purchase_item_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Event date in YYYYMMDD format |
+| `item_id` (key) | STRING | Item identifier |
+| `transaction_id` (key) | STRING | Transaction identifier |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `item_revenue` | FLOAT | Revenue generated by the item |
+| `items_purchased` | INTEGER | Number of items purchased |
+
+</details>
+
+### Events Reports
+
+Events report with aggregated metrics.
+
+Table: `events_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Event date in YYYYMMDD format |
+| `event_name` (key) | STRING | Event name |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `event_count` | INTEGER | Total number of events |
+| `event_count_per_user` | FLOAT | Average number of events per user |
+| `total_revenue` | FLOAT | Total revenue (purchases, subscriptions, ads, net of refunds) |
+| `total_users` | INTEGER | Total number of users |
+
+</details>
+
+### First User Acquisition Report
+
+Acquisition report based on user's first source/campaign.
+
+Table: `first_user_acquisition_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Event date in YYYYMMDD format |
+| `first_user_campaign_id` (key) | STRING | First acquisition campaign identifier |
+| `first_user_campaign_name` (key) | STRING | First acquisition campaign name |
+| `first_user_manual_ad_content` (key) | STRING | First ad content (utm_content) |
+| `first_user_manual_creative_format` (key) | STRING | First creative format (utm_creative_format). GA4 does not serve this dimension on older dates: on those dates, the whole report returns no rows (DATA_TRUNCATION_TYPE_DATE_RANGE). Remove it from the report to load history. |
+| `first_user_manual_marketing_tactic` (key) | STRING | First marketing tactic (utm_marketing_tactic). GA4 does not serve this dimension on older dates: on those dates, the whole report returns no rows (DATA_TRUNCATION_TYPE_DATE_RANGE). Remove it from the report to load history. |
+| `first_user_manual_term` (key) | STRING | First search term (utm_term) |
+| `first_user_source_medium` (key) | STRING | First source / medium that acquired the user |
+| `first_user_source_platform` (key) | STRING | First source platform |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `ecommerce_purchases` | INTEGER | Number of e-commerce purchases |
+| `engaged_sessions` | INTEGER | Number of engaged sessions |
+| `event_count` | INTEGER | Total number of events |
+| `events_per_session` | FLOAT | Average events per session |
+| `key_events` | FLOAT | Number of key events |
+| `purchase_revenue` | FLOAT | Purchase revenue (net of refunds) |
+| `sessions` | INTEGER | Number of sessions |
+| `total_revenue` | FLOAT | Total revenue (purchases, subscriptions, ads, net of refunds) |
+| `total_users` | INTEGER | Total number of users |
+| `user_engagement_duration` | INTEGER | Total user engagement time (seconds) |
+
+</details>
+
+### Funnel Tech Report
+
+Funnel steps (event_name) crossed with technical segments (platform, OS version, browser version, screen resolution, device model) to detect conversion drop-offs isolated to a specific technical segment.
+
+Table: `funnel_tech_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `browser` (key) | STRING | Browser |
+| `browser_version` (key) | STRING | Browser version. GA4 does not serve this dimension on older dates: on those dates, the whole report returns no rows (DATA_TRUNCATION_TYPE_DATE_RANGE). Remove it from the report to load history. |
+| `date` | DATE | Event date in YYYYMMDD format |
+| `device_category` (key) | STRING | Device category (desktop/tablet/mobile) |
+| `event_name` (key) | STRING | Event name |
+| `mobile_device_model` (key) | STRING | Mobile device model name (iPhone X, SM-G950F) |
+| `operating_system_with_version` (key) | STRING | Operating system with version (Android 10, iOS 17.4) |
+| `platform` (key) | STRING | Platform (web, iOS, Android) |
+| `screen_resolution` (key) | STRING | Screen resolution (e.g., 360x800) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `event_count` | INTEGER | Total number of events |
+| `key_events` | FLOAT | Number of key events |
+| `total_revenue` | FLOAT | Total revenue (purchases, subscriptions, ads, net of refunds) |
+| `total_users` | INTEGER | Total number of users |
+
+</details>
+
+### Landing Page Device Report
+
+Performance report by landing page and device.
+
+Table: `landing_page_device_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Event date in YYYYMMDD format |
+| `device_category` (key) | STRING | Device category (desktop, mobile, tablet) |
+| `landing_page` (key) | STRING | Landing page path |
+| `session_campaign_id` (key) | STRING | Session campaign identifier |
+| `session_source_medium` (key) | STRING | Session source/medium (combined) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `engaged_sessions` | INTEGER | Number of engaged sessions |
+| `event_count` | INTEGER | Total number of events |
+| `key_events` | FLOAT | Number of key events |
+| `screen_page_views` | INTEGER | Number of screen/page views |
+| `sessions` | INTEGER | Number of sessions |
+| `total_revenue` | FLOAT | Total revenue (purchases, subscriptions, ads, net of refunds) |
+| `total_users` | INTEGER | Total number of users |
+
+</details>
+
+### Pages Path Report
+
+Performance report by page path.
+
+Table: `pages_path_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Event date in YYYYMMDD format |
+| `page_path` (key) | STRING | Page URL path |
+| `page_title` (key) | STRING | Web page title |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `bounce_rate` | FLOAT | Bounce rate (non-engaged sessions / sessions) |
+| `event_count` | INTEGER | Total number of events |
+| `key_events` | FLOAT | Number of key events |
+| `screen_page_views` | INTEGER | Number of screen/page views |
+| `screen_page_views_per_session` | FLOAT | Average number of screen/page views per session |
+| `sessions` | INTEGER | Number of sessions |
+| `total_revenue` | FLOAT | Total revenue (purchases, subscriptions, ads, net of refunds) |
+| `total_users` | INTEGER | Total number of users |
+| `user_engagement_duration` | INTEGER | Total user engagement time (seconds) |
+
+</details>
+
+### Pages Screen Name Report
+
+Performance report by page/screen.
+
+Table: `pages_screen_name_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Event date in YYYYMMDD format |
+| `page_path` (key) | STRING | Page URL |
+| `page_title` (key) | STRING | Page title |
+| `unified_screen_name` (key) | STRING | Unified page/screen name |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `bounce_rate` | FLOAT | Bounce rate (non-engaged sessions / sessions) |
+| `event_count` | INTEGER | Total number of events |
+| `key_events` | FLOAT | Number of key events |
+| `screen_page_views` | INTEGER | Number of screen/page views |
+| `screen_page_views_per_session` | FLOAT | Average number of screen/page views per session |
+| `sessions` | INTEGER | Number of sessions |
+| `total_revenue` | FLOAT | Total revenue (purchases, subscriptions, ads, net of refunds) |
+| `total_users` | INTEGER | Total number of users |
+| `user_engagement_duration` | INTEGER | Total user engagement time (seconds) |
+
+</details>
+
+### Session Acquisition By Geo Report
+
+Session acquisition report by source/campaign, broken down by country and language.
+
+Table: `session_acquisition_by_geo_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `country` (key) | STRING | Country where sessions originated |
+| `date` | DATE | Event date in YYYYMMDD format |
+| `language` (key) | STRING | Language of sessions |
+| `session_campaign_id` (key) | STRING | Session campaign identifier |
+| `session_campaign_name` (key) | STRING | Session campaign name |
+| `session_manual_ad_content` (key) | STRING | Session ad content (utm_content) |
+| `session_manual_term` (key) | STRING | Session term (utm_term) |
+| `session_source_medium` (key) | STRING | Session source / medium |
+| `session_source_platform` (key) | STRING | Session source platform |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `engaged_sessions` | INTEGER | Number of engaged sessions |
+| `engagement_rate` | FLOAT | Percentage of engaged sessions |
+| `key_events` | FLOAT | An event flagged as representing a key action for the business (purchase, lead, sign-up, etc.). |
+| `purchase_revenue` | FLOAT | Purchase revenue (net of refunds) |
+| `sessions` | INTEGER | Number of sessions |
+| `total_revenue` | FLOAT | Total revenue (purchases, subscriptions, ads, net of refunds) |
+| `total_users` | INTEGER | Total number of users |
+
+</details>
+
+### Session Acquisition Report
+
+Session acquisition report by source/campaign.
+
+Table: `session_acquisition_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Event date in YYYYMMDD format |
+| `session_campaign_id` (key) | STRING | Session campaign identifier |
+| `session_campaign_name` (key) | STRING | Session campaign name |
+| `session_manual_ad_content` (key) | STRING | Session ad content (utm_content) |
+| `session_manual_term` (key) | STRING | Session term (utm_term) |
+| `session_source_medium` (key) | STRING | Session source / medium |
+| `session_source_platform` (key) | STRING | Session source platform. GA4 does not serve this dimension on older dates: on those dates, the whole report returns no rows (DATA_TRUNCATION_TYPE_DATE_RANGE). Remove it from the report to load history. |
+| `sessionmanual_creative_format` (key) | STRING | Session creative format (utm_creative_format). GA4 does not serve this dimension on older dates: on those dates, the whole report returns no rows (DATA_TRUNCATION_TYPE_DATE_RANGE). Remove it from the report to load history. |
+| `sessionmanual_marketing_tactic` (key) | STRING | Marketing tactic (utm_marketing_tactic). GA4 does not serve this dimension on older dates: on those dates, the whole report returns no rows (DATA_TRUNCATION_TYPE_DATE_RANGE). Remove it from the report to load history. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `ecommerce_purchases` | INTEGER | Number of e-commerce purchases |
+| `engaged_sessions` | INTEGER | Number of engaged sessions |
+| `event_count` | INTEGER | Total number of events |
+| `events_per_session` | FLOAT | Average events per session |
+| `key_events` | FLOAT | Number of key events |
+| `purchase_revenue` | FLOAT | Purchase revenue (net of refunds) |
+| `sessions` | INTEGER | Number of sessions |
+| `total_revenue` | FLOAT | Total revenue (purchases, subscriptions, ads, net of refunds) |
+| `total_users` | INTEGER | Total number of users |
+| `user_engagement_duration` | INTEGER | Total user engagement time (seconds) |
+
+</details>
+
+### Tech Browser Report
+
+Performance report by browser.
+
+Table: `tech_browser_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `browser` (key) | STRING | Browser |
+| `date` | DATE | Event date in YYYYMMDD format |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `engaged_sessions` | INTEGER | Number of engaged sessions |
+| `engagement_rate` | FLOAT | Engagement rate (engaged sessions / sessions) |
+| `event_count` | INTEGER | Total number of events |
+| `key_events` | FLOAT | Number of key events |
+| `new_users` | INTEGER | New users |
+| `total_revenue` | FLOAT | Total revenue (purchases, subscriptions, ads, net of refunds) |
+| `total_users` | INTEGER | Total number of users |
+
+</details>
+
+### Tech Device Report
+
+Performance report by device and operating system.
+
+Table: `tech_device_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Event date in YYYYMMDD format |
+| `device_category` (key) | STRING | Device category (desktop/tablet/mobile) |
+| `device_model` (key) | STRING | Device model |
+| `mobile_device_branding` (key) | STRING | Mobile device manufacturer or brand (Samsung, HTC, Verizon, T-Mobile) |
+| `mobile_device_model` (key) | STRING | Mobile device model name (iPhone X, SM-G950F) |
+| `operating_system` (key) | STRING | Operating system (Windows, Android, iOS, etc.) |
+| `operating_system_version` (key) | STRING | Operating system version (10, 13.5.1, etc.) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `engaged_sessions` | INTEGER | Number of engaged sessions |
+| `event_count` | INTEGER | Total number of events |
+| `key_events` | FLOAT | Number of key events |
+| `sessions` | INTEGER | Number of sessions |
+| `total_users` | INTEGER | Total number of users |
+
+</details>
+
+### Unified Screen Class Report
+
+Screen/page performance with engagement metrics.
+
+Table: `unified_screen_class_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Report date |
+| `unified_screen_class` (key) | STRING | Screen class name (app) or page title (web) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `screen_page_views` | INTEGER | Total screen or page views |
+| `total_users` | INTEGER | Total number of users |
+| `user_engagement_duration` | FLOAT | Total engagement time in seconds |
+| `average_session_duration` | FLOAT | Average session duration in seconds |
+| `bounce_rate` | FLOAT | Percentage of sessions without engagement |
+| `conversions` | INTEGER | Total number of conversions |
+| `total_revenue` | FLOAT | Total revenue attributed to screen/page |
+
+</details>
+
+
 
 ## Custom reports
 

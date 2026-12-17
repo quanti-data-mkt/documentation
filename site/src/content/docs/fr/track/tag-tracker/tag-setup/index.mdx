@@ -9,13 +9,13 @@ sidebar:
 
 ***
 
-## <mark style="background-color:purple;">Prérequis</mark>
+## Prérequis
 
 Pour connecter le tag QUANTI:, il est recommandé de disposer d'un Tag Manager.
 
 ***
 
-## <mark style="background-color:purple;">Instructions de configuration</mark>
+## Instructions de configuration
 
 <mark style="background-color:purple;">Informations sur l'event tracker</mark>
 
@@ -50,7 +50,7 @@ Dans ce champ, vous pouvez ajouter vos différents domaines (y compris les plate
 
 ***
 
-## <mark style="background-color:purple;">Installation du tag client-side</mark>
+## Installation du tag client-side
 
 Le tag QUANTI: est un tag basé sur les événements.\
 Il peut être intégré sur un serveur [client-side](/learn/fr/track/tag-tracker/tag-setup#client-side-installation) ou sur un serveur [server-side](/learn/fr/track/tag-tracker/tag-setup#server-side-installation).
@@ -115,7 +115,7 @@ _quantiTag('hit', 'page_view', {
 
 ***
 
-## <mark style="background-color:purple;">Installation du tag server-side</mark>
+## Installation du tag server-side
 
 Pour installer le tag dans un conteneur GTM **serveur**, téléchargez le modèle QUANTI: depuis
 l'application QUANTI: : ouvrez la page du webhook, onglet *Server-side*, ou téléchargez-le directement sur
@@ -145,7 +145,7 @@ l'autre, jamais les deux : chaque hit serait compté deux fois.
 
 ***
 
-## <mark style="background-color:purple;">Configuration des champs</mark>
+## Configuration des champs
 
 <table data-full-width="true"><thead><tr><th width="175">Nom</th><th width="109">Type</th><th width="119">Remplaçable</th><th width="170">Exemple de valeur</th><th>Description</th></tr></thead><tbody><tr><td>user_id</td><td>STRING</td><td>Oui</td><td>example@yopmail.com</td><td>L'identifiant utilisé pour reconnaître un utilisateur connecté</td></tr><tr><td>conversion_id</td><td>STRING</td><td>Oui</td><td>ABCD1234</td><td>L'identifiant unique d'une conversion</td></tr><tr><td>conversion_value</td><td>STRING</td><td>Oui</td><td>123.45</td><td>La valeur monétaire de la conversion</td></tr><tr><td>conversion_type</td><td>STRING</td><td>Oui</td><td>purchase</td><td>Le type de conversion</td></tr><tr><td>consent</td><td>STRING</td><td>Oui</td><td>analytics:yes;marketing:yes;retargeting:no</td><td>Consentement recueilli auprès de l'utilisateur</td></tr><tr><td>event_category</td><td>STRING</td><td>Oui</td><td>video</td><td>Généralement l'objet avec lequel l'utilisateur a interagi</td></tr><tr><td>event_action</td><td>STRING</td><td>Oui</td><td>play</td><td>Le type d'interaction</td></tr><tr><td>event_label</td><td>STRING</td><td>Oui</td><td>spring campaign</td><td>Utile pour catégoriser les événements </td></tr><tr><td>event_value</td><td>STRING</td><td>Oui</td><td>42.23</td><td>Valeur numérique associée à l'événement</td></tr><tr><td>product_ids</td><td>STRING</td><td>Oui</td><td>[ &#123; "product_id":"ID123", "price":"123.34", "quantity":"2", "amount":"246.68" &#125; ]</td><td>tableau de produits avec des champs personnalisés</td></tr><tr><td>datetime</td><td>STRING</td><td>Oui</td><td>2023-11-06T05:53:11</td><td>Date et heure du hit, renseignées automatiquement par le tag mais remplaçables si besoin*</td></tr><tr><td>visitor_id</td><td>STRING</td><td>Oui</td><td>1hehirh3h0.d003ebc3</td><td>Identifiant de visiteur, renseigné automatiquement par le tag mais remplaçable si besoin*</td></tr><tr><td>session_id</td><td>STRING</td><td>Oui</td><td>45d01d5a-4df9-457d-9c6c-af7d707756f2</td><td>Identifiant de visite, renseigné automatiquement par le tag mais remplaçable si besoin*</td></tr><tr><td>device_type</td><td>STRING</td><td>Oui</td><td>mobile</td><td>type d'appareil du hit, renseigné automatiquement par le tag mais remplaçable si besoin*</td></tr><tr><td>url</td><td>STRING</td><td>Oui</td><td>https://www.shoes.com</td><td>La page qui a chargé le hit, renseignée automatiquement par le tag mais remplaçable si besoin*</td></tr><tr><td>referrer</td><td>STRING</td><td>Oui</td><td>https://www.google.com</td><td>La page d'où vient le visiteur, renseignée automatiquement par le tag mais remplaçable si besoin*</td></tr><tr><td>user_agent</td><td>STRING</td><td>Oui</td><td>Mozilla/5.0 (iPad; CPU OS 17_0_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) </td><td>Informations sur votre navigateur, renseignées automatiquement par le tag mais remplaçables si besoin*</td></tr><tr><td>ad_user_data</td><td>STRING</td><td>Oui</td><td>granted ou denied</td><td>Contrôle l'envoi de données permettant d'identifier l'utilisateur à des fins publicitaires.</td></tr><tr><td>ad_personalization</td><td>STRING</td><td>Oui</td><td>granted ou denied</td><td>Contrôle l'utilisation des données pour la publicité personnalisée (par exemple remarketing, ciblage d'audiences).</td></tr><tr><td>ad_storage</td><td>STRING</td><td>Oui</td><td>granted ou denied</td><td>Contrôle l'utilisation du stockage local à des fins publicitaires (par exemple cookies marketing).</td></tr><tr><td>analytics_storage</td><td>STRING</td><td>Oui</td><td>granted ou denied</td><td>Contrôle l'utilisation du stockage pour les données d'analytics.</td></tr></tbody></table>
 

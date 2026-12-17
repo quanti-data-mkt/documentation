@@ -11,13 +11,21 @@ sidebar:
 
 ***
 
-## <mark style="background-color:blue;">Prérequis</mark>
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">2</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Tables de dimensions</p><ul><li><a href="#campaigns-history">Campaigns history</a> <code>campaigns_history</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Tables de faits</p><ul><li><a href="#performances">Performances</a> <code>performances</code></li></ul></div>
+</div>
+</div>
+
+## Prérequis
 
 Pour connecter RTB House à QUANTI:, vous avez besoin d'un compte [RTB House](https://www.rtbhouse.com/?utm_source=quanti.io\&utm_medium=partnership) avec un accès à l'API.
 
 ***
 
-## <mark style="background-color:blue;">Instructions de configuration</mark>
+## Instructions de configuration
 
 ### Dans QUANTI:, terminez la configuration
 
@@ -30,11 +38,78 @@ Pour connecter RTB House à QUANTI:, vous avez besoin d'un compte [RTB House](ht
 
 ***
 
-## <mark style="background-color:blue;">Pre-built reports</mark>
 
-* Campaigns : métadonnées des campagnes.
-* Performances : métriques de performance des campagnes, agrégées par jour.
+## Pre-built reports
 
-***
+Ce connecteur propose 2 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-<a href="https://dbdiagram.io/e/65bcd2efac844320ae4e9293/65ce242eac844320ae3a13b6" class="button primary" data-icon="table-tree">Pre-built reports et définitions  </a>
+## Tables de dimensions
+
+### Campaigns history
+
+Métadonnées des campagnes (instantané ajouté à chaque exécution).
+
+Table: `campaigns_history`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `campaign_name` (clé) | STRING |  |
+| `campaign_id` (clé) | STRING |  |
+| `creative_id` (clé) | STRING |  |
+| `status` (clé) | STRING |  |
+| `updated_at` (clé) | TIMESTAMP |  |
+| `rate_card_id` (clé) | STRING |  |
+| `is_editable` (clé) | BOOLEAN |  |
+| `advertiser_hash` (clé) | STRING |  |
+
+</details>
+
+## Tables de faits
+
+### Performances
+
+Métriques de performance quotidiennes agrégées des campagnes.
+
+Table: `performances`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `user_segment` (clé) | STRING |  |
+| `creative_id` (clé) | STRING |  |
+| `device_type` (clé) | STRING |  |
+| `subcampaign` (clé) | STRING |  |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `cr` | FLOAT |  |
+| `roas` | FLOAT |  |
+| `conversions_value` | FLOAT |  |
+| `clicks_count` | INTEGER |  |
+| `ctr` | FLOAT |  |
+| `imps_count` | INTEGER |  |
+| `campaign_cost` | FLOAT |  |
+| `conversions_count` | INTEGER |  |
+| `ecpm` | FLOAT |  |
+| `ecpc` | FLOAT |  |
+| `ecpa` | FLOAT |  |
+| `ecps` | FLOAT |  |
+| `video_complete_views` | FLOAT |  |
+| `ecpv` | FLOAT |  |
+| `vcr` | FLOAT |  |
+| `viewability` | FLOAT |  |
+| `user_frequency` | FLOAT |  |
+| `user_reach` | FLOAT |  |
+
+</details>

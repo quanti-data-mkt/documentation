@@ -80,28 +80,51 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
+
+This connector comes with 3 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
+
+## Dimension tables
 
 ### Spaces
 
-List of the non-archived spaces in your first ClickUp workspace.
+List of all spaces in the workspace.
+
+Table: `spaces`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Unique space identifier (primary key) |
+| `id` (key) | STRING | Unique space identifier |
 | `name` | STRING | Space name |
 | `color` | STRING | Hex color assigned to the space (null if not set) |
 | `private` | BOOLEAN | Whether the space is private |
 | `archived` | BOOLEAN | Whether the space is archived |
 | `admin_can_manage` | BOOLEAN | Whether admins can manage this space |
 
+</details>
+
+## Fact tables
+
 ### Tasks
 
 Daily snapshot of tasks updated in the last 30 days across the workspace.
 
+Table: `tasks`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Unique task identifier (primary key) |
+| `id` (key) | STRING | Unique task identifier |
 | `name` | STRING | Task name |
 | `status_status` | STRING | Task status name (e.g. Open, In Progress, Done) |
 | `status_type` | STRING | Status category type (open, in_progress, done, closed) |
@@ -124,15 +147,22 @@ Daily snapshot of tasks updated in the last 30 days across the workspace.
 | `creator_username` | STRING | Username of the task creator |
 | `url` | STRING | Direct URL to the task in ClickUp |
 
+</details>
+
 ### Time Entries
 
-Time tracking entries of the token owner, per day.
+Time tracking entries recorded per day across the workspace.
+
+Table: `time_entries`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Unique time entry identifier (primary key) |
+| `id` (key) | STRING | Unique time entry identifier |
 | `wid` | STRING | Workspace (team) ID the time entry belongs to |
 | `user_id` | INTEGER | ID of the user who logged the time |
 | `user_username` | STRING | Username of the user who logged the time |
@@ -152,7 +182,9 @@ Time tracking entries of the token owner, per day.
 |---|---|---|
 | `duration` | STRING | Duration of the time entry in milliseconds |
 
-***
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

@@ -287,6 +287,9 @@ class Page:
             desc = desc[1:-1].replace("''", "'")
         body = re.sub(r'^\s*# .*\n', '', body, count=1)
         body = reports(body, self.lang)
+        # GitBook colours some headings with <mark>: its "blue" is a theme tint there,
+        # a plain blue block here. Headings stand out on their own.
+        body = re.sub(r'^(#{1,6} .*?)<mark[^>]*>(.*?)</mark>', r'\1\2', body, flags=re.M)
         # Search engines and link previews need a description: without one written
         # in the page, its first paragraph is used.
         desc = desc or lead(body)

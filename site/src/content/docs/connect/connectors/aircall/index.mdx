@@ -13,6 +13,14 @@ This connector uses the [Aircall API v1](https://developer.aircall.io/api-refere
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">3</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Dimension tables</p><ul><li><a href="#numbers">Numbers</a> <code>numbers</code></li><li><a href="#users">Users</a> <code>users</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Fact tables</p><ul><li><a href="#calls">Calls</a> <code>calls</code></li></ul></div>
+</div>
+</div>
+
 ## Overview
 
 The Aircall connector centralizes your telephony data into your data warehouse, covering individual call records, phone line configurations, and agent profiles.
@@ -45,7 +53,7 @@ The API Token is only displayed once at creation time. Store it securely before 
 
 2. **Select your Prebuilt reports**
 
-   Choose which prebuilt reports to activate. You can enable all reports or select only those relevant to your use case. See the [Prebuilt Reports](#prebuilt-reports) section for a description of each table.
+   Choose which prebuilt reports to activate. You can enable all reports or select only those relevant to your use case. See the [Prebuilt Reports](#pre-built-reports) section for a description of each table.
 
 3. **Name your connector**
 
@@ -55,85 +63,109 @@ The API Token is only displayed once at creation time. Store it securely before 
 
 ***
 
-## Prebuilt Reports
 
-The connector provides **3 prebuilt tables** organized into two groups: call records and directory.
+## Pre-built reports
 
-### Data model
+This connector comes with 3 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-<a href="https://dbdiagram.io/e/6a9add725450bea1bef14411/6a9addda5450bea1bef1498c" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
+## Dimension tables
 
-```mermaid
-erDiagram
-    numbers {
-        integer id PK
-        string name
-        string digits
-        string country
-        string time_zone
-        boolean open
-        string availability_status
-        boolean is_ivr
-        boolean live_recording_activated
-        timestamp created_at
-    }
-    users {
-        integer id PK
-        string name
-        string email
-        boolean available
-        string availability_status
-        timestamp created_at
-        string time_zone
-        string language
-        string substatus
-        integer wrap_up_time
-        string extension
-    }
-    calls {
-        integer id PK
-        timestamp started_at
-        timestamp answered_at
-        timestamp ended_at
-        integer duration
-        string status
-        string direction
-        string raw_digits
-        string missed_call_reason
-        boolean archived
-        integer number_id
-        string number_name
-        string number_digits
-        string number_country
-        integer user_id
-        string user_name
-        string user_email
-        integer contact_id
-        string contact_name
-    }
+### Numbers
 
-    numbers ||--o{ calls : "number_id"
-    users ||--o{ calls : "user_id"
-```
+List of all Aircall phone numbers (lines) configured in the account.
 
-### Call Records
+Table: `numbers`
 
-| Table | Description |
-|---|---|
-| `calls` | Individual call records filtered by start date. One row per call, with direction (inbound/outbound), status (answered, missed, done, voicemail, blocked), duration, handling agent, phone number, and linked contact. Key: `id`. Refreshed by delete-insert on `started_at`. |
+<details open>
+<summary>Columns</summary>
 
-### Directory
+#### Dimensions
 
-| Table | Description |
-|---|---|
-| `numbers` | All Aircall phone lines configured in the account: name, E.164 number, country, timezone, IVR flag, recording setting, and current availability status. Refreshed on each run (append-only). |
-| `users` | All Aircall agents (users): name, email, availability, sub-status, wrap-up time, extension, and timezone. Refreshed on each run (append-only). |
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Unique identifier of the phone number |
+| `name` | STRING | Display name of the phone number |
+| `digits` | STRING | E.164 formatted phone number string |
+| `country` | STRING | ISO 3166-1 alpha-2 country code of the phone number |
+| `time_zone` | STRING | IANA time zone used for opening hours of this number |
+| `open` | BOOLEAN | Whether the phone line is currently open for calls |
+| `availability_status` | STRING | Current availability status of the number (open, closed, custom) |
+| `is_ivr` | BOOLEAN | Whether this number uses an IVR (Interactive Voice Response) menu |
+| `live_recording_activated` | BOOLEAN | Whether live call recording is enabled for this number |
+| `created_at` | TIMESTAMP | Timestamp when the phone number was created (ISO 8601 UTC) |
 
-***
+</details>
 
-<a href="https://dbdiagram.io/e/6a9add725450bea1bef14411/6a9addda5450bea1bef1498c" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
+### Users
 
-***
+List of all Aircall users (agents) with their profile and availability status.
+
+Table: `users`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Unique user identifier |
+| `name` | STRING | Full display name of the user |
+| `email` | STRING | Email address of the user |
+| `available` | BOOLEAN | Whether the user is currently available to take calls |
+| `availability_status` | STRING | Current availability status of the user (available, unavailable, custom) |
+| `created_at` | TIMESTAMP | Timestamp when the user account was created (ISO 8601 UTC) |
+| `time_zone` | STRING | IANA time zone identifier for the user (e.g. Europe/Paris) |
+| `language` | STRING | UI language preference of the user (e.g. en, fr) |
+| `substatus` | STRING | Sub-status of the user when unavailable (e.g. Away, Lunch) |
+| `wrap_up_time` | INTEGER | Wrap-up time configured for the user in seconds |
+| `extension` | STRING | Internal extension number of the user |
+
+</details>
+
+## Fact tables
+
+### Calls
+
+Individual call records filtered by start date. One row per call.
+
+Table: `calls`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Unique call identifier |
+| `started_at` | TIMESTAMP | Timestamp when the call started (ISO 8601 UTC) |
+| `answered_at` | TIMESTAMP | Timestamp when the call was answered (ISO 8601 UTC) |
+| `ended_at` | TIMESTAMP | Timestamp when the call ended (ISO 8601 UTC) |
+| `status` | STRING | Call status (answered, missed, done, voicemail, blocked) |
+| `direction` | STRING | Call direction (inbound or outbound) |
+| `raw_digits` | STRING | Phone number of the caller or callee |
+| `missed_call_reason` | STRING | Reason why the call was missed (declined, no_agent_available, out_of_opening_hours, etc.) |
+| `archived` | BOOLEAN | Whether the call has been archived |
+| `number_id` | INTEGER | ID of the Aircall phone number that handled the call |
+| `number_name` | STRING | Display name of the Aircall phone number |
+| `number_digits` | STRING | E.164 formatted phone number string |
+| `number_country` | STRING | ISO 3166-1 alpha-2 country code of the phone number |
+| `user_id` | INTEGER | ID of the agent who handled the call (null for missed calls) |
+| `user_name` | STRING | Display name of the agent who handled the call |
+| `user_email` | STRING | Email address of the agent who handled the call |
+| `contact_id` | INTEGER | ID of the Aircall contact associated with the call |
+| `contact_name` | STRING | Display name of the contact associated with the call |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `duration` | INTEGER | Call duration in seconds |
+
+</details>
+
+
 
 ## Scheduling
 

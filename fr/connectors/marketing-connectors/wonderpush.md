@@ -42,12 +42,84 @@ Pour connecter Wonderpush à QUANTI:, vous avez besoin d'un compte [Wonderpush](
 
 ***
 
-## <mark style="background-color:blue;">Pre-built reports</mark>
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-* Campaign list : stocke les identifiants uniques des campagnes et leurs noms.
-* Notifications : agrège par jour le nombre d'événements par campagne, type et sous-type.
-* Subscriptions : agrège par jour le nombre d'événements par campagne, type et sous-type.
+Ce connecteur propose 3 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-***
+## Tables de dimensions
 
-<a href="https://dbdiagram.io/e/65c356a8ac844320aea34431/65ce2477ac844320ae3a1b28" class="button primary" data-icon="table-tree">Pre-built reports et définitions  </a>
+### Campaign List
+
+Stocke les identifiants uniques des campagnes WonderPush et leurs noms. Tenir une liste de référence de toutes les campagnes WonderPush avec leurs ID et leurs noms.
+
+Table: `campaign_list`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `campaign_id` (clé) | STRING | ID de la campagne |
+| `campaign_name` | STRING | Nom de la campagne |
+
+</details>
+
+## Tables de faits
+
+### Notifications
+
+Statistiques quotidiennes des campagnes de notifications push WonderPush, dont le nombre d'envois, de réceptions et d'ouvertures par campagne. Analyser la performance des notifications push WonderPush par campagne. Suivre les volumes envoyés, reçus et ouverts pour optimiser votre stratégie de notifications.
+
+Table: `notifications`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des statistiques |
+| `campaign_id` (clé) | STRING | ID de la campagne |
+| `platform` (clé) | STRING | Plateforme (Web, iOS, Android) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `count_sended` | INTEGER | Nombre de notifications envoyées |
+| `count_recieved` | INTEGER | Nombre de notifications reçues |
+| `count_opened` | INTEGER | Nombre de notifications ouvertes |
+
+</details>
+
+### Subscriptions
+
+Statistiques quotidiennes d'abonnement WonderPush, avec le nombre d'inscriptions (opt-in) et de désinscriptions (opt-out). Suivre la croissance des abonnés WonderPush avec le nombre quotidien d'inscriptions (opt-in) et de désinscriptions (opt-out), pour surveiller l'évolution de l'audience des notifications push.
+
+Table: `subscriptions`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des statistiques |
+| `platform` (clé) | STRING | Plateforme (Web, iOS, Android) |
+| `subtype` (clé) | STRING | Sous-type d'abonnement (new, soft, invalidated, etc.) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `optin_in_count` | INTEGER | Nombre de nouveaux abonnés opt-in |
+| `optin_out_count` | INTEGER | Nombre de désabonnés (opt-out) |
+
+</details>
+
+<!-- End of the pre-built reports -->

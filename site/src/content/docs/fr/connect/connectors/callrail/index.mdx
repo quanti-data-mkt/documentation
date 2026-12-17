@@ -13,6 +13,14 @@ Synchronisez vos données de suivi d'appels CallRail (appels, soumissions de for
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">4</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Tables de dimensions</p><ul><li><a href="#companies">Companies</a> <code>companies</code></li><li><a href="#trackers">Trackers</a> <code>trackers</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Tables de faits</p><ul><li><a href="#calls">Calls</a> <code>calls</code></li><li><a href="#form-submissions">Form Submissions</a> <code>form_submissions</code></li></ul></div>
+</div>
+</div>
+
 ## Prérequis
 
 * Un compte CallRail avec accès à **Integrations > API Keys**.
@@ -82,36 +90,93 @@ erDiagram
 
 ***
 
-## Rapports disponibles
 
-### Calls
+## Pre-built reports
 
-Enregistrements quotidiens des appels entrants et sortants, avec attribution, durée et informations sur le client.
+Ce connecteur propose 4 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
+
+## Tables de dimensions
+
+### Companies
+
+Liste des entreprises (sous-comptes) du compte CallRail.
+
+Table: `companies`
+
+<details open>
+<summary>Colonnes</summary>
 
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `id` | STRING | Identifiant unique de l'appel, préfixe CAL (clé primaire) |
+| `id` (clé) | STRING | Identifiant unique de l'entreprise (préfixe COM) |
+| `name` | STRING | Nom de l'entreprise |
+| `status` | STRING | Statut de l'entreprise (active, désactivée) |
+| `created_at` | TIMESTAMP | Horodatage de création de l'entreprise (ISO 8601) |
+| `disabled_at` | TIMESTAMP | Horodatage de désactivation de l'entreprise (ISO 8601), null si active |
+
+</details>
+
+### Trackers
+
+Liste des numéros de call tracking (trackers de source et de session) configurés dans le compte.
+
+Table: `trackers`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | STRING | Identifiant unique du tracker (préfixe TRK) |
+| `name` | STRING | Nom du tracker |
+| `type` | STRING | Type de tracker : source (statique) ou session (pool dynamique) |
+| `status` | STRING | Statut du tracker (active, disabled) |
+| `company_id` | STRING | ID de l'entreprise à laquelle appartient ce tracker (préfixe COM) |
+| `company_name` | STRING | Nom de l'entreprise à laquelle appartient ce tracker |
+| `source_name` | STRING | Nom de la source de tracking associée à ce tracker |
+| `created_at` | TIMESTAMP | Horodatage de création du tracker (ISO 8601) |
+
+</details>
+
+## Tables de faits
+
+### Calls
+
+Appels entrants et sortants quotidiens avec attribution, durée et informations client.
+
+Table: `calls`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | STRING | Identifiant unique de l'appel (préfixe CAL) |
 | `answered` | BOOLEAN | Indique si l'appel a été décroché |
-| `direction` | STRING | Sens de l'appel : inbound ou outbound |
-| `start_time` | TIMESTAMP | Horodatage du début de l'appel (ISO 8601 avec fuseau horaire) |
-| `customer_name` | STRING | Nom associé au numéro de l'appelant |
+| `direction` | STRING | Sens de l'appel : entrant ou sortant |
+| `start_time` | TIMESTAMP | Horodatage de début de l'appel (ISO 8601 avec fuseau horaire) |
+| `customer_name` | STRING | Nom de l'appelant |
 | `customer_phone_number` | STRING | Numéro de téléphone de l'appelant au format E.164 |
 | `customer_city` | STRING | Ville de l'appelant, d'après la géolocalisation du numéro de téléphone |
 | `customer_state` | STRING | État de l'appelant (abréviation à 2 caractères) |
 | `customer_country` | STRING | Code pays de l'appelant |
-| `tracking_phone_number` | STRING | Numéro de suivi qui a reçu l'appel (E.164) |
-| `business_phone_number` | STRING | Numéro de l'entreprise qui a répondu à l'appel (E.164) |
+| `tracking_phone_number` | STRING | Numéro de téléphone de suivi ayant reçu l'appel (E.164) |
+| `business_phone_number` | STRING | Numéro de téléphone de l'entreprise ayant répondu à l'appel (E.164) |
 | `voicemail` | BOOLEAN | Indique si l'appel s'est terminé sur la messagerie vocale |
-| `recording_duration` | STRING | Durée de l'enregistrement en secondes (chaîne de caractères, peut être nulle) |
-| `source` | STRING | Catégorie de source de trafic à l'origine de l'appel |
-| `source_name` | STRING | Nom de la source de suivi (par exemple Google Ads, Organic Search) |
+| `recording_duration` | STRING | Durée de l'enregistrement en secondes (chaîne, peut être null) |
+| `source` | STRING | Catégorie de la source de trafic à l'origine de l'appel |
+| `source_name` | STRING | Nom de la source de tracking (par ex. Google Ads, Organic Search) |
 | `campaign` | STRING | Nom de la campagne associée à l'appel |
-| `keywords` | STRING | Mots-clés de recherche qui ont déclenché l'appel |
+| `keywords` | STRING | Mots-clés de recherche ayant déclenché l'appel |
 | `lead_status` | STRING | Statut de qualification du lead (good_lead, not_a_lead, not_scored) |
-| `tracker_id` | STRING | ID du numéro de suivi, préfixe TRK |
-| `company_id` | STRING | ID de la société associée à l'appel, préfixe COM |
+| `tracker_id` | STRING | ID du numéro de tracking (préfixe TRK) |
+| `company_id` | STRING | ID de l'entreprise associée à l'appel (préfixe COM) |
 | `first_call` | BOOLEAN | Indique s'il s'agit du premier appel de l'appelant vers ce numéro |
 
 #### Métriques
@@ -120,61 +185,45 @@ Enregistrements quotidiens des appels entrants et sortants, avec attribution, du
 |---|---|---|
 | `duration` | INTEGER | Durée de l'appel en secondes |
 
+</details>
+
 ### Form Submissions
 
-Enregistrements quotidiens des soumissions de formulaires, avec attribution et informations sur le client.
+Soumissions de formulaires quotidiennes avec attribution et informations client.
+
+Table: `form_submissions`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `id` | STRING | Identifiant unique de la soumission de formulaire (clé primaire) |
-| `company_id` | STRING | ID de la société associée à la soumission de formulaire, préfixe COM |
-| `company_name` | STRING | Nom de la société associée |
-| `start_time` | TIMESTAMP | Horodatage de la soumission du formulaire (ISO 8601 avec fuseau horaire) |
-| `customer_name` | STRING | Nom de la personne qui a soumis le formulaire |
-| `customer_phone_number` | STRING | Numéro de téléphone de la personne qui a soumis le formulaire, au format E.164 |
-| `customer_city` | STRING | Ville de la personne qui a soumis le formulaire |
-| `customer_state` | STRING | État de la personne qui a soumis le formulaire (abréviation à 2 caractères) |
-| `customer_country` | STRING | Code pays de la personne qui a soumis le formulaire |
-| `tracking_phone_number` | STRING | Numéro de suivi associé au formulaire (E.164) |
-| `landing_page_url` | STRING | URL de la page où le formulaire était affiché |
-| `source_name` | STRING | Nom de la source de suivi (par exemple Google Ads, Organic Search) |
-| `source` | STRING | Catégorie de source de trafic à l'origine de la soumission de formulaire |
-| `campaign` | STRING | Nom de la campagne associée à la soumission de formulaire |
-| `keywords` | STRING | Mots-clés de recherche qui ont déclenché la soumission de formulaire |
+| `id` (clé) | STRING | Identifiant unique de l'envoi du formulaire |
+| `company_id` | STRING | ID de l'entreprise associée à la soumission de formulaire (préfixe COM) |
+| `company_name` | STRING | Nom de l'entreprise associée |
+| `start_time` | TIMESTAMP | Horodatage de soumission du formulaire (ISO 8601 avec fuseau horaire) |
+| `customer_name` | STRING | Nom de l'expéditeur du formulaire |
+| `customer_phone_number` | STRING | Numéro de téléphone de l'expéditeur du formulaire au format E.164 |
+| `customer_city` | STRING | Ville de l'expéditeur du formulaire |
+| `customer_state` | STRING | État de l'expéditeur du formulaire (abréviation à 2 caractères) |
+| `customer_country` | STRING | Code pays de l'expéditeur du formulaire |
+| `tracking_phone_number` | STRING | Numéro de téléphone de suivi associé au formulaire (E.164) |
+| `landing_page_url` | STRING | URL de la page où le formulaire est apparu |
+| `source_name` | STRING | Nom de la source de tracking (par ex. Google Ads, Organic Search) |
+| `source` | STRING | Catégorie de la source de trafic à l'origine de l'envoi du formulaire |
+| `campaign` | STRING | Nom de la campagne associée à l'envoi du formulaire |
+| `keywords` | STRING | Mots-clés de recherche ayant déclenché l'envoi du formulaire |
 | `lead_status` | STRING | Statut de qualification du lead (good_lead, not_a_lead, not_scored) |
-| `utm_source` | STRING | Paramètre UTM source de l'URL de la soumission de formulaire |
-| `utm_medium` | STRING | Paramètre UTM medium de l'URL de la soumission de formulaire |
-| `utm_campaign` | STRING | Paramètre UTM campaign de l'URL de la soumission de formulaire |
-| `tracker_id` | STRING | ID du numéro de suivi associé au formulaire, préfixe TRK |
+| `utm_source` | STRING | Paramètre UTM source de l'URL d'envoi du formulaire |
+| `utm_medium` | STRING | Paramètre UTM medium de l'URL d'envoi du formulaire |
+| `utm_campaign` | STRING | Paramètre UTM campaign de l'URL d'envoi du formulaire |
+| `tracker_id` | STRING | ID du numéro de tracking associé au formulaire (préfixe TRK) |
 
-### Companies
+</details>
 
-Sociétés (sous-comptes) du compte CallRail.
 
-| Colonne | Type | Description |
-|---|---|---|
-| `id` | STRING | Identifiant unique de la société, préfixe COM (clé primaire) |
-| `name` | STRING | Nom de la société |
-| `status` | STRING | Statut de la société (active, disabled) |
-| `created_at` | TIMESTAMP | Horodatage de création de la société (ISO 8601) |
-| `disabled_at` | TIMESTAMP | Horodatage de désactivation de la société (ISO 8601), nul si elle est active |
-
-### Trackers
-
-Numéros de suivi d'appels (trackers de source et de session) configurés dans le compte.
-
-| Colonne | Type | Description |
-|---|---|---|
-| `id` | STRING | Identifiant unique du tracker, préfixe TRK (clé primaire) |
-| `name` | STRING | Nom du tracker |
-| `type` | STRING | Type de tracker : source (statique) ou session (pool dynamique) |
-| `status` | STRING | Statut du tracker (active, disabled) |
-| `company_id` | STRING | ID de la société à laquelle appartient ce tracker, préfixe COM |
-| `company_name` | STRING | Nom de la société à laquelle appartient ce tracker |
-| `source_name` | STRING | Nom de la source de suivi associée à ce tracker |
-| `created_at` | TIMESTAMP | Horodatage de création du tracker (ISO 8601) |
-
-***
 
 ## Planification
 

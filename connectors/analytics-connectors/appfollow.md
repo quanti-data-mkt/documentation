@@ -63,17 +63,52 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Reviews
+This connector comes with 2 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-One row per app store review, with its rating, content and metadata.
+### Ratings History
+
+Daily app store rating history including average rating and rating count per day.
+
+Table: `ratings_history`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Internal AppFollow review identifier (primary key) |
+| `date` (key) | DATE | Date of the rating snapshot |
+| `ext_id` (key) | STRING | External app store identifier |
+| `store` (key) | STRING | App store platform (as/gp/ms/am/mc) |
+| `country` (key) | STRING | Two-letter country code for the store market |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `rating` | FLOAT | Average app rating for the day |
+| `ratings_count` | INTEGER | Number of new ratings received on the day |
+
+</details>
+
+### Reviews
+
+App store reviews with ratings, content, and metadata by publication date.
+
+Table: `reviews`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Internal AppFollow review identifier |
 | `review_id` | STRING | Store-native review identifier |
 | `ext_id` | STRING | External app store identifier |
 | `app_id` | INTEGER | Internal AppFollow app identifier |
@@ -97,27 +132,9 @@ One row per app store review, with its rating, content and metadata.
 | `rating` | INTEGER | Star rating given by the reviewer (1-5) |
 | `rating_prev` | INTEGER | Previous rating before the review was edited |
 
-### Ratings History
+</details>
 
-Daily rating history, one row per day, app, store and country.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `date` | DATE | Date of the rating snapshot (primary key) |
-| `ext_id` | STRING | External app store identifier (primary key) |
-| `store` | STRING | App store platform (as/gp/ms/am/mc) (primary key) |
-| `country` | STRING | Two-letter country code for the store market (primary key) |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `rating` | FLOAT | Average app rating for the day |
-| `ratings_count` | INTEGER | Number of new ratings received on the day |
-
-***
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

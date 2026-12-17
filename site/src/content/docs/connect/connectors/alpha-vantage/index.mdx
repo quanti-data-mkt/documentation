@@ -13,6 +13,14 @@ Sync Alpha Vantage stock market data (daily prices and company fundamentals) for
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">2</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Dimension tables</p><ul><li><a href="#company-overview">Company Overview</a> <code>company_overview</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Fact tables</p><ul><li><a href="#daily-prices">Daily Prices</a> <code>daily_prices</code></li></ul></div>
+</div>
+</div>
+
 ## Prerequisites
 
 * An Alpha Vantage **premium** API key: Daily Prices fetches the full price history, which Alpha Vantage reserves for premium keys.
@@ -62,37 +70,27 @@ erDiagram
 
 ***
 
-## Available Reports
 
-### Daily Prices
+## Pre-built reports
 
-Daily open, high, low, close and volume, one row per symbol per day.
+This connector comes with 2 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `symbol` | STRING | Stock ticker symbol (e.g. IBM, AAPL) (primary key) |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `open` | FLOAT | Daily opening price |
-| `high` | FLOAT | Daily highest price |
-| `low` | FLOAT | Daily lowest price |
-| `close` | FLOAT | Daily closing price |
-| `volume` | INTEGER | Daily trading volume (number of shares traded) |
+## Dimension tables
 
 ### Company Overview
 
-Company fundamentals, one row per symbol: sector, market cap, valuation ratios, dividends and analyst target price.
+Company fundamentals: sector, market cap, P/E ratio, EPS, dividends, analyst ratings and valuation metrics.
+
+Table: `company_overview`
+
+<details open>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `symbol` | STRING | Stock ticker symbol (primary key) |
+| `symbol` (key) | STRING | Stock ticker symbol |
 | `name` | STRING | Company name |
 | `exchange` | STRING | Stock exchange (NYSE, NASDAQ, etc.) |
 | `currency` | STRING | Trading currency (USD, EUR, etc.) |
@@ -118,7 +116,38 @@ Company fundamentals, one row per symbol: sector, market cap, valuation ratios, 
 | `revenue_ttm` | FLOAT | Total revenue (trailing twelve months) in USD |
 | `profit_margin` | FLOAT | Net profit margin (decimal, e.g. 0.12 = 12%) |
 
-***
+</details>
+
+## Fact tables
+
+### Daily Prices
+
+Daily OHLCV (open, high, low, close, volume) prices for configured stock symbols.
+
+Table: `daily_prices`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `symbol` (key) | STRING | Stock ticker symbol (e.g. IBM, AAPL) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `open` | FLOAT | Daily opening price |
+| `high` | FLOAT | Daily highest price |
+| `low` | FLOAT | Daily lowest price |
+| `close` | FLOAT | Daily closing price |
+| `volume` | INTEGER | Daily trading volume (number of shares traded) |
+
+</details>
+
+
 
 ## Scheduling
 

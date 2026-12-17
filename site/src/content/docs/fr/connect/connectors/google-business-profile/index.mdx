@@ -11,6 +11,14 @@ import { Steps } from '@astrojs/starlight/components';
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">3</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Tables de dimensions</p><ul><li><a href="#locations">Locations</a> <code>location</code></li><li><a href="#reviews">Reviews</a> <code>review</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Tables de faits</p><ul><li><a href="#location-insight">Location Insight</a> <code>location_insight</code></li></ul></div>
+</div>
+</div>
+
 ## Prérequis
 
 Pour connecter Google Business Profile à QUANTI:, il vous faut :
@@ -53,79 +61,109 @@ Pour connecter Google Business Profile à QUANTI:, il vous faut :
 
 ***
 
+
 ## Pre-built reports
 
-**location** : données de référence des établissements : adresse (région, code postal, ville, lignes d'adresse), catégories principale et supplémentaires, coordonnées (téléphone, site web), horaires d'ouverture (habituels et exceptionnels), coordonnées GPS, statut ouvert/fermé, description du profil, libellés et prestations. Une ligne par établissement, mise à jour à chaque synchronisation.
+Ce connecteur propose 3 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-**review** : avis clients déposés sur Google Maps pour chaque établissement : note en étoiles (de ONE à FIVE), texte du commentaire, horodatages de création et de mise à jour, nom affiché de l'auteur, indicateur d'anonymat et réponse du commerçant (commentaire et date de mise à jour). Une nouvelle ligne est insérée à chaque synchronisation pour chaque avis, ce qui permet de suivre l'historique des avis.
+## Tables de dimensions
 
-**location\_insight** : métriques de performance quotidiennes par établissement et par type de métrique. Chaque ligne représente une métrique pour un établissement et un jour donnés. Dimensions : location\_id, date, daily\_metric. Métrique : value.
+### Locations
 
-Les valeurs de `daily_metric` disponibles sont notamment :
+Informations sur les établissements : adresse, catégories, horaires et métadonnées. Tenir à jour un catalogue de tous les établissements avec leurs adresses, catégories, horaires d'ouverture et métadonnées Google. Permet l'analyse par établissement et sert de table de référence pour les avis et les métriques de performance.
 
-* `BUSINESS_IMPRESSIONS_DESKTOP_MAPS` : impressions sur Google Maps (ordinateur)
-* `BUSINESS_IMPRESSIONS_DESKTOP_SEARCH` : impressions sur la recherche Google (ordinateur)
-* `BUSINESS_IMPRESSIONS_MOBILE_MAPS` : impressions sur Google Maps (mobile)
-* `BUSINESS_IMPRESSIONS_MOBILE_SEARCH` : impressions sur la recherche Google (mobile)
-* `BUSINESS_DIRECTION_REQUESTS` : clics sur "Get directions"
-* `CALL_CLICKS` : clics sur le numéro de téléphone
-* `WEBSITE_CLICKS` : clics sur l'URL du site web
-* `BUSINESS_BOOKINGS` : réservations effectuées via le profil
-* `BUSINESS_FOOD_ORDERS` : commandes de repas passées via le profil
-* `BUSINESS_CONVERSATIONS` : conversations engagées via le profil
+Table: `location`
 
-```mermaid
-erDiagram
-    location {
-        TIMESTAMP _quanti_loaded_at PK
-        STRING    name PK
-        STRING    language_code
-        STRING    store_code
-        STRING    title
-        STRING    primary_phone
-        STRING    primary_category_display_name
-        STRING    storefront_address_region_code
-        STRING    storefront_address_postal_code
-        STRING    storefront_address_locality
-        STRING    storefront_address_address_lines
-        STRING    website_uri
-        STRING    regular_hours
-        FLOAT     latlng_latitude
-        FLOAT     latlng_longitude
-        STRING    open_info_status
-        STRING    profile_description
-    }
-    review {
-        TIMESTAMP _quanti_loaded_at PK
-        STRING    name PK
-        STRING    review_id PK
-        STRING    location_id
-        STRING    star_rating
-        STRING    comment
-        TIMESTAMP create_time
-        TIMESTAMP update_time
-        STRING    reviewer_display_name
-        BOOLEAN   reviewer_is_anonymous
-        STRING    review_reply_comment
-    }
-    location_insight {
-        STRING  _quanti_ad_account
-        DATE    _quanti_date PK
-        STRING  location_id PK
-        DATE    date PK
-        STRING  daily_metric PK
-        INTEGER value
-    }
+<details open>
+<summary>Colonnes</summary>
 
-    location ||--o{ review          : "name / location_id"
-    location ||--o{ location_insight : "name / location_id"
-```
+#### Dimensions
 
-***
+| Colonne | Type | Description |
+|---|---|---|
+| `name` (clé) | STRING | Identifiant unique Google (format : locations/&#123;location_id&#125;) |
+| `language_code` | STRING | Langue de l'établissement (non modifiable) |
+| `store_code` | STRING | Identifiant unique externe pour vos propres systèmes |
+| `title` | STRING | Nom de l'emplacement tel qu'affiché sur la boutique en ligne |
+| `primary_phone` | STRING | Numéro de téléphone principal |
+| `additional_phones` | STRING | Numéros de téléphone supplémentaires (tableau JSON) |
+| `primary_category_name` | STRING | ID de la catégorie principale (par ex. gcid:restaurant) |
+| `primary_category_display_name` | STRING | Nom d'affichage de la catégorie principale |
+| `additional_categories` | STRING | Catégories supplémentaires (tableau JSON) |
+| `storefront_address_region_code` | STRING | Code pays/région (ex. FR, US) |
+| `storefront_address_postal_code` | STRING | Code postal |
+| `storefront_address_administrative_area` | STRING | État, province ou département |
+| `storefront_address_locality` | STRING | Ville (par ex. Paris) |
+| `storefront_address_address_lines` | STRING | Lignes d'adresse non structurées (tableau JSON) |
+| `website_uri` | STRING | URL du site web de l'établissement |
+| `regular_hours` | STRING | Horaires d'ouverture habituels (objet JSON) |
+| `special_hours` | STRING | Horaires spéciaux pour les jours fériés et exceptions (objet JSON) |
+| `latlng_latitude` | FLOAT | Latitude (-90.0 à +90.0) |
+| `latlng_longitude` | FLOAT | Longitude (-180.0 à +180.0) |
+| `open_info_status` | STRING | Statut d'ouverture (OPEN, CLOSED, etc.) |
+| `metadata` | STRING | Objet de métadonnées complet (placeId, mapsUri, canDelete, etc.) en JSON |
+| `profile_description` | STRING | Description de l'établissement fournie par le marchand |
+| `labels` | STRING | Tags personnalisés non visibles par les clients (tableau JSON) |
+| `service_items` | STRING | Services proposés par le marchand (tableau JSON) |
 
-<a href="https://dbdiagram.io/e/6a0c63899f1f8ec47b5182ca/6a0c63e99f1f8ec47b518a1d" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+</details>
 
-***
+### Reviews
+
+Avis clients avec notes, commentaires et réponses du marchand. Suivre les avis clients sur l'ensemble des établissements, surveiller les notes et les taux de réponse du commerçant. Permet l'analyse de sentiment et l'identification des axes d'amélioration.
+
+Table: `review`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `name` (clé) | STRING | Nom de ressource (format : accounts/&#123;accountId&#125;/locations/&#123;locationId&#125;/reviews/&#123;reviewId&#125;) |
+| `review_id` (clé) | STRING | Identifiant unique chiffré de l'avis |
+| `location_id` | STRING | Identifiant de l'établissement extrait du nom (pour la jointure avec la table location) |
+| `star_rating` | STRING | Note en étoiles (ONE, TWO, THREE, FOUR, FIVE) |
+| `comment` | STRING | Texte de l'avis |
+| `create_time` | TIMESTAMP | Horodatage de création de l'avis (ISO 8601) |
+| `update_time` | TIMESTAMP | Horodatage de dernière mise à jour de l'avis (ISO 8601) |
+| `reviewer_display_name` | STRING | Nom affiché de l'auteur de l'avis |
+| `reviewer_profile_photo_url` | STRING | URL de la photo de profil de l'auteur de l'avis |
+| `reviewer_is_anonymous` | BOOLEAN | Indique si l'auteur de l'avis est anonyme |
+| `review_reply_comment` | STRING | Texte de la réponse du marchand |
+| `review_reply_update_time` | TIMESTAMP | Horodatage de la dernière mise à jour de la réponse du marchand (ISO 8601) |
+
+</details>
+
+## Tables de faits
+
+### Location Insight
+
+Métriques quotidiennes de performance par établissement (impressions, clics, actions). Analyser la performance quotidienne des établissements : impressions sur Search et Maps, clics d'appel, clics vers le site web, demandes d'itinéraire et réservations. Une ligne par établissement, par jour et par métrique (structure dénormalisée).
+
+Table: `location_insight`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `location_id` (clé) | STRING | Identifiant de l'établissement (extrait du paramètre de chemin de l'API) |
+| `date` (clé) | DATE | Date du rapport |
+| `daily_metric` (clé) | STRING | Type de métrique (BUSINESS_IMPRESSIONS_DESKTOP_MAPS, CALL_CLICKS, WEBSITE_CLICKS, etc.) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `value` | INTEGER | Valeur de la métrique pour ce jour |
+
+</details>
+
+
 
 ## Notes
 

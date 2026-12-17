@@ -13,6 +13,13 @@ Synchronisez la structure de votre espace de travail Airtable (bases et tables) 
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">2</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Pre-built reports</p><ul><li><a href="#bases">Bases</a> <code>bases</code></li><li><a href="#tables">Tables</a> <code>tables</code></li></ul></div>
+</div>
+</div>
+
 ## Prérequis
 
 * Un compte Airtable ayant accès aux bases que vous souhaitez synchroniser.
@@ -61,31 +68,52 @@ erDiagram
 
 ***
 
-## Rapports disponibles
+
+## Pre-built reports
+
+Ce connecteur propose 2 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
 ### Bases
 
-Une ligne par base Airtable accessible avec le jeton.
+Table de dimensions listant toutes les bases Airtable accessibles par le jeton authentifié.
+
+Table: `bases`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `id` | STRING | Identifiant unique de la base (appXXXXXXXX) (clé primaire) |
-| `name` | STRING | Nom de la base |
+| `id` (clé) | STRING | Identifiant unique de la base (appXXXXXXXX) |
+| `name` | STRING | Nom de base |
 | `permission_level` | STRING | Niveau d'autorisation de l'utilisateur authentifié (none, read, comment, edit, create) |
+
+</details>
 
 ### Tables
 
-Une ligne par table, toutes bases accessibles confondues.
+Table de dimensions listant toutes les tables de toutes les bases Airtable accessibles, avec le nombre de champs et de vues.
+
+Table: `tables`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `id` | STRING | Identifiant unique de la table (tblXXXXXXXX) (clé primaire) |
-| `base_id` | STRING | Identifiant de la base parente (appXXXXXXXX) (clé primaire) |
+| `id` (clé) | STRING | Identifiant unique de la table (tblXXXXXXXX) |
+| `base_id` (clé) | STRING | Identifiant de la base parente (appXXXXXXXX) |
 | `name` | STRING | Nom de la table |
 | `description` | STRING | Description de la table |
 | `primary_field_id` | STRING | Identifiant du champ principal de cette table |
 
-***
+</details>
+
+
 
 ## Planification
 

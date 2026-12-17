@@ -71,81 +71,41 @@ Once created, open the **Share** tab of the connector to see the shared dataset,
 
 ***
 
-## Prebuilt reports
 
-**creative\_stats**: One row per ad, with one entry per serving country in `region_stats`. The table is a snapshot: Google rewrites its whole dataset every day, and QUANTI replaces the table on every load. Your view only shows the ads of the advertisers you follow.
+## Pre-built reports
+
+This connector comes with one pre-built report: a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
+
+### Creative Stats
+
+Snapshot of the ads served through Google in the European Economic Area and Turkey (Google Ads Transparency Center public dataset), rewritten every day by Google. One row per ad. Track competitors' Google ads: which formats they run, in which countries, since when and with which audience criteria.
+
+Table: `creative_stats`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `advertiser_id` | STRING | Unique identifier of the advertiser (`AR…`). |
-| `creative_id` | STRING | Unique identifier of the ad. |
-| `creative_page_url` | STRING | Link to the ad page in the Google Ads Transparency Center. The ad itself (text, image, video) is only visible there. |
+| `advertiser_id` (key) | STRING | Unique identifier of the advertiser. Clustering column of the table. |
+| `creative_id` (key) | STRING | Unique identifier of the ad. |
+| `creative_page_url` | STRING | Link to the ad page in the Google Ads Transparency Center. |
 | `ad_format_type` | STRING | Ad format (text, image, video). |
 | `advertiser_disclosed_name` | STRING | Advertiser name used for transparency disclosures. |
 | `advertiser_legal_name` | STRING | Legal name of the advertiser. |
-| `advertiser_location` | STRING | Advertiser country (ISO 3166-1 alpha-2 code, e.g. `FR`). |
+| `advertiser_location` | STRING | Advertiser country (ISO 3166-2 code, e.g. FR). |
 | `advertiser_verification_status` | STRING | Whether the advertiser has verified its identity with Google. |
-| `region_stats` | RECORD (repeated) | One entry per serving region. See below. |
-| `audience_selection_approach_info` | RECORD | How the audience was selected. See below. |
+| `region_stats` | JSON | Repeated record in the warehouse (read it with UNNEST): one entry per serving region with region_code, first_shown, last_shown, times_shown lower/upper bounds and their date range, and surface_serving_stats. |
+| `audience_selection_approach_info` | JSON | Record in the warehouse: how demographic_info, geo_location, contextual_signals, customer_lists and topics_of_interest were used to select the audience (CRITERIA_INCLUDED, CRITERIA_EXCLUDED, CRITERIA_INCLUDED_AND_EXCLUDED, CRITERIA_UNUSED). |
 | `topic` | STRING | Topic of the ad. |
 | `is_funded_by_google_ad_grants` | BOOLEAN | True if the ad is funded by a Google Ad Grants in-kind donation. |
 | `ad_funded_by` | STRING | Payer of the ad when different from the advertiser disclosed name. |
 
-**region\_stats** (one entry per region, read it with `UNNEST`):
+</details>
 
-| Field | Type | Description |
-|---|---|---|
-| `region_code` | STRING | Serving country (ISO 3166-1 alpha-2 code, e.g. `FR`), or `EEA` for the whole European Economic Area. |
-| `first_shown` | STRING | First day the ad was shown in the region (`YYYY-MM-DD`). |
-| `last_shown` | STRING | Last day the ad was shown in the region (`YYYY-MM-DD`). |
-| `times_shown_lower_bound` | INTEGER | Lower bound of the number of impressions in the region. |
-| `times_shown_upper_bound` | INTEGER | Upper bound of the number of impressions in the region. |
-| `times_shown_start_date` | STRING | Start of the period covered by the impression range. |
-| `times_shown_end_date` | STRING | End of the period covered by the impression range. |
-| `times_shown_availability_date` | STRING | Date from which the impression range is published. |
-| `surface_serving_stats.surface_serving_stats` | RECORD (repeated) | Impression ranges per Google surface: `surface`, `times_shown_lower_bound`, `times_shown_upper_bound`, `times_shown_availability_date`. |
 
-**audience\_selection\_approach\_info**: for each criterion (`demographic_info`, `geo_location`, `contextual_signals`, `customer_lists`, `topics_of_interest`), one of `CRITERIA_INCLUDED`, `CRITERIA_EXCLUDED`, `CRITERIA_INCLUDED_AND_EXCLUDED` or `CRITERIA_UNUSED`.
-
-```mermaid
-erDiagram
-    creative_stats {
-        STRING  advertiser_id PK
-        STRING  creative_id PK
-        STRING  creative_page_url
-        STRING  ad_format_type
-        STRING  advertiser_disclosed_name
-        STRING  advertiser_legal_name
-        STRING  advertiser_location
-        STRING  advertiser_verification_status
-        RECORD  region_stats "repeated, one entry per region"
-        RECORD  audience_selection_approach_info
-        STRING  topic
-        BOOLEAN is_funded_by_google_ad_grants
-        STRING  ad_funded_by
-    }
-```
-
-### Example: active ads per advertiser and country
-
-```sql
-SELECT
-  advertiser_disclosed_name,
-  r.region_code,
-  COUNT(DISTINCT creative_id) AS active_ads
-FROM `your_dataset.creative_stats`,
-  UNNEST(region_stats) AS r
-WHERE r.region_code != 'EEA'
-  AND DATE(r.last_shown) >= DATE_SUB(CURRENT_DATE(), INTERVAL 7 DAY)
-GROUP BY 1, 2
-ORDER BY active_ads DESC
-```
-
-***
-
-<a href="https://dbdiagram.io/d/[Google-Ad-Transparency-Center]-6afec9dc03a79fafab019113" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
-
-***
 
 ## Notes
 

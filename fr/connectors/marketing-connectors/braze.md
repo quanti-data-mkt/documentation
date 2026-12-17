@@ -82,18 +82,91 @@ erDiagram
 
 ***
 
-## Rapports disponibles
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Campaign Analytics
+Ce connecteur propose 4 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-Métriques de performance quotidiennes au niveau de la campagne (destinataires, conversions, chiffre d'affaires), tous canaux de message confondus.
+## Tables de dimensions
+
+### Campaigns
+
+Table de dimensions des campagnes Braze avec métadonnées.
+
+Table: `campaigns`
+
+<details>
+<summary>Colonnes</summary>
 
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `campaign_id` | STRING | Identifiant API unique de la campagne, se joint à `campaigns.id` (clé primaire) |
-| `time` | TIMESTAMP | Date du point de données statistiques |
+| `id` (clé) | STRING | Identifiant API unique de la campagne |
+| `name` | STRING | Nom de la campagne |
+| `last_edited` | TIMESTAMP | Date et heure de la dernière modification de la campagne |
+| `is_api_campaign` | BOOLEAN | Indique si la campagne est déclenchée par API |
+| `tags` | STRING | Liste des tags de la campagne, séparés par des virgules |
+
+</details>
+
+### Canvases
+
+Table de dimensions des Canvases Braze avec métadonnées.
+
+Table: `canvases`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | STRING | Identifiant unique de l'API Canvas |
+| `name` | STRING | Nom du Canvas |
+| `last_edited` | TIMESTAMP | Date et heure de la dernière modification du Canvas |
+| `tags` | STRING | Liste des tags du Canvas, séparés par des virgules |
+
+</details>
+
+### Segments
+
+Table de dimensions des segments Braze avec métadonnées.
+
+Table: `segments`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | STRING | Identifiant API unique du segment |
+| `name` | STRING | Nom du segment |
+| `analytics_tracking_enabled` | BOOLEAN | Indique si le suivi analytique est activé pour ce segment |
+| `tags` | STRING | Liste des tags du segment, séparés par des virgules |
+
+</details>
+
+## Tables de faits
+
+### Campaign Analytics
+
+Métriques quotidiennes de performance au niveau de la campagne (destinataires, conversions, chiffre d'affaires) sur tous les canaux de messages.
+
+Table: `campaign_analytics`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `campaign_id` (clé) | STRING | Identifiant API unique de la campagne |
+| `time` | TIMESTAMP | Date du point de données analytics |
 
 #### Métriques
 
@@ -106,41 +179,9 @@ Métriques de performance quotidiennes au niveau de la campagne (destinataires, 
 | `conversions3` | INTEGER | Nombre de conversions pour le quatrième événement de conversion |
 | `revenue` | FLOAT | Chiffre d'affaires total généré par cette campagne à cette date |
 
-### Campaigns
+</details>
 
-Campagnes Braze avec leurs métadonnées.
-
-| Colonne | Type | Description |
-|---|---|---|
-| `id` | STRING | Identifiant API unique de la campagne (clé primaire) |
-| `name` | STRING | Nom de la campagne |
-| `last_edited` | TIMESTAMP | Date et heure de la dernière modification de la campagne |
-| `is_api_campaign` | BOOLEAN | Indique si la campagne est déclenchée par API |
-| `tags` | STRING | Liste des tags de la campagne, séparés par des virgules |
-
-### Canvases
-
-Canvases Braze avec leurs métadonnées.
-
-| Colonne | Type | Description |
-|---|---|---|
-| `id` | STRING | Identifiant API unique du Canvas (clé primaire) |
-| `name` | STRING | Nom du Canvas |
-| `last_edited` | TIMESTAMP | Date et heure de la dernière modification du Canvas |
-| `tags` | STRING | Liste des tags du Canvas, séparés par des virgules |
-
-### Segments
-
-Segments Braze avec leurs métadonnées.
-
-| Colonne | Type | Description |
-|---|---|---|
-| `id` | STRING | Identifiant API unique du segment (clé primaire) |
-| `name` | STRING | Nom du segment |
-| `analytics_tracking_enabled` | BOOLEAN | Indique si le suivi statistique est activé pour ce segment |
-| `tags` | STRING | Liste des tags du segment, séparés par des virgules |
-
-***
+<!-- End of the pre-built reports -->
 
 ## Planification
 

@@ -13,6 +13,13 @@ Sync your Branch mobile attribution data (daily clicks, installs and app opens) 
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">3</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Pre-built reports</p><ul><li><a href="#app-opens">App Opens</a> <code>opens</code></li><li><a href="#clicks">Clicks</a> <code>clicks</code></li><li><a href="#installs">Installs</a> <code>installs</code></li></ul></div>
+</div>
+</div>
+
 ## Prerequisites
 
 * A Branch user with the **Aggregate Data** access level.
@@ -72,56 +79,26 @@ erDiagram
 
 ***
 
-## Available Reports
 
-### Clicks
+## Pre-built reports
 
-Daily clicks grouped by ad partner, campaign, OS and country.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `ad_partner` | STRING | Advertising partner / network name, e.g. Facebook Ads, Google Ads (primary key) |
-| `campaign` | STRING | Campaign name as reported by the ad network (primary key) |
-| `os` | STRING | Operating system of the device, IOS or ANDROID (primary key) |
-| `country_code` | STRING | ISO 3166-1 alpha-2 country code of the user (primary key) |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `total_count` | INTEGER | Total number of clicks for this dimension combination |
-
-### Installs
-
-Daily attributed installs grouped by ad partner, campaign, OS and country.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `ad_partner` | STRING | Advertising partner / network name, e.g. Facebook Ads, Google Ads (primary key) |
-| `campaign` | STRING | Campaign name as reported by the ad network (primary key) |
-| `os` | STRING | Operating system of the device, IOS or ANDROID (primary key) |
-| `country_code` | STRING | ISO 3166-1 alpha-2 country code of the user (primary key) |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `total_count` | INTEGER | Total number of attributed installs for this dimension combination |
+This connector comes with 3 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
 ### App Opens
 
 Daily app opens grouped by OS and country.
 
+Table: `opens`
+
+<details open>
+<summary>Columns</summary>
+
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `os` | STRING | Operating system of the device, IOS or ANDROID (primary key) |
-| `country_code` | STRING | ISO 3166-1 alpha-2 country code of the user (primary key) |
+| `os` (key) | STRING | Operating system of the device (IOS or ANDROID) |
+| `country_code` (key) | STRING | ISO 3166-1 alpha-2 country code of the user |
 
 #### Metrics
 
@@ -129,7 +106,61 @@ Daily app opens grouped by OS and country.
 |---|---|---|
 | `total_count` | INTEGER | Total number of app opens for this dimension combination |
 
-***
+</details>
+
+### Clicks
+
+Daily clicks grouped by ad partner, campaign, OS and country.
+
+Table: `clicks`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `ad_partner` (key) | STRING | Advertising partner / network name (e.g. Facebook Ads, Google Ads) |
+| `campaign` (key) | STRING | Campaign name as reported by the ad network |
+| `os` (key) | STRING | Operating system of the device (IOS or ANDROID) |
+| `country_code` (key) | STRING | ISO 3166-1 alpha-2 country code of the user |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `total_count` | INTEGER | Total number of clicks for this dimension combination |
+
+</details>
+
+### Installs
+
+Daily attributed installs grouped by ad partner, campaign, OS and country.
+
+Table: `installs`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `ad_partner` (key) | STRING | Advertising partner / network name (e.g. Facebook Ads, Google Ads) |
+| `campaign` (key) | STRING | Campaign name as reported by the ad network |
+| `os` (key) | STRING | Operating system of the device (IOS or ANDROID) |
+| `country_code` (key) | STRING | ISO 3166-1 alpha-2 country code of the user |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `total_count` | INTEGER | Total number of attributed installs for this dimension combination |
+
+</details>
+
+
 
 ## Scheduling
 

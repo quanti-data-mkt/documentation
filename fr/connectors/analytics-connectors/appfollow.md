@@ -63,26 +63,61 @@ erDiagram
 
 ***
 
-## Rapports disponibles
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Reviews
+Ce connecteur propose 2 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-Une ligne par avis de boutique d'applications, avec sa note, son contenu et ses métadonnées.
+### Ratings History
+
+Historique quotidien des notes sur l'App Store, avec note moyenne et nombre de notes par jour.
+
+Table: `ratings_history`
+
+<details>
+<summary>Colonnes</summary>
 
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `id` | STRING | Identifiant interne AppFollow de l'avis (clé primaire) |
+| `date` (clé) | DATE | Date de l'instantané des notes |
+| `ext_id` (clé) | STRING | Identifiant externe dans la boutique d'applications |
+| `store` (clé) | STRING | Plateforme de store d'applications (as/gp/ms/am/mc) |
+| `country` (clé) | STRING | Code pays à deux lettres du marché de la boutique |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `rating` | FLOAT | Note moyenne de l'application sur la journée |
+| `ratings_count` | INTEGER | Nombre de nouvelles évaluations reçues dans la journée |
+
+</details>
+
+### Reviews
+
+Avis des stores d'applications avec notes, contenu et métadonnées, par date de publication.
+
+Table: `reviews`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | STRING | Identifiant interne AppFollow de l'avis |
 | `review_id` | STRING | Identifiant de l'avis propre à la boutique |
-| `ext_id` | STRING | Identifiant externe de l'application dans la boutique |
+| `ext_id` | STRING | Identifiant externe dans la boutique d'applications |
 | `app_id` | INTEGER | Identifiant interne AppFollow de l'application |
-| `date` | DATE | Date de publication de l'avis dans la boutique |
+| `date` | DATE | Date de publication de l'avis dans le store |
 | `title` | STRING | Titre de l'avis |
 | `content` | STRING | Texte complet de l'avis |
-| `author` | STRING | Nom d'affichage de l'auteur de l'avis |
-| `user_id` | STRING | Identifiant de l'utilisateur fourni par la boutique |
-| `store` | STRING | Boutique d'applications où l'avis a été publié (as/gp/ms/am/mc) |
+| `author` | STRING | Nom affiché de l'auteur de l'avis |
+| `user_id` | STRING | Identifiant utilisateur fourni par la boutique |
+| `store` | STRING | Store d'applications où l'avis a été publié (as/gp/ms/am/mc) |
 | `app_version` | STRING | Version de l'application utilisée par l'auteur de l'avis |
 | `locale` | STRING | Code pays à deux lettres de l'auteur de l'avis |
 | `is_answer` | BOOLEAN | True si le développeur a répondu à cet avis |
@@ -94,30 +129,12 @@ Une ligne par avis de boutique d'applications, avec sa note, son contenu et ses 
 
 | Colonne | Type | Description |
 |---|---|---|
-| `rating` | INTEGER | Note en étoiles donnée par l'auteur de l'avis (de 1 à 5) |
-| `rating_prev` | INTEGER | Note précédente, avant la modification de l'avis |
+| `rating` | INTEGER | Note en étoiles donnée par l'auteur de l'avis (1-5) |
+| `rating_prev` | INTEGER | Note précédente avant la modification de l'avis |
 
-### Ratings History
+</details>
 
-Historique quotidien des notes, une ligne par jour, application, boutique et pays.
-
-#### Dimensions
-
-| Colonne | Type | Description |
-|---|---|---|
-| `date` | DATE | Date du relevé des notes (clé primaire) |
-| `ext_id` | STRING | Identifiant externe de l'application dans la boutique (clé primaire) |
-| `store` | STRING | Plateforme de la boutique d'applications (as/gp/ms/am/mc) (clé primaire) |
-| `country` | STRING | Code pays à deux lettres du marché de la boutique (clé primaire) |
-
-#### Métriques
-
-| Colonne | Type | Description |
-|---|---|---|
-| `rating` | FLOAT | Note moyenne de l'application pour la journée |
-| `ratings_count` | INTEGER | Nombre de nouvelles notes reçues dans la journée |
-
-***
+<!-- End of the pre-built reports -->
 
 ## Planification
 

@@ -57,83 +57,51 @@ Pour suivre d'autres applications ou développeurs par la suite, modifiez la lis
 
 ***
 
+
 ## Pre-built reports
 
-**ads** : une ligne par annonce et par pays, qui contient son dernier état sur les 12 derniers mois. Chaque exécution relit toutes les annonces de chaque application ou développeur suivi et remplace ses lignes.
+Ce connecteur propose un pre-built report : une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
+
+### App Store Ads
+
+Annonces App Store des applications et développeurs que vous suivez, dans les pays de l'UE où elles ont été diffusées, issues de l'Ad Repository public d'Apple. Une ligne par annonce et par pays, avec son dernier état sur les 12 derniers mois : application et développeur promus, emplacement, format, dates de première et dernière impression, indicateurs de ciblage et créations. Apple publie avec 7 jours de décalage ; chaque exécution remplace tout pour l'application ou le développeur suivi. Suivre les annonces App Store de vos concurrents : leur durée de diffusion, leurs emplacements et leur éventuel ciblage d'audience.
+
+Table: `ads`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `ad_id` | STRING | Identifiant Apple de l'annonce. Une même création reçoit un `ad_id` différent dans chaque pays. |
-| `country` | STRING | Pays où l'annonce a été diffusée (code ISO 3166-1 alpha-2, par exemple `FR`). |
-| `app_id` | INTEGER | Identifiant App Store de l'application mise en avant. |
-| `app_name` | STRING | Nom de l'application mise en avant sur l'App Store. |
+| `ad_id` (clé) | STRING | Identifiant Apple de l'annonce. Une même création reçoit un ad_id différent dans chaque pays. |
+| `country` (clé) | STRING | Pays où l'annonce a été diffusée (ISO 3166-1 alpha-2, ex. FR). |
+| `app_id` | INTEGER | Identifiant App Store de l'application promue. |
+| `app_name` | STRING | Nom de l'application promue sur l'App Store. |
 | `developer_id` | INTEGER | Identifiant App Store du développeur qui a publié l'application. |
 | `developer_name` | STRING | Nom du développeur affiché sur l'App Store. |
-| `legal_name` | STRING | Dénomination légale de l'annonceur. |
-| `placement` | STRING | Emplacement où l'annonce a été affichée : `APPSTORE_SEARCH_RESULTS`, `APPSTORE_TODAY_TAB` ou `APPSTORE_SEARCH_TAB`. |
-| `format` | STRING | Format de l'annonce, par exemple Icon + Asset Ad. |
-| `sub_format` | STRING | Sous-format de l'annonce lorsque Apple en fournit un. |
-| `first_impression_date` | DATE | Premier jour où l'annonce a été affichée dans ce pays. |
-| `last_impression_date` | DATE | Dernier jour où l'annonce a été affichée dans ce pays. Colonne de partition de la table. |
+| `legal_name` | STRING | Raison sociale de l'annonceur. |
+| `placement` | STRING | Emplacement où l'annonce a été affichée : APPSTORE_SEARCH_RESULTS, APPSTORE_TODAY_TAB ou APPSTORE_SEARCH_TAB. |
+| `format` | STRING | Format de l'annonce, par ex. Icon + Asset Ad. |
+| `sub_format` | STRING | Sous-format de l'annonce, quand Apple en fournit un. |
+| `first_impression_date` | DATE | Premier jour de diffusion de l'annonce dans ce pays, selon Apple. |
+| `last_impression_date` | DATE | Dernier jour où l'annonce a été diffusée dans ce pays. Apple publie avec 7 jours de décalage, les jours récents se remplissent donc plus tard. Colonne de partition de la table. |
 | `age_target` | BOOLEAN | True si l'annonceur a restreint l'audience par âge. |
 | `gender_target` | BOOLEAN | True si l'annonceur a restreint l'audience par genre. |
-| `location_target` | BOOLEAN | True si l'annonceur a restreint l'audience par zone géographique à l'intérieur du pays. |
-| `customer_type_target` | BOOLEAN | True si l'annonceur a ciblé un type de client (nouveaux utilisateurs, utilisateurs connus, utilisateurs de ses autres applications). |
-| `default_language_tag` | STRING | Langue par défaut de l'annonce (balise BCP 47, par exemple `fr-FR`). |
-| `default_language_display_name` | STRING | Langue par défaut de l'annonce, nom lisible (par exemple French (France)). |
-| `default_preview_device` | STRING | Appareil utilisé pour l'aperçu par défaut de l'annonce (par exemple `iphone_6_5`). |
+| `location_target` | BOOLEAN | True si l'annonceur a restreint l'audience par localisation au sein du pays. |
+| `customer_type_target` | BOOLEAN | True si l'annonceur a ciblé un type de client (nouveaux utilisateurs, utilisateurs récurrents, utilisateurs de ses autres applications). |
+| `default_language_tag` | STRING | Langue par défaut de l'annonce (balise BCP 47, ex. fr-FR). |
+| `default_language_display_name` | STRING | Langue par défaut de l'annonce, nom lisible (ex. French (France)). |
+| `default_preview_device` | STRING | Appareil utilisé pour l'aperçu par défaut de l'annonce (ex. iphone_6_5). |
 | `ad_banner` | JSON | Bannière affichée avec l'annonce : URL de l'icône de l'application et couleurs, telles que renvoyées par Apple. |
-| `ad_assets` | JSON | Créations de l'annonce (images et vidéos) avec leurs URL, leurs dimensions et leur orientation, telles que renvoyées par Apple. |
+| `ad_assets` | JSON | Créations de l'annonce (images et vidéos) avec leurs URL, tailles et orientation, telles que renvoyées par Apple. |
 | `app_icon_variations` | JSON | Icônes d'application alternatives utilisées par l'annonce, telles que renvoyées par Apple. |
-| `ad_locale_variations` | JSON | Variantes linguistiques de l'annonce, telles que renvoyées par Apple. |
+| `ad_locale_variations` | JSON | Déclinaisons linguistiques de l'annonce, telles que renvoyées par Apple. |
 
-```mermaid
-erDiagram
-    ads {
-        STRING  ad_id PK
-        STRING  country PK
-        INTEGER app_id
-        STRING  app_name
-        INTEGER developer_id
-        STRING  developer_name
-        STRING  legal_name
-        STRING  placement
-        STRING  format
-        STRING  sub_format
-        DATE    first_impression_date
-        DATE    last_impression_date "partition"
-        BOOLEAN age_target
-        BOOLEAN gender_target
-        BOOLEAN location_target
-        BOOLEAN customer_type_target
-        STRING  default_language_tag
-        STRING  default_language_display_name
-        STRING  default_preview_device
-        JSON    ad_banner
-        JSON    ad_assets
-        JSON    app_icon_variations
-        JSON    ad_locale_variations
-    }
-```
+</details>
 
-### Exemple : annonces diffusées au cours des 30 derniers jours, par application et par emplacement
 
-```sql
-SELECT
-  app_name,
-  placement,
-  COUNT(DISTINCT ad_id) AS ads
-FROM `your_dataset.ads`
-WHERE last_impression_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 30 DAY)
-GROUP BY 1, 2
-ORDER BY ads DESC
-```
-
-***
-
-<a href="https://dbdiagram.io/d/[Apple-Ads]-6b17cb4d7fe2b5c71242d188" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
-
-***
 
 ## Planification
 

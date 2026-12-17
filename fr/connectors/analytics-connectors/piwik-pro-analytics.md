@@ -49,17 +49,132 @@ Exemple :  "`5678h0td6-f434-4ggt-932j-b8767cd8d5d2`".
 
 ***
 
-## <mark style="background-color:yellow;">Pre-built reports</mark>
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-* **acquisition\_stats** : statistiques détaillées sur la performance des campagnes d'acquisition, couvrant les sources de trafic, les mots-clés et le comportement des utilisateurs (sessions, conversions, revenu, etc.).
-* **audience\_browser\_device\_stats** : statistiques sur le comportement de l'audience, segmentées par navigateur, type d'appareil et langue, incluant les sessions, les rebonds, les conversions et le revenu.
-* **pages\_stats** : statistiques de performance au niveau de la page, incluant les vues, le temps passé sur la page, les taux de rebond et de sortie.
+Ce connecteur propose 3 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-***
+### Acquisition stats
 
-<a href="https://dbdiagram.io/e/6827015c1227bdcb4e9c1c36/6827026b1227bdcb4e9c4b5b" class="button primary" data-icon="table-tree">Pre-built reports et définitions  </a>
+Statistiques détaillées sur la performance des campagnes d'acquisition.
 
-***
+Table: `acquisition_stats`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `campaign_id` (clé) | STRING | Identifiant de la campagne |
+| `campaign_content` (clé) | STRING | Contenu de la campagne |
+| `campaign_name` (clé) | STRING | Nom de la campagne |
+| `keyword` (clé) | STRING | Mot-clé de la campagne |
+| `referrer_type_id` (clé) | STRING | Identifiant du type de référent |
+| `referrer_type_name` (clé) | STRING | Libellé du type de référent |
+| `referrer_url` (clé) | STRING | URL référente |
+| `source_medium` (clé) | STRING | Source / support de trafic |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `bounces` | INTEGER | Nombre de rebonds |
+| `goal_revenue` | FLOAT | Chiffre d'affaires généré par les objectifs |
+| `revenue` | FLOAT | Chiffre d'affaires total |
+| `revenue_discount` | FLOAT | Chiffre d'affaires des remises |
+| `revenue_shipping` | FLOAT | Chiffre d'affaires de la livraison |
+| `revenue_subtotal` | FLOAT | Sous-total du chiffre d'affaires |
+| `revenue_tax` | FLOAT | Chiffre d'affaires des taxes |
+| `searches` | INTEGER | Nombre de recherches internes |
+| `sessions` | INTEGER | Nombre de sessions |
+| `session_total_site_searches` | INTEGER | Total des recherches sur le site, toutes sessions confondues |
+| `session_total_ecommerce_conversions` | INTEGER | Total des conversions e-commerce sur l'ensemble des sessions |
+| `session_total_abandoned_carts` | INTEGER | Total des paniers abandonnés sur l'ensemble des sessions |
+| `session_total_product_detail_views` | INTEGER | Total des vues de détail produit sur l'ensemble des sessions |
+| `session_total_cart_additions` | INTEGER | Total des ajouts au panier sur l'ensemble des sessions |
+| `session_total_cart_removals` | INTEGER | Total des retraits du panier sur l'ensemble des sessions |
+| `session_total_custom_events` | INTEGER | Total des événements personnalisés sur l'ensemble des sessions |
+| `session_total_time` | INTEGER | Temps de session total en secondes |
+| `session_total_outlinks` | INTEGER | Total des liens sortants sur l'ensemble des sessions |
+| `session_total_page_views` | INTEGER | Total des pages vues sur l'ensemble des sessions |
+| `visitors` | INTEGER | Nombre de visiteurs uniques |
+
+</details>
+
+### Audience browser and device stats
+
+Statistiques sur le comportement de l'audience par navigateur et appareil.
+
+Table: `audience_browser_device_stats`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `browser_name` (clé) | STRING | Nom du navigateur |
+| `browser_version` (clé) | STRING | Version du navigateur |
+| `browser_language_iso639` (clé) | STRING | Langue du navigateur (ISO 639) |
+| `device_type_id` (clé) | STRING | Identifiant du type d'appareil |
+| `device_type_name` (clé) | STRING | Libellé du type d'appareil |
+| `tracked_currency` (clé) | STRING | Devise suivie |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `bounces` | INTEGER | Nombre de rebonds |
+| `goal_revenue` | FLOAT | Chiffre d'affaires généré par les objectifs |
+| `goal_conversions` | INTEGER | Nombre de conversions d'objectifs |
+| `goal_conversion_rate` | FLOAT | Taux de conversion des objectifs |
+| `sessions` | INTEGER | Nombre de sessions |
+| `visitors` | INTEGER | Nombre de visiteurs uniques |
+
+</details>
+
+### Pages stats
+
+Statistiques de performances au niveau de la page.
+
+Table: `pages_stats`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `event_url` (clé) | STRING | URL de la page |
+| `source_medium` (clé) | STRING | Source / support de trafic |
+| `campaign_id` (clé) | STRING | Identifiant de la campagne |
+| `campaign_content` (clé) | STRING | Contenu de la campagne |
+| `campaign_name` (clé) | STRING | Nom de la campagne |
+| `keyword` (clé) | STRING | Mot-clé de la campagne |
+| `referrer_type_id` (clé) | STRING | Identifiant du type de référent |
+| `referrer_type_name` (clé) | STRING | Libellé du type de référent |
+| `device_type_id` (clé) | STRING | Identifiant du type d'appareil |
+| `device_type_name` (clé) | STRING | Libellé du type d'appareil |
+| `device_model` (clé) | STRING | Modèle de l'appareil |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `page_views` | INTEGER | Nombre de pages vues |
+| `unique_page_views` | INTEGER | Nombre de pages vues uniques |
+| `entries` | INTEGER | Nombre d'entrées sur cette page |
+| `bounce_rate_events` | FLOAT | Taux de rebond de cette page |
+| `time_on_page` | INTEGER | Temps total passé sur cette page en secondes |
+| `exit_rate` | FLOAT | Taux de sortie de cette page |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## <mark style="background-color:yellow;">Requête personnalisée</mark>
 

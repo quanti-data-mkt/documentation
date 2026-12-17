@@ -13,6 +13,14 @@ Synchronisez dans votre data warehouse les données boursières d'Alpha Vantage 
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">2</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Tables de dimensions</p><ul><li><a href="#company-overview">Company Overview</a> <code>company_overview</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Tables de faits</p><ul><li><a href="#daily-prices">Daily Prices</a> <code>daily_prices</code></li></ul></div>
+</div>
+</div>
+
 ## Prérequis
 
 * Une clé API Alpha Vantage **premium** : Daily Prices récupère l'historique complet des cours, qu'Alpha Vantage réserve aux clés premium.
@@ -62,63 +70,84 @@ erDiagram
 
 ***
 
-## Rapports disponibles
 
-### Daily Prices
+## Pre-built reports
 
-Cours d'ouverture, plus haut, plus bas, cours de clôture et volume de chaque jour, une ligne par symbole et par jour.
+Ce connecteur propose 2 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-#### Dimensions
-
-| Colonne | Type | Description |
-|---|---|---|
-| `symbol` | STRING | Symbole boursier (par exemple IBM, AAPL) (clé primaire) |
-
-#### Métriques
-
-| Colonne | Type | Description |
-|---|---|---|
-| `open` | FLOAT | Cours d'ouverture du jour |
-| `high` | FLOAT | Cours le plus haut du jour |
-| `low` | FLOAT | Cours le plus bas du jour |
-| `close` | FLOAT | Cours de clôture du jour |
-| `volume` | INTEGER | Volume d'échanges du jour (nombre d'actions échangées) |
+## Tables de dimensions
 
 ### Company Overview
 
-Données fondamentales des entreprises, une ligne par symbole : secteur, capitalisation boursière, ratios de valorisation, dividendes et objectif de cours des analystes.
+Fondamentaux de l'entreprise : secteur, capitalisation boursière, PER, BPA, dividendes, recommandations des analystes et indicateurs de valorisation.
+
+Table: `company_overview`
+
+<details open>
+<summary>Colonnes</summary>
 
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `symbol` | STRING | Symbole boursier (clé primaire) |
+| `symbol` (clé) | STRING | Symbole boursier |
 | `name` | STRING | Nom de l'entreprise |
 | `exchange` | STRING | Place boursière (NYSE, NASDAQ, etc.) |
 | `currency` | STRING | Devise de cotation (USD, EUR, etc.) |
-| `country` | STRING | Pays d'immatriculation |
+| `country` | STRING | Pays de constitution |
 | `sector` | STRING | Secteur d'activité (TECHNOLOGY, FINANCE, etc.) |
-| `industry` | STRING | Branche précise au sein du secteur |
+| `industry` | STRING | Secteur précis au sein du secteur d'activité |
 
 #### Métriques
 
 | Colonne | Type | Description |
 |---|---|---|
 | `market_capitalization` | FLOAT | Capitalisation boursière totale en USD |
-| `pe_ratio` | FLOAT | Ratio cours/bénéfices sur les douze derniers mois |
+| `pe_ratio` | FLOAT | Ratio cours/bénéfice sur les douze derniers mois |
 | `eps` | FLOAT | Bénéfice par action (TTM) |
-| `dividend_yield` | FLOAT | Rendement annuel du dividende (décimal, par exemple 0.03 = 3 %) |
+| `dividend_yield` | FLOAT | Rendement annuel du dividende (décimal, par ex. 0.03 = 3 %) |
 | `beta` | FLOAT | Bêta de marché (volatilité par rapport à l'indice de marché) |
-| `week_52_high` | FLOAT | Cours le plus haut sur 52 semaines |
-| `week_52_low` | FLOAT | Cours le plus bas sur 52 semaines |
-| `moving_avg_50d` | FLOAT | Moyenne mobile du cours sur 50 jours |
-| `moving_avg_200d` | FLOAT | Moyenne mobile du cours sur 200 jours |
-| `analyst_target_price` | FLOAT | Objectif de cours à 12 mois, consensus des analystes |
+| `week_52_high` | FLOAT | Plus haut cours sur 52 semaines |
+| `week_52_low` | FLOAT | Plus bas cours sur 52 semaines |
+| `moving_avg_50d` | FLOAT | Cours moyen mobile sur 50 jours |
+| `moving_avg_200d` | FLOAT | Cours moyen mobile sur 200 jours |
+| `analyst_target_price` | FLOAT | Cours cible consensuel des analystes à 12 mois |
 | `shares_outstanding` | FLOAT | Nombre d'actions en circulation |
-| `revenue_ttm` | FLOAT | Chiffre d'affaires total (douze derniers mois) en USD |
-| `profit_margin` | FLOAT | Marge bénéficiaire nette (décimal, par exemple 0.12 = 12 %) |
+| `revenue_ttm` | FLOAT | Chiffre d'affaires total (douze derniers mois glissants) en USD |
+| `profit_margin` | FLOAT | Marge bénéficiaire nette (décimale, par ex. 0.12 = 12 %) |
 
-***
+</details>
+
+## Tables de faits
+
+### Daily Prices
+
+Cours quotidiens OHLCV (ouverture, plus haut, plus bas, clôture, volume) des symboles boursiers configurés.
+
+Table: `daily_prices`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `symbol` (clé) | STRING | Symbole boursier (par ex. IBM, AAPL) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `open` | FLOAT | Cours d'ouverture quotidien |
+| `high` | FLOAT | Cours le plus haut du jour |
+| `low` | FLOAT | Cours le plus bas du jour |
+| `close` | FLOAT | Cours de clôture quotidien |
+| `volume` | INTEGER | Volume d'échanges quotidien (nombre d'actions échangées) |
+
+</details>
+
+
 
 ## Planification
 

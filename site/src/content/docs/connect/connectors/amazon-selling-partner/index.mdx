@@ -13,6 +13,13 @@ Sync your Amazon Seller Central data (orders, order lines, finances, FBA invento
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">13</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Pre-built reports</p><ul><li><a href="#account-financials">Account Financials</a> <code>account_financials</code></li><li><a href="#fba-customer-returns">FBA Customer Returns</a> <code>fba_customer_returns</code></li><li><a href="#fba-inventory">FBA Inventory</a> <code>fba_inventory</code></li><li><a href="#order-item-financials">Order Item Financials</a> <code>order_item_financials</code></li><li><a href="#order-items">Order Items</a> <code>order_items</code></li><li><a href="#order-metrics">Order Metrics</a> <code>order_metrics</code></li><li><a href="#orders">Orders</a> <code>orders</code></li><li><a href="#purchase-order-items">Purchase Order Items</a> <code>purchase_order_items</code></li><li><a href="#purchase-orders">Purchase Orders</a> <code>purchase_orders</code></li><li><a href="#sales--traffic-by-asin">Sales & Traffic by ASIN</a> <code>sales_traffic_by_asin</code></li><li><a href="#sales--traffic-by-date">Sales & Traffic by Date</a> <code>sales_traffic_by_date</code></li><li><a href="#search-query-performance-weekly">Search Query Performance (weekly)</a> <code>search_query_performance</code></li><li><a href="#search-terms">Search Terms</a> <code>search_terms</code></li></ul></div>
+</div>
+</div>
+
 ## Prerequisites
 
 * An Amazon **Seller Central** or **Vendor Central** account.
@@ -138,44 +145,171 @@ erDiagram
 
 ***
 
-## Available Reports
 
-### Orders (Seller)
+## Pre-built reports
 
-One row per Amazon order.
+This connector comes with 13 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
+
+:::caution
+**Requires the Brand Analytics permission.** These reports need the *Brand Analytics* role on the QUANTI: application. Accounts connected before December 2026 must be re-authorized (**Reinstall** in the connector settings) to get it. Amazon may take one to two hours to activate it after the re-authorization: a report refused with a 403 error in the meantime is expected.
+:::
+
+:::note
+**Weekly table.** Amazon does not provide this report by day. A week runs from **Sunday to Saturday**: `start_date` (the row date) is the Sunday, `end_date` the Saturday. Only finished weeks are loaded, and every daily sync reloads the weeks of its date range, so late corrections from Amazon are picked up.
+
+To compare with the daily tables, group them by Amazon week: `DATE_TRUNC(date, WEEK(SUNDAY))`. Shares and rates must be recomputed from the counts, never summed. Requires a brand enrolled in **Amazon Brand Registry**.
+:::
+
+### Account Financials
+
+One row per account-level amount not tied to an order: FBA storage and other service fees, reimbursements and adjustments, by posted date. Region-wide fees land on a single marketplace of the region.
+
+Table: `account_financials`
+
+<details open>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `amazon_order_id` | STRING | Amazon-defined order identifier (primary key) |
-| `purchase_date` | TIMESTAMP | Date the order was placed |
-| `last_update_date` | TIMESTAMP | Date the order was last updated |
-| `order_status` | STRING | Current status of the order (Pending, Unshipped, Shipped, Canceled…) |
-| `fulfillment_channel` | STRING | Fulfillment source: AFN (Amazon) or MFN (Merchant) |
-| `sales_channel` | STRING | Sales channel where the order was placed |
-| `ship_service_level` | STRING | Shipping service tier selected by the buyer |
-| `order_total_currency_code` | STRING | Currency code of the order total |
-| `payment_method` | STRING | Payment method used for the order (Other, COD, CVS) |
-| `marketplace_id` | STRING | Amazon marketplace identifier where the order was placed |
+| `line_id` (key) | STRING | Technical key of the amount row: event, date, fee type, store, reason, order, SKU and rank |
+| `event_type` | STRING | Financial event type: ServiceFee or Adjustment |
+| `posted_date` | TIMESTAMP | Date and time the event was posted (service fees: the posting day at midnight UTC, Amazon gives no time) |
+| `store_name` | STRING | Store of the event as given by Amazon |
+| `reason` | STRING | Service fee reason or adjustment type (FBAInventoryReimbursement...) |
+| `fee_type` | STRING | Fee type (FBAStorageFee, Subscription...) or adjustment type |
+| `amazon_order_id` | STRING | Order the service fee relates to, when given |
+| `seller_sku` | STRING | Seller SKU, when given |
+| `fn_sku` | STRING | Fulfillment network SKU, when given |
+| `asin` | STRING | Amazon Standard Identification Number, when given |
+| `description` | STRING | Fee description or product description |
+| `transaction_number` | STRING | Amazon transaction number of the adjusted item |
+| `currency` | STRING | Currency of the amount |
 
 #### Metrics
 
 | Column | Type | Description |
 |---|---|---|
-| `order_total_amount` | FLOAT | Total order amount |
-| `number_of_items_shipped` | INTEGER | Number of items that have been shipped |
-| `number_of_items_unshipped` | INTEGER | Number of items that have not yet been shipped |
+| `quantity` | INTEGER | Units of the adjusted item |
+| `amount` | FLOAT | Signed amount: money received is positive, fees are negative |
 
-### Order Items (Seller)
+</details>
 
-One row per order line, with SKU, ASIN, price, tax and shipping country, by purchase date.
+### FBA Customer Returns
+
+One row per unit returned to an Amazon fulfillment center, with its condition and reason, by return date. Region-wide: the rows land on a single marketplace of the region.
+
+Table: `fba_customer_returns`
+
+<details open>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `order_item_id` | STRING | Amazon-defined identifier of the order line (primary key) |
+| `license_plate_number` (key) | STRING | Identifier of the returned unit at the fulfillment center |
+| `return_date` | TIMESTAMP | Date and time of the return |
+| `order_id` | STRING | Amazon order identifier, joins order_items.amazon_order_id |
+| `sku` | STRING | Seller SKU of the returned item |
+| `asin` | STRING | Amazon Standard Identification Number |
+| `fnsku` | STRING | Fulfillment network SKU |
+| `product_name` | STRING | Name of the product |
+| `fulfillment_center_id` | STRING | Fulfillment center that received the return |
+| `detailed_disposition` | STRING | Condition of the returned unit (SELLABLE, DEFECTIVE, CUSTOMER_DAMAGED...) |
+| `reason` | STRING | Return reason given by the customer |
+| `status` | STRING | Status of the return |
+| `customer_comments` | STRING | Comment left by the customer |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `quantity` | INTEGER | Units returned |
+
+</details>
+
+### FBA Inventory
+
+Snapshot of FBA inventory levels per SKU and ASIN, appended at each sync: a day can hold several snapshots, keep the latest _quanti_loaded_at. With Pan-European FBA, every EU marketplace returns the same pooled stock: do not sum marketplaces.
+
+Table: `fba_inventory`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `asin` (key) | STRING | Amazon Standard Identification Number of the product |
+| `fn_sku` (key) | STRING | Fulfillment network SKU identifier assigned by Amazon |
+| `seller_sku` (key) | STRING | Seller-assigned SKU of the item |
+| `condition` | STRING | Condition of the item (NewItem, UsedGood, etc.) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `total_quantity` | INTEGER | Total number of units in inbound shipment or fulfillment centers |
+| `fulfillable_quantity` | INTEGER | Units available for picking and shipping to customers |
+| `inbound_working_quantity` | INTEGER | Units in notified inbound shipments that have not yet been received |
+| `inbound_shipped_quantity` | INTEGER | Units in shipments with a tracking number provided |
+| `reserved_quantity_total` | INTEGER | Total units reserved and not available for purchase |
+
+</details>
+
+### Order Item Financials
+
+One row per amount of the order financial events (shipments, refunds, claims, chargebacks): price, tax, Amazon and FBA fees, promotions, by posted date.
+
+Table: `order_item_financials`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `line_id` (key) | STRING | Technical key of the amount row: event, order, item, posted date, category, type and rank |
+| `event_type` | STRING | Financial event type: Shipment, Refund, GuaranteeClaim, Chargeback |
+| `posted_date` | TIMESTAMP | Date and time the event was posted to the seller account |
+| `amazon_order_id` | STRING | Amazon-defined order identifier, joins order_items.amazon_order_id |
+| `seller_order_id` | STRING | Seller-defined order identifier |
+| `order_item_id` | STRING | Amazon-defined order line identifier, joins order_items.order_item_id (empty for order-level amounts) |
+| `order_adjustment_item_id` | STRING | Identifier of the refunded or adjusted line (refunds, claims, chargebacks) |
+| `seller_sku` | STRING | Seller SKU of the item, joins order_items.sku |
+| `marketplace_name` | STRING | Marketplace of the event (Amazon.fr, Amazon.de...) |
+| `quantity` | INTEGER | Units shipped or refunded on the item. Repeated on every amount row of the item: do not sum it across rows |
+| `amount_category` | STRING | Kind of amount: charge, charge_adjustment, fee, fee_adjustment, promotion, promotion_adjustment, tax_withheld, direct_payment, points |
+| `amount_type` | STRING | Amazon amount type: Principal, Tax, Commission, FBAPerUnitFulfillmentFee... |
+| `promotion_id` | STRING | Identifier of the promotion, for promotion rows |
+| `currency` | STRING | Currency of the amount |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `amount` | FLOAT | Signed amount: money received is positive, fees and refunds are negative |
+
+</details>
+
+### Order Items
+
+One row per order line, with SKU, ASIN, price, tax and shipping country, by purchase date.
+
+Table: `order_items`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `order_item_id` (key) | STRING | Amazon-defined identifier of the order line |
 | `amazon_order_id` | STRING | Amazon-defined order identifier |
 | `merchant_order_id` | STRING | Seller-defined order identifier |
 | `purchase_date` | TIMESTAMP | Date and time the order was placed |
@@ -208,15 +342,22 @@ One row per order line, with SKU, ASIN, price, tax and shipping country, by purc
 | `item_promotion_discount` | FLOAT | Promotion discount applied to the item price |
 | `ship_promotion_discount` | FLOAT | Promotion discount applied to the shipping price |
 
-### Order Metrics (Seller)
+</details>
 
-Aggregated sales figures per time interval.
+### Order Metrics
+
+Daily aggregated sales metrics: units sold, order count, and revenue.
+
+Table: `order_metrics`
+
+<details open>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `interval` | STRING | Time interval covered by the entry, ISO 8601 format (primary key) |
+| `interval` (key) | STRING | Time interval covered by this metric entry (ISO 8601 interval format) |
 | `average_unit_price_currency_code` | STRING | Currency code of the average unit price |
 | `total_sales_currency_code` | STRING | Currency code of total sales |
 
@@ -230,129 +371,179 @@ Aggregated sales figures per time interval.
 | `average_unit_price_amount` | FLOAT | Average selling price per unit during the interval |
 | `total_sales_amount` | FLOAT | Total sales revenue during the interval |
 
-### Order Item Financials (Seller)
+</details>
 
-One row per amount of the order financial events (shipments, refunds, claims, chargebacks): price, tax, Amazon and FBA fees, promotions, by posted date. Amounts are signed: money received is positive, fees and refunds are negative.
+### Orders
+
+Daily list of orders created on the seller's Amazon marketplace.
+
+Table: `orders`
+
+<details open>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `line_id` | STRING | Technical key of the amount row: event, order, item, posted date, category, type and rank (primary key) |
-| `event_type` | STRING | Financial event type: Shipment, Refund, GuaranteeClaim, Chargeback |
-| `posted_date` | TIMESTAMP | Date and time the event was posted to the seller account |
-| `amazon_order_id` | STRING | Amazon-defined order identifier, joins order_items.amazon_order_id |
-| `seller_order_id` | STRING | Seller-defined order identifier |
-| `order_item_id` | STRING | Amazon-defined order line identifier, joins order_items.order_item_id (empty for order-level amounts) |
-| `order_adjustment_item_id` | STRING | Identifier of the refunded or adjusted line (refunds, claims, chargebacks) |
-| `seller_sku` | STRING | Seller SKU of the item, joins order_items.sku |
-| `marketplace_name` | STRING | Marketplace of the event (Amazon.fr, Amazon.de...) |
-| `quantity` | INTEGER | Units shipped or refunded on the item. Repeated on every amount row of the item: do not sum it across rows |
-| `amount_category` | STRING | Kind of amount: charge, charge_adjustment, fee, fee_adjustment, promotion, promotion_adjustment, tax_withheld, direct_payment, points |
-| `amount_type` | STRING | Amazon amount type: Principal, Tax, Commission, FBAPerUnitFulfillmentFee... |
-| `promotion_id` | STRING | Identifier of the promotion, for promotion rows |
-| `currency` | STRING | Currency of the amount |
+| `amazon_order_id` (key) | STRING | Amazon-defined order identifier |
+| `purchase_date` | TIMESTAMP | Date the order was placed (ISO 8601) |
+| `last_update_date` | TIMESTAMP | Date the order was last updated (ISO 8601) |
+| `order_status` | STRING | Current status of the order (Pending, Unshipped, Shipped, Canceled, etc.) |
+| `fulfillment_channel` | STRING | Fulfillment source: AFN (Amazon) or MFN (Merchant) |
+| `sales_channel` | STRING | Sales channel where the order was placed |
+| `ship_service_level` | STRING | Shipping service tier selected by the buyer |
+| `order_total_currency_code` | STRING | Currency code of the order total (e.g. USD, EUR) |
+| `payment_method` | STRING | Payment method used for the order (Other, COD, CVS) |
+| `marketplace_id` | STRING | Amazon marketplace identifier where the order was placed |
 
 #### Metrics
 
 | Column | Type | Description |
 |---|---|---|
-| `amount` | FLOAT | Signed amount: money received is positive, fees and refunds are negative |
+| `order_total_amount` | FLOAT | Total order amount (monetary value as string-encoded decimal) |
+| `number_of_items_shipped` | INTEGER | Number of items that have been shipped |
+| `number_of_items_unshipped` | INTEGER | Number of items that have not yet been shipped |
 
-### Account Financials (Seller)
+</details>
 
-One row per account-level amount not tied to an order (FBA storage and other service fees, reimbursements, adjustments), by posted date. Region-wide fees are attached to a single marketplace of the region.
+### Purchase Order Items
+
+Line items within vendor purchase orders: ASIN, vendor SKU, ordered quantity and unit cost.
+
+Table: `purchase_order_items`
+
+<details open>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `line_id` | STRING | Technical key of the amount row: event, date, fee type, store, reason, order, SKU and rank (primary key) |
-| `event_type` | STRING | Financial event type: ServiceFee or Adjustment |
-| `posted_date` | TIMESTAMP | Date and time the event was posted (service fees: the posting day at midnight UTC, Amazon gives no time) |
-| `store_name` | STRING | Store of the event as given by Amazon |
-| `reason` | STRING | Service fee reason or adjustment type (FBAInventoryReimbursement...) |
-| `fee_type` | STRING | Fee type (FBAStorageFee, Subscription...) or adjustment type |
-| `amazon_order_id` | STRING | Order the service fee relates to, when given |
-| `seller_sku` | STRING | Seller SKU, when given |
-| `fn_sku` | STRING | Fulfillment network SKU, when given |
-| `asin` | STRING | Amazon Standard Identification Number, when given |
-| `description` | STRING | Fee description or product description |
-| `transaction_number` | STRING | Amazon transaction number of the adjusted item |
-| `currency` | STRING | Currency of the amount |
+| `purchase_order_number` (key) | STRING | Purchase order number (foreign key to purchase_orders table) |
+| `purchase_order_date` | TIMESTAMP | Date and time when the parent purchase order was created (ISO 8601) |
+| `item_sequence_number` (key) | STRING | Sequence number of the item within the purchase order |
+| `amazon_product_identifier` | STRING | Amazon Standard Identification Number (ASIN) of the product |
+| `vendor_product_identifier` | STRING | Vendor-assigned product identifier (SKU or EAN) |
+| `ordered_quantity_unit_of_measure` | STRING | Unit of measure for the ordered quantity (Cases, Eaches, etc.) |
+| `ordered_quantity_unit_size` | INTEGER | Number of individual units per ordered unit (e.g. units per case) |
+| `is_back_order_allowed` | BOOLEAN | Indicates whether the item can be fulfilled on backorder |
+| `net_cost_currency_code` | STRING | Currency code for the net cost (e.g. USD, EUR) |
+| `list_price_currency_code` | STRING | Currency code for the list price |
 
 #### Metrics
 
 | Column | Type | Description |
 |---|---|---|
-| `quantity` | INTEGER | Units of the adjusted item |
-| `amount` | FLOAT | Signed amount: money received is positive, fees are negative |
+| `ordered_quantity_amount` | INTEGER | Number of units ordered by Amazon |
+| `net_cost_amount` | FLOAT | Net cost per unit agreed between vendor and Amazon |
+| `list_price_amount` | FLOAT | List price per unit |
 
-### FBA Inventory (Seller)
+</details>
 
-Current stock held in Amazon fulfillment centers, one row per product.
+### Purchase Orders
+
+Vendor purchase orders from Amazon Buyer: order state, payment method and party identifiers.
+
+Table: `purchase_orders`
+
+<details open>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `asin` | STRING | Amazon Standard Identification Number of the product (primary key) |
-| `fn_sku` | STRING | Fulfillment network SKU assigned by Amazon (primary key) |
-| `seller_sku` | STRING | Seller-assigned SKU of the item (primary key) |
-| `condition` | STRING | Condition of the item (NewItem, UsedGood…) |
+| `purchase_order_number` (key) | STRING | Unique purchase order number assigned by Amazon |
+| `purchase_order_state` | STRING | Current state of the purchase order (New, Acknowledged, Closed) |
+| `purchase_order_date` | TIMESTAMP | Date and time when the purchase order was created (ISO 8601) |
+| `purchase_order_changed_date` | TIMESTAMP | Date and time when the purchase order was last modified |
+| `purchase_order_state_changed_date` | TIMESTAMP | Date and time when the purchase order state last changed |
+| `purchase_order_type` | STRING | Type of purchase order (RegularOrder, ConsignedOrder, NewProductIntroduction, RushOrder, DropShip) |
+| `payment_method` | STRING | Payment method for the order (Invoice, Consignment, CreditCard, Prepaid) |
+| `buying_party_id` | STRING | Identifier of the buying party (Amazon) |
+| `selling_party_id` | STRING | Identifier of the selling party (vendor) |
+| `ship_to_party_id` | STRING | Identifier of the ship-to party (Amazon fulfillment center) |
+| `bill_to_party_id` | STRING | Identifier of the bill-to party |
+| `ship_window` | STRING | Expected ship window as ISO 8601 interval (start--end) |
+| `delivery_window` | STRING | Expected delivery window as ISO 8601 interval (start--end) |
+
+</details>
+
+### Sales & Traffic by ASIN
+
+One row per day and child ASIN with traffic or sales: units, ordered product sales, sessions, page views, buy box percentage and unit session percentage (conversion), B2B included. From Amazon's Sales and Traffic business report. Percentages are already computed by Amazon: recompute them from the counts when grouping days, never sum them.
+
+Table: `sales_traffic_by_asin`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Day of the data (marketplace's Amazon reporting day). |
+| `parent_asin` | STRING | The Amazon Standard Identification Number of the parent product. |
+| `child_asin` (key) | STRING | The Amazon Standard Identification Number of the child product. |
+| `ordered_product_sales_currency_code` | STRING | Currency of ordered_product_sales_amount (ISO 4217). |
+| `ordered_product_sales_b2b_currency_code` | STRING | Currency of ordered_product_sales_b2b_amount (ISO 4217). |
+| `browser_session_percentage` | FLOAT | The percentage of browser sessions that contain at least one page view for a particular SKU/ASIN relative to the total number of browser sessions for all products. |
+| `browser_session_percentage_b2b` | FLOAT | The percentage of browser sessions that contain at least one page view by an Amazon Business customer for a particular SKU/ASIN relative to the total number of browser sessions by Amazon Business customers for all products. |
+| `mobile_app_session_percentage` | FLOAT | The percentage of mobile app sessions that contain at least one page view for a particular SKU/ASIN relative to the total number of mobile app sessions for all products. |
+| `mobile_app_session_percentage_b2b` | FLOAT | The percentage of mobile app sessions that contain at least one page view by an Amazon Business customer for a particular SKU/ASIN relative to the total number of mobile app sessions by Amazon Business customers for all products. |
+| `session_percentage` | FLOAT | The percentage of sessions that contain at least one page view for a particular SKU/ASIN relative to the total number of sessions for all products. |
+| `session_percentage_b2b` | FLOAT | The percentage of sessions that contain at least one page view by an Amazon Business customer for a particular SKU/ASIN relative to the total number of sessions by Amazon Business customers for all products. |
+| `browser_page_views_percentage` | FLOAT | The percentage of browser views that a particular SKU/ASIN receives relative to the total number of mobile page views for all products. |
+| `browser_page_views_percentage_b2b` | FLOAT | The percentage of browser views by Amazon Business customers that a particular SKU/ASIN receives relative to the total number of mobile page views by Amazon Business customers for all products. |
+| `mobile_app_page_views_percentage` | FLOAT | The percentage of mobile page views that a particular SKU/ASIN receives relative to the total number of mobile page views for all products. |
+| `mobile_app_page_views_percentage_b2b` | FLOAT | The percentage of mobile page views by Amazon Business customers that a particular SKU/ASIN receives relative to the total number of mobile page views by Amazon Business customers for all products. |
+| `page_views_percentage` | FLOAT | The percentage of page views that a particular SKU/ASIN receives relative to the total number of page views for all products. |
+| `page_views_percentage_b2b` | FLOAT | The percentage of page views by Amazon Business customers that a particular SKU/ASIN receives relative to the total number of page views by Amazon Business customers for all products. |
+| `buy_box_percentage` | FLOAT | The percentage of page views where the buy box (the add to shopping cart link) appeared on the page for customers to add your product to their cart. |
+| `buy_box_percentage_b2b` | FLOAT | The percentage of page views by Amazon Business customers where the buy box (the add to shopping cart link) appeared on the page for customers to add your product to their cart. |
+| `unit_session_percentage` | FLOAT | The percentage conversion metric indicating how many units were purchased relative to the number of people who viewed the products, calculated by dividing unitsOrdered by sessions. |
+| `unit_session_percentage_b2b` | FLOAT | The percentage conversion metric indicating how many units were purchased by Amazon Business customers relative to the number of Amazon Business customers who viewed the products, calculated by dividing unitsOrderedB2B by sessions. |
 
 #### Metrics
 
 | Column | Type | Description |
 |---|---|---|
-| `total_quantity` | INTEGER | Total units inbound or in fulfillment centers |
-| `fulfillable_quantity` | INTEGER | Units available for picking and shipping to customers |
-| `inbound_working_quantity` | INTEGER | Units in notified inbound shipments not yet received |
-| `inbound_shipped_quantity` | INTEGER | Units in shipments with a tracking number |
-| `reserved_quantity_total` | INTEGER | Units reserved and not available for purchase |
+| `units_ordered` | INTEGER | The number of units ordered. |
+| `units_ordered_b2b` | INTEGER | The number of units ordered by Amazon Business customers. |
+| `ordered_product_sales_amount` | FLOAT | The amount of ordered product sales, calculated by multiplying the price of products and the number of units sold for the selected time period. |
+| `ordered_product_sales_b2b_amount` | FLOAT | The amount of ordered product sales to Amazon Business customers, calculated by multiplying the price of products and the number of units sold for the selected time period. |
+| `total_order_items` | INTEGER | The number of items that were ordered for the selected time period. |
+| `total_order_items_b2b` | INTEGER | The number of items that were ordered by Amazon Business customers for the selected time period. |
+| `browser_sessions` | INTEGER | Browser sessions are visits to your Amazon.com browser pages by any user. |
+| `browser_sessions_b2b` | INTEGER | Browser B2B sessions are visits to your Amazon.com browser pages by an Amazon Business customer. |
+| `mobile_app_sessions` | INTEGER | Mobile app sessions are visits to your Amazon.com mobile app pages by any user. |
+| `mobile_app_sessions_b2b` | INTEGER | Mobile app B2B sessions are visits to your Amazon.com mobile app pages by an Amazon Business customer. |
+| `sessions` | INTEGER | Sessions are visits to your Amazon.com pages using mobile app or browser by any user. |
+| `sessions_b2b` | INTEGER | B2B sessions are visits to your Amazon.com pages by Amazon Business customers using mobile app or browser. |
+| `browser_page_views` | INTEGER | Browser page views are the number of times any user visited your Amazon.com browser pages for the selected time period. |
+| `browser_page_views_b2b` | INTEGER | Browser page views are the number of times an Amazon Business customer visited your Amazon.com browser pages for the selected time period. |
+| `mobile_app_page_views` | INTEGER | Mobile app page views are the number of times any user visited your Amazon.com mobile app pages for the selected time period. |
+| `mobile_app_page_views_b2b` | INTEGER | Mobile app B2B page views are the number of times an Amazon Business customer visited your Amazon.com mobile app pages for the selected time period. |
+| `page_views` | INTEGER | Page views are the number of times any user visited your Amazon.com pages using browser or mobile app for the selected time period. |
+| `page_views_b2b` | INTEGER | B2B page views are the number of times an Amazon Business customer visited your Amazon.com pages using browser or mobile app for the selected time period. |
 
-### FBA Customer Returns (Seller)
+</details>
 
-One row per unit returned to an Amazon fulfillment center, with its condition and reason, by return date. Region-wide: the rows are attached to a single marketplace of the region.
+### Sales & Traffic by Date
 
-#### Dimensions
+One row per day for the whole catalogue of the marketplace: sales (units, ordered product sales, refunds, B2B) and traffic (sessions, page views, buy box percentage, conversion). From Amazon's Sales and Traffic business report. Percentages and averages are already computed by Amazon: recompute them from the counts when grouping days, never sum them.
 
-| Column | Type | Description |
-|---|---|---|
-| `license_plate_number` | STRING | Identifier of the returned unit at the fulfillment center (primary key) |
-| `return_date` | TIMESTAMP | Date and time of the return |
-| `order_id` | STRING | Amazon order identifier, joins order_items.amazon_order_id |
-| `sku` | STRING | Seller SKU of the returned item |
-| `asin` | STRING | Amazon Standard Identification Number |
-| `fnsku` | STRING | Fulfillment network SKU |
-| `product_name` | STRING | Name of the product |
-| `fulfillment_center_id` | STRING | Fulfillment center that received the return |
-| `detailed_disposition` | STRING | Condition of the returned unit (SELLABLE, DEFECTIVE, CUSTOMER_DAMAGED...) |
-| `reason` | STRING | Return reason given by the customer |
-| `status` | STRING | Status of the return |
-| `customer_comments` | STRING | Comment left by the customer |
+Table: `sales_traffic_by_date`
 
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `quantity` | INTEGER | Units returned |
-
-:::caution
-**Requires the Brand Analytics permission.** These reports need the *Brand Analytics* role on the QUANTI: application. Accounts connected before December 2026 must be re-authorized (**Reinstall** in the connector settings) to get it. Amazon may take one to two hours to activate it after the re-authorization: a report refused with a 403 error in the meantime is expected.
-:::
-
-### Sales & Traffic by Date (Seller)
-
-One row per day for the whole catalogue of the marketplace: sales (units, ordered product sales, refunds, B2B) and traffic (sessions, page views, buy box percentage, conversion). Source: Amazon's Sales and Traffic business report.
-
-Percentages and averages are computed by Amazon for the day: recompute them from the counts when you group several days, never sum them.
+<details open>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `date` | DATE | Day of the data (marketplace's Amazon reporting day). (primary key) |
+| `date` (key) | DATE | Day of the data (marketplace's Amazon reporting day). |
 | `ordered_product_sales_currency_code` | STRING | Currency of ordered_product_sales_amount (ISO 4217). |
 | `ordered_product_sales_b2b_currency_code` | STRING | Currency of ordered_product_sales_b2b_amount (ISO 4217). |
 | `average_sales_per_order_item_amount` | FLOAT | The average ordered product sales, calculated by dividing orderedProductSales by totalOrderItems for the selected time period. |
@@ -409,87 +600,16 @@ Percentages and averages are computed by Amazon for the day: recompute them from
 | `feedback_received` | INTEGER | The number of customer feedback received in the selected time period. |
 | `negative_feedback_received` | INTEGER | The number of negative customer feedback received in the selected time period. |
 
-### Sales & Traffic by ASIN (Seller)
+</details>
 
-One row per day and child ASIN with traffic or sales: units, ordered product sales, sessions, page views, buy box percentage and unit session percentage (conversion), B2B included.
+### Search Query Performance (weekly)
 
-Percentages are computed by Amazon for the day: recompute them from the counts when you group several days, never sum them.
+WEEKLY table: Amazon does not provide this report by day. One row per ASIN and search query for each Sunday to Saturday week: search volume, then impressions, clicks, cart adds and purchases of the ASIN against the whole search query (counts, shares, rates, median prices). The row date (_quanti_date) is the Sunday that starts the week (start_date), end_date is its Saturday. Only finished weeks are loaded; every daily sync reloads the weeks of its date range (delete and re-insert), so late corrections from Amazon are picked up. To compare with daily tables, group them by Amazon week: DATE_TRUNC(date, WEEK(SUNDAY)). Shares and rates must be recomputed from the counts, never summed. Requires the Brand Analytics role and a brand enrolled in Amazon Brand Registry.
 
-#### Dimensions
+Table: `search_query_performance`
 
-| Column | Type | Description |
-|---|---|---|
-| `date` | DATE | Day of the data (marketplace's Amazon reporting day). |
-| `parent_asin` | STRING | The Amazon Standard Identification Number of the parent product. |
-| `child_asin` | STRING | The Amazon Standard Identification Number of the child product. (primary key) |
-| `ordered_product_sales_currency_code` | STRING | Currency of ordered_product_sales_amount (ISO 4217). |
-| `ordered_product_sales_b2b_currency_code` | STRING | Currency of ordered_product_sales_b2b_amount (ISO 4217). |
-| `browser_session_percentage` | FLOAT | The percentage of browser sessions that contain at least one page view for a particular SKU/ASIN relative to the total number of browser sessions for all products. |
-| `browser_session_percentage_b2b` | FLOAT | The percentage of browser sessions that contain at least one page view by an Amazon Business customer for a particular SKU/ASIN relative to the total number of browser sessions by Amazon Business customers for all products. |
-| `mobile_app_session_percentage` | FLOAT | The percentage of mobile app sessions that contain at least one page view for a particular SKU/ASIN relative to the total number of mobile app sessions for all products. |
-| `mobile_app_session_percentage_b2b` | FLOAT | The percentage of mobile app sessions that contain at least one page view by an Amazon Business customer for a particular SKU/ASIN relative to the total number of mobile app sessions by Amazon Business customers for all products. |
-| `session_percentage` | FLOAT | The percentage of sessions that contain at least one page view for a particular SKU/ASIN relative to the total number of sessions for all products. |
-| `session_percentage_b2b` | FLOAT | The percentage of sessions that contain at least one page view by an Amazon Business customer for a particular SKU/ASIN relative to the total number of sessions by Amazon Business customers for all products. |
-| `browser_page_views_percentage` | FLOAT | The percentage of browser views that a particular SKU/ASIN receives relative to the total number of mobile page views for all products. |
-| `browser_page_views_percentage_b2b` | FLOAT | The percentage of browser views by Amazon Business customers that a particular SKU/ASIN receives relative to the total number of mobile page views by Amazon Business customers for all products. |
-| `mobile_app_page_views_percentage` | FLOAT | The percentage of mobile page views that a particular SKU/ASIN receives relative to the total number of mobile page views for all products. |
-| `mobile_app_page_views_percentage_b2b` | FLOAT | The percentage of mobile page views by Amazon Business customers that a particular SKU/ASIN receives relative to the total number of mobile page views by Amazon Business customers for all products. |
-| `page_views_percentage` | FLOAT | The percentage of page views that a particular SKU/ASIN receives relative to the total number of page views for all products. |
-| `page_views_percentage_b2b` | FLOAT | The percentage of page views by Amazon Business customers that a particular SKU/ASIN receives relative to the total number of page views by Amazon Business customers for all products. |
-| `buy_box_percentage` | FLOAT | The percentage of page views where the buy box (the add to shopping cart link) appeared on the page for customers to add your product to their cart. |
-| `buy_box_percentage_b2b` | FLOAT | The percentage of page views by Amazon Business customers where the buy box (the add to shopping cart link) appeared on the page for customers to add your product to their cart. |
-| `unit_session_percentage` | FLOAT | The percentage conversion metric indicating how many units were purchased relative to the number of people who viewed the products, calculated by dividing unitsOrdered by sessions. |
-| `unit_session_percentage_b2b` | FLOAT | The percentage conversion metric indicating how many units were purchased by Amazon Business customers relative to the number of Amazon Business customers who viewed the products, calculated by dividing unitsOrderedB2B by sessions. |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `units_ordered` | INTEGER | The number of units ordered. |
-| `units_ordered_b2b` | INTEGER | The number of units ordered by Amazon Business customers. |
-| `ordered_product_sales_amount` | FLOAT | The amount of ordered product sales, calculated by multiplying the price of products and the number of units sold for the selected time period. |
-| `ordered_product_sales_b2b_amount` | FLOAT | The amount of ordered product sales to Amazon Business customers, calculated by multiplying the price of products and the number of units sold for the selected time period. |
-| `total_order_items` | INTEGER | The number of items that were ordered for the selected time period. |
-| `total_order_items_b2b` | INTEGER | The number of items that were ordered by Amazon Business customers for the selected time period. |
-| `browser_sessions` | INTEGER | Browser sessions are visits to your Amazon.com browser pages by any user. |
-| `browser_sessions_b2b` | INTEGER | Browser B2B sessions are visits to your Amazon.com browser pages by an Amazon Business customer. |
-| `mobile_app_sessions` | INTEGER | Mobile app sessions are visits to your Amazon.com mobile app pages by any user. |
-| `mobile_app_sessions_b2b` | INTEGER | Mobile app B2B sessions are visits to your Amazon.com mobile app pages by an Amazon Business customer. |
-| `sessions` | INTEGER | Sessions are visits to your Amazon.com pages using mobile app or browser by any user. |
-| `sessions_b2b` | INTEGER | B2B sessions are visits to your Amazon.com pages by Amazon Business customers using mobile app or browser. |
-| `browser_page_views` | INTEGER | Browser page views are the number of times any user visited your Amazon.com browser pages for the selected time period. |
-| `browser_page_views_b2b` | INTEGER | Browser page views are the number of times an Amazon Business customer visited your Amazon.com browser pages for the selected time period. |
-| `mobile_app_page_views` | INTEGER | Mobile app page views are the number of times any user visited your Amazon.com mobile app pages for the selected time period. |
-| `mobile_app_page_views_b2b` | INTEGER | Mobile app B2B page views are the number of times an Amazon Business customer visited your Amazon.com mobile app pages for the selected time period. |
-| `page_views` | INTEGER | Page views are the number of times any user visited your Amazon.com pages using browser or mobile app for the selected time period. |
-| `page_views_b2b` | INTEGER | B2B page views are the number of times an Amazon Business customer visited your Amazon.com pages using browser or mobile app for the selected time period. |
-
-### Search Terms (Seller)
-
-One row per day, department, search term and clicked ASIN, kept only when the clicked ASIN is one of yours (child or parent ASIN with traffic or sales that day). For each search term, Amazon gives its search frequency rank and the click and conversion shares of the top 3 clicked products.
-
-Requires a brand enrolled in **Amazon Brand Registry**. Shares and ranks only, no absolute volumes: days cannot be added up into a week.
-
-| Column | Type | Description |
-|---|---|---|
-| `date` | DATE | Day of the data (marketplace's Amazon reporting day). |
-| `department_name` | STRING | The name of the Amazon search department the searchTerm was searched within. (primary key) |
-| `search_term` | STRING | The term the customer used when searching for products. (primary key) |
-| `search_frequency_rank` | INTEGER | The relative ranking of the searchTerm within a departmentName based on frequency of searches for the specified reportPeriod. |
-| `clicked_asin` | STRING | The Amazon Standard Identification Number of a product that the customer clicked on after using the searchTerm within a departmentName. (primary key) |
-| `click_share_rank` | INTEGER | The relative ranking of the clickedAsin based on clickShare. |
-| `click_share` | FLOAT | The fraction of clicks that the product received compared to the total clicks for the searchTerm within the departmentName for the specified reportPeriod. |
-| `conversion_share` | FLOAT | The fraction of conversions that the product achieved in comparison to the total conversions that resulted from the departmentName and searchTerm in the respective reportPeriod. |
-
-### Search Query Performance (Seller, weekly)
-
-One row per ASIN and search query for each week: search volume, then impressions, clicks, cart adds and purchases of your ASIN against the whole search query (counts, shares, rates, median prices).
-
-:::note
-**Weekly table.** Amazon does not provide this report by day. A week runs from **Sunday to Saturday**: `start_date` (the row date) is the Sunday, `end_date` the Saturday. Only finished weeks are loaded, and every daily sync reloads the weeks of its date range, so late corrections from Amazon are picked up.
-
-To compare with the daily tables, group them by Amazon week: `DATE_TRUNC(date, WEEK(SUNDAY))`. Shares and rates must be recomputed from the counts, never summed. Requires a brand enrolled in **Amazon Brand Registry**.
-:::
+<details open>
+<summary>Columns</summary>
 
 #### Dimensions
 
@@ -497,8 +617,8 @@ To compare with the daily tables, group them by Amazon week: `DATE_TRUNC(date, W
 |---|---|---|
 | `start_date` | DATE | The start date of the data for the ASIN that you specify. |
 | `end_date` | DATE | The end date of the data for the ASIN that you specify. |
-| `asin` | STRING | A space-separated list of ASINs for which you can request the report. (primary key) |
-| `search_query` | STRING | A buying customer’s search query that is relevant to your branded catalog. (primary key) |
+| `asin` (key) | STRING | A space-separated list of ASINs for which you can request the report. |
+| `search_query` (key) | STRING | A buying customer’s search query that is relevant to your branded catalog. |
 | `search_query_score` | INTEGER | The rank for a search query in comparison to other queries for the ASIN. |
 | `asin_impression_share` | FLOAT | The fraction of impressions for the ASIN in comparison to the total impression count for the query. |
 | `total_click_rate` | FLOAT | For a search query, the number of clicks divided by the search query volume. |
@@ -543,54 +663,33 @@ To compare with the daily tables, group them by Amazon week: `DATE_TRUNC(date, W
 | `total_one_day_shipping_purchase_count` | INTEGER | The number of times customers purchase any ASIN with a one-day delivery message from the search results page for the specific query. |
 | `total_two_day_shipping_purchase_count` | INTEGER | The number of times customers purchase any ASIN with a two-day delivery message from the search results page for the specific query. |
 
-### Purchase Orders (Vendor)
+</details>
 
-One row per purchase order sent by Amazon to the vendor.
+### Search Terms
 
-| Column | Type | Description |
-|---|---|---|
-| `purchase_order_number` | STRING | Unique purchase order number (primary key) |
-| `purchase_order_state` | STRING | Current state (New, Acknowledged, Closed) |
-| `purchase_order_date` | TIMESTAMP | Date the purchase order was created |
-| `purchase_order_changed_date` | TIMESTAMP | Date the purchase order was last modified |
-| `purchase_order_state_changed_date` | TIMESTAMP | Date the state last changed |
-| `purchase_order_type` | STRING | Type of purchase order (RegularOrder, ConsignedOrder…) |
-| `payment_method` | STRING | Payment method (Invoice, Consignment, CreditCard, Prepaid) |
-| `buying_party_id` | STRING | Identifier of the buying party (Amazon) |
-| `selling_party_id` | STRING | Identifier of the selling party (vendor) |
-| `ship_to_party_id` | STRING | Identifier of the ship-to fulfillment center |
-| `bill_to_party_id` | STRING | Identifier of the bill-to party |
-| `ship_window` | STRING | Expected ship window, ISO 8601 interval |
-| `delivery_window` | STRING | Expected delivery window, ISO 8601 interval |
+One row per day, department, search term and clicked ASIN, kept only when the clicked ASIN is one of the seller's (child or parent ASIN with traffic or sales that day). Amazon's Brand Analytics Search Terms report: search frequency rank, click share and conversion share among the top 3 clicked products of each search term. Shares and ranks only, no absolute volumes: days cannot be added up into a week. Requires the Brand Analytics role and a brand enrolled in Amazon Brand Registry.
 
-### Purchase Order Items (Vendor)
+Table: `search_terms`
 
-One row per line item of a purchase order.
+<details open>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `purchase_order_number` | STRING | Purchase order number, joins `purchase_orders` (primary key) |
-| `item_sequence_number` | STRING | Sequence number of the item within the order (primary key) |
-| `purchase_order_date` | TIMESTAMP | Date the parent purchase order was created |
-| `amazon_product_identifier` | STRING | ASIN of the product |
-| `vendor_product_identifier` | STRING | Vendor product identifier (SKU or EAN) |
-| `ordered_quantity_unit_of_measure` | STRING | Unit of measure (Cases, Eaches…) |
-| `ordered_quantity_unit_size` | INTEGER | Individual units per ordered unit |
-| `is_back_order_allowed` | BOOLEAN | Whether the item can be fulfilled on backorder |
-| `net_cost_currency_code` | STRING | Currency code of the net cost |
-| `list_price_currency_code` | STRING | Currency code of the list price |
+| `date` | DATE | Day of the data (marketplace's Amazon reporting day). |
+| `department_name` (key) | STRING | The name of the Amazon search department the searchTerm was searched within. |
+| `search_term` (key) | STRING | The term the customer used when searching for products. |
+| `search_frequency_rank` | INTEGER | The relative ranking of the searchTerm within a departmentName based on frequency of searches for the specified reportPeriod. |
+| `clicked_asin` (key) | STRING | The Amazon Standard Identification Number of a product that the customer clicked on after using the searchTerm within a departmentName. |
+| `click_share_rank` | INTEGER | The relative ranking of the clickedAsin based on clickShare. |
+| `click_share` | FLOAT | The fraction of clicks that the product received compared to the total clicks for the searchTerm within the departmentName for the specified reportPeriod. |
+| `conversion_share` | FLOAT | The fraction of conversions that the product achieved in comparison to the total conversions that resulted from the departmentName and searchTerm in the respective reportPeriod. |
 
-#### Metrics
+</details>
 
-| Column | Type | Description |
-|---|---|---|
-| `ordered_quantity_amount` | INTEGER | Number of units ordered by Amazon |
-| `net_cost_amount` | FLOAT | Net cost per unit agreed with Amazon |
-| `list_price_amount` | FLOAT | List price per unit |
 
-***
 
 ## Scheduling
 

@@ -13,6 +13,14 @@ AppsFlyer is a mobile attribution and analytics platform. This connector collect
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">9</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Dimension tables</p><ul><li><a href="#geo">Geo</a> <code>geo</code></li><li><a href="#partners">Partners</a> <code>partners</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Fact tables</p><ul><li><a href="#daily">Daily</a> <code>daily</code></li><li><a href="#geo-daily">Geo Daily</a> <code>geo_daily</code></li><li><a href="#in-app-events">In-app Events</a> <code>in_app_events</code></li><li><a href="#installs">Installs</a> <code>installs</code></li><li><a href="#partners-daily">Partners Daily</a> <code>partners_daily</code></li><li><a href="#reinstalls">Reinstalls</a> <code>reinstalls</code></li><li><a href="#uninstalls">Uninstalls</a> <code>uninstalls</code></li></ul></div>
+</div>
+</div>
+
 ## Prerequisites
 
 * An active AppsFlyer account with at least one app configured
@@ -56,33 +64,10 @@ AppsFlyer is a mobile attribution and analytics platform. This connector collect
 
 ***
 
-## Prebuilt reports
 
-### Aggregate reports
+## Pre-built reports
 
-These tables are sourced from the AppsFlyer Aggregate Pull API. Each row represents LTV metrics — the cumulative lifetime value of users installed on a given date, aggregated by media source, campaign and optional dimensions. The reference date is always the **install date**, not the activity date.
-
-* **daily**: Daily LTV performance by media source and campaign — impressions, clicks, CTR, installs, conversions, conversion rate, sessions, loyal users, total cost, eCPI, total revenue, ROI, ARPU LTV. One row per `date × app_id × view_type × agency × media_source × campaign × conversion_type`. Refreshed with `delete_insert`.
-
-* **partners\_daily**: Same grain and metrics as `daily`, sourced from a separate endpoint (`partners_by_date_report`). The documented difference is that `daily` excludes in-app events from its revenue columns. For non-e-commerce apps the two tables are equivalent. Refreshed with `delete_insert`.
-
-* **geo\_daily**: Same as `partners_daily` with an additional `country_code` dimension — the most granular aggregate table available. One row per `date × app_id × view_type × agency × country_code × media_source × campaign × conversion_type`. Refreshed with `delete_insert`.
-
-* **partners**: Cumulative lifetime metrics by media source and campaign (no date dimension). Represents the all-time totals since the app's first install. A new full snapshot is appended at every run — always filter on `MAX(_quanti_loaded_at)` to get the latest state. Refreshed with `append`.
-
-* **geo**: Same as `partners` with an additional `country_code` dimension. Refreshed with `append`.
-
-### Raw data reports
-
-These tables provide user-level event data. Each row represents a single event attributed to a non-organic user.
-
-* **installs**: One row per install, with full attribution fields (media source, campaign, adset, ad, channel, keywords), device information (platform, device type, OS version, app version, SDK version), geographic data (country, city), user identifiers (AppsFlyer ID, customer user ID), LAT flag, and multi-touch attribution contributors. Refreshed with `delete_insert`.
-
-* **in\_app\_events**: One row per in-app event performed by an attributed user (e.g. `af_purchase`, `af_login`, `ftd`). Includes `event_name`, `event_value` (a JSON-encoded string containing event-specific parameters), `event_revenue`, `event_revenue_currency`, `event_revenue_usd`, attribution dimensions inherited from the original install. Refreshed with `delete_insert`.
-
-* **uninstalls**: One row per detected uninstall for attributed users. Detection is based on silent push notifications — `event_time` reflects the detection date, not the actual deletion date. Attribution fields are inherited from the original install. Refreshed with `delete_insert`.
-
-* **reinstalls**: One row per reinstall of a user who had previously uninstalled the app and was re-attributed to a UA campaign. Includes both `install_time` (reinstall date) and `original_install_time` (first ever install date). Users present in `reinstalls` also appear in `installs` — avoid cross-table deduplication on `appsflyer_id`. Refreshed with `delete_insert`.
+This connector comes with 9 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
 :::caution
 **`installs`, `in_app_events`, and `uninstalls` require raw data access.** If your AppsFlyer subscription does not include raw data reports, AppsFlyer returns an HTTP 400 or 403 error and these tables remain empty. This is expected behavior — no action is needed on your end.
@@ -92,11 +77,371 @@ These tables provide user-level event data. Each row represents a single event a
 **`reinstalls` requires an additional activation step.** Beyond raw data access, the reinstalls endpoint must be explicitly enabled by your AppsFlyer CSM. If it has not been activated, AppsFlyer returns an HTTP 400 error (`"Your current subscription package doesn't include raw data reports"`) and the table remains empty. Contact your AppsFlyer Customer Success Manager to request activation.
 :::
 
-***
+## Dimension tables
 
-<a href="https://dbdiagram.io/e/6a466e9b4ac62e474c17bc7a/6a466f2b36d348d120547e7f" class="button primary" data-icon="table-tree">Prebuilt reports and definitions</a>
+### Geo
 
-***
+Cumulative lifetime performance metrics aggregated by country, media source and campaign.
+
+Table: `geo`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `app_id` (key) | STRING | AppsFlyer app identifier |
+| `view_type` (key) | STRING | Attribution perimeter: user_acquisition (reattr=false) or retargeting (reattr=true); union of both = AppsFlyer Unified view |
+| `agency` (key) | STRING | Attribution agency / PMD (af_prt); "None" when attributed directly (no agency) |
+| `country_code` (key) | STRING | ISO 3166-1 alpha-2 country code (e.g. FR, US, DE) |
+| `media_source` (key) | STRING | Attribution media source (e.g. Facebook Ads, organic) |
+| `campaign` (key) | STRING | Campaign name as reported by the media source |
+| `conversion_type` (key) | STRING | Retargeting conversion type (re-engagement / re-attribution); null for user acquisition |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Total number of ad impressions in this country |
+| `clicks` | INTEGER | Total number of clicks in this country |
+| `ctr` | FLOAT | Click-through rate — clicks / impressions |
+| `installs` | INTEGER | Total number of non-organic installs in this country |
+| `conversions` | INTEGER | Retargeting conversions (re-engagements / re-attributions); null for user acquisition |
+| `conversion_rate` | FLOAT | Install conversion rate — installs / clicks |
+| `sessions` | INTEGER | Total lifetime sessions from users installed in this country |
+| `loyal_users` | INTEGER | Total loyal users among users installed in this country |
+| `loyal_users_rate` | FLOAT | Share of loyal users — loyal_users / installs |
+| `total_cost` | FLOAT | Total advertising spend attributed to this country (in app currency) |
+| `average_ecpi` | FLOAT | Average effective cost per install — total_cost / installs |
+| `total_revenue` | FLOAT | Total lifetime revenue from users installed in this country (in app currency) |
+| `roi` | FLOAT | Return on investment — (total_revenue - total_cost) / total_cost |
+| `arpu_ltv` | FLOAT | Average lifetime revenue per user — total_revenue / installs |
+
+</details>
+
+### Partners
+
+Cumulative lifetime performance metrics aggregated by media source and campaign.
+
+Table: `partners`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `app_id` (key) | STRING | AppsFlyer app identifier |
+| `view_type` (key) | STRING | Attribution perimeter: user_acquisition (reattr=false) or retargeting (reattr=true); union of both = AppsFlyer Unified view |
+| `agency` (key) | STRING | Attribution agency / PMD (af_prt); "None" when attributed directly (no agency) |
+| `media_source` (key) | STRING | Attribution media source (e.g. Facebook Ads, organic) |
+| `campaign` (key) | STRING | Campaign name as reported by the media source |
+| `conversion_type` (key) | STRING | Retargeting conversion type (re-engagement / re-attribution); null for user acquisition |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Total number of ad impressions |
+| `clicks` | INTEGER | Total number of clicks |
+| `ctr` | FLOAT | Click-through rate — clicks / impressions |
+| `installs` | INTEGER | Total number of non-organic installs |
+| `conversions` | INTEGER | Retargeting conversions (re-engagements / re-attributions); null for user acquisition |
+| `conversion_rate` | FLOAT | Install conversion rate — installs / clicks |
+| `sessions` | INTEGER | Total lifetime sessions from attributed users |
+| `loyal_users` | INTEGER | Number of users with 3+ sessions |
+| `loyal_users_rate` | FLOAT | Share of loyal users — loyal_users / installs |
+| `total_cost` | FLOAT | Total advertising spend (in app currency) |
+| `average_ecpi` | FLOAT | Average effective cost per install — total_cost / installs |
+| `total_revenue` | FLOAT | Total lifetime revenue from attributed users (in app currency) |
+| `roi` | FLOAT | Return on investment — (total_revenue - total_cost) / total_cost |
+| `arpu_ltv` | FLOAT | Average lifetime revenue per user — total_revenue / installs |
+
+</details>
+
+## Fact tables
+
+### Daily
+
+Daily LTV performance metrics by media source and campaign, excluding in-app events.
+
+Table: `daily`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Install date (YYYY-MM-DD) — LTV attribution date |
+| `app_id` (key) | STRING | AppsFlyer app identifier |
+| `view_type` (key) | STRING | Attribution perimeter: user_acquisition (reattr=false) or retargeting (reattr=true); union of both = AppsFlyer Unified view |
+| `agency` (key) | STRING | Attribution agency / PMD (af_prt); "None" when attributed directly (no agency) |
+| `media_source` (key) | STRING | Attribution media source (e.g. Facebook Ads, organic) |
+| `campaign` (key) | STRING | Campaign name as reported by the media source |
+| `conversion_type` (key) | STRING | Retargeting conversion type (re-engagement / re-attribution); null for user acquisition |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Total number of ad impressions across all media sources |
+| `clicks` | INTEGER | Total number of clicks across all media sources |
+| `ctr` | FLOAT | Click-through rate — clicks / impressions |
+| `installs` | INTEGER | Total number of non-organic installs on this date |
+| `conversions` | INTEGER | Retargeting conversions (re-engagements / re-attributions); null for user acquisition |
+| `conversion_rate` | FLOAT | Install conversion rate — installs / clicks |
+| `sessions` | INTEGER | Total lifetime sessions from users installed on this date |
+| `loyal_users` | INTEGER | Total loyal users among users installed on this date |
+| `loyal_users_rate` | FLOAT | Share of loyal users — loyal_users / installs |
+| `total_cost` | FLOAT | Total advertising spend on this date across all media sources (in app currency) |
+| `average_ecpi` | FLOAT | Average effective cost per install — total_cost / installs |
+| `total_revenue` | FLOAT | Total lifetime revenue from users installed on this date (in app currency) |
+| `roi` | FLOAT | Return on investment — (total_revenue - total_cost) / total_cost |
+| `arpu_ltv` | FLOAT | Average lifetime revenue per user — total_revenue / installs |
+
+</details>
+
+### Geo Daily
+
+Daily lifetime performance metrics by country, media source and campaign.
+
+Table: `geo_daily`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Install date (YYYY-MM-DD) — LTV attribution date |
+| `app_id` (key) | STRING | AppsFlyer app identifier |
+| `view_type` (key) | STRING | Attribution perimeter: user_acquisition (reattr=false) or retargeting (reattr=true); union of both = AppsFlyer Unified view |
+| `agency` (key) | STRING | Attribution agency / PMD (af_prt); "None" when attributed directly (no agency) |
+| `country_code` (key) | STRING | ISO 3166-1 alpha-2 country code (e.g. FR, US, DE) |
+| `media_source` (key) | STRING | Attribution media source (e.g. Facebook Ads, organic) |
+| `campaign` (key) | STRING | Campaign name as reported by the media source |
+| `conversion_type` (key) | STRING | Retargeting conversion type (re-engagement / re-attribution); null for user acquisition |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Number of ad impressions in this country on this install date |
+| `clicks` | INTEGER | Number of clicks in this country on this install date |
+| `ctr` | FLOAT | Click-through rate — clicks / impressions |
+| `installs` | INTEGER | Number of non-organic installs in this country on this date |
+| `conversions` | INTEGER | Retargeting conversions (re-engagements / re-attributions); null for user acquisition |
+| `conversion_rate` | FLOAT | Install conversion rate — installs / clicks |
+| `sessions` | INTEGER | Total lifetime sessions from users installed in this country on this date |
+| `loyal_users` | INTEGER | Loyal users among users installed in this country on this date |
+| `loyal_users_rate` | FLOAT | Share of loyal users — loyal_users / installs |
+| `total_cost` | FLOAT | Advertising spend attributed to this country and date (in app currency) |
+| `average_ecpi` | FLOAT | Average effective cost per install — total_cost / installs |
+| `total_revenue` | FLOAT | Total lifetime revenue from users installed in this country on this date (in app currency) |
+| `roi` | FLOAT | Return on investment — (total_revenue - total_cost) / total_cost |
+| `arpu_ltv` | FLOAT | Average lifetime revenue per user — total_revenue / installs |
+
+</details>
+
+### In-app Events
+
+Event-level raw data for in-app actions performed by non-organic users.
+
+Table: `in_app_events`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `event_time` (key) | TIMESTAMP | Date and time the in-app event occurred (UTC) |
+| `app_id` (key) | STRING | AppsFlyer app identifier |
+| `traffic_type` (key) | STRING | Traffic type: non_organic (paid/attributed) or organic |
+| `appsflyer_id` (key) | STRING | AppsFlyer unique device identifier |
+| `event_name` (key) | STRING | Name of the in-app event (e.g. af_purchase, af_login, ftd) |
+| `install_time` | TIMESTAMP | Date and time of the original install (UTC) |
+| `media_source` | STRING | Attribution media source of the original install |
+| `campaign` | STRING | Campaign name of the original install |
+| `adset` | STRING | Ad set name of the original install |
+| `ad` | STRING | Ad name of the original install |
+| `country_code` | STRING | ISO 3166-1 alpha-2 country code of the user |
+| `platform` | STRING | Device platform (ios or android) |
+| `device_type` | STRING | Device model name |
+| `os_version` | STRING | Operating system version |
+| `app_version` | STRING | App version at the time of the event |
+| `customer_user_id` | STRING | Advertiser's own user identifier (if set via SDK) |
+| `event_value` | STRING | JSON-encoded event parameters (e.g. revenue, item name, quantity) — store as STRING |
+| `event_revenue_currency` | STRING | Currency of the event revenue (ISO 4217 code) |
+| `is_retargeting` | BOOLEAN | Whether the user was attributed via a retargeting campaign |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `event_revenue` | FLOAT | Revenue amount extracted from event_value (in event_revenue_currency) |
+| `event_revenue_usd` | FLOAT | Revenue amount converted to USD |
+
+</details>
+
+### Installs
+
+Install-level raw attribution data for non-organic users.
+
+Table: `installs`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `install_time` (key) | TIMESTAMP | Date and time of the install event (UTC) |
+| `app_id` (key) | STRING | AppsFlyer app identifier |
+| `traffic_type` (key) | STRING | Traffic type: non_organic (paid/attributed) or organic |
+| `appsflyer_id` (key) | STRING | AppsFlyer unique device identifier — generated at first app open |
+| `media_source` | STRING | Attribution media source (e.g. Facebook Ads, organic) |
+| `campaign` | STRING | Campaign name as reported by the media source |
+| `adset` | STRING | Ad set / ad group name |
+| `ad` | STRING | Ad name / creative name |
+| `channel` | STRING | Distribution channel within the media source |
+| `keywords` | STRING | Keywords used for search-based attribution |
+| `country_code` | STRING | ISO 3166-1 alpha-2 country code (based on IP geolocation at click time) |
+| `city` | STRING | City of the install (based on IP geolocation) |
+| `platform` | STRING | Device platform (ios or android) |
+| `device_type` | STRING | Device model name (e.g. iPhone14,3) |
+| `os_version` | STRING | Operating system version at install time |
+| `app_version` | STRING | App version installed |
+| `sdk_version` | STRING | AppsFlyer SDK version embedded in the app |
+| `customer_user_id` | STRING | Advertiser's own user identifier (if set via SDK) |
+| `is_lat` | BOOLEAN | Whether Limit Ad Tracking was enabled on the device |
+| `is_retargeting` | BOOLEAN | Whether attributed to a retargeting campaign |
+| `retargeting_conversion_type` | STRING | Retargeting type (re-engagement or re-attribution) — null if is_retargeting = false |
+| `contributor_1_media_source` | STRING | First touch media source in multi-touch attribution |
+| `contributor_1_campaign` | STRING | First touch campaign in multi-touch attribution |
+
+</details>
+
+### Partners Daily
+
+Daily lifetime performance metrics by media source and campaign.
+
+Table: `partners_daily`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Install date (YYYY-MM-DD) — LTV attribution date |
+| `app_id` (key) | STRING | AppsFlyer app identifier |
+| `view_type` (key) | STRING | Attribution perimeter: user_acquisition (reattr=false) or retargeting (reattr=true); union of both = AppsFlyer Unified view |
+| `agency` (key) | STRING | Attribution agency / PMD (af_prt); "None" when attributed directly (no agency) |
+| `media_source` (key) | STRING | Attribution media source (e.g. Facebook Ads, organic) |
+| `campaign` (key) | STRING | Campaign name as reported by the media source |
+| `conversion_type` (key) | STRING | Retargeting conversion type (re-engagement / re-attribution); null for user acquisition |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Number of ad impressions on this install date |
+| `clicks` | INTEGER | Number of clicks on this install date |
+| `ctr` | FLOAT | Click-through rate — clicks / impressions |
+| `installs` | INTEGER | Number of non-organic installs on this date |
+| `conversions` | INTEGER | Retargeting conversions (re-engagements / re-attributions); null for user acquisition |
+| `conversion_rate` | FLOAT | Install conversion rate — installs / clicks |
+| `sessions` | INTEGER | Total lifetime sessions from users installed on this date |
+| `loyal_users` | INTEGER | Number of loyal users among users installed on this date |
+| `loyal_users_rate` | FLOAT | Share of loyal users — loyal_users / installs |
+| `total_cost` | FLOAT | Advertising spend attributed to this install date (in app currency) |
+| `average_ecpi` | FLOAT | Average effective cost per install — total_cost / installs |
+| `total_revenue` | FLOAT | Total lifetime revenue from users installed on this date (in app currency) |
+| `roi` | FLOAT | Return on investment — (total_revenue - total_cost) / total_cost |
+| `arpu_ltv` | FLOAT | Average lifetime revenue per user — total_revenue / installs |
+
+</details>
+
+### Reinstalls
+
+Reinstall-level raw attribution data for users re-acquired via UA campaigns.
+
+Table: `reinstalls`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `install_time` (key) | TIMESTAMP | Date and time of the reinstall event (UTC) |
+| `app_id` (key) | STRING | AppsFlyer app identifier |
+| `traffic_type` (key) | STRING | Traffic type: non_organic (paid/attributed) or organic |
+| `appsflyer_id` (key) | STRING | AppsFlyer unique device identifier |
+| `media_source` | STRING | Attribution media source of the reinstall campaign |
+| `campaign` | STRING | Campaign name that drove the reinstall |
+| `adset` | STRING | Ad set name of the reinstall campaign |
+| `ad` | STRING | Ad name of the reinstall campaign |
+| `channel` | STRING | Distribution channel within the media source |
+| `keywords` | STRING | Keywords used for search-based attribution |
+| `country_code` | STRING | ISO 3166-1 alpha-2 country code of the user |
+| `city` | STRING | City of the user (based on IP geolocation at click time) |
+| `platform` | STRING | Device platform (ios or android) |
+| `device_type` | STRING | Device model name |
+| `os_version` | STRING | Operating system version at reinstall time |
+| `app_version` | STRING | App version reinstalled |
+| `sdk_version` | STRING | AppsFlyer SDK version embedded in the app |
+| `customer_user_id` | STRING | Advertiser's own user identifier (if set via SDK) |
+| `original_install_time` | TIMESTAMP | Date and time of the user's first ever install (UTC) |
+| `is_lat` | BOOLEAN | Whether Limit Ad Tracking was enabled on the device |
+
+</details>
+
+### Uninstalls
+
+Uninstall-level raw data for non-organic users.
+
+Table: `uninstalls`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `event_time` (key) | TIMESTAMP | Date and time the uninstall was detected (UTC) |
+| `app_id` (key) | STRING | AppsFlyer app identifier |
+| `traffic_type` (key) | STRING | Traffic type: non_organic (paid/attributed) or organic |
+| `appsflyer_id` (key) | STRING | AppsFlyer unique device identifier |
+| `install_time` | TIMESTAMP | Date and time of the original install (UTC) |
+| `media_source` | STRING | Attribution media source of the original install |
+| `campaign` | STRING | Campaign name of the original install |
+| `adset` | STRING | Ad set name of the original install |
+| `ad` | STRING | Ad name of the original install |
+| `country_code` | STRING | ISO 3166-1 alpha-2 country code of the user |
+| `city` | STRING | City of the user (based on IP geolocation at install time) |
+| `platform` | STRING | Device platform (ios or android) |
+| `device_type` | STRING | Device model name |
+| `os_version` | STRING | Operating system version |
+| `app_version` | STRING | App version at the time of uninstall |
+| `customer_user_id` | STRING | Advertiser's own user identifier (if set via SDK) |
+| `is_retargeting` | BOOLEAN | Whether the user was attributed via a retargeting campaign |
+
+</details>
+
+
 
 ## Notes
 

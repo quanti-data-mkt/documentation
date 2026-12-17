@@ -76,59 +76,27 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Household confidence (France)
-
-Household confidence synthetic indicator, from the INSEE monthly consumer survey (seasonally adjusted, base 100 = long-term average). One row per month. INSEE series `001587668`.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `idbank` | STRING | INSEE series identifier (idBank) (primary key) |
-| `title_en` | STRING | INSEE series English title |
-| `period` | DATE | Observation month, first day of the month (YYYY-MM-01) (primary key) |
-| `freq` | STRING | Series frequency (M = monthly) |
-| `obs_status` | STRING | Observation status (A = normal/final) |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `value` | FLOAT | Confidence index value (base 100 = long-term average) |
-
-### Consumer Price Index (France)
-
-Consumer Price Index (CPI): all households, France, all items, seasonally adjusted (base 100 = year 2025, eCOICOPv2). One row per month. INSEE series `011814131`.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `idbank` | STRING | INSEE series identifier (idBank) (primary key) |
-| `title_en` | STRING | INSEE series English title |
-| `period` | DATE | Observation month, first day of the month (YYYY-MM-01) (primary key) |
-| `freq` | STRING | Series frequency (M = monthly) |
-| `obs_status` | STRING | Observation status (A = normal/final) |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `value` | FLOAT | CPI value (index, base 100 = year 2025) |
+This connector comes with 4 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
 ### Business climate (France)
 
-Business climate composite indicator: all sectors, metropolitan France (base 100 = long-term average). One row per month. INSEE series `001565530`.
+Business climate composite indicator — all sectors, metropolitan France (INSEE, base 100 = long-term average). One row per month, value = climate index. Monthly series published by INSEE around the end of each month; refreshed monthly in Quanti, so the most recent month may not yet be available. idBank 001565530. Gauge the overall economic mood in France. Useful as a macro context layer for storytelling and as an exogenous control variable in MMM.
+
+Table: `business_climate`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `idbank` | STRING | INSEE series identifier (idBank) (primary key) |
+| `idbank` (key) | STRING | INSEE series identifier (idBank) |
 | `title_en` | STRING | INSEE series English title |
-| `period` | DATE | Observation month, first day of the month (YYYY-MM-01) (primary key) |
+| `period` (key) | DATE | Observation month, first day of the month (YYYY-MM-01) |
 | `freq` | STRING | Series frequency (M = monthly) |
 | `obs_status` | STRING | Observation status (A = normal/final) |
 
@@ -138,17 +106,51 @@ Business climate composite indicator: all sectors, metropolitan France (base 100
 |---|---|---|
 | `value` | FLOAT | Business climate index value (base 100 = long-term average) |
 
-### Distance-selling turnover (France)
+</details>
 
-Distance-selling turnover index: France, mail order and internet retail (NAF 47.91), raw (not seasonally adjusted). One row per month. INSEE series `010770790`.
+### Consumer Price Index (France)
+
+Consumer Price Index (CPI) — all households, France, all items, seasonally adjusted (INSEE, base 2025, eCOICOPv2). One row per month, value = price index. Monthly series published by INSEE mid-month (provisional, then final ~2 weeks later); refreshed monthly in Quanti, so the most recent month may not yet be available. idBank 011814131. Measure inflation and purchasing power. Deflate your revenue in constant euros, or explain average basket evolution against the price context.
+
+Table: `consumer_price_index`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `idbank` | STRING | INSEE series identifier (idBank) (primary key) |
+| `idbank` (key) | STRING | INSEE series identifier (idBank) |
 | `title_en` | STRING | INSEE series English title |
-| `period` | DATE | Observation month, first day of the month (YYYY-MM-01) (primary key) |
+| `period` (key) | DATE | Observation month, first day of the month (YYYY-MM-01) |
+| `freq` | STRING | Series frequency (M = monthly) |
+| `obs_status` | STRING | Observation status (A = normal/final) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `value` | FLOAT | CPI value (index, base 100 = year 2025) |
+
+</details>
+
+### Distance-selling turnover (France)
+
+Distance-selling turnover index — France, mail order & internet retail (INSEE, NAF 47.91). One row per month, value = turnover index (raw, not seasonally adjusted). Monthly series with a ~30-40 day lag; refreshed monthly in Quanti, so the most recent month may not yet be available. idBank 010770790. Benchmark your own online sales against the French distance-selling / e-commerce market trend. Open INSEE substitute for FEVAD sector figures.
+
+Table: `distance_selling_turnover`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `idbank` (key) | STRING | INSEE series identifier (idBank) |
+| `title_en` | STRING | INSEE series English title |
+| `period` (key) | DATE | Observation month, first day of the month (YYYY-MM-01) |
 | `freq` | STRING | Series frequency (M = monthly) |
 | `obs_status` | STRING | Observation status (DEF = definitive, SD = semi-definitive) |
 
@@ -158,7 +160,36 @@ Distance-selling turnover index: France, mail order and internet retail (NAF 47.
 |---|---|---|
 | `value` | FLOAT | Turnover index value (base 100) |
 
-***
+</details>
+
+### Household confidence (France)
+
+Household confidence synthetic indicator (INSEE monthly consumer survey, CVS, base 100 = long-term average). One row per month, value = confidence index. Monthly series published by INSEE around the end of each month; refreshed monthly in Quanti, so the most recent month may not yet be available. idBank 001587668. Proxy for purchasing intent. Correlate with your sales or use as an exogenous control variable in Marketing Mix Modeling (MMM) to account for consumer sentiment.
+
+Table: `household_confidence`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `idbank` (key) | STRING | INSEE series identifier (idBank) |
+| `title_en` | STRING | INSEE series English title |
+| `period` (key) | DATE | Observation month, first day of the month (YYYY-MM-01) |
+| `freq` | STRING | Series frequency (M = monthly) |
+| `obs_status` | STRING | Observation status (A = normal/final) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `value` | FLOAT | Confidence index value (base 100 = long-term average) |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

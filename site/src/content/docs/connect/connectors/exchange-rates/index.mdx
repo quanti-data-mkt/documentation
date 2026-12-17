@@ -11,6 +11,14 @@ import { Steps } from '@astrojs/starlight/components';
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">3</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Dimension tables</p><ul><li><a href="#currencies">Currencies</a> <code>currencies</code></li><li><a href="#exchange-rates-latest">Exchange Rates Latest</a> <code>exchange_rates_latest</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Fact tables</p><ul><li><a href="#exchange-rates-daily">Exchange Rates Daily</a> <code>exchange_rates_daily</code></li></ul></div>
+</div>
+</div>
+
 ## Overview
 
 The Exchange Rates connector gives you the daily reference exchange rates published by the [European Central Bank](https://data.ecb.europa.eu/data/datasets/EXR) (ECB) for 29 currencies, expressed against the base currency of your choice. Use it to convert revenue and media spend across currencies directly in your warehouse, for consolidated financial reporting or as a control variable in marketing mix modeling (MMM).
@@ -69,68 +77,87 @@ Once created, open the **Share** tab of the connector to see the shared dataset,
 
 ***
 
-## Prebuilt reports
 
-All rates are expressed against the base currency chosen in the **Currencies** tab: `1 base_currency = rate quote_currency`. The ECB only publishes rates against the euro; for any other base, QUANTI computes the cross rate (`rate(base → X) = rate(EUR → X) / rate(EUR → base)`) for every base, so changing your base currency needs no reload.
+## Pre-built reports
 
-**exchange\_rates\_daily**: One row per ECB publication day and per currency. Join it on `date` and `quote_currency` to convert any daily amount. The ECB publishes on TARGET working days only, so weekends and TARGET holidays have no row.
+This connector comes with 3 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-| Column | Type | Description |
-|---|---|---|
-| `date` | DATE | Day of the ECB publication (working days only). |
-| `base_currency` | STRING | Your base currency (ISO 4217, e.g. `EUR`). |
-| `quote_currency` | STRING | ISO 4217 code of the quoted currency (e.g. `USD`). |
-| `rate` | FLOAT | Units of quote currency for 1 unit of base currency. |
-| `inverse_rate` | FLOAT | Units of base currency for 1 unit of quote currency (`1 / rate`, computed by QUANTI). |
+## Dimension tables
 
-**exchange\_rates\_latest**: The most recent rate for each currency, one row per currency against your base currency. The table is fully replaced on every load.
+### Currencies
 
-| Column | Type | Description |
-|---|---|---|
-| `date` | DATE | Publication date of this latest rate. |
-| `base_currency` | STRING | Your base currency. |
-| `quote_currency` | STRING | ISO 4217 code of the quoted currency. |
-| `rate` | FLOAT | Units of quote currency for 1 unit of base currency. |
-| `inverse_rate` | FLOAT | Units of base currency for 1 unit of quote currency. |
+Reference list of currencies with ISO code and official English name, filtered to the currencies covered by this connector (selected currencies + EUR). Lookup table mapping currency ISO codes to their official name. Join with exchange_rates_daily or other connectors' currency codes for readable labels.
 
-**currencies**: Reference list of the currencies covered by the connector, with their official English name. The table is fully replaced on every load.
+Table: `currencies`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `currency_code` | STRING | ISO 4217 code (e.g. `SEK`). |
-| `currency_name` | STRING | Official English name (e.g. Swedish krona). |
-| `is_ecb_reference` | BOOLEAN | Whether the ECB currently publishes a daily reference rate for this currency. |
+| `currency_code` (key) | STRING | Currency ISO 4217 code (e.g. SEK) |
+| `currency_name` | STRING | Official English name of the currency (e.g. Swedish krona) |
+| `is_ecb_reference` | BOOLEAN | Whether the ECB currently publishes a daily reference rate against EUR for this currency |
 
-```mermaid
-erDiagram
-    exchange_rates_daily {
-        DATE   date PK
-        STRING base_currency PK "your base"
-        STRING quote_currency PK
-        FLOAT  rate
-        FLOAT  inverse_rate
-    }
-    exchange_rates_latest {
-        DATE   date
-        STRING base_currency PK "your base"
-        STRING quote_currency PK
-        FLOAT  rate
-        FLOAT  inverse_rate
-    }
-    currencies {
-        STRING  currency_code PK
-        STRING  currency_name
-        BOOLEAN is_ecb_reference
-    }
-    currencies ||--o{ exchange_rates_daily : "currency_code = quote_currency"
-    currencies ||--o{ exchange_rates_latest : "currency_code = quote_currency"
-```
+</details>
 
-***
+### Exchange Rates Latest
 
-<a href="https://dbdiagram.io/d/[Exchange-rate-currency]-6af5f32cdec310ec25f2c0ed" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
+Latest reference exchange rate sourced from the European Central Bank for each selected currency, expressed against the base currency chosen in your settings. One row per currency — always the most recent publication, refreshed on every run. Convert a current amount into your chosen base currency using the latest known ECB rate, without having to compute a forward-fill (QUALIFY ROW_NUMBER) over exchange_rates_daily yourself. Ideal for a quick dashboard conversion or a live cross-currency total.
 
-***
+Table: `exchange_rates_latest`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` | DATE | Publication date of this latest rate (TARGET working day) |
+| `base_currency` (key) | STRING | Currency the rate is expressed against (ISO 4217). Every base is loaded; your view keeps the base chosen in the connector settings (default EUR). |
+| `quote_currency` (key) | STRING | Quoted currency ISO 4217 code (e.g. SEK, USD) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `rate` | FLOAT | Units of quote currency for 1 unit of base currency (1 base_currency = rate quote_currency) |
+| `inverse_rate` | FLOAT | Units of base currency for 1 unit of quote currency (1 quote_currency = inverse_rate base_currency). Computed by the proc as 1/rate, not returned by the API. |
+
+</details>
+
+## Fact tables
+
+### Exchange Rates Daily
+
+Daily ECB reference rates for the currencies you selected, expressed against your base currency (Currencies tab). One row per ECB publication day and currency: 1 base_currency = rate quote_currency. No row on weekends and TARGET holidays: use the last available rate for those days. Rates for a non-EUR base are computed through EUR. Convert amounts in foreign currency (orders, ad spend) into your chosen base currency day by day, using official ECB reference rates.
+
+Table: `exchange_rates_daily`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Day of the ECB publication (working days only). |
+| `base_currency` (key) | STRING | Currency the rate is expressed against (ISO 4217), as chosen in the Currencies tab (default EUR). |
+| `quote_currency` (key) | STRING | Quoted currency ISO 4217 code (e.g. SEK, USD) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `rate` | FLOAT | Units of quote currency for 1 unit of base currency (1 base_currency = rate quote_currency) |
+| `inverse_rate` | FLOAT | Units of base currency for 1 unit of quote currency (1/rate). |
+
+</details>
+
+
 
 ## Notes
 

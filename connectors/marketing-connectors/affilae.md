@@ -47,11 +47,83 @@ To connect Affilae to QUANTI:, you need an [Affilae](https://affilae.com/fr/logi
 
 ***
 
-## <mark style="background-color:blue;">Prebuilt reports</mark>
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-* **partnerships\_history**: Contains details about advertiser-publisher partnerships, including affiliate profiles, programs, tracking, and status information.
-* **commissions**: Records performance metrics for partnerships such as clicks, conversions, commissions, impressions, and revenue by date and affiliate profile.
+This connector comes with 2 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-***
+## Dimension tables
 
-<a href="https://dbdiagram.io/e/682704361227bdcb4e9c9d5b/6827045e1227bdcb4e9ca579" class="button primary" data-icon="table-tree">Prebuilt reports and definition  </a>
+### Partnerships history
+
+Contains details about advertiser-publisher partnerships, including affiliate profiles, programs, tracking, and status information. List advertiser-publisher partnerships with their programs, tracking and status for dimension analysis.
+
+Table: `partnerships_history`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `partnership_id` (key) | STRING | Partnership identifier |
+| `advertiser` | STRING | Advertiser identifier |
+| `publisher` | STRING | Publisher identifier |
+| `affiliate_profile_id` | STRING | Affiliate profile identifier |
+| `affiliate_profile_name` | STRING | Affiliate profile name |
+| `program_id` | STRING | Program identifier |
+| `program_name` | STRING | Program name |
+| `program_currency` | STRING | Program currency |
+| `group_id` | STRING | Group identifier |
+| `group_name` | STRING | Group name |
+| `tracking_id` | STRING | Tracking identifier |
+| `weight` | FLOAT | Partnership weight |
+| `minimum_amount` | FLOAT | Minimum amount |
+| `has_custom_rules` | STRING | Whether the partnership has custom rules |
+| `created_at` | TIMESTAMP | Creation date |
+| `deleted_at` | TIMESTAMP | Deletion date |
+| `status_updated_at` | TIMESTAMP | Status last update date |
+| `status` | STRING | Partnership status |
+
+</details>
+
+## Fact tables
+
+### Commissions
+
+Records performance metrics for partnerships such as clicks, conversions, commissions, impressions, and revenue by date and affiliate profile. Track daily affiliate performance (clicks, conversions, commissions, revenue) by partnership and program.
+
+Table: `commissions`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `affiliate_profile_id` (key) | STRING | Affiliate profile identifier |
+| `affiliate_profile_name` | STRING | Affiliate profile name |
+| `partnership_id` (key) | STRING | Partnership identifier |
+| `program_id` (key) | STRING | Program identifier |
+| `program_name` | STRING | Program name |
+| `currency` (key) | STRING | Currency of the monetary metrics |
+| `date` | DATE | Statistics date |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `clicks` | INTEGER | Number of clicks |
+| `commissions_cpc` | FLOAT | Cost-per-click commissions amount |
+| `commissions_total` | FLOAT | Total commissions amount |
+| `conversions_cpa` | INTEGER | Number of cost-per-acquisition conversions |
+| `conversions_cpl` | INTEGER | Number of cost-per-lead conversions |
+| `conversions_total` | INTEGER | Total number of conversions |
+| `impressions` | INTEGER | Number of impressions |
+| `revenue` | FLOAT | Revenue generated |
+
+</details>
+
+<!-- End of the pre-built reports -->

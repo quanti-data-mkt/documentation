@@ -43,49 +43,64 @@ Passez en revue les pre-built reports disponibles et sélectionnez ceux que vous
 
 ***
 
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
 ## Pre-built reports
 
-**calendar\_days** : indicateurs calendaires quotidiens par pays et par zone. Une ligne par jour, par pays et par zone. Chaque ligne contient un ensemble d'indicateurs booléens décrivant la nature du jour, idéal pour un JOIN direct avec les données marketing sur `date` et `country`. Dimensions : date, country, zone. Champs supplémentaires : day\_of\_week, week\_number, month, quarter, year. Indicateurs : is\_weekend, is\_holiday, is\_school\_vacation, is\_commercial\_event, is\_local\_event, is\_sporting\_event.
+Ce connecteur propose 2 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-**calendar\_events** : événements calendaires détaillés, une ligne par événement et par jour. Contient le nom de l'événement, son type (holiday, school\_vacation, commercial, local, sporting) et sa zone. À utiliser pour une analyse détaillée au niveau de l'événement ou à joindre à `calendar_days` pour un contexte enrichi. Dimensions : date, country, event\_id, event\_name, event\_type, zone.
+### Calendar Days
 
-```mermaid
-erDiagram
-    calendar_days {
-        TIMESTAMP _quanti_loaded_at PK
-        DATE      date PK
-        STRING    country PK
-        STRING    zone PK
-        INTEGER   day_of_week
-        INTEGER   week_number
-        INTEGER   month
-        INTEGER   quarter
-        INTEGER   year
-        BOOLEAN   is_weekend
-        BOOLEAN   is_holiday
-        BOOLEAN   is_school_vacation
-        BOOLEAN   is_commercial_event
-        BOOLEAN   is_local_event
-        BOOLEAN   is_sporting_event
-    }
-    calendar_events {
-        TIMESTAMP _quanti_loaded_at PK
-        DATE      date PK
-        STRING    country PK
-        STRING    event_id PK
-        STRING    event_name
-        STRING    event_type
-        STRING    zone
-    }
+Indicateurs calendaires quotidiens par pays : jours fériés, vacances scolaires, événements commerciaux, événements locaux et événements sportifs. Une ligne par jour et par pays. Conçu pour une jointure facile avec les données marketing en analyse MMM. Croiser les indicateurs du calendrier avec les données marketing pour analyser l'impact de la saisonnalité, des jours fériés et des événements sur la performance des campagnes. Indispensable pour le Marketing Mix Modeling (MMM).
 
-    calendar_days ||--o{ calendar_events : "date + country"
-```
+Table: `calendar_days`
 
-***
+<details>
+<summary>Colonnes</summary>
 
-<a href="https://dbdiagram.io/e/6a0c7e16697f99c167b3ae47/6a0c7e2e697f99c167b3afaa" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+#### Dimensions
 
-***
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date calendaire |
+| `country` (clé) | STRING | Code pays (ISO 3166-1 alpha-2) |
+| `zone` (clé) | STRING | Sous-région ou zone (par ex. A, B, C pour les zones scolaires françaises) |
+| `day_of_week` | INTEGER | Jour de la semaine (1=lundi, 7=dimanche) |
+| `week_number` | INTEGER | Numéro de semaine ISO |
+| `month` | INTEGER | Mois (1-12) |
+| `quarter` | INTEGER | Trimestre (1-4) |
+| `year` | INTEGER | Année |
+| `is_weekend` | BOOLEAN | Indique si le jour tombe un week-end (samedi ou dimanche) |
+| `is_holiday` | BOOLEAN | Indique si le jour est férié |
+| `is_school_vacation` | BOOLEAN | Indique si le jour tombe pendant les vacances scolaires |
+| `is_commercial_event` | BOOLEAN | Indique si le jour est un temps fort commercial (Black Friday, soldes, etc.) |
+| `is_local_event` | BOOLEAN | Indique si le jour est un événement local (Braderie de Lille, Oktoberfest, etc.) |
+| `is_sporting_event` | BOOLEAN | Indique si le jour tombe pendant un grand événement sportif |
+
+</details>
+
+### Calendar Events
+
+Événements calendaires détaillés par pays : une ligne par événement et par jour. Comprend le nom, le type et la zone de l'événement. À utiliser pour l'analyse détaillée des événements ou en jointure avec calendar_days pour un contexte enrichi. Explorer les événements calendaires en détail : quels événements ont eu lieu un jour donné, leur type et leur zone. À utiliser pour une analyse fine des événements ou à croiser avec les données marketing.
+
+Table: `calendar_events`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date de l'événement |
+| `country` (clé) | STRING | Code pays (ISO 3166-1 alpha-2) |
+| `event_id` (clé) | STRING | Identifiant unique de l'événement (slug) |
+| `event_name` | STRING | Nom d'affichage de l'événement |
+| `event_type` | STRING | Type d'événement : holiday, school_vacation, commercial, local, sporting |
+| `zone` | STRING | Sous-région ou zone (par ex. A, B, C pour les zones scolaires françaises) |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Notes
 

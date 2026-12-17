@@ -27,11 +27,80 @@ Pour connecter RTB House à QUANTI:, vous avez besoin d'un compte [RTB House](ht
 
 ***
 
-## <mark style="background-color:blue;">Pre-built reports</mark>
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-* Campaigns : métadonnées des campagnes.
-* Performances : métriques de performance des campagnes, agrégées par jour.
+Ce connecteur propose 2 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-***
+## Tables de dimensions
 
-<a href="https://dbdiagram.io/e/65bcd2efac844320ae4e9293/65ce242eac844320ae3a13b6" class="button primary" data-icon="table-tree">Pre-built reports et définitions  </a>
+### Campaigns history
+
+Métadonnées des campagnes (instantané ajouté à chaque exécution).
+
+Table: `campaigns_history`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `campaign_name` (clé) | STRING |  |
+| `campaign_id` (clé) | STRING |  |
+| `creative_id` (clé) | STRING |  |
+| `status` (clé) | STRING |  |
+| `updated_at` (clé) | TIMESTAMP |  |
+| `rate_card_id` (clé) | STRING |  |
+| `is_editable` (clé) | BOOLEAN |  |
+| `advertiser_hash` (clé) | STRING |  |
+
+</details>
+
+## Tables de faits
+
+### Performances
+
+Métriques de performance quotidiennes agrégées des campagnes.
+
+Table: `performances`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `user_segment` (clé) | STRING |  |
+| `creative_id` (clé) | STRING |  |
+| `device_type` (clé) | STRING |  |
+| `subcampaign` (clé) | STRING |  |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `cr` | FLOAT |  |
+| `roas` | FLOAT |  |
+| `conversions_value` | FLOAT |  |
+| `clicks_count` | INTEGER |  |
+| `ctr` | FLOAT |  |
+| `imps_count` | INTEGER |  |
+| `campaign_cost` | FLOAT |  |
+| `conversions_count` | INTEGER |  |
+| `ecpm` | FLOAT |  |
+| `ecpc` | FLOAT |  |
+| `ecpa` | FLOAT |  |
+| `ecps` | FLOAT |  |
+| `video_complete_views` | FLOAT |  |
+| `ecpv` | FLOAT |  |
+| `vcr` | FLOAT |  |
+| `viewability` | FLOAT |  |
+| `user_frequency` | FLOAT |  |
+| `user_reach` | FLOAT |  |
+
+</details>
+
+<!-- End of the pre-built reports -->

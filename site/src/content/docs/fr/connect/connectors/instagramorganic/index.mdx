@@ -11,6 +11,14 @@ import { Steps } from '@astrojs/starlight/components';
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">5</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Tables de dimensions</p><ul><li><a href="#lifetime-media-insights">Lifetime media insights</a> <code>lifetime_media_insights</code></li><li><a href="#lifetime-user-history">Lifetime user history</a> <code>lifetime_user_history</code></li><li><a href="#media-comments">Media comments</a> <code>media_comments</code></li><li><a href="#media-history">Media history</a> <code>media_history</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Tables de faits</p><ul><li><a href="#daily-user-insights">Daily user insights</a> <code>daily_user_insights</code></li></ul></div>
+</div>
+</div>
+
 ## Prérequis
 
 Avant de connecter Instagram Business à QUANTI:, vérifiez que vous disposez des éléments suivants :
@@ -65,86 +73,162 @@ Avant de connecter Instagram Business à QUANTI:, vérifiez que vous disposez de
 
 ***
 
+
 ## Pre-built reports
 
-* **lifetime\_user\_history** : profil du compte et instantané des abonnés. Dimensions : instagram\_id, username, name, biography, website, profile\_picture\_url. Métriques : followers\_count, follows\_count, media\_count.
-* **media\_history** : historique des médias publiés avec leurs métadonnées. Dimensions : media\_id, caption, media\_type (IMAGE, VIDEO, CAROUSEL\_ALBUM), media\_product\_type (FEED, REELS), media\_url, thumbnail\_url, permalink, timestamp. Métriques : like\_count, comments\_count.
-* **lifetime\_media\_insights** : métriques d'engagement cumulées depuis la publication pour chaque média. Dimension : media\_id. Métriques : reach, total\_interactions, saved, likes, comments, shares, views.
-* **daily\_user\_insights** : insights quotidiens au niveau du compte, une ligne par jour. Dimension : date. Métriques : reach, profile\_views, website\_clicks, follower\_count, total\_interactions, views.
-* **media\_comments** : commentaires collectés sur les médias publiés. Dimensions : comment\_id, media\_id, text, timestamp, username, hidden. Métrique : like\_count.
+Ce connecteur propose 5 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-***
+## Tables de dimensions
 
-```mermaid
-erDiagram
-    lifetime_user_history {
-        TIMESTAMP _quanti_loaded_at PK
-        STRING    instagram_id     PK
-        STRING    username
-        STRING    name
-        STRING    biography
-        STRING    website
-        STRING    profile_picture_url
-        INTEGER   followers_count
-        INTEGER   follows_count
-        INTEGER   media_count
-    }
-    media_history {
-        TIMESTAMP _quanti_loaded_at PK
-        STRING    media_id         PK
-        STRING    caption
-        STRING    media_type
-        STRING    media_product_type
-        STRING    media_url
-        STRING    thumbnail_url
-        STRING    permalink
-        TIMESTAMP timestamp
-        INTEGER   like_count
-        INTEGER   comments_count
-    }
-    lifetime_media_insights {
-        TIMESTAMP _quanti_loaded_at PK
-        STRING    media_id         PK
-        INTEGER   reach
-        INTEGER   total_interactions
-        INTEGER   saved
-        INTEGER   likes
-        INTEGER   comments
-        INTEGER   shares
-        INTEGER   views
-    }
-    daily_user_insights {
-        STRING  _quanti_ad_account
-        DATE    _quanti_date PK
-        STRING  _quanti_id
-        DATE    date         PK
-        INTEGER reach
-        INTEGER profile_views
-        INTEGER website_clicks
-        INTEGER follower_count
-        INTEGER total_interactions
-        INTEGER views
-    }
-    media_comments {
-        TIMESTAMP _quanti_loaded_at PK
-        STRING    comment_id       PK
-        STRING    media_id
-        STRING    text
-        TIMESTAMP timestamp
-        STRING    username
-        INTEGER   like_count
-        BOOLEAN   hidden
-    }
+### Lifetime media insights
 
-    media_history ||--o{ lifetime_media_insights : "media_id"
-    media_history ||--o{ media_comments           : "media_id"
-```
+Insights cumulés de chaque média (reach, total_interactions, saves, likes, comments, shares, views).
 
-***
+Table: `lifetime_media_insights`
 
-<a href="https://dbdiagram.io/e/69443544e4bb1dd3a996a990/69443574e4bb1dd3a996ae40" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+<details open>
+<summary>Colonnes</summary>
 
-***
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `media_id` (clé) | STRING | Identifiant unique de l'objet média. |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `reach` (clé) | INTEGER | Nombre de comptes uniques ayant vu le média au moins une fois. Estimé. |
+| `total_interactions` (clé) | INTEGER | J'aime, enregistrements, commentaires et partages du média, moins les « je n'aime plus », les retraits d'enregistrement et les commentaires supprimés. |
+| `saved` (clé) | INTEGER | Nombre de fois où un utilisateur Instagram a enregistré le média. |
+| `likes` (clé) | INTEGER | Nombre de j'aime sur le média. |
+| `comments` (clé) | INTEGER | Nombre de commentaires sur le média. |
+| `shares` (clé) | INTEGER | Nombre de partages du reel. |
+| `views` (clé) | INTEGER | Nombre total de lectures du média sur Instagram. |
+
+</details>
+
+### Lifetime user history
+
+Instantané quotidien des métriques du compte Instagram (abonnés, nombre de médias, informations du profil).
+
+Table: `lifetime_user_history`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `instagram_id` (clé) | STRING | ID de l'utilisateur Instagram (propre à l'application). |
+| `username` (clé) | STRING | Nom d'utilisateur Instagram du compte. |
+| `name` (clé) | STRING | Nom du profil Instagram. |
+| `biography` (clé) | STRING | Texte de la bio du profil. |
+| `website` (clé) | STRING | URL du site web indiquée sur le profil. |
+| `profile_picture_url` (clé) | STRING | URL de la photo de profil. |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `followers_count` (clé) | INTEGER | Nombre total d'utilisateurs Instagram qui suivent le compte. |
+| `follows_count` (clé) | INTEGER | Nombre total d'utilisateurs Instagram suivis par le compte. |
+| `media_count` (clé) | INTEGER | Nombre total de médias publiés sur le compte. |
+
+</details>
+
+### Media comments
+
+Commentaires sur les médias publiés.
+
+Table: `media_comments`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `comment_id` (clé) | STRING | ID du commentaire. |
+| `media_id` (clé) | STRING | Identifiant unique de l'objet média sur lequel le commentaire a été publié. |
+| `text` (clé) | STRING | Contenu du commentaire. |
+| `timestamp` (clé) | TIMESTAMP | Date et heure ISO 8601 de création du commentaire. |
+| `username` (clé) | STRING | Nom d'utilisateur Instagram (identifiant) de l'auteur du commentaire. |
+| `hidden` (clé) | BOOLEAN | True si le commentaire est masqué, false sinon. |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `like_count` (clé) | INTEGER | Nombre de J'aime sur le commentaire. |
+
+</details>
+
+### Media history
+
+Historique des médias publiés avec métadonnées (type, légende, permalien, engagement).
+
+Table: `media_history`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `media_id` (clé) | STRING | Identifiant unique de l'objet média. |
+| `caption` (clé) | STRING | Légende texte du média. |
+| `media_type` (clé) | STRING | Format du média : CAROUSEL_ALBUM, IMAGE ou VIDEO. |
+| `media_product_type` (clé) | STRING | Surface sur laquelle le média est publié : AD, FEED, STORY ou REELS. |
+| `media_url` (clé) | STRING | Lien vers le fichier média. |
+| `thumbnail_url` (clé) | STRING | URL d'une image d'aperçu, disponible uniquement pour les médias VIDEO. |
+| `permalink` (clé) | STRING | URL permanente du média. |
+| `timestamp` (clé) | TIMESTAMP | Horodatage ISO 8601 de création du média (UTC par défaut). |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `like_count` (clé) | INTEGER | Nombre de J'aime sur le média, J'aime sur les réponses aux commentaires compris. Peut être absent si le propriétaire a masqué le nombre de J'aime. |
+| `comments_count` (clé) | INTEGER | Nombre de commentaires sur le média, réponses aux commentaires comprises. |
+
+</details>
+
+## Tables de faits
+
+### Daily user insights
+
+Métriques Insights quotidiennes de l'utilisateur (couverture, vues du profil, clics vers le site, nombre d'abonnés, total des interactions, vues).
+
+Table: `daily_user_insights`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date à laquelle s'applique la valeur de la métrique. |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `reach` | INTEGER | Nombre de comptes uniques ayant vu votre contenu au moins une fois, y compris dans des annonces. Estimé. |
+| `profile_views` | INTEGER |  |
+| `website_clicks` | INTEGER |  |
+| `follower_count` | INTEGER |  |
+| `total_interactions` | INTEGER | Total des interactions sur les publications, stories, reels, vidéos et vidéos en direct, interactions sur le contenu boosté comprises. |
+| `views` | INTEGER | Nombre de fois où votre contenu (reels, publications, stories) a été lu ou affiché. |
+
+</details>
+
+
 
 ## Notes
 

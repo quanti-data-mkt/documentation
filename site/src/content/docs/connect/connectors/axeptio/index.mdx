@@ -13,6 +13,14 @@ This connector is currently in **beta**. It uses the [Axeptio API](https://swagg
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">12</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Dimension tables</p><ul><li><a href="#cookies">Cookies</a> <code>cookies</code></li><li><a href="#organization-users">Organization Users</a> <code>organization_users</code></li><li><a href="#organizations">Organizations</a> <code>organizations</code></li><li><a href="#projects">Projects</a> <code>projects</code></li><li><a href="#vendor-categories">Vendor Categories</a> <code>vendor_categories</code></li><li><a href="#vendor-solutions">Vendor Solutions</a> <code>vendor_solutions</code></li><li><a href="#vendors">Vendors</a> <code>vendors</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Fact tables</p><ul><li><a href="#consents">Consents</a> <code>consents</code></li><li><a href="#stats-by-country">Stats By Country</a> <code>stats_by_country</code></li><li><a href="#stats-by-dimension">Stats By Dimension</a> <code>stats_by_dimension</code></li><li><a href="#stats-daily">Stats Daily</a> <code>stats_daily</code></li><li><a href="#stats-summary">Stats Summary</a> <code>stats_summary</code></li></ul></div>
+</div>
+</div>
+
 ## Overview
 
 The Axeptio connector pulls consent management data from your Axeptio account into your data warehouse. It covers the full consent lifecycle — individual consent events, banner configurations, vendor catalogs, account structure, and daily analytics.
@@ -45,7 +53,7 @@ Data is split into two types:
 
 3. **Select your Prebuilt reports**
 
-   Choose which prebuilt reports to activate. You can enable all reports or select only those relevant to your use case. See the [Prebuilt Reports](#prebuilt-reports) section for a description of each table.
+   Choose which prebuilt reports to activate. You can enable all reports or select only those relevant to your use case. See the [Prebuilt Reports](#pre-built-reports) section for a description of each table.
 
 4. **Name your connector**
 
@@ -55,201 +63,10 @@ Data is split into two types:
 
 ***
 
-## Prebuilt Reports
 
-The connector provides **13 prebuilt tables** organized into five groups: consent events, banner configuration, account structure, vendor catalog, and daily analytics.
+## Pre-built reports
 
-### Data model
-
-<a href="https://dbdiagram.io/e/6a9ad2b050ad2c46dc41cbd5/6a9ad2fb5450bea1bef0b272" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
-
-```mermaid
-erDiagram
-    consents {
-        date date PK
-        string event_id PK
-        string project_id
-        string token
-        string collection
-        string identifier
-        boolean accept
-        timestamp created_at
-        string country
-        string origin
-        json value
-        json preferences
-    }
-    cookies {
-        string cookie_configuration_id PK
-        timestamp created_at PK
-        string state
-        string project_id
-        string language
-        string name
-        string title
-        json groups
-        json settings
-    }
-    cookies_steps {
-        string cookie_configuration_id PK
-        string step_name PK
-        string label
-        string layout
-        boolean has_vendors
-        boolean allow_opt_out
-        json strings
-        json vendors
-    }
-    projects {
-        string project_id PK
-        timestamp modified_at PK
-        timestamp created_at
-        boolean active
-        string configuration_name
-    }
-    organizations {
-        string organization_id PK
-        timestamp created_at
-        string company_name
-        string country
-        string subscription_status
-    }
-    organization_users {
-        string organization_id PK
-        string user_id PK
-        string display_name
-        string email
-        string country
-        string preferred_language
-    }
-    vendors {
-        string vendor_id PK
-        string project_id PK
-        timestamp created_at
-        string name
-        string title
-        string domain
-        string type
-        string policy_url
-    }
-    vendor_categories {
-        string vendor_category_id PK
-        string name
-        string parent_category
-        json title
-        json description
-    }
-    vendor_solutions {
-        string vendor_solution_id PK
-        string company_id
-        integer iab_id
-        boolean consent_exemption
-        string name
-        json title
-        json short_description
-        json policy_url
-    }
-    stats_daily {
-        date date PK
-        string project_id PK
-        integer accept
-        integer partial
-        integer reject
-        integer visitor
-        integer new_visitor
-    }
-    stats_summary {
-        date date PK
-        string project_id PK
-        integer pageview
-        integer visitor
-        integer suspected_bots
-        float consent_rate
-        float interaction_rate
-        float opt_in_rate
-        float quick_bounce_rate
-    }
-    stats_by_dimension {
-        date date PK
-        string project_id PK
-        string device PK
-        integer visitor
-        integer accept
-        integer partial
-        integer reject
-        float consent_rate
-    }
-    stats_by_country {
-        date date PK "UTC day"
-        string project_id PK
-        string country PK "ISO 3166-1 alpha-2"
-        string device PK
-        string config_version PK
-        integer pageview
-        integer visitor
-        integer suspected_bots
-        integer could_interact
-        integer widget_display
-        integer interaction
-        integer consent
-        integer partial
-        integer reject
-        integer bounce
-        integer quick_bounce
-    }
-
-    projects ||--o{ consents : "project_id"
-    projects ||--o{ cookies : "project_id"
-    projects ||--o{ vendors : "project_id"
-    projects ||--o{ stats_daily : "project_id"
-    projects ||--o{ stats_summary : "project_id"
-    projects ||--o{ stats_by_dimension : "project_id"
-    projects ||--o{ stats_by_country : "project_id"
-    cookies ||--o{ cookies_steps : "cookie_configuration_id"
-    organizations ||--o{ organization_users : "organization_id"
-    vendor_categories ||--o{ vendor_categories : "parent_category"
-    vendor_categories }o--o{ vendor_solutions : "category_ids"
-```
-
-### Consent Events
-
-| Table | Description |
-|---|---|
-| `consents` | Individual consent events per project — one row per event. Contains accept/refuse choice, visitor token (pseudonymous), collection type, origin domain, country, and granular preferences. Refreshed daily by delete-insert. |
-
-### Banner Configuration
-
-| Table | Description |
-|---|---|
-| `cookies` | Cookie consent widget configurations per project — historized on `created_at` (SCD Type 2). Tracks name, state (draft/published), language, groups, strings, and UI settings. |
-| `cookies_steps` | Steps of the cookie consent widget — one row per step of a parent `cookies` configuration. Joined to `cookies` on `cookie_configuration_id`. Inherits the same append insert rule. |
-
-### Account Structure
-
-| Table | Description |
-|---|---|
-| `projects` | Axeptio projects (websites/apps) accessible to the connected account — historized on `modified_at` to track configuration and activation changes over time. |
-| `organizations` | Organizations (billing entities) the authenticated user belongs to — historized to track subscription status changes over time. |
-| `organization_users` | Users with access to each organization — historized. Useful for access auditing and governance. |
-
-### Vendor Catalog
-
-| Table | Description |
-|---|---|
-| `vendors` | Custom vendors (third-party trackers) declared manually per project — historized to keep the full change history. Distinct from the global Axeptio catalog. |
-| `vendor_categories` | Global catalog of vendor categories used to classify vendor solutions. Hierarchical via `parent_category`. Historized. |
-| `vendor_solutions` | Global catalog of Axeptio-referenced vendor solutions, with IAB Global Vendor List ID, consent exemption flag, and multi-language descriptions. Historized. |
-
-### Daily Analytics
-
-Stats tables provide **daily metrics per project**, refreshed by delete-insert on the lookback window.
-
-| Table | Description |
-|---|---|
-| `stats_daily` | Daily consent volume: accepts, partial consents, refusals, and unique visitors (bots excluded). |
-| `stats_summary` | Daily consent KPIs: consent rate, opt-in rate, interaction rate, quick bounce rate, with mobile/desktop split. Also exposes `suspected_bots` (already counted in `visitor`). |
-| `stats_by_dimension` | Daily consent stats broken down by device type (desktop, mobile, tablet, smarttv…). Summing devices slightly exceeds the daily total for visitors seen on multiple devices. |
-| `stats_by_country` | Daily consent stats per **country**, device and banner configuration, with the full banner funnel: pageviews, visitors, banner displays, visitors who could interact, interactions, consent choices (full, partial, refusal) and bounces. Days are in **UTC**. |
+This connector comes with 12 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
 :::caution
 **visitor counts differ between stats tables.** `stats_daily.visitor` **excludes** suspected bots; `stats_summary.visitor`, `stats_by_dimension.visitor` and `stats_by_country.visitor` **include** them. Use `visitor - suspected_bots` to get the bot-free figure from `stats_summary` or `stats_by_country`.
@@ -258,34 +75,6 @@ Stats tables provide **daily metrics per project**, refreshed by delete-insert o
 :::caution
 **Unique visitors cannot be added up across days.** Axeptio counts unique visitors over the day requested. Summing several days counts a returning visitor once per day, so a weekly or monthly total is higher than the unique visitors Axeptio shows for the same period. This applies to every stats table. The gap stays small over short periods; for unique visitors over a whole period, refer to the Axeptio dashboard.
 :::
-
-#### stats\_by\_country
-
-**Dimensions**
-
-| Column | Type | Description |
-|---|---|---|
-| `date` | DATE | Day the stats are aggregated on, in **UTC** |
-| `project_id` | STRING | Axeptio project id |
-| `country` | STRING | Visitor country, ISO 3166-1 alpha-2 code |
-| `device` | STRING | Device segment (desktop, mobile, tablet) |
-| `config_version` | STRING | Cookie configuration id the visitor was served |
-
-**Metrics**
-
-| Column | Type | Description |
-|---|---|---|
-| `pageview` | INTEGER | Pageviews |
-| `visitor` | INTEGER | Unique visitors within the row (country, device and banner configuration), suspected bots included |
-| `suspected_bots` | INTEGER | Visitors flagged as bots by Axeptio, already counted in `visitor` |
-| `could_interact` | INTEGER | Visitors who could interact with the consent banner |
-| `widget_display` | INTEGER | Consent banner displays |
-| `interaction` | INTEGER | Banner interactions (any choice made) |
-| `consent` | INTEGER | Full consent acceptances — same measure as `accept` in the other stats tables |
-| `partial` | INTEGER | Partial consents |
-| `reject` | INTEGER | Consent refusals |
-| `bounce` | INTEGER | Visitors who left without interacting with the banner |
-| `quick_bounce` | INTEGER | Visitors who left quickly without interacting with the banner |
 
 :::note
 **Good to know about `stats_by_country`**
@@ -296,25 +85,365 @@ Stats tables provide **daily metrics per project**, refreshed by delete-insert o
 * **Daily unique visitors.** For the number of unique visitors per day, use `stats_summary.visitor`, which is deduplicated over the whole day. Use `stats_by_country` for breakdowns by country, device or banner configuration.
 :::
 
-#### Computing consent rates
+## Dimension tables
 
-`stats_by_country` stores counts only. Rates are not additive: sum the counts over the scope you need (day, period, country, device…), then divide. Axeptio computes its rates as follows:
+### Cookies
 
-| Rate | Formula |
-|---|---|
-| Interaction rate | `interaction / could_interact` |
-| Consent rate | `(consent + partial) / interaction` |
-| Opt-in rate | `(consent + partial) / could_interact` |
-| Bounce rate | `bounce / visitor` |
-| Quick bounce rate | `quick_bounce / visitor` |
+Cookie consent widget configurations per project (content read from states.&lt;state>.data). Historized on created_at. Steps exploded into child table cookies_steps. Compliance history of the published cookie banner configurations and their steps.
 
-Consent rate only uses event columns, so it matches Axeptio exactly. Rates that divide by a visitor column (interaction rate, opt-in rate, bounce rate, quick bounce rate) can differ slightly when computed on summed rows, for the reasons above.
+Table: `cookies`
 
-***
+<details open>
+<summary>Columns</summary>
 
-<a href="https://dbdiagram.io/e/6a9ad2b050ad2c46dc41cbd5/6a9ad2fb5450bea1bef0b272" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
+#### Dimensions
 
-***
+| Column | Type | Description |
+|---|---|---|
+| `cookie_configuration_id` (key) | STRING | Unique id of the cookie configuration |
+| `created_at` (key) | TIMESTAMP | [Historization key] Creation date of this configuration version |
+| `created_by` | STRING | Author of this configuration version |
+| `state` | STRING | Active state key (draft, published, default...) |
+| `project_id` | STRING | Axeptio project id |
+| `language` | STRING | Default language |
+| `about_us_id` | STRING | Linked about-us document id |
+| `name` | STRING | Internal name |
+| `title` | STRING | Display title |
+| `groups` | JSON | Group identifiers (JSON) |
+| `strings` | JSON | Free-form UI strings (JSON) |
+| `a11y_strings` | JSON | Accessibility strings (JSON) |
+| `settings` | JSON | Settings object (JSON) |
+| `ui_settings` | JSON | UI settings object (JSON) |
+| `version` | JSON | Version metadata (JSON) |
+| `states` | JSON | Raw states object (JSON) |
+| `steps` | SUBRECORDS | Widget steps (exploded into cookies_steps) |
+
+</details>
+
+### Organization Users
+
+Users with access to a given organization. Iterated per organization; user-scoped (empty if no organization). Historized. Audit of access and governance across organizations.
+
+Table: `organization_users`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `organization_id` (key) | STRING | ID of the parent organization |
+| `user_id` (key) | STRING | Unique identifier of the user |
+| `display_name` (key) | STRING | Display name of the user |
+| `email` (key) | STRING | Email address of the user |
+| `country` (key) | STRING | User declared country |
+| `preferred_language` (key) | STRING | User preferred language |
+| `preferred_locale` (key) | STRING | User preferred locale |
+
+</details>
+
+### Organizations
+
+Organizations (billing/account entities) the authenticated user belongs to. User-scoped: empty if the user has no organization. Historized. Track the organizations attached to the account and their subscription over time.
+
+Table: `organizations`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `organization_id` (key) | STRING | Unique identifier of the organization |
+| `created_at` | TIMESTAMP | Organization creation date |
+| `created_by` | STRING | ID of the user who created the organization (API field: createBy, no d) |
+| `company_name` (key) | STRING | Legal company name |
+| `country` (key) | STRING | Country of the organization |
+| `subscription_status` (key) | STRING | Subscription status (e.g. incomplete, active) |
+| `subscription_start_date` (key) | STRING | Subscription start date |
+| `subscription_items` | JSON | Subscription line items (JSON) |
+
+</details>
+
+### Projects
+
+Axeptio projects (websites/apps) accessible to the authenticated account; historized on modified_at to track configuration/status changes over time. Track the account projects and their activation state over time.
+
+Table: `projects`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `project_id` (key) | STRING | Unique identifier of the Axeptio project |
+| `modified_at` (key) | TIMESTAMP | [Historization key] Last modification date of the project |
+| `created_at` | TIMESTAMP | Project creation date |
+| `active` | BOOLEAN | Whether the project is currently active |
+| `configuration_name` | STRING | Name set in the project configuration |
+| `configuration_documents` | JSON | Configuration documents (JSON array) |
+| `configuration_processing_activities` | JSON | Configuration processing activities (JSON array) |
+
+</details>
+
+### Vendor Categories
+
+Global catalog of vendor categories used to classify vendor solutions (hierarchical via parent_category). Reference catalog of vendor categories; historized to track catalog changes over time.
+
+Table: `vendor_categories`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `vendor_category_id` (key) | STRING | Unique identifier of the vendor category |
+| `created_at` | TIMESTAMP | Creation date of the category |
+| `created_by` | STRING | ID of the user who created the category |
+| `name` (key) | STRING | Internal machine name of the category |
+| `parent_category` (key) | STRING | ID of the parent category, if hierarchical |
+| `title` (key) | JSON | Multi-language title (JSON &#123;__lang:&#123;...&#125;&#125;) |
+| `description` (key) | JSON | Multi-language description (JSON &#123;__lang:&#123;...&#125;&#125;) |
+| `short_description` (key) | JSON | Multi-language short description (JSON &#123;__lang:&#123;...&#125;&#125;) |
+| `banner` | JSON | Banner asset reference (JSON) |
+| `functional_icon` | JSON | Functional icon asset reference (JSON) |
+| `illustrated_icon` | JSON | Illustrated icon asset reference (JSON) |
+
+</details>
+
+### Vendor Solutions
+
+Global catalog of Axeptio-referenced vendor solutions (project-independent reference of trackers with IAB id, categories and consent exemption). Reference catalog of vendor solutions to enrich consent and cookie data; historized to track catalog changes over time.
+
+Table: `vendor_solutions`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `vendor_solution_id` (key) | STRING | Unique identifier of the vendor solution |
+| `created_at` | TIMESTAMP | Creation date of the vendor solution entry |
+| `created_by` | STRING | ID of the user who created the entry |
+| `creator_display_name` | STRING | Display name of the creator |
+| `creator_email` | STRING | Email of the creator |
+| `creator_id` | STRING | ID of the creator (duplicate of created_by) |
+| `categories` | JSON | Category names (JSON array) |
+| `category_ids` | JSON | Category IDs (JSON array) |
+| `company_id` (key) | STRING | ID of the company behind the vendor |
+| `consent_exemption` (key) | BOOLEAN | Whether the vendor is exempt from consent requirements |
+| `iab_id` (key) | INTEGER | IAB Global Vendor List ID, if applicable (0 = not applicable) |
+| `logo` | JSON | Logo asset reference (JSON) |
+| `name` (key) | STRING | Internal machine name of the vendor solution |
+| `title` (key) | JSON | Multi-language title (JSON &#123;__lang:&#123;...&#125;&#125;) |
+| `long_description` (key) | JSON | Multi-language long description (JSON &#123;__lang:&#123;...&#125;&#125;) |
+| `short_description` (key) | JSON | Multi-language short description (JSON &#123;__lang:&#123;...&#125;&#125;) |
+| `policy_url` (key) | JSON | Multi-language privacy policy URL (JSON &#123;__lang:&#123;...&#125;&#125;) |
+| `website` (key) | JSON | Multi-language website URL (JSON &#123;__lang:&#123;...&#125;&#125;) |
+| `enabled` | BOOLEAN | Whether the vendor solution is enabled in the catalog |
+
+</details>
+
+### Vendors
+
+Custom vendors (third-party trackers) declared manually per project (distinct from the global Axeptio catalog). Track custom vendors declared per project; historized to keep the change history.
+
+Table: `vendors`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `vendor_id` (key) | STRING | Unique identifier of the custom vendor |
+| `project_id` (key) | STRING | ID of the project this custom vendor belongs to |
+| `created_at` | TIMESTAMP | Creation date of the vendor declaration |
+| `created_by` | STRING | ID of the user who created the vendor |
+| `creator_display_name` | STRING | Display name of the creator |
+| `creator_email` | STRING | Email of the creator |
+| `creator_id` | STRING | ID of the creator (duplicate of created_by) |
+| `name` (key) | STRING | Internal machine name of the vendor |
+| `title` (key) | STRING | Display title of the vendor |
+| `domain` (key) | STRING | Domain associated with the vendor cookies |
+| `type` (key) | STRING | Vendor type |
+| `policy_url` (key) | STRING | URL to the vendor privacy policy |
+| `short_description` (key) | STRING | Short description of the vendor |
+| `long_description` (key) | STRING | Long description of the vendor |
+
+</details>
+
+## Fact tables
+
+### Consents
+
+Individual consent events per project (flat event log). start/end required on the API; one row per event. IPs and technical headers excluded for GDPR (only country + origin kept). Consent proof register: who accepted/refused what and when, per project.
+
+Table: `consents`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Event day |
+| `event_id` (key) | STRING | Unique event id (_id) |
+| `project_id` | STRING | Axeptio project id |
+| `token` | STRING | Visitor token (pseudonymous visitor id) |
+| `collection` | STRING | Service/collection (cookies, contractsV2...) |
+| `identifier` | STRING | Config identifier active at the event |
+| `accept` | BOOLEAN | Whether the visitor accepted at this event |
+| `created_at` | TIMESTAMP | Event timestamp |
+| `country` | STRING | Visitor country (cf-ipcountry) — non identifying |
+| `origin` | STRING | Origin (site/domain) of the consent |
+| `value` | JSON | Raw value payload (JSON) |
+| `preferences` | JSON | Granular consent state: config + vendors map (JSON) |
+
+</details>
+
+### Stats By Country
+
+Daily consent stats per country, device and banner configuration, from the Axeptio headless stats API (UTC days). Compare consent choices and the banner funnel across countries, devices and banner configurations.
+
+Table: `stats_by_country`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Day the stats are aggregated on, in UTC. The headless API has no timezone setting, unlike the other stats_* tables which follow the connector timezone, so daily totals can differ slightly from them. |
+| `project_id` (key) | STRING | Axeptio project id (from request context) |
+| `country` (key) | STRING | Visitor country, ISO 3166-1 alpha-2 code |
+| `device` (key) | STRING | Device segment (desktop, mobile, tablet) |
+| `config_version` (key) | STRING | Cookie configuration id the visitor was served |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `pageview` | INTEGER | Pageviews |
+| `visitor` | INTEGER | Unique visitors for this row, INCLUDING suspected bots (same basis as stats_summary.visitor). A visitor seen in two rows (two devices, countries or configurations) counts in both, so summing rows slightly overcounts: +0.09% on 2026-11-29 for one project. |
+| `suspected_bots` | INTEGER | Visitors Axeptio flagged as bots, already counted in visitor |
+| `could_interact` | INTEGER | Visitors who could interact with the consent banner |
+| `widget_display` | INTEGER | Consent banner displays |
+| `interaction` | INTEGER | Banner interactions (any choice made) |
+| `consent` | INTEGER | Full consent acceptances (same measure as accept in the other stats_* tables) |
+| `partial` | INTEGER | Partial consents |
+| `reject` | INTEGER | Consent refusals |
+| `bounce` | INTEGER | Visitors who left without interacting with the banner |
+| `quick_bounce` | INTEGER | Visitors who left quickly without interacting with the banner |
+
+</details>
+
+### Stats By Dimension
+
+The number of visitors who accepted, partially accepted, or refused the consent banner each day, broken down by device type. Compare consent choices across devices.
+
+Table: `stats_by_dimension`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Day the stats are aggregated on (request date, in the connector timezone) |
+| `project_id` (key) | STRING | Axeptio project id (from request context) |
+| `device` (key) | STRING | Device segment (desktop, mobile, tablet, smarttv...) |
+| `host` | STRING | Host the consent was collected on. Only served on some rows (observed on the device=other bucket), null on the main device rows. |
+| `config` | STRING | Cookie configuration id the consent was collected under. Only served on some rows (observed on the device=other bucket), null on the main device rows. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `visitor` | INTEGER | Unique visitors for this device on that day, INCLUDING suspected bots (same basis as stats_summary, not as stats_daily). Deduplicated per device, so summing devices slightly exceeds the daily total for visitors seen on two devices. |
+| `new_visitor` | INTEGER | New visitors for this device on that day, suspected bots included. |
+| `accept` | INTEGER | Full consent acceptances |
+| `partial` | INTEGER | Partial consents |
+| `reject` | INTEGER | Consent refusals |
+| `consent_rate` | FLOAT | Consent rate for this dimension value |
+
+</details>
+
+### Stats Daily
+
+The number of visitors who accepted, partially accepted, or refused the consent banner each day, along with the traffic volume behind those choices. Measure the volume of consent choices collected every day.
+
+Table: `stats_daily`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Date of the metrics |
+| `project_id` (key) | STRING | Axeptio project id (from request context) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `accept` | INTEGER | Full consent acceptances |
+| `partial` | INTEGER | Partial (granular) consents |
+| `reject` | INTEGER | Consent refusals |
+| `visitor` | INTEGER | Unique visitors on that day, EXCLUDING suspected bots. Not comparable to stats_summary.visitor / stats_by_dimension.visitor, which count bots in: on 2026-08-10 this field was 5941 against 9254, the 3313 gap being the suspectedBots of globalStats. Deduplicated over the day, so summing days overcounts returning visitors. |
+| `new_visitor` | INTEGER | New visitors on that day. Unlike visitor, this one INCLUDES suspected bots, which is why it can exceed visitor on the same row (7681 against 5941 on 2026-08-10). Axeptio's own inconsistency, not a mapping error. |
+
+</details>
+
+### Stats Summary
+
+The consent banner KPIs for each day: consent rate, opt-in rate, interaction rate and quick bounce rate, with a mobile vs desktop split, plus the traffic they are computed on. Follow how well the consent banner converts, day after day.
+
+Table: `stats_summary`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Day the stats are aggregated on (request date, in the connector timezone) |
+| `project_id` (key) | STRING | Axeptio project id (from request context) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `pageview` | INTEGER | Pageviews over the window |
+| `visitor` | INTEGER | Unique visitors on that day, INCLUDING the suspected_bots counted in the next column. Subtract it to match stats_daily.visitor, which filters bots out. Deduplicated over the day, so summing days overcounts returning visitors. |
+| `suspected_bots` | INTEGER | Visitors Axeptio flagged as bots on that day, already counted in the visitor column above. Subtracting it gives the bot-free figure stats_daily.visitor reports: 9254 - 3313 = 5941 on 2026-08-10. |
+| `consent_rate` | FLOAT | Overall consent rate |
+| `interaction_rate` | FLOAT | Overall banner interaction rate |
+| `opt_in_rate` | FLOAT | Overall opt-in rate |
+| `interaction_rate_mobile` | FLOAT | Interaction rate mobile |
+| `consent_rate_mobile` | FLOAT | Consent rate mobile |
+| `interaction_rate_desktop` | FLOAT | Interaction rate desktop |
+| `consent_rate_desktop` | FLOAT | Consent rate desktop |
+| `quick_bounce_rate` | FLOAT | Quick bounce rate |
+
+</details>
+
+
 
 ## Scheduling
 

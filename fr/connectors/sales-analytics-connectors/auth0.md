@@ -83,28 +83,76 @@ erDiagram
 
 ***
 
-## Rapports disponibles
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Users
+Ce connecteur propose 4 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-Tous les utilisateurs du tenant Auth0, avec leur profil et leurs statistiques de connexion.
+## Tables de dimensions
+
+### Organizations
+
+Toutes les organisations définies dans le tenant Auth0.
+
+Table: `organizations`
+
+<details>
+<summary>Colonnes</summary>
 
 #### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `user_id` | STRING | Identifiant unique de l'utilisateur (clé primaire) |
+| `id` (clé) | STRING | Identifiant unique de l'organisation |
+| `name` | STRING | Nom technique de l'organisation |
+| `display_name` | STRING | Nom d'affichage lisible de l'organisation |
+
+</details>
+
+### Roles
+
+Tous les rôles définis dans le tenant Auth0.
+
+Table: `roles`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | STRING | Identifiant unique du rôle |
+| `name` | STRING | Nom du rôle |
+| `description` | STRING | Description du rôle |
+
+</details>
+
+### Users
+
+Tous les utilisateurs du tenant Auth0 avec leur profil et leurs statistiques de connexion.
+
+Table: `users`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `user_id` (clé) | STRING | Identifiant unique de l'utilisateur |
 | `email` | STRING | Adresse e-mail de l'utilisateur |
 | `email_verified` | BOOLEAN | Indique si l'adresse e-mail de l'utilisateur a été vérifiée |
-| `name` | STRING | Nom complet affiché |
-| `nickname` | STRING | Pseudonyme de l'utilisateur |
+| `name` | STRING | Nom d'affichage complet |
+| `nickname` | STRING | Pseudo de l'utilisateur |
 | `given_name` | STRING | Prénom |
 | `family_name` | STRING | Nom de famille |
-| `created_at` | TIMESTAMP | Horodatage de la création du compte |
+| `created_at` | TIMESTAMP | Horodatage de création du compte |
 | `updated_at` | TIMESTAMP | Horodatage de la dernière mise à jour du profil |
 | `last_login` | TIMESTAMP | Horodatage de la dernière connexion |
 | `last_ip` | STRING | Adresse IP de la dernière connexion |
-| `blocked` | BOOLEAN | Indique si le compte de l'utilisateur est bloqué |
+| `blocked` | BOOLEAN | Indique si le compte utilisateur est bloqué |
 | `picture` | STRING | URL de l'avatar ou de la photo de profil |
 
 #### Métriques
@@ -113,45 +161,38 @@ Tous les utilisateurs du tenant Auth0, avec leur profil et leurs statistiques de
 |---|---|---|
 | `logins_count` | INTEGER | Nombre total de connexions |
 
+</details>
+
+## Tables de faits
+
 ### Logs
 
 Événements du journal d'activité du tenant Auth0, une entrée par événement d'authentification ou de gestion.
 
+Table: `logs`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
 | Colonne | Type | Description |
 |---|---|---|
-| `log_id` | STRING | Identifiant unique de l'événement de log (clé primaire) |
+| `log_id` (clé) | STRING | Identifiant unique de l'événement de journal |
 | `date` | TIMESTAMP | Horodatage de l'événement de log (ISO 8601) |
-| `type` | STRING | Code du type d'événement (par exemple 's' pour un succès, 'f' pour un échec, 'sapi' pour un appel à la Management API) |
+| `type` | STRING | Code du type d'événement (ex. 's' pour succès, 'f' pour échec, 'sapi' pour un appel à la Management API) |
 | `description` | STRING | Description lisible de l'événement |
-| `client_id` | STRING | Identifiant de l'application associée à l'événement |
+| `client_id` | STRING | ID de l'application associée à l'événement |
 | `client_name` | STRING | Nom de l'application associée à l'événement |
-| `user_id` | STRING | Identifiant de l'utilisateur qui a déclenché l'événement |
-| `user_name` | STRING | Nom ou adresse e-mail de l'utilisateur qui a déclenché l'événement |
-| `ip` | STRING | Adresse IP à l'origine de l'événement |
+| `user_id` | STRING | ID de l'utilisateur qui a déclenché l'événement |
+| `user_name` | STRING | Nom ou email de l'utilisateur qui a déclenché l'événement |
+| `ip` | STRING | Adresse IP d'où provient l'événement |
 | `connection` | STRING | Nom de la connexion (fournisseur d'identité) utilisée pour l'événement |
 | `is_mobile` | BOOLEAN | Indique si l'événement provient d'un appareil mobile |
 
-### Organizations
+</details>
 
-Toutes les organisations définies dans le tenant Auth0.
-
-| Colonne | Type | Description |
-|---|---|---|
-| `id` | STRING | Identifiant unique de l'organisation (clé primaire) |
-| `name` | STRING | Nom technique de l'organisation |
-| `display_name` | STRING | Nom d'affichage lisible de l'organisation |
-
-### Roles
-
-Tous les rôles définis dans le tenant Auth0.
-
-| Colonne | Type | Description |
-|---|---|---|
-| `id` | STRING | Identifiant unique du rôle (clé primaire) |
-| `name` | STRING | Nom du rôle |
-| `description` | STRING | Description du rôle |
-
-***
+<!-- End of the pre-built reports -->
 
 ## Planification
 

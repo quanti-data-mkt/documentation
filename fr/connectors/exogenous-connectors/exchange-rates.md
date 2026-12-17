@@ -70,68 +70,87 @@ Une fois le connecteur créé, ouvrez son onglet **Share** pour voir le dataset 
 
 ***
 
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
 ## Pre-built reports
 
-Tous les taux sont exprimés par rapport à la devise de base choisie dans l'onglet **Currencies** : `1 base_currency = rate quote_currency`. La BCE ne publie que des taux par rapport à l'euro ; pour toute autre base, QUANTI: calcule le taux croisé (`rate(base → X) = rate(EUR → X) / rate(EUR → base)`) pour chaque base, si bien que changer de devise de base ne demande aucun rechargement.
+Ce connecteur propose 3 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-**exchange\_rates\_daily** : une ligne par jour de publication de la BCE et par devise. Faites la jointure sur `date` et `quote_currency` pour convertir n'importe quel montant quotidien. La BCE ne publie que les jours ouvrés TARGET : les week-ends et les jours fériés TARGET n'ont donc aucune ligne.
+## Tables de dimensions
 
-| Colonne | Type | Description |
-|---|---|---|
-| `date` | DATE | Jour de la publication de la BCE (jours ouvrés uniquement). |
-| `base_currency` | STRING | Votre devise de base (ISO 4217, par exemple `EUR`). |
-| `quote_currency` | STRING | Code ISO 4217 de la devise cotée (par exemple `USD`). |
-| `rate` | FLOAT | Unités de devise cotée pour 1 unité de devise de base. |
-| `inverse_rate` | FLOAT | Unités de devise de base pour 1 unité de devise cotée (`1 / rate`, valeur que QUANTI: calcule). |
+### Currencies
 
-**exchange\_rates\_latest** : le taux le plus récent de chaque devise, une ligne par devise par rapport à votre devise de base. La table est entièrement remplacée à chaque chargement.
+Liste de référence des devises avec code ISO et nom anglais officiel, filtrée sur les devises couvertes par ce connecteur (devises sélectionnées + EUR). Table de correspondance entre les codes ISO des devises et leur nom officiel. Jointure avec exchange_rates_daily ou les codes devises d'autres connecteurs pour des libellés lisibles.
 
-| Colonne | Type | Description |
-|---|---|---|
-| `date` | DATE | Date de publication de ce dernier taux. |
-| `base_currency` | STRING | Votre devise de base. |
-| `quote_currency` | STRING | Code ISO 4217 de la devise cotée. |
-| `rate` | FLOAT | Unités de devise cotée pour 1 unité de devise de base. |
-| `inverse_rate` | FLOAT | Unités de devise de base pour 1 unité de devise cotée. |
+Table: `currencies`
 
-**currencies** : liste de référence des devises couvertes par le connecteur, avec leur nom officiel en anglais. La table est entièrement remplacée à chaque chargement.
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
 
 | Colonne | Type | Description |
 |---|---|---|
-| `currency_code` | STRING | Code ISO 4217 (par exemple `SEK`). |
-| `currency_name` | STRING | Nom officiel en anglais (par exemple Swedish krona). |
-| `is_ecb_reference` | BOOLEAN | Indique si la BCE publie actuellement un taux de référence quotidien pour cette devise. |
+| `currency_code` (clé) | STRING | Code ISO 4217 de la devise (ex. SEK) |
+| `currency_name` | STRING | Nom anglais officiel de la devise (par ex. Swedish krona) |
+| `is_ecb_reference` | BOOLEAN | Indique si la BCE publie actuellement un taux de référence quotidien face à l'EUR pour cette devise |
 
-```mermaid
-erDiagram
-    exchange_rates_daily {
-        DATE   date PK
-        STRING base_currency PK "your base"
-        STRING quote_currency PK
-        FLOAT  rate
-        FLOAT  inverse_rate
-    }
-    exchange_rates_latest {
-        DATE   date
-        STRING base_currency PK "your base"
-        STRING quote_currency PK
-        FLOAT  rate
-        FLOAT  inverse_rate
-    }
-    currencies {
-        STRING  currency_code PK
-        STRING  currency_name
-        BOOLEAN is_ecb_reference
-    }
-    currencies ||--o{ exchange_rates_daily : "currency_code = quote_currency"
-    currencies ||--o{ exchange_rates_latest : "currency_code = quote_currency"
-```
+</details>
 
-***
+### Exchange Rates Latest
 
-<a href="https://dbdiagram.io/d/[Exchange-rate-currency]-6af5f32cdec310ec25f2c0ed" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+Dernier taux de change de référence publié par la Banque centrale européenne pour chaque devise sélectionnée, exprimé par rapport à la devise de base choisie dans vos paramètres. Une ligne par devise, toujours la publication la plus récente, rafraîchie à chaque exécution. Convertir un montant actuel dans la devise de base de votre choix au dernier taux BCE connu, sans avoir à calculer vous-même un report de la dernière valeur (QUALIFY ROW_NUMBER) sur exchange_rates_daily. Idéal pour une conversion rapide dans un dashboard ou un total multidevise en direct.
 
-***
+Table: `exchange_rates_latest`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` | DATE | Date de publication de ce dernier taux (jour ouvré TARGET) |
+| `base_currency` (clé) | STRING | Devise par rapport à laquelle le taux est exprimé (ISO 4217). Toutes les bases sont chargées ; votre vue garde la base choisie dans les réglages du connecteur (EUR par défaut). |
+| `quote_currency` (clé) | STRING | Code ISO 4217 de la devise cotée (par ex. SEK, USD) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `rate` | FLOAT | Unités de la devise de cotation pour 1 unité de la devise de base (1 base_currency = rate quote_currency) |
+| `inverse_rate` | FLOAT | Unités de la devise de base pour 1 unité de la devise de cotation (1 quote_currency = inverse_rate base_currency). Calculé par le proc comme 1/rate, non renvoyé par l'API. |
+
+</details>
+
+## Tables de faits
+
+### Exchange Rates Daily
+
+Taux de référence quotidiens de la BCE pour les devises sélectionnées, exprimés par rapport à votre devise de base (onglet Currencies). Une ligne par jour de publication BCE et par devise : 1 base_currency = rate quote_currency. Aucune ligne les week-ends et jours fériés TARGET : utiliser le dernier taux disponible pour ces jours. Les taux pour une base autre que EUR sont calculés via l'EUR. Convertir jour par jour des montants en devise étrangère (commandes, dépenses publicitaires) dans la devise de base de votre choix, avec les taux de référence officiels de la BCE.
+
+Table: `exchange_rates_daily`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Jour de publication de la BCE (jours ouvrés uniquement). |
+| `base_currency` (clé) | STRING | Devise par rapport à laquelle le taux est exprimé (ISO 4217), telle que choisie dans l'onglet Currencies (EUR par défaut). |
+| `quote_currency` (clé) | STRING | Code ISO 4217 de la devise cotée (par ex. SEK, USD) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `rate` | FLOAT | Unités de la devise de cotation pour 1 unité de la devise de base (1 base_currency = rate quote_currency) |
+| `inverse_rate` | FLOAT | Unités de la devise de base pour 1 unité de la devise de cotation (1/rate). |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Notes
 

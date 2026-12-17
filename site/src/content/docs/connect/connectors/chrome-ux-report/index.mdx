@@ -11,6 +11,13 @@ import { Steps } from '@astrojs/starlight/components';
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">3</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Pre-built reports</p><ul><li><a href="#core-web-vitals">Core Web Vitals</a> <code>core_web_vitals</code></li><li><a href="#core-web-vitals-weekly-history">Core Web Vitals (weekly history)</a> <code>core_web_vitals_weekly</code></li><li><a href="#crux-metrics-detailed">CrUX Metrics (detailed)</a> <code>crux_metrics</code></li></ul></div>
+</div>
+</div>
+
 ## Overview
 
 The Chrome UX Report connector gives you the real-user web performance of the websites you follow, yours and your competitors', as measured by Google on Chrome users through the [Chrome UX Report](https://developer.chrome.com/docs/crux) (CrUX) API. Use it to track your Core Web Vitals (LCP, INP, CLS) day by day, see how they evolved over the last 9 months, compare your loading speed and responsiveness with your competitors', and relate them to your SEO and conversion results.
@@ -75,16 +82,10 @@ The connector authenticates with a Google API key. The same key reads the daily 
 
 ***
 
-## Prebuilt reports
 
-Every value covers a **28-day window** of page loads. The Chrome UX Report API has no date parameter: it always returns the latest window, which Google refreshes once a day, about two days behind today. The connector therefore loads a **snapshot** on every run:
+## Pre-built reports
 
-* `core_web_vitals` and `crux_metrics` get the latest window, so one daily run builds a day-by-day history over time.
-* `core_web_vitals_weekly` gets weekly windows from the History API. "Weekly" is how often Google publishes a new point: each point still covers 28 days, ending on a Saturday, so two neighbouring points share three weeks. A daily run adds the latest week Google published. A historical load adds the weeks ending in its date range, up to the last 40 weeks (about 9 months).
-
-Use `core_web_vitals` for the freshest value, and `core_web_vitals_weekly` to see the trend over past months.
-
-Each website is queried for four devices: `PHONE`, `DESKTOP`, `TABLET`, and `ALL` for every device together. `collection_last_date` identifies the window of each row.
+This connector comes with 3 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
 :::note
 Every run is **appended**: two runs that see the same window give several copies of the same row. A new week comes out once a week, so the daily runs in between load the same week again. Keep the latest copy per website, device and window before aggregating:
@@ -99,93 +100,125 @@ QUALIFY ROW_NUMBER() OVER (
 For `crux_metrics`, add `metric` and `bin_label` to the `PARTITION BY`.
 :::
 
-**core\_web\_vitals**: One row per website, device and run. The 75th percentile and the good / needs improvement / poor shares of the Core Web Vitals and the main loading metrics.
+### Core Web Vitals
+
+Core Web Vitals of each website you follow, measured by Google on real Chrome users over a rolling 28-day window. One row per website, device and day: 75th percentile and good / needs improvement / poor shares of LCP, INP, CLS, FCP and TTFB. Google updates the window daily with about two days of delay; past days cannot be reloaded. Follow your site's real loading speed and responsiveness day by day and compare it with your competitors'.
+
+Table: `core_web_vitals`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `form_factor` | STRING | Device the measure covers: PHONE, DESKTOP, TABLET, or ALL. |
-| `collection_first_date` | DATE | First day of the 28-day window (Pacific time). |
-| `collection_last_date` | DATE | Last day of the 28-day window (Pacific time). |
-| `lcp_p75` | FLOAT | Largest Contentful Paint at the 75th percentile, in ms. |
-| `lcp_good` / `lcp_needs_improvement` / `lcp_poor` | FLOAT | Share of page loads in each LCP bucket, between 0 and 1. |
-| `inp_p75` | FLOAT | Interaction to Next Paint at the 75th percentile, in ms. |
-| `inp_good` / `inp_needs_improvement` / `inp_poor` | FLOAT | Share of page loads in each INP bucket, between 0 and 1. |
-| `cls_p75` | FLOAT | Cumulative Layout Shift at the 75th percentile (unitless score). |
-| `cls_good` / `cls_needs_improvement` / `cls_poor` | FLOAT | Share of page loads in each CLS bucket, between 0 and 1. |
-| `fcp_p75` | FLOAT | First Contentful Paint at the 75th percentile, in ms. |
-| `fcp_good` / `fcp_needs_improvement` / `fcp_poor` | FLOAT | Share of page loads in each FCP bucket, between 0 and 1. |
-| `ttfb_p75` | FLOAT | Time to First Byte at the 75th percentile, in ms. |
-| `ttfb_good` / `ttfb_needs_improvement` / `ttfb_poor` | FLOAT | Share of page loads in each TTFB bucket, between 0 and 1. |
+| `form_factor` (key) | STRING | Device the measure covers: PHONE, DESKTOP, TABLET, or ALL for every device together. |
+| `collection_first_date` | DATE | First day of the 28-day window Google aggregated (Pacific time). |
+| `collection_last_date` (key) | DATE | Last day of the 28-day window Google aggregated (Pacific time). Also the row's _quanti_date. |
 
-The three buckets are the ones Google returns for each metric; their shares add up to about 1.
-
-**crux\_metrics**: The full distribution of every Chrome UX Report metric. One row per website, device, run, metric and bucket: histogram buckets with their share and the metric's 75th percentile, plus fraction metrics such as navigation types.
+#### Metrics
 
 | Column | Type | Description |
 |---|---|---|
-| `form_factor` | STRING | Device the measure covers: PHONE, DESKTOP, TABLET, or ALL. |
-| `metric` | STRING | Chrome UX Report metric name, e.g. `largest_contentful_paint`, `navigation_types`. |
-| `bin_label` | STRING | Bucket: `start-end` for a histogram (e.g. `0-2500`, `4000+`), or the category for a fraction metric (e.g. `navigate`, `reload`). |
+| `lcp_p75` | FLOAT | Largest Contentful Paint at the 75th percentile (ms): 75% of page loads did at least this well. |
+| `lcp_good` | FLOAT | Share of page loads with a good Largest Contentful Paint (below 2500 ms), between 0 and 1. |
+| `lcp_needs_improvement` | FLOAT | Share of page loads with a Largest Contentful Paint needing improvement (from 2500 ms to 4000 ms), between 0 and 1. |
+| `lcp_poor` | FLOAT | Share of page loads with a poor Largest Contentful Paint (above 4000 ms), between 0 and 1. |
+| `inp_p75` | FLOAT | Interaction to Next Paint at the 75th percentile (ms): 75% of page loads did at least this well. |
+| `inp_good` | FLOAT | Share of page loads with a good Interaction to Next Paint (below 200 ms), between 0 and 1. |
+| `inp_needs_improvement` | FLOAT | Share of page loads with a Interaction to Next Paint needing improvement (from 200 ms to 500 ms), between 0 and 1. |
+| `inp_poor` | FLOAT | Share of page loads with a poor Interaction to Next Paint (above 500 ms), between 0 and 1. |
+| `cls_p75` | FLOAT | Cumulative Layout Shift at the 75th percentile (unitless score): 75% of page loads did at least this well. |
+| `cls_good` | FLOAT | Share of page loads with a good Cumulative Layout Shift (below 0.1), between 0 and 1. |
+| `cls_needs_improvement` | FLOAT | Share of page loads with a Cumulative Layout Shift needing improvement (from 0.1 to 0.25), between 0 and 1. |
+| `cls_poor` | FLOAT | Share of page loads with a poor Cumulative Layout Shift (above 0.25), between 0 and 1. |
+| `fcp_p75` | FLOAT | First Contentful Paint at the 75th percentile (ms): 75% of page loads did at least this well. |
+| `fcp_good` | FLOAT | Share of page loads with a good First Contentful Paint (below 1800 ms), between 0 and 1. |
+| `fcp_needs_improvement` | FLOAT | Share of page loads with a First Contentful Paint needing improvement (from 1800 ms to 3000 ms), between 0 and 1. |
+| `fcp_poor` | FLOAT | Share of page loads with a poor First Contentful Paint (above 3000 ms), between 0 and 1. |
+| `ttfb_p75` | FLOAT | Time to First Byte at the 75th percentile (ms): 75% of page loads did at least this well. |
+| `ttfb_good` | FLOAT | Share of page loads with a good Time to First Byte (below 800 ms), between 0 and 1. |
+| `ttfb_needs_improvement` | FLOAT | Share of page loads with a Time to First Byte needing improvement (from 800 ms to 1800 ms), between 0 and 1. |
+| `ttfb_poor` | FLOAT | Share of page loads with a poor Time to First Byte (above 1800 ms), between 0 and 1. |
+
+</details>
+
+### Core Web Vitals (weekly history)
+
+Weekly history of the Core Web Vitals of each website you follow, from the Chrome UX Report History API. One row per website, device and week: 75th percentile and good / needs improvement / poor shares of LCP, INP, CLS, FCP and TTFB, each over a 28-day window ending on a Saturday. A daily run appends the latest week Google published; a history run appends the weeks ending in its range, up to the last 40 weeks (about 9 months). The same week can be appended several times, so keep the latest _quanti_loaded_at per website, device and collection_last_date; a week without enough Chrome traffic is left empty. See how your site's real loading speed and responsiveness evolved over the last months, and compare it with your competitors', from the first run.
+
+Table: `core_web_vitals_weekly`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `form_factor` (key) | STRING | Device the measure covers: PHONE, DESKTOP, TABLET, or ALL for every device together. |
+| `collection_first_date` | DATE | First day of the 28-day window Google aggregated (Pacific time). |
+| `collection_last_date` (key) | DATE | Last day of the 28-day window Google aggregated (Pacific time). Also the row's _quanti_date. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `lcp_p75` | FLOAT | Largest Contentful Paint at the 75th percentile (ms): 75% of page loads did at least this well. |
+| `lcp_good` | FLOAT | Share of page loads with a good Largest Contentful Paint (below 2500 ms), between 0 and 1. |
+| `lcp_needs_improvement` | FLOAT | Share of page loads with a Largest Contentful Paint needing improvement (from 2500 ms to 4000 ms), between 0 and 1. |
+| `lcp_poor` | FLOAT | Share of page loads with a poor Largest Contentful Paint (above 4000 ms), between 0 and 1. |
+| `inp_p75` | FLOAT | Interaction to Next Paint at the 75th percentile (ms): 75% of page loads did at least this well. |
+| `inp_good` | FLOAT | Share of page loads with a good Interaction to Next Paint (below 200 ms), between 0 and 1. |
+| `inp_needs_improvement` | FLOAT | Share of page loads with a Interaction to Next Paint needing improvement (from 200 ms to 500 ms), between 0 and 1. |
+| `inp_poor` | FLOAT | Share of page loads with a poor Interaction to Next Paint (above 500 ms), between 0 and 1. |
+| `cls_p75` | FLOAT | Cumulative Layout Shift at the 75th percentile (unitless score): 75% of page loads did at least this well. |
+| `cls_good` | FLOAT | Share of page loads with a good Cumulative Layout Shift (below 0.1), between 0 and 1. |
+| `cls_needs_improvement` | FLOAT | Share of page loads with a Cumulative Layout Shift needing improvement (from 0.1 to 0.25), between 0 and 1. |
+| `cls_poor` | FLOAT | Share of page loads with a poor Cumulative Layout Shift (above 0.25), between 0 and 1. |
+| `fcp_p75` | FLOAT | First Contentful Paint at the 75th percentile (ms): 75% of page loads did at least this well. |
+| `fcp_good` | FLOAT | Share of page loads with a good First Contentful Paint (below 1800 ms), between 0 and 1. |
+| `fcp_needs_improvement` | FLOAT | Share of page loads with a First Contentful Paint needing improvement (from 1800 ms to 3000 ms), between 0 and 1. |
+| `fcp_poor` | FLOAT | Share of page loads with a poor First Contentful Paint (above 3000 ms), between 0 and 1. |
+| `ttfb_p75` | FLOAT | Time to First Byte at the 75th percentile (ms): 75% of page loads did at least this well. |
+| `ttfb_good` | FLOAT | Share of page loads with a good Time to First Byte (below 800 ms), between 0 and 1. |
+| `ttfb_needs_improvement` | FLOAT | Share of page loads with a Time to First Byte needing improvement (from 800 ms to 1800 ms), between 0 and 1. |
+| `ttfb_poor` | FLOAT | Share of page loads with a poor Time to First Byte (above 1800 ms), between 0 and 1. |
+
+</details>
+
+### CrUX Metrics (detailed)
+
+Full distribution of every Chrome UX Report metric for each website you follow, over a rolling 28-day window. One row per website, device, day, metric and bucket: histogram buckets with their share and the 75th percentile, plus fraction metrics such as navigation types. Google updates the window daily with about two days of delay; past days cannot be reloaded. Go beyond the Core Web Vitals: see the whole distribution of each metric and how visitors navigate your site.
+
+Table: `crux_metrics`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `form_factor` (key) | STRING | Device the measure covers: PHONE, DESKTOP, TABLET, or ALL for every device together. |
+| `metric` (key) | STRING | CrUX metric name as returned by Google (e.g. largest_contentful_paint, navigation_types). |
+| `bin_label` (key) | STRING | Bucket of the distribution: 'start-end' for a histogram (e.g. 0-2500, 4000+), or the category name for a fraction metric (e.g. navigate, reload). |
 | `bin_start` | FLOAT | Lower bound of the histogram bucket, in the metric's unit. Empty for fraction metrics. |
-| `bin_end` | FLOAT | Upper bound of the histogram bucket. Empty for the last bucket and for fraction metrics. |
-| `density` | FLOAT | Share of page loads in this bucket, between 0 and 1. |
-| `p75` | FLOAT | 75th percentile of the metric, repeated on each of its buckets: do not sum it. Empty for fraction metrics. |
-| `collection_first_date` | DATE | First day of the 28-day window (Pacific time). |
-| `collection_last_date` | DATE | Last day of the 28-day window (Pacific time). |
+| `bin_end` | FLOAT | Upper bound of the histogram bucket, in the metric's unit. Empty for the last bucket and for fraction metrics. |
+| `p75` | FLOAT | 75th percentile of the metric, repeated on each of its buckets. Empty for fraction metrics. |
+| `collection_first_date` | DATE | First day of the 28-day window Google aggregated (Pacific time). |
+| `collection_last_date` (key) | DATE | Last day of the 28-day window Google aggregated (Pacific time). Also the row's _quanti_date. |
 
-**core\_web\_vitals\_weekly**: The weekly history of the Core Web Vitals, from the Chrome UX Report History API. One row per website, device and week, each over a 28-day window ending on a Saturday. For example, the week ending on Saturday 14 November covers 18 October to 14 November, and the week before covers 11 October to 7 November. A daily run adds the latest week; a historical load adds the weeks ending in its date range, up to the last 40 weeks. Same columns as `core_web_vitals`. A week without enough Chrome traffic is left empty.
+#### Metrics
 
 | Column | Type | Description |
 |---|---|---|
-| `form_factor` | STRING | Device the measure covers: PHONE, DESKTOP, TABLET, or ALL. |
-| `collection_first_date` | DATE | First day of the 28-day window (Pacific time). |
-| `collection_last_date` | DATE | Last day of the 28-day window, always a Saturday (Pacific time). |
-| `lcp_p75` … `ttfb_poor` | FLOAT | Same 20 metric columns as `core_web_vitals`. |
+| `density` | FLOAT | Share of page loads in this bucket, between 0 and 1. The buckets of one metric add up to about 1. |
 
-Google adds a new week every Monday.
+</details>
 
-```mermaid
-erDiagram
-    core_web_vitals {
-        STRING _quanti_ad_account PK "website origin"
-        DATE   collection_last_date PK "last day of the window"
-        STRING form_factor PK
-        DATE   collection_first_date
-        FLOAT  lcp_p75
-        FLOAT  inp_p75
-        FLOAT  cls_p75
-        FLOAT  fcp_p75
-        FLOAT  ttfb_p75
-        FLOAT  lcp_good "and needs_improvement, poor for each metric"
-    }
-    crux_metrics {
-        STRING _quanti_ad_account PK "website origin"
-        DATE   collection_last_date PK "last day of the window"
-        STRING form_factor PK
-        STRING metric PK
-        STRING bin_label PK
-        FLOAT  bin_start
-        FLOAT  bin_end
-        FLOAT  density
-        FLOAT  p75
-    }
-    core_web_vitals_weekly {
-        STRING _quanti_ad_account PK "website origin"
-        DATE   collection_last_date PK "a Saturday"
-        STRING form_factor PK
-        DATE   collection_first_date
-        FLOAT  lcp_p75
-        FLOAT  inp_p75
-        FLOAT  cls_p75
-    }
-    core_web_vitals ||--o{ crux_metrics : "_quanti_ad_account, collection_last_date, form_factor"
-```
 
-***
-
-<a href="https://dbdiagram.io/d/[Chrome-UX-Report]-6afdd823d4a729077d2de1ef" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
-
-***
 
 ## Scheduling
 

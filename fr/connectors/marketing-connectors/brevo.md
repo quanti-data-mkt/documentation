@@ -58,19 +58,214 @@ Passez en revue les pre-built reports disponibles et sélectionnez ceux que vous
 
 ***
 
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
 ## Pre-built reports
 
-* **campaigns** : dimensions des campagnes e-mail (configuration, informations sur l'expéditeur, paramétrage des tests A/B et paramètres UTM).
-* **campaign\_stats** : métriques de performance agrégées globales par campagne (toutes listes confondues).
-* **campaign\_lists\_stats** : performance des campagnes ventilée par liste de destinataires.
-* **contact\_lists** : métadonnées des listes de contacts (noms, organisation en dossiers et type de liste).
-* **contacts** : contacts individuels avec adresses e-mail, statut d'abonnement, appartenance aux listes et attributs personnalisés.
+Ce connecteur propose 6 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-***
+## Tables de dimensions
 
-<a href="https://dbdiagram.io/e/694c1666b8f7d8688612560d/694c1685b8f7d86886125905" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+### Campaigns
 
-***
+Table de dimensions contenant les attributs des campagnes e-mail.
+
+Table: `campaigns`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | ID de la campagne |
+| `name` | STRING | Nom de la campagne |
+| `subject` | STRING | Objet de l'e-mail |
+| `preview_text` | STRING | Texte d'aperçu |
+| `type` | STRING | Type de campagne (classic, trigger, automation) |
+| `status` | STRING | Statut de la campagne |
+| `scheduled_at` | TIMESTAMP | Date d'envoi programmée |
+| `test_sent` | BOOLEAN | E-mail de test envoyé |
+| `ab_testing` | BOOLEAN | Test A/B activé |
+| `subject_a` | STRING | Variante A de l'objet (A/B testing) |
+| `subject_b` | STRING | Variante B de l'objet (A/B testing) |
+| `split_rule` | INTEGER | Pourcentage de répartition (A/B testing) |
+| `winner_criteria` | STRING | Critère de victoire (test A/B) |
+| `winner_delay` | INTEGER | Délai de désignation du gagnant (test A/B) |
+| `send_at_best_time` | BOOLEAN | Envoi au meilleur moment activé |
+| `sender_name` | STRING | Nom de l'expéditeur |
+| `sender_email` | STRING | E-mail de l'expéditeur |
+| `sender_id` | INTEGER | ID de l'expéditeur |
+| `reply_to` | STRING | Adresse e-mail de réponse |
+| `to_field` | STRING | Champ À |
+| `html_content` | STRING | Contenu HTML |
+| `share_link` | STRING | URL du lien de partage |
+| `tag` | STRING | Tag de la campagne |
+| `created_at` | TIMESTAMP | Date de création |
+| `modified_at` | TIMESTAMP | Date de dernière modification |
+| `inline_image_activation` | BOOLEAN | Images intégrées activées |
+| `mirror_active` | BOOLEAN | Page miroir active |
+| `recurring` | BOOLEAN | Campagne récurrente |
+| `header` | STRING | En-tête de l'e-mail |
+| `footer` | STRING | Pied de page de l'e-mail |
+| `params` | STRING | Paramètres de personnalisation (JSON) |
+| `utm_campaign` | STRING | Valeur UTM campaign |
+| `utm_source` | STRING | Valeur UTM source |
+| `utm_medium` | STRING | Valeur UTM medium |
+| `attached_files` | STRING | Fichiers joints (tableau JSON) |
+| `recipients_lists` | STRING | ID des listes de destinataires (tableau JSON) |
+| `recipients_exclusion_lists` | STRING | ID des listes d'exclusion (tableau JSON) |
+
+</details>
+
+### Contact Lists
+
+Listes de contacts avec leurs métadonnées.
+
+Table: `contact_lists`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | ID de la liste |
+| `name` | STRING | Nom de la liste |
+| `folder_id` | INTEGER | ID du dossier parent |
+| `created_at` | TIMESTAMP | Date de création |
+| `dynamic_list` | BOOLEAN | Indicateur de liste dynamique |
+
+</details>
+
+### Contacts
+
+Contacts avec leurs attributs et leur statut d'abonnement.
+
+Table: `contacts`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | ID du contact |
+| `email` | STRING | Adresse e-mail |
+| `email_blacklisted` | BOOLEAN | E-mail sur liste noire |
+| `sms_blacklisted` | BOOLEAN | Inscrit sur liste noire SMS |
+| `created_at` | TIMESTAMP | Date de création |
+| `modified_at` | TIMESTAMP | Date de dernière modification |
+| `list_ids` | STRING | ID des listes (tableau JSON) |
+| `list_unsubscribed` | STRING | ID des listes désinscrites (tableau JSON) |
+| `attributes` | STRING | Attributs personnalisés (JSON) |
+
+</details>
+
+### Contacts in Lists
+
+Relation plusieurs-à-plusieurs entre contacts et listes.
+
+Table: `contacts_in_lists`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `list_id` (clé) | INTEGER | ID de la liste |
+| `contact_id` (clé) | INTEGER | ID du contact |
+| `email` | STRING | Adresse e-mail |
+| `email_blacklisted` | BOOLEAN | E-mail sur liste noire |
+| `sms_blacklisted` | BOOLEAN | Inscrit sur liste noire SMS |
+| `modified_at` | TIMESTAMP | Date de dernière modification |
+| `attributes` | STRING | Attributs personnalisés (JSON) |
+| `created_at` | TIMESTAMP | Date de création du contact |
+| `list_unsubscribed` | STRING | Statut de désinscription de la liste |
+
+</details>
+
+## Tables de faits
+
+### Campaign Lists Stats
+
+Instantané quotidien de la performance des campagnes de listes de diffusion.
+
+Table: `campaign_lists_stats`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | ID de la campagne |
+| `list_id` (clé) | INTEGER | ID de la liste |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `unique_clicks` | INTEGER | Clics uniques |
+| `clickers` | INTEGER | Nombre de cliqueurs |
+| `complaints` | INTEGER | Plaintes pour spam |
+| `delivered` | INTEGER | E-mails délivrés |
+| `sent` | INTEGER | E-mails envoyés |
+| `soft_bounces` | INTEGER | Soft bounces |
+| `hard_bounces` | INTEGER | Rebonds définitifs (hard bounces) |
+| `unique_views` | INTEGER | Vues uniques |
+| `trackable_views` | INTEGER | Vues mesurables |
+| `unsubscriptions` | INTEGER | Désinscriptions |
+| `viewed` | INTEGER | Total des vues |
+| `apple_mpp_opens` | INTEGER | Ouvertures Apple MPP |
+| `opens_rate` | FLOAT | Taux d'ouverture (%) |
+| `deferred` | INTEGER | E-mails différés (propre à campaignStats) |
+
+</details>
+
+### Campaign Stats
+
+Instantané quotidien de la performance des campagnes.
+
+Table: `campaign_stats`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | INTEGER | ID de la campagne |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `unique_clicks` | INTEGER | Clics uniques |
+| `clickers` | INTEGER | Nombre de cliqueurs |
+| `complaints` | INTEGER | Plaintes pour spam |
+| `delivered` | INTEGER | E-mails délivrés |
+| `sent` | INTEGER | E-mails envoyés |
+| `soft_bounces` | INTEGER | Soft bounces |
+| `hard_bounces` | INTEGER | Rebonds définitifs (hard bounces) |
+| `unique_views` | INTEGER | Vues uniques |
+| `trackable_views` | INTEGER | Vues mesurables |
+| `unsubscriptions` | INTEGER | Désinscriptions |
+| `viewed` | INTEGER | Total des vues |
+| `apple_mpp_opens` | INTEGER | Ouvertures Apple MPP |
+| `opens_rate` | FLOAT | Taux d'ouverture (%) |
+| `trackable_views_rate` | FLOAT | Taux de vues mesurables (%) |
+| `estimated_views` | INTEGER | Vues estimées |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Limite sur les données historiques
 

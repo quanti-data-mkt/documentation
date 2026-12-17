@@ -56,33 +56,287 @@ Choisissez les tables à activer. Les 8 rapports sont sélectionnés par défaut
 
 ***
 
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
 ## Pre-built reports
 
-### Dimensions (tables de référence)
+Ce connecteur propose 9 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
 
-* **network** : configuration et paramètres du réseau Ad Manager (code du réseau, nom d'affichage, code de propriété, fuseau horaire, devises principale et secondaires, bloc d'annonces racine, indicateur de réseau de test).
+## Tables de dimensions
 
-* **company** : annuaire des annonceurs et des agences (identifiant de l'entreprise, nom, type (`ADVERTISER`, `AGENCY`, `HOUSE_ADVERTISER`…), identifiant externe, coordonnées, horodatage de la dernière mise à jour).
+### Ad Unit
 
-* **ad\_unit** : hiérarchie de l'inventaire (identifiant du bloc d'annonces, nom, code de diffusion, identifiant du bloc d'annonces parent pour reconstruire l'arborescence, statut (`ACTIVE`, `INACTIVE`, `ARCHIVED`), fenêtre cible, tailles (JSON), horodatage de la dernière mise à jour). Historisée en SCD2 sur `update_time`.
+Hiérarchie de l'inventaire des ad units et de leurs propriétés. Hiérarchie de l'inventaire des ad units et de leurs propriétés.
 
-* **placement** : groupes d'emplacements et blocs d'annonces qu'ils ciblent (identifiant de l'emplacement, nom, code de diffusion, statut, liste des noms de ressource des blocs d'annonces ciblés (JSON), horodatage de la dernière mise à jour). Historisée en SCD2 sur `update_time`.
+Table: `ad_unit`
 
-* **order** : campagnes de trafficking (identifiant de la campagne, nom, statut (`DRAFT`, `PENDING_APPROVAL`, `APPROVED`, `PAUSED`, `CANCELED`, `ARCHIVED`), dates de début et de fin, identifiant de l'annonceur, identifiant de l'agence, identifiant du trafficker, budget total, numéro de bon de commande, horodatage de création). Historisée en SCD2 sur `update_time`.
+<details>
+<summary>Colonnes</summary>
 
-* **line\_item** : paramètres de diffusion des éléments de campagne (identifiant de l'élément de campagne, identifiant de la campagne parente, nom, type (`SPONSORSHIP`, `STANDARD`, `NETWORK`, `PRICE_PRIORITY`, `HOUSE`…), statut, dates de début et de fin, type de coût (CPM, CPC, CPD…), coût unitaire (JSON, format Google Money), volume contractuel, priorité de diffusion, rotation des créations, stratégie de rythme de diffusion, règles de ciblage (JSON)). Historisée en SCD2 sur `update_time`.
+#### Dimensions
 
-### Métriques
+| Colonne | Type | Description |
+|---|---|---|
+| `network_code` (clé) | STRING | Code numérique unique identifiant le réseau Ad Manager |
+| `ad_unit_id` (clé) | STRING | Identifiant unique du bloc d'annonces |
+| `update_time` (clé) | TIMESTAMP | [Clé d'historisation] Horodatage de la dernière modification |
+| `display_name` | STRING | Nom lisible (255 caractères max.) |
+| `ad_unit_code` | STRING | Code de diffusion immuable utilisé dans les tags publicitaires |
+| `parent_ad_unit_id` | STRING | ID de l'ad unit parent (null pour la racine) |
+| `status` | STRING | Statut (ACTIVE, INACTIVE, ARCHIVED) |
+| `has_children` | BOOLEAN | Indique si le bloc d'annonces a des blocs d'annonces enfants |
+| `explicitly_targeted` | BOOLEAN | Si true, doit être explicitement ciblé par les line items |
+| `target_window` | STRING | Fenêtre cible des clics sur les liens d'annonce (TOP, BLANK) |
+| `description` | STRING | Description facultative (65 535 caractères max.) |
+| `ad_unit_sizes` | STRING | Tableau JSON des tailles (largeur, hauteur, type d'environnement) |
 
-* **delivery\_stats** : performance quotidienne de la diffusion par bloc d'annonces (impressions, clics, CTR, revenu et eCPM moyen, toutes sources de trafic confondues : Ad Server, AdSense, Ad Exchange). Granularité : une ligne par `date × ad_unit_id`. Actualisée en `delete_insert` sur la plage de dates synchronisée.
+</details>
 
-* **delivery\_stats\_item** : mêmes métriques que `delivery_stats` (toutes sources de trafic), ventilées par élément de campagne et bloc d'annonces, avec en plus `line_item_id` et `line_item_name`. Granularité : une ligne par `date × line_item_id × ad_unit_id`. La somme par bloc d'annonces donne les mêmes totaux que `delivery_stats` ; le trafic programmatique (AdSense, Ad Exchange) apparaît sur ses propres éléments de campagne. Joignez `line_item_id` à `line_item` pour obtenir le détail de la campagne et de l'annonceur. Actualisée en `delete_insert` sur la plage de dates synchronisée.
+### Company
 
-***
+Annuaire des entreprises annonceurs et agences. Annuaire des entreprises annonceurs et agences.
 
-<a href="https://dbdiagram.io/e/6a427a9c36d348d120298fc8/6a427abe36d348d12029926f" class="button primary" data-icon="table-tree">Pre-built reports et définitions</a>
+Table: `company`
 
-***
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `network_code` (clé) | STRING | Code numérique unique identifiant le réseau Ad Manager |
+| `company_id` (clé) | STRING | Identifiant unique de l'entreprise |
+| `display_name` | STRING | Nom lisible de l'entreprise |
+| `type` | STRING | Type d'entreprise (ADVERTISER, AGENCY, HOUSE_ADVERTISER, ...) |
+| `external_id` | STRING | ID de référence externe |
+| `address` | STRING | Adresse postale |
+| `email` | STRING | E-mail du contact principal |
+| `fax` | STRING | Numéro de fax |
+| `phone` | STRING | Numéro de téléphone |
+| `comment` | STRING | Notes en texte libre |
+| `update_time` | TIMESTAMP | Horodatage de la dernière modification |
+
+</details>
+
+### Line Item
+
+Paramètres de diffusion, ciblage et budget des line items. Paramètres de diffusion, ciblage et budget des line items.
+
+Table: `line_item`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `network_code` (clé) | STRING | Code numérique unique identifiant le réseau Ad Manager |
+| `line_item_id` (clé) | STRING | Identifiant unique de la ligne de commande |
+| `order_id` | STRING | ID de la commande parente |
+| `display_name` | STRING | Nom lisible |
+| `line_item_type` | STRING | Type (SPONSORSHIP, STANDARD, NETWORK, PRICE_PRIORITY, HOUSE, ...) |
+| `status` | STRING | Statut de diffusion (DRAFT, NEEDS_CREATIVES, READY, DELIVERING, ...) |
+| `start_time` | TIMESTAMP | Date de début programmée |
+| `end_time` | TIMESTAMP | Date de fin programmée (null si illimitée) |
+| `unlimited_end_time` | BOOLEAN | Indique si la ligne de commande n'a pas de date de fin |
+| `cost_type` | STRING | Modèle de coût (CPM, CPC, CPD, VCPM, FLAT_FEE) |
+| `cost_per_unit` | STRING | Objet JSON {currencyCode, units, nanos} (format Google Money) |
+| `currency_code` | STRING | Code devise ISO 4217 |
+| `units_bought` | INTEGER | Volume contracté (impressions, clics ou jours) |
+| `unit_type` | STRING | Unité de l'objectif de réservation (IMPRESSIONS, CLICKS, DAYS) |
+| `line_item_priority` | INTEGER | Priorité de diffusion (1 = la plus haute) |
+| `creative_rotation_type` | STRING | Stratégie de rotation (EVEN, OPTIMIZED, MANUAL, SEQUENTIAL) |
+| `delivery_rate_type` | STRING | Stratégie de rythme de diffusion (EVENLY, FRONTLOADED, AS_FAST_AS_POSSIBLE) |
+| `targeting` | STRING | Objet JSON du ciblage d'inventaire, géographique et personnalisé |
+| `external_id` | STRING | ID de référence externe |
+
+</details>
+
+### Network
+
+Configuration et paramètres du réseau Ad Manager. Configuration et paramètres du réseau Ad Manager.
+
+Table: `network`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `network_code` (clé) | STRING | Code numérique unique identifiant le réseau Ad Manager |
+| `display_name` | STRING | Nom lisible du réseau |
+| `property_code` | STRING | Code de propriété AdSense (par ex. ca-pub-XXXX) |
+| `time_zone` | STRING | Fuseau horaire du réseau (par ex. America/New_York) |
+| `currency_code` | STRING | Code de devise ISO 4217 principal |
+| `secondary_currency_codes` | STRING | Tableau JSON des codes devises secondaires |
+| `effective_root_ad_unit` | STRING | Nom de ressource du bloc d'annonces racine |
+| `test_network` | BOOLEAN | Indique s'il s'agit d'un réseau de test |
+| `network_id` | STRING | ID numérique interne (distinct de networkCode) |
+
+</details>
+
+### Order
+
+Ordres d'insertion et associations annonceur/agence. Ordres d'insertion et associations annonceur/agence.
+
+Table: `order`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `network_code` (clé) | STRING | Code numérique unique identifiant le réseau Ad Manager |
+| `order_id` (clé) | STRING | Identifiant unique de la commande |
+| `update_time` (clé) | TIMESTAMP | [Clé d'historisation] Horodatage de la dernière modification |
+| `display_name` | STRING | Nom lisible (unique au sein du réseau) |
+| `status` | STRING | Statut (DRAFT, PENDING_APPROVAL, APPROVED, PAUSED, CANCELED, ARCHIVED) |
+| `start_time` | TIMESTAMP | Date de début programmée |
+| `end_time` | TIMESTAMP | Date de fin programmée (null si illimitée) |
+| `unlimited_end_time` | BOOLEAN | Indique si l'ordre n'a pas de date de fin |
+| `advertiser_id` | STRING | ID de l'entreprise annonceur |
+| `agency_id` | STRING | ID de l'entreprise agence (null si aucune agence) |
+| `trafficker_id` | STRING | ID de l'utilisateur responsable du trafficking |
+| `currency_code` | STRING | Code devise ISO 4217 |
+| `total_budget_amount` | FLOAT | Budget total dans la devise de la commande |
+| `external_order_id` | STRING | ID de référence externe |
+| `po_number` | STRING | Numéro du bon de commande |
+| `notes` | STRING | Notes en texte libre |
+| `create_time` | TIMESTAMP | Horodatage de création de la commande |
+
+</details>
+
+### Placement
+
+Groupes d'emplacements et leurs blocs d'annonces ciblés. Groupes d'emplacements et leurs blocs d'annonces ciblés.
+
+Table: `placement`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `network_code` (clé) | STRING | Code numérique unique identifiant le réseau Ad Manager |
+| `placement_id` (clé) | STRING | Identifiant unique de l'emplacement |
+| `update_time` (clé) | TIMESTAMP | [Clé d'historisation] Horodatage de la dernière modification |
+| `display_name` | STRING | Nom lisible de l'emplacement |
+| `placement_code` | STRING | Code unique utilisé dans les tags publicitaires |
+| `status` | STRING | Statut (ACTIVE, INACTIVE, ARCHIVED) |
+| `description` | STRING | Description facultative |
+| `targeted_ad_units` | STRING | Tableau JSON des noms de ressource des ad units |
+
+</details>
+
+## Tables de faits
+
+### Delivery Stats
+
+Performance de diffusion quotidienne sur toutes les sources de trafic (Ad Server + AdSense + Ad Exchange) par bloc d'annonces. Performance de diffusion quotidienne sur toutes les sources de trafic (Ad Server + AdSense + Ad Exchange) par bloc d'annonces.
+
+Table: `delivery_stats`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des métriques (YYYY-MM-DD) |
+| `network_code` (clé) | STRING | Code numérique unique identifiant le réseau Ad Manager |
+| `ad_unit_id` (clé) | STRING | Identifiant unique du bloc d'annonces |
+| `ad_unit_name` | STRING | Nom d'affichage du bloc d'annonces (dimension native du rapport) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Total des impressions, toutes sources confondues (Ad Server, AdSense, Ad Exchange, partenaires de rendement) |
+| `clicks` | INTEGER | Total des clics, toutes sources confondues |
+| `ctr` | FLOAT | Taux de clic, toutes sources confondues (clicks / impressions) |
+| `revenue` | FLOAT | Revenus CPM/CPC/CPD totaux, toutes sources confondues (Ad Server, AdSense, Ad Exchange, Mediation) |
+| `average_ecpm` | FLOAT | CPM effectif moyen, toutes sources confondues (Ad Server, AdSense, Ad Exchange) |
+
+</details>
+
+### Delivery Stats by Creative
+
+Performance de diffusion quotidienne sur toutes les sources de trafic (Ad Server + AdSense + Ad Exchange) par création, ligne de commande et bloc d'annonces, avec type, taille et format d'inventaire de la création. Performance de diffusion quotidienne sur toutes les sources de trafic (Ad Server + AdSense + Ad Exchange) par création, ligne de commande et bloc d'annonces, avec type, taille et format d'inventaire de la création.
+
+Table: `delivery_stats_by_creative`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des métriques (YYYY-MM-DD) |
+| `network_code` (clé) | STRING | Code numérique unique identifiant le réseau Ad Manager |
+| `line_item_id` (clé) | STRING | Identifiant unique de la ligne de commande |
+| `ad_unit_id` (clé) | STRING | Identifiant unique du bloc d'annonces |
+| `creative_id` (clé) | STRING | Identifiant unique de la création |
+| `creative_target_ad_unit_size` (clé) | STRING | Taille du bloc d'annonces ciblé par la création (par ex. 300 x 250) |
+| `inventory_format_name` (clé) | STRING | Format du bloc d'annonces où l'annonce a été demandée (ex. Banner) |
+| `line_item_name` | STRING | Nom d'affichage de la ligne de commande (dimension native du rapport) |
+| `ad_unit_name` | STRING | Nom d'affichage du bloc d'annonces (dimension native du rapport) |
+| `creative_name` | STRING | Nom d'affichage de la création (dimension native du rapport) |
+| `creative_type_name` | STRING | Type de création (ex. Image, Third party, Programmatic) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Total des impressions, toutes sources confondues (Ad Server, AdSense, Ad Exchange, partenaires de rendement) |
+| `clicks` | INTEGER | Total des clics, toutes sources confondues |
+| `ctr` | FLOAT | Taux de clic, toutes sources confondues (clicks / impressions) |
+| `revenue` | FLOAT | Revenus CPM/CPC/CPD totaux, toutes sources confondues (Ad Server, AdSense, Ad Exchange, Mediation) |
+| `average_ecpm` | FLOAT | CPM effectif moyen, toutes sources confondues (Ad Server, AdSense, Ad Exchange) |
+
+</details>
+
+### Delivery Stats by Line Item
+
+Performance de diffusion quotidienne sur toutes les sources de trafic (Ad Server + AdSense + Ad Exchange) par ligne de commande et bloc d'annonces. Performance de diffusion quotidienne sur toutes les sources de trafic (Ad Server + AdSense + Ad Exchange) par ligne de commande et bloc d'annonces.
+
+Table: `delivery_stats_by_line_item`
+
+<details>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `date` (clé) | DATE | Date des métriques (YYYY-MM-DD) |
+| `network_code` (clé) | STRING | Code numérique unique identifiant le réseau Ad Manager |
+| `line_item_id` (clé) | STRING | Identifiant unique de la ligne de commande |
+| `ad_unit_id` (clé) | STRING | Identifiant unique du bloc d'annonces |
+| `line_item_name` | STRING | Nom d'affichage de la ligne de commande (dimension native du rapport) |
+| `ad_unit_name` | STRING | Nom d'affichage du bloc d'annonces (dimension native du rapport) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Total des impressions, toutes sources confondues (Ad Server, AdSense, Ad Exchange, partenaires de rendement) |
+| `clicks` | INTEGER | Total des clics, toutes sources confondues |
+| `ctr` | FLOAT | Taux de clic, toutes sources confondues (clicks / impressions) |
+| `revenue` | FLOAT | Revenus CPM/CPC/CPD totaux, toutes sources confondues (Ad Server, AdSense, Ad Exchange, Mediation) |
+| `average_ecpm` | FLOAT | CPM effectif moyen, toutes sources confondues (Ad Server, AdSense, Ad Exchange) |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Notes
 
