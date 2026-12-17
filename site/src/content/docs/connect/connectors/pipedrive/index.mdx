@@ -13,6 +13,17 @@ Sync your Pipedrive CRM into your warehouse: deals, leads, contacts, activities,
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">20</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Sales pipeline</p><ul><li><a href="#deals">Deals</a> <code>deals</code></li><li><a href="#archived-deals">Archived deals</a> <code>deals_archived</code></li><li><a href="#pipelines">Pipelines</a> <code>pipelines</code></li><li><a href="#stages">Stages</a> <code>stages</code></li><li><a href="#deal-products">Deal products</a> <code>deal_products</code></li><li><a href="#products">Products</a> <code>products</code></li><li><a href="#deal-installments">Deal installments</a> <code>installments</code></li><li><a href="#pipeline-conversion-statistics">Pipeline conversion statistics</a> <code>pipeline_conversion_stats</code></li><li><a href="#pipeline-movement-statistics">Pipeline movement statistics</a> <code>pipeline_movement_stats</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Leads</p><ul><li><a href="#leads-1">Leads</a> <code>leads</code></li><li><a href="#archived-leads">Archived leads</a> <code>leads_archived</code></li><li><a href="#lead-labels">Lead labels</a> <code>lead_labels</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Contacts and activity</p><ul><li><a href="#persons">Persons</a> <code>persons</code></li><li><a href="#organizations">Organizations</a> <code>organizations</code></li><li><a href="#activities">Activities</a> <code>activities</code></li><li><a href="#activity-types">Activity types</a> <code>activity_types</code></li><li><a href="#users">Users</a> <code>users</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Projects</p><ul><li><a href="#projects-1">Projects</a> <code>projects</code></li><li><a href="#archived-projects">Archived projects</a> <code>projects_archived</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Custom fields</p><ul><li><a href="#custom-fields-1">Custom fields</a> <code>custom_fields</code></li></ul></div>
+</div>
+</div>
+
 ## Prerequisites
 
 * A Pipedrive account.
@@ -93,7 +104,7 @@ Table: `deals` · Joins: `person_id` → persons, `org_id` → organizations, `o
 This table can hold several rows per record. Keep the latest row per `id` (most recent `update_time`) to get the current state.
 :::
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 #### Dimensions
@@ -150,7 +161,7 @@ Table: `deals_archived` · Joins: same keys as deals. Archived deals are no long
 This table can hold several rows per record. Keep the latest row per `id` (most recent `update_time`) to get the current state.
 :::
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 #### Dimensions
@@ -204,7 +215,7 @@ All sales pipelines, fully reloaded on each run.
 Table: `pipelines` · Joins: `id` ← deals.pipeline_id, stages.pipeline_id
 
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 | Column | Type | Description |
@@ -226,7 +237,7 @@ All pipeline stages, fully reloaded on each run.
 Table: `stages` · Joins: `id` ← deals.stage_id, `pipeline_id` → pipelines
 
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 | Column | Type | Description |
@@ -251,7 +262,7 @@ Products attached to each deal (line items), fully reloaded on each run.
 Table: `deal_products` · Joins: `deal_id` → deals, `product_id` → products
 
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 #### Dimensions
@@ -297,7 +308,7 @@ Table: `products` · Joins: `id` ← deal_products.product_id
 This table can hold several rows per record. Keep the latest row per `id` (most recent `update_time`) to get the current state.
 :::
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 #### Dimensions
@@ -340,7 +351,7 @@ Table: `installments` · Joins: `deal_id` → deals
 This report depends on your Pipedrive plan. If your plan doesn't include it, the sync shows a warning and the other reports are still loaded.
 :::
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 #### Dimensions
@@ -367,7 +378,7 @@ Stage conversion statistics of each pipeline, one row per pipeline and day.
 Table: `pipeline_conversion_stats` · Joins: `pipeline_id` → pipelines (cast to INTEGER), `stats_date`
 
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 #### Dimensions
@@ -394,7 +405,7 @@ Deal movement statistics of each pipeline (new, won, lost, left open), one row p
 Table: `pipeline_movement_stats` · Joins: `pipeline_id` → pipelines (cast to INTEGER), `stats_date`
 
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 #### Dimensions
@@ -436,7 +447,7 @@ Table: `leads` · Joins: `id` ← deals.source_lead_id, `person_id` → persons,
 This table can hold several rows per record. Keep the latest row per `id` (most recent `update_time`) to get the current state.
 :::
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 #### Dimensions
@@ -482,7 +493,7 @@ All archived leads, fully reloaded on each run.
 Table: `leads_archived` · Joins: same keys as leads: combine both tables for full lead conversion rates
 
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 #### Dimensions
@@ -528,7 +539,7 @@ All lead labels, fully reloaded on each run. Join on leads.label_ids.
 Table: `lead_labels` · Joins: `id` ∈ leads.label_ids
 
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 | Column | Type | Description |
@@ -555,7 +566,7 @@ Table: `persons` · Joins: `org_id` → organizations, `owner_id` → users
 This table can hold several rows per record. Keep the latest row per `id` (most recent `update_time`) to get the current state.
 :::
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 | Column | Type | Description |
@@ -604,7 +615,7 @@ Table: `organizations` · Joins: `owner_id` → users
 This table can hold several rows per record. Keep the latest row per `id` (most recent `update_time`) to get the current state.
 :::
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 #### Dimensions
@@ -653,7 +664,7 @@ Table: `activities` · Joins: `deal_id` → deals, `lead_id` → leads, `person_
 This table can hold several rows per record. Keep the latest row per `id` (most recent `update_time`) to get the current state.
 :::
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 | Column | Type | Description |
@@ -707,7 +718,7 @@ All activity types, fully reloaded on each run.
 Table: `activity_types` · Joins: `key_string` ← activities.type
 
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 | Column | Type | Description |
@@ -732,7 +743,7 @@ All users of the Pipedrive company, fully reloaded on each run.
 Table: `users` · Joins: `id` ← `owner_id` of deals, leads, activities, persons, organizations, products
 
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 | Column | Type | Description |
@@ -775,7 +786,7 @@ Table: `projects` · Joins: `deal_ids` → deals (JSON array)
 This report depends on your Pipedrive plan. If your plan doesn't include it, the sync shows a warning and the other reports are still loaded.
 :::
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 | Column | Type | Description |
@@ -813,7 +824,7 @@ Table: `projects_archived` · Joins: same keys as projects
 This report depends on your Pipedrive plan. If your plan doesn't include it, the sync shows a warning and the other reports are still loaded.
 :::
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 | Column | Type | Description |
@@ -851,7 +862,7 @@ Definitions of the custom fields of every entity (deals, persons, organizations,
 Table: `custom_fields` · Joins: `entity` + `field_code` = key inside the `custom_fields` JSON column of each entity table
 
 
-<details>
+<details open>
 <summary>Columns</summary>
 
 | Column | Type | Description |

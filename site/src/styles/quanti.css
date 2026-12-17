@@ -150,3 +150,63 @@ h2.q-home-title.q-home-block { margin-top: 3.5rem; }
 	background: var(--sl-color-gray-6);
 	color: var(--sl-color-white);
 }
+
+/* Summary of the pre-built reports of a connector page (import_gitbook.py, reports()). */
+.q-reports {
+	margin: 2rem 0;
+	padding: 1.5rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 12px;
+	background: var(--sl-color-gray-7, #f9fafb);
+}
+.q-reports-title {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin: 0 0 1rem;
+	font-family: 'Fira Code', ui-monospace, monospace;
+	font-size: 0.8125rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--sl-color-gray-2);
+}
+.q-reports-count {
+	padding: 0.1rem 0.6rem;
+	border-radius: 80px;
+	background: #10ff9c;
+	color: #030712;
+	letter-spacing: 0;
+}
+.q-reports-groups {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+	gap: 1.25rem 2rem;
+}
+.q-reports-name {
+	margin: 0 0 0.4rem;
+	font-weight: 600;
+	color: var(--sl-color-white);
+}
+.q-reports ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.q-reports li {
+	margin: 0.2rem 0;
+	line-height: 1.4;
+}
+.q-reports li a {
+	color: var(--sl-color-white);
+	text-decoration: none;
+	border-bottom: 1px solid var(--sl-color-gray-5);
+}
+.q-reports li a:hover {
+	border-bottom-color: #00c26d;
+}
+.q-reports li code {
+	margin-left: 0.25rem;
+	font-size: 0.75rem;
+	color: var(--sl-color-gray-3);
+	background: none;
+}

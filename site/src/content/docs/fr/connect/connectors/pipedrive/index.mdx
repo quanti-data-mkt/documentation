@@ -13,6 +13,17 @@ Synchronisez votre CRM Pipedrive dans votre data warehouse : deals, leads, conta
 
 ***
 
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">20</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Pipeline de vente</p><ul><li><a href="#deals">Deals</a> <code>deals</code></li><li><a href="#archived-deals">Archived deals</a> <code>deals_archived</code></li><li><a href="#pipelines">Pipelines</a> <code>pipelines</code></li><li><a href="#stages">Stages</a> <code>stages</code></li><li><a href="#deal-products">Deal products</a> <code>deal_products</code></li><li><a href="#products">Products</a> <code>products</code></li><li><a href="#deal-installments">Deal installments</a> <code>installments</code></li><li><a href="#pipeline-conversion-statistics">Pipeline conversion statistics</a> <code>pipeline_conversion_stats</code></li><li><a href="#pipeline-movement-statistics">Pipeline movement statistics</a> <code>pipeline_movement_stats</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Leads</p><ul><li><a href="#leads-1">Leads</a> <code>leads</code></li><li><a href="#archived-leads">Archived leads</a> <code>leads_archived</code></li><li><a href="#lead-labels">Lead labels</a> <code>lead_labels</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Contacts et activité</p><ul><li><a href="#persons">Persons</a> <code>persons</code></li><li><a href="#organizations">Organizations</a> <code>organizations</code></li><li><a href="#activities">Activities</a> <code>activities</code></li><li><a href="#activity-types">Activity types</a> <code>activity_types</code></li><li><a href="#users">Users</a> <code>users</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Projets</p><ul><li><a href="#projects">Projects</a> <code>projects</code></li><li><a href="#archived-projects">Archived projects</a> <code>projects_archived</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Champs personnalisés</p><ul><li><a href="#custom-fields">Custom fields</a> <code>custom_fields</code></li></ul></div>
+</div>
+</div>
+
 ## Prérequis
 
 * Un compte Pipedrive.
@@ -93,7 +104,7 @@ Table : `deals` · Jointures : `person_id` → persons, `org_id` → organizatio
 Cette table peut contenir plusieurs lignes par enregistrement. Conservez la dernière ligne par `id` (`update_time` le plus récent) pour obtenir l'état actuel.
 :::
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 #### Dimensions
@@ -150,7 +161,7 @@ Table : `deals_archived` · Jointures : mêmes clés que deals. Les deals archiv
 Cette table peut contenir plusieurs lignes par enregistrement. Conservez la dernière ligne par `id` (`update_time` le plus récent) pour obtenir l'état actuel.
 :::
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 #### Dimensions
@@ -204,7 +215,7 @@ Tous les pipelines de vente, entièrement rechargés à chaque exécution.
 Table : `pipelines` · Jointures : `id` ← deals.pipeline_id, stages.pipeline_id
 
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 | Colonne | Type | Description |
@@ -226,7 +237,7 @@ Toutes les étapes de pipeline, entièrement rechargées à chaque exécution.
 Table : `stages` · Jointures : `id` ← deals.stage_id, `pipeline_id` → pipelines
 
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 | Colonne | Type | Description |
@@ -251,7 +262,7 @@ Produits rattachés à chaque deal (lignes de produits), entièrement rechargés
 Table : `deal_products` · Jointures : `deal_id` → deals, `product_id` → products
 
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 #### Dimensions
@@ -297,7 +308,7 @@ Table : `products` · Jointures : `id` ← deal_products.product_id
 Cette table peut contenir plusieurs lignes par enregistrement. Conservez la dernière ligne par `id` (`update_time` le plus récent) pour obtenir l'état actuel.
 :::
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 #### Dimensions
@@ -340,7 +351,7 @@ Table : `installments` · Jointures : `deal_id` → deals
 Ce rapport dépend de votre offre Pipedrive. Si votre offre ne l'inclut pas, la synchronisation affiche un avertissement et les autres rapports sont tout de même chargés.
 :::
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 #### Dimensions
@@ -367,7 +378,7 @@ Statistiques de conversion par étape de chaque pipeline, une ligne par pipeline
 Table : `pipeline_conversion_stats` · Jointures : `pipeline_id` → pipelines (à convertir en INTEGER), `stats_date`
 
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 #### Dimensions
@@ -394,7 +405,7 @@ Statistiques de mouvement des deals de chaque pipeline (nouveaux, gagnés, perdu
 Table : `pipeline_movement_stats` · Jointures : `pipeline_id` → pipelines (à convertir en INTEGER), `stats_date`
 
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 #### Dimensions
@@ -436,7 +447,7 @@ Table : `leads` · Jointures : `id` ← deals.source_lead_id, `person_id` → pe
 Cette table peut contenir plusieurs lignes par enregistrement. Conservez la dernière ligne par `id` (`update_time` le plus récent) pour obtenir l'état actuel.
 :::
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 #### Dimensions
@@ -482,7 +493,7 @@ Tous les leads archivés, entièrement rechargés à chaque exécution.
 Table : `leads_archived` · Jointures : mêmes clés que leads : combinez les deux tables pour obtenir des taux de conversion des leads complets
 
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 #### Dimensions
@@ -528,7 +539,7 @@ Toutes les étiquettes de lead, entièrement rechargées à chaque exécution. J
 Table : `lead_labels` · Jointures : `id` ∈ leads.label_ids
 
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 | Colonne | Type | Description |
@@ -555,7 +566,7 @@ Table : `persons` · Jointures : `org_id` → organizations, `owner_id` → user
 Cette table peut contenir plusieurs lignes par enregistrement. Conservez la dernière ligne par `id` (`update_time` le plus récent) pour obtenir l'état actuel.
 :::
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 | Colonne | Type | Description |
@@ -604,7 +615,7 @@ Table : `organizations` · Jointures : `owner_id` → users
 Cette table peut contenir plusieurs lignes par enregistrement. Conservez la dernière ligne par `id` (`update_time` le plus récent) pour obtenir l'état actuel.
 :::
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 #### Dimensions
@@ -653,7 +664,7 @@ Table : `activities` · Jointures : `deal_id` → deals, `lead_id` → leads, `p
 Cette table peut contenir plusieurs lignes par enregistrement. Conservez la dernière ligne par `id` (`update_time` le plus récent) pour obtenir l'état actuel.
 :::
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 | Colonne | Type | Description |
@@ -707,7 +718,7 @@ Tous les types d'activité, entièrement rechargés à chaque exécution.
 Table : `activity_types` · Jointures : `key_string` ← activities.type
 
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 | Colonne | Type | Description |
@@ -732,7 +743,7 @@ Tous les utilisateurs de la société Pipedrive, entièrement rechargés à chaq
 Table : `users` · Jointures : `id` ← `owner_id` de deals, leads, activities, persons, organizations, products
 
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 | Colonne | Type | Description |
@@ -775,7 +786,7 @@ Table : `projects` · Jointures : `deal_ids` → deals (tableau JSON)
 Ce rapport dépend de votre offre Pipedrive. Si votre offre ne l'inclut pas, la synchronisation affiche un avertissement et les autres rapports sont tout de même chargés.
 :::
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 | Colonne | Type | Description |
@@ -813,7 +824,7 @@ Table : `projects_archived` · Jointures : mêmes clés que projects
 Ce rapport dépend de votre offre Pipedrive. Si votre offre ne l'inclut pas, la synchronisation affiche un avertissement et les autres rapports sont tout de même chargés.
 :::
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 | Colonne | Type | Description |
@@ -851,7 +862,7 @@ Définitions des champs personnalisés de chaque entité (deals, personnes, orga
 Table : `custom_fields` · Jointures : `entity` + `field_code` = clé dans la colonne JSON `custom_fields` de chaque table d'entité
 
 
-<details>
+<details open>
 <summary>Colonnes</summary>
 
 | Colonne | Type | Description |

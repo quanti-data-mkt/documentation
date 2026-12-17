@@ -103,6 +103,71 @@ def lead(body, limit=155):
     return ''
 
 
+
+def slug(text, seen):
+    """Anchor of a heading, as Astro writes it (github-slugger), unique in the page."""
+    text = re.sub(r'`([^`]*)`', r'\1', text)
+    text = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', text)
+    text = re.sub(r'<[^>]+>|[*]', '', text).strip().lower()
+    base = re.sub(r'[^\w\- ]', '', text).replace(' ', '-')
+    anchor, n = base, 0
+    while anchor in seen:
+        n += 1
+        anchor = f'{base}-{n}'
+    seen.add(anchor)
+    return anchor
+
+
+def reports(body, lang):
+    """The pre-built reports of a connector page, made easy to find.
+
+    A report is a third-level section that names its table on a line of its own
+    ("Table: `deals`"). When a page has some, a summary of them, grouped by their
+    section, is put before the first section, and their column lists are shown
+    unfolded.
+    """
+    # Unfold the column lists: they are what a reader comes for.
+    body = re.sub(r'<details>(\s*<summary>(?:Columns|Colonnes)</summary>)', r'<details open>\1', body)
+    lines, seen, groups, group, current, code = body.split('\n'), set(), [], None, None, False
+    first = None
+    for i, line in enumerate(lines):
+        if re.match(r'\s*(```|~~~)', line):
+            code = not code
+        if code:
+            continue
+        m = re.match(r'(#{2,6}) +(.+?)\s*$', line)
+        if m:
+            anchor = slug(m.group(2), seen)
+            if len(m.group(1)) == 2:
+                first = i if first is None else first
+                group = [m.group(2), []]
+                groups.append(group)
+                current = None
+            elif len(m.group(1)) == 3 and group:
+                current = [m.group(2), anchor, None]
+                group[1].append(current)
+            continue
+        t = re.match(r'Tables? ?: `([^`]+)`', line)
+        if t and current and current[2] is None:
+            current[2] = t.group(1)
+    found = [(name, [r for r in items if r[2]]) for name, items in groups]
+    found = [(name, items) for name, items in found if items]
+    count = sum(len(items) for _, items in found)
+    if count < 2 or first is None:
+        return body
+    title = 'Pre-built reports'
+    parts = [f'<div class="q-reports not-content" role="navigation" aria-label="{title}">',
+             f'<p class="q-reports-title">{title} <span class="q-reports-count">{count}</span></p>',
+             '<div class="q-reports-groups">']
+    for name, items in found:
+        # One line per group: MDX reads a line that leaves a tag open as Markdown.
+        links = ''.join(f'<li><a href="#{a}">{esc(label)}</a> <code>{esc(table)}</code></li>' for label, a, table in items)
+        parts.append(f'<div class="q-reports-group"><p class="q-reports-name">{esc(name)}</p><ul>{links}</ul></div>')
+    parts += ['</div>', '</div>', '']
+    lines[first:first] = parts
+    return '\n'.join(lines)
+
+
 class Page:
     def __init__(self, lang, rel):
         self.lang, self.rel = lang, rel
@@ -221,6 +286,7 @@ class Page:
         if len(desc) > 1 and desc[0] == desc[-1] and desc[0] in '\'"':
             desc = desc[1:-1].replace("''", "'")
         body = re.sub(r'^\s*# .*\n', '', body, count=1)
+        body = reports(body, self.lang)
         # Search engines and link previews need a description: without one written
         # in the page, its first paragraph is used.
         desc = desc or lead(body)
