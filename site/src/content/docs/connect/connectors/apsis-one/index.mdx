@@ -52,25 +52,7 @@ The connector uses **OAuth 2.0 client credentials**. Create an API key in **Prof
 
 ## Data Model
 
-```mermaid
-erDiagram
-    sections {
-        STRING discriminator PK
-        STRING name
-    }
-    segments {
-        STRING discriminator PK
-        STRING name
-    }
-    segment_trends {
-        STRING section_discriminator PK
-        STRING segment_discriminator PK
-        INTEGER known_profiles
-        INTEGER unknown_profiles
-    }
-    sections ||--o{ segment_trends : "section"
-    segments ||--o{ segment_trends : "segment"
-```
+<pre class="mermaid not-content">{"erDiagram\n    sections {\n        STRING discriminator PK\n        STRING name\n    }\n    segments {\n        STRING discriminator PK\n        STRING name\n    }\n    segment_trends {\n        STRING section_discriminator PK\n        STRING segment_discriminator PK\n        INTEGER known_profiles\n        INTEGER unknown_profiles\n    }\n    sections ||--o{ segment_trends : \"section\"\n    segments ||--o{ segment_trends : \"segment\""}</pre>
 
 ***
 

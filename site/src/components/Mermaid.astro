@@ -1,0 +1,38 @@
+---
+// Draws the <pre class="mermaid"> blocks written by scripts/import_gitbook.py.
+// The library is bundled with the site (no CDN) and only loaded on pages that
+// have a diagram.
+---
+
+<script>
+	const draw = async (blocks: HTMLElement[]) => {
+		const { default: mermaid } = await import('mermaid');
+		mermaid.initialize({
+			startOnLoad: false,
+			theme: 'base',
+			securityLevel: 'strict',
+			fontFamily: 'Inter Variable, Arial, sans-serif',
+			themeVariables: {
+				primaryColor: '#f3f4f6',
+				primaryBorderColor: '#d1d5db',
+				primaryTextColor: '#030712',
+				lineColor: '#6b7280',
+				fontSize: '14px',
+			},
+		});
+		await mermaid.run({ nodes: blocks });
+		// A wide diagram (a data model) shrunk to the column becomes unreadable:
+		// it keeps its own size and the frame scrolls sideways.
+		for (const block of blocks) {
+			const svg = block.querySelector('svg');
+			const width = svg?.viewBox.baseVal.width ?? 0;
+			if (svg && width > block.clientWidth * 1.3) {
+				svg.style.maxWidth = 'none';
+				svg.style.width = `${width}px`;
+				block.classList.add('q-wide');
+			}
+		}
+	};
+	const blocks = [...document.querySelectorAll<HTMLElement>('pre.mermaid')];
+	if (blocks.length) draw(blocks);
+</script>

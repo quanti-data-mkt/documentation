@@ -64,24 +64,7 @@ Autorisations demandées : `ads_management`, `ads_read`, `business_management`.
 
 Chaque modèle d'événement lit sa propre table (ou vue) source. QUANTI: transforme chaque ligne en un événement Conversions API et l'envoie à chaque Pixel sélectionné.
 
-```mermaid
-flowchart LR
-    subgraph DW["Your data warehouse"]
-        S1["capi_purchase source<br/>PK event_id"]
-        S2["capi_lead source<br/>PK event_id"]
-        S3["… one source per<br/>standard event template"]
-        S4["capi_custom source<br/>PK event_id<br/>optional event_name column"]
-    end
-    Q["QUANTI:<br/>normalize + hash PII"]
-    P1["Meta Pixel A"]
-    P2["Meta Pixel B"]
-    S1 -- "Purchase" --> Q
-    S2 -- "Lead" --> Q
-    S3 --> Q
-    S4 -- "name from Mapping tab<br/>or event_name column" --> Q
-    Q -- "Conversions API<br/>POST /pixel_id/events" --> P1
-    Q -- "Conversions API<br/>POST /pixel_id/events" --> P2
-```
+<pre class="mermaid not-content">{"flowchart LR\n    subgraph DW[\"Your data warehouse\"]\n        S1[\"capi_purchase source<br/>PK event_id\"]\n        S2[\"capi_lead source<br/>PK event_id\"]\n        S3[\"\u2026 one source per<br/>standard event template\"]\n        S4[\"capi_custom source<br/>PK event_id<br/>optional event_name column\"]\n    end\n    Q[\"QUANTI:<br/>normalize + hash PII\"]\n    P1[\"Meta Pixel A\"]\n    P2[\"Meta Pixel B\"]\n    S1 -- \"Purchase\" --> Q\n    S2 -- \"Lead\" --> Q\n    S3 --> Q\n    S4 -- \"name from Mapping tab<br/>or event_name column\" --> Q\n    Q -- \"Conversions API<br/>POST /pixel_id/events\" --> P1\n    Q -- \"Conversions API<br/>POST /pixel_id/events\" --> P2"}</pre>
 
 ***
 

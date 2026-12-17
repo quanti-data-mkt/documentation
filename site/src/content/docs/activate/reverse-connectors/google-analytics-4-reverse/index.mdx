@@ -64,20 +64,7 @@ Requested scopes: `datamanager` (send events), `analytics.readonly` (list your a
 
 Each event template reads its own source table (or view). QUANTI: turns every row into one GA4 event and sends it to the selected property.
 
-```mermaid
-flowchart LR
-    subgraph DW["Your data warehouse"]
-        P["ga4_purchase source<br/>PK transaction_id"]
-        R["ga4_refund source<br/>PK transaction_id"]
-        C["ga4_custom source<br/>PK event_id"]
-    end
-    Q["QUANTI:<br/>hash PII · check 72 h window<br/>check Client ID"]
-    G["GA4 property<br/>web data stream"]
-    P -- "purchase" --> Q
-    R -- "refund" --> Q
-    C -- "event name set in Mapping tab" --> Q
-    Q -- "Data Manager API<br/>events:ingest" --> G
-```
+<pre class="mermaid not-content">{"flowchart LR\n    subgraph DW[\"Your data warehouse\"]\n        P[\"ga4_purchase source<br/>PK transaction_id\"]\n        R[\"ga4_refund source<br/>PK transaction_id\"]\n        C[\"ga4_custom source<br/>PK event_id\"]\n    end\n    Q[\"QUANTI:<br/>hash PII \u00b7 check 72 h window<br/>check Client ID\"]\n    G[\"GA4 property<br/>web data stream\"]\n    P -- \"purchase\" --> Q\n    R -- \"refund\" --> Q\n    C -- \"event name set in Mapping tab\" --> Q\n    Q -- \"Data Manager API<br/>events:ingest\" --> G"}</pre>
 
 ***
 

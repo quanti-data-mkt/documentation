@@ -247,133 +247,25 @@ Table: `user_segment_report`
 
 #### `account_history`
 
-```mermaid
-erDiagram
-    account_history {
-        timestamp _quanti_loaded_at PK
-        int id PK
-        string account_id PK
-        boolean is_active
-        string language
-        string name
-        string parent_network
-        string timezone
-        string type
-    }
-```
+<pre class="mermaid not-content">{"erDiagram\n    account_history {\n        timestamp _quanti_loaded_at PK\n        int id PK\n        string account_id PK\n        boolean is_active\n        string language\n        string name\n        string parent_network\n        string timezone\n        string type\n    }"}</pre>
 
 #### `campaign_history`
 
-```mermaid
-erDiagram
-    campaign_history {
-        timestamp _quanti_loaded_at PK
-        string account_id PK
-        int id PK
-        string approval_state
-        float cpc
-        string daily_ad_delivery_model
-        float daily_cap
-        date end_date
-        boolean is_active
-        string name
-        float spending_limit
-        string spending_limit_model
-        float spent
-        date start_date
-        string status
-        string tracking_code
-        string traffic_allocation_mode
-    }
-```
+<pre class="mermaid not-content">{"erDiagram\n    campaign_history {\n        timestamp _quanti_loaded_at PK\n        string account_id PK\n        int id PK\n        string approval_state\n        float cpc\n        string daily_ad_delivery_model\n        float daily_cap\n        date end_date\n        boolean is_active\n        string name\n        float spending_limit\n        string spending_limit_model\n        float spent\n        date start_date\n        string status\n        string tracking_code\n        string traffic_allocation_mode\n    }"}</pre>
 
 ### Reports
 
 #### `campaign_site_day_report`
 
-```mermaid
-erDiagram
-    campaign_site_day_report {
-        timestamp _quanti_date PK
-        int campaign_id PK
-        string site PK
-        string campaign_name
-        string site_name
-        int impressions
-        int visible_impressions
-        int clicks
-        float spent
-        float ctr
-        float vctr
-        float cpc
-        float cpm
-        float vcpm
-        float cpa
-        float roas
-        float conversions_value
-        string currency
-        string timezone
-    }
-```
+<pre class="mermaid not-content">{"erDiagram\n    campaign_site_day_report {\n        timestamp _quanti_date PK\n        int campaign_id PK\n        string site PK\n        string campaign_name\n        string site_name\n        int impressions\n        int visible_impressions\n        int clicks\n        float spent\n        float ctr\n        float vctr\n        float cpc\n        float cpm\n        float vcpm\n        float cpa\n        float roas\n        float conversions_value\n        string currency\n        string timezone\n    }"}</pre>
 
 #### `campaign_item_report`
 
-```mermaid
-erDiagram
-    campaign_item_report {
-        timestamp _quanti_date PK
-        int campaign_id PK
-        string item_id PK
-        string campaign_name
-        string item_name
-        string url
-        string thumbnail_url
-        string content_provider
-        int impressions
-        int visible_impressions
-        int clicks
-        float spent
-        float conversions_value
-        float ctr
-        float vctr
-        float cpc
-        float cpm
-        float vcpm
-        float cpa
-        float cvr
-        float roas
-        string currency
-    }
-```
+<pre class="mermaid not-content">{"erDiagram\n    campaign_item_report {\n        timestamp _quanti_date PK\n        int campaign_id PK\n        string item_id PK\n        string campaign_name\n        string item_name\n        string url\n        string thumbnail_url\n        string content_provider\n        int impressions\n        int visible_impressions\n        int clicks\n        float spent\n        float conversions_value\n        float ctr\n        float vctr\n        float cpc\n        float cpm\n        float vcpm\n        float cpa\n        float cvr\n        float roas\n        string currency\n    }"}</pre>
 
 #### `user_segment_report`
 
-```mermaid
-erDiagram
-    user_segment_report {
-        timestamp _quanti_date PK
-        int campaign_id PK
-        string data_partner_audience_id PK
-        string partner_name
-        string audience_name
-        string audience_description
-        int impressions
-        int visible_impressions
-        int clicks
-        float spent
-        float conversions_value
-        float ctr
-        float vctr
-        float cpc
-        float cpm
-        float vcpm
-        float cpa
-        float cvr
-        float roas
-        string currency
-        string timezone
-    }
-```
+<pre class="mermaid not-content">{"erDiagram\n    user_segment_report {\n        timestamp _quanti_date PK\n        int campaign_id PK\n        string data_partner_audience_id PK\n        string partner_name\n        string audience_name\n        string audience_description\n        int impressions\n        int visible_impressions\n        int clicks\n        float spent\n        float conversions_value\n        float ctr\n        float vctr\n        float cpc\n        float cpm\n        float vcpm\n        float cpa\n        float cvr\n        float roas\n        string currency\n        string timezone\n    }"}</pre>
 
 ***
 

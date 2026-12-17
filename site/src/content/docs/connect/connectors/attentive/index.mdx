@@ -54,19 +54,7 @@ The connector uses an **API key**. It is sent as a Bearer token in the Authoriza
 
 ## Data Model
 
-```mermaid
-erDiagram
-    webhook {
-        STRING id PK
-        STRING type
-        STRING company_id
-    }
-    catalog_upload {
-        STRING upload_id PK
-        STRING status
-        INTEGER products_processed
-    }
-```
+<pre class="mermaid not-content">{"erDiagram\n    webhook {\n        STRING id PK\n        STRING type\n        STRING company_id\n    }\n    catalog_upload {\n        STRING upload_id PK\n        STRING status\n        INTEGER products_processed\n    }"}</pre>
 
 ***
 

@@ -210,3 +210,18 @@ h2.q-home-title.q-home-block { margin-top: 3.5rem; }
 	color: var(--sl-color-gray-3);
 	background: none;
 }
+
+/* Mermaid diagrams: the text shows until the browser draws it (src/components/Mermaid.astro). */
+pre.mermaid {
+	margin: 1.5rem 0;
+	padding: 1rem;
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	overflow-x: auto;
+	text-align: center;
+	font-size: 0.8rem;
+}
+pre.mermaid[data-processed] { white-space: normal; }
+pre.mermaid svg { max-width: 100%; height: auto; }
+pre.mermaid.q-wide { text-align: left; }

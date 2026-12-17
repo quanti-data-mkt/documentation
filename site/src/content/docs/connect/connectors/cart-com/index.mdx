@@ -62,27 +62,7 @@ The connector uses an **access token**. You provide two fields:
 
 ## Data Model
 
-```mermaid
-erDiagram
-    orders {
-        INTEGER id PK
-        INTEGER customer_id
-        TIMESTAMP ordered_at
-        FLOAT grand_total
-    }
-    customers {
-        INTEGER id PK
-        STRING email
-        TIMESTAMP registered_at
-    }
-    products {
-        INTEGER id PK
-        STRING item_number
-        FLOAT price
-        INTEGER quantity_on_hand
-    }
-    customers ||--o{ orders : "places"
-```
+<pre class="mermaid not-content">{"erDiagram\n    orders {\n        INTEGER id PK\n        INTEGER customer_id\n        TIMESTAMP ordered_at\n        FLOAT grand_total\n    }\n    customers {\n        INTEGER id PK\n        STRING email\n        TIMESTAMP registered_at\n    }\n    products {\n        INTEGER id PK\n        STRING item_number\n        FLOAT price\n        INTEGER quantity_on_hand\n    }\n    customers ||--o{ orders : \"places\""}</pre>
 
 ***
 

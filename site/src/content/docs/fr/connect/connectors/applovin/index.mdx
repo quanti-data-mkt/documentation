@@ -51,28 +51,7 @@ Le connecteur utilise votre **Report Key** AppLovin. Pour la trouver, cliquez su
 
 ## Modèle de données
 
-```mermaid
-erDiagram
-    campaign_performance {
-        DATE day
-        STRING campaign_id_external PK
-        STRING platform PK
-        STRING country PK
-        INTEGER impressions
-        FLOAT cost
-    }
-    ad_performance {
-        DATE day
-        STRING campaign_id_external PK
-        STRING creative_set_id PK
-        STRING ad_type PK
-        STRING platform PK
-        STRING country PK
-        INTEGER impressions
-        FLOAT cost
-    }
-    campaign_performance ||--o{ ad_performance : "campaign_id_external"
-```
+<pre class="mermaid not-content">{"erDiagram\n    campaign_performance {\n        DATE day\n        STRING campaign_id_external PK\n        STRING platform PK\n        STRING country PK\n        INTEGER impressions\n        FLOAT cost\n    }\n    ad_performance {\n        DATE day\n        STRING campaign_id_external PK\n        STRING creative_set_id PK\n        STRING ad_type PK\n        STRING platform PK\n        STRING country PK\n        INTEGER impressions\n        FLOAT cost\n    }\n    campaign_performance ||--o{ ad_performance : \"campaign_id_external\""}</pre>
 
 ***
 

@@ -53,13 +53,7 @@ There is no setup screen for this connector. Your AI assistant creates each view
 
 </Steps>
 
-```mermaid
-flowchart LR
-    A[AI assistant] -->|create_aggregation_view| B[quanti_agg.llm_* in BigQuery]
-    B --> C[Aggregation Views connector]
-    C --> D[Semantic layer]
-    C --> E[Push to ad platforms]
-```
+<pre class="mermaid not-content">{"flowchart LR\n    A[AI assistant] -->|create_aggregation_view| B[quanti_agg.llm_* in BigQuery]\n    B --> C[Aggregation Views connector]\n    C --> D[Semantic layer]\n    C --> E[Push to ad platforms]"}</pre>
 
 ### Rules
 

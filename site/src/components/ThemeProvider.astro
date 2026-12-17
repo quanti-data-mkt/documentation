@@ -1,7 +1,10 @@
 ---
 // The site is light only: no stored preference, no system preference.
+// Also rendered on every page, so it carries the diagram renderer.
+import Mermaid from './Mermaid.astro';
 ---
 
 <script is:inline>
 	document.documentElement.dataset.theme = 'light';
 </script>
+<Mermaid />

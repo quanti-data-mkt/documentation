@@ -51,27 +51,7 @@ Le connecteur utilise **OAuth 2.0**. Vous autorisez QUANTI: une seule fois depui
 
 ## Modèle de données
 
-```mermaid
-erDiagram
-    pedidos_vendas {
-        INTEGER id PK
-        INTEGER numero
-        DATE data
-        INTEGER contato_id
-        FLOAT total
-    }
-    contatos {
-        INTEGER id PK
-        STRING nome
-        STRING tipo
-    }
-    produtos {
-        INTEGER id PK
-        STRING codigo
-        FLOAT preco
-    }
-    contatos ||--o{ pedidos_vendas : "places"
-```
+<pre class="mermaid not-content">{"erDiagram\n    pedidos_vendas {\n        INTEGER id PK\n        INTEGER numero\n        DATE data\n        INTEGER contato_id\n        FLOAT total\n    }\n    contatos {\n        INTEGER id PK\n        STRING nome\n        STRING tipo\n    }\n    produtos {\n        INTEGER id PK\n        STRING codigo\n        FLOAT preco\n    }\n    contatos ||--o{ pedidos_vendas : \"places\""}</pre>
 
 ***
 

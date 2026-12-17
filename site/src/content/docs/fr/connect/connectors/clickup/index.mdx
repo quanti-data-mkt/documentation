@@ -59,29 +59,7 @@ Le connecteur utilise un **Personal API Token**, généré dans ClickUp sous **S
 
 ## Modèle de données
 
-```mermaid
-erDiagram
-    spaces {
-        STRING id PK
-        STRING name
-    }
-    tasks {
-        STRING id PK
-        STRING space_id
-        STRING list_id
-        STRING status_status
-        STRING date_updated
-    }
-    time_entries {
-        STRING id PK
-        STRING task_id
-        INTEGER user_id
-        STRING start
-        STRING duration
-    }
-    spaces ||--o{ tasks : "contains"
-    tasks ||--o{ time_entries : "tracked on"
-```
+<pre class="mermaid not-content">{"erDiagram\n    spaces {\n        STRING id PK\n        STRING name\n    }\n    tasks {\n        STRING id PK\n        STRING space_id\n        STRING list_id\n        STRING status_status\n        STRING date_updated\n    }\n    time_entries {\n        STRING id PK\n        STRING task_id\n        INTEGER user_id\n        STRING start\n        STRING duration\n    }\n    spaces ||--o{ tasks : \"contains\"\n    tasks ||--o{ time_entries : \"tracked on\""}</pre>
 
 ***
 

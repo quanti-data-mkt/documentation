@@ -56,37 +56,7 @@ Le connecteur utilise une **clé API**, envoyée dans l'en-tête Authorization d
 
 ## Modèle de données
 
-```mermaid
-erDiagram
-    companies {
-        STRING id PK
-        STRING name
-        STRING status
-    }
-    trackers {
-        STRING id PK
-        STRING company_id
-        STRING type
-    }
-    calls {
-        STRING id PK
-        TIMESTAMP start_time
-        STRING company_id
-        STRING tracker_id
-        INTEGER duration
-    }
-    form_submissions {
-        STRING id PK
-        TIMESTAMP start_time
-        STRING company_id
-        STRING tracker_id
-    }
-    companies ||--o{ trackers : "owns"
-    companies ||--o{ calls : "receives"
-    companies ||--o{ form_submissions : "receives"
-    trackers ||--o{ calls : "tracks"
-    trackers ||--o{ form_submissions : "tracks"
-```
+<pre class="mermaid not-content">{"erDiagram\n    companies {\n        STRING id PK\n        STRING name\n        STRING status\n    }\n    trackers {\n        STRING id PK\n        STRING company_id\n        STRING type\n    }\n    calls {\n        STRING id PK\n        TIMESTAMP start_time\n        STRING company_id\n        STRING tracker_id\n        INTEGER duration\n    }\n    form_submissions {\n        STRING id PK\n        TIMESTAMP start_time\n        STRING company_id\n        STRING tracker_id\n    }\n    companies ||--o{ trackers : \"owns\"\n    companies ||--o{ calls : \"receives\"\n    companies ||--o{ form_submissions : \"receives\"\n    trackers ||--o{ calls : \"tracks\"\n    trackers ||--o{ form_submissions : \"tracks\""}</pre>
 
 ***
 

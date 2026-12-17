@@ -59,27 +59,7 @@ The connector uses an **API key**, created in ChartMogul under **Profile > View 
 
 ## Data Model
 
-```mermaid
-erDiagram
-    customers {
-        STRING uuid PK
-        STRING external_id
-        STRING status
-        FLOAT mrr
-    }
-    key_metrics {
-        DATE date PK
-        INTEGER mrr
-        INTEGER customers
-        FLOAT customer_churn_rate
-    }
-    mrr {
-        DATE date PK
-        INTEGER mrr
-        INTEGER mrr_new_business
-        INTEGER mrr_churn
-    }
-```
+<pre class="mermaid not-content">{"erDiagram\n    customers {\n        STRING uuid PK\n        STRING external_id\n        STRING status\n        FLOAT mrr\n    }\n    key_metrics {\n        DATE date PK\n        INTEGER mrr\n        INTEGER customers\n        FLOAT customer_churn_rate\n    }\n    mrr {\n        DATE date PK\n        INTEGER mrr\n        INTEGER mrr_new_business\n        INTEGER mrr_churn\n    }"}</pre>
 
 ***
 

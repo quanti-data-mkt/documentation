@@ -73,22 +73,7 @@ If the **API** tab is missing, your permission set doesn't allow access to the A
 
 ## Data Model
 
-```mermaid
-erDiagram
-    pipelines ||--o{ stages : "has"
-    pipelines ||--o{ deals : "contains"
-    stages ||--o{ deals : "current stage"
-    organizations ||--o{ persons : "employs"
-    organizations ||--o{ deals : "has"
-    persons ||--o{ deals : "has"
-    users ||--o{ deals : "owns"
-    deals ||--o{ activities : "has"
-    deals ||--o{ deal_products : "contains"
-    products ||--o{ deal_products : "sold in"
-    deals ||--o{ installments : "billed in"
-    leads ||--o| deals : "converted to"
-    activity_types ||--o{ activities : "types"
-```
+<pre class="mermaid not-content">{"erDiagram\n    pipelines ||--o{ stages : \"has\"\n    pipelines ||--o{ deals : \"contains\"\n    stages ||--o{ deals : \"current stage\"\n    organizations ||--o{ persons : \"employs\"\n    organizations ||--o{ deals : \"has\"\n    persons ||--o{ deals : \"has\"\n    users ||--o{ deals : \"owns\"\n    deals ||--o{ activities : \"has\"\n    deals ||--o{ deal_products : \"contains\"\n    products ||--o{ deal_products : \"sold in\"\n    deals ||--o{ installments : \"billed in\"\n    leads ||--o| deals : \"converted to\"\n    activity_types ||--o{ activities : \"types\""}</pre>
 
 ***
 

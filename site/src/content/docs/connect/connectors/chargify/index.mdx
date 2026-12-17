@@ -62,37 +62,7 @@ The connector uses an **API key**. You provide two fields:
 
 ## Data Model
 
-```mermaid
-erDiagram
-    customers {
-        INTEGER id PK
-        STRING email
-        STRING organization
-    }
-    subscriptions {
-        INTEGER id PK
-        INTEGER customer_id
-        INTEGER product_id
-        STRING state
-    }
-    invoices {
-        STRING uid PK
-        INTEGER customer_id
-        INTEGER subscription_id
-        DATE issue_date
-        FLOAT total_amount
-    }
-    transactions {
-        INTEGER id PK
-        INTEGER subscription_id
-        TIMESTAMP created_at
-        INTEGER amount_in_cents
-    }
-    customers ||--o{ subscriptions : "owns"
-    customers ||--o{ invoices : "billed"
-    subscriptions ||--o{ invoices : "generates"
-    subscriptions ||--o{ transactions : "records"
-```
+<pre class="mermaid not-content">{"erDiagram\n    customers {\n        INTEGER id PK\n        STRING email\n        STRING organization\n    }\n    subscriptions {\n        INTEGER id PK\n        INTEGER customer_id\n        INTEGER product_id\n        STRING state\n    }\n    invoices {\n        STRING uid PK\n        INTEGER customer_id\n        INTEGER subscription_id\n        DATE issue_date\n        FLOAT total_amount\n    }\n    transactions {\n        INTEGER id PK\n        INTEGER subscription_id\n        TIMESTAMP created_at\n        INTEGER amount_in_cents\n    }\n    customers ||--o{ subscriptions : \"owns\"\n    customers ||--o{ invoices : \"billed\"\n    subscriptions ||--o{ invoices : \"generates\"\n    subscriptions ||--o{ transactions : \"records\""}</pre>
 
 ***
 

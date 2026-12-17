@@ -54,23 +54,7 @@ The connector uses your Braintree **Merchant ID**, **Public Key** and **Private 
 
 ## Data Model
 
-```mermaid
-erDiagram
-    transactions {
-        STRING id PK
-        TIMESTAMP created_at
-        STRING status
-        STRING amount_value
-        STRING order_id
-    }
-    disputes {
-        STRING id PK
-        DATE received_date
-        STRING status
-        STRING transaction_id
-    }
-    transactions ||--o{ disputes : "disputed by"
-```
+<pre class="mermaid not-content">{"erDiagram\n    transactions {\n        STRING id PK\n        TIMESTAMP created_at\n        STRING status\n        STRING amount_value\n        STRING order_id\n    }\n    disputes {\n        STRING id PK\n        DATE received_date\n        STRING status\n        STRING transaction_id\n    }\n    transactions ||--o{ disputes : \"disputed by\""}</pre>
 
 ***
 

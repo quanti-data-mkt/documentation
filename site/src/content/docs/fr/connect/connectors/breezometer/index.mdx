@@ -51,21 +51,7 @@ Le connecteur utilise une **clé API**, envoyée en paramètre de requête à ch
 
 ## Modèle de données
 
-```mermaid
-erDiagram
-    air_quality_hourly {
-        TIMESTAMP datetime PK
-        INTEGER baqi_aqi
-        STRING baqi_dominant_pollutant
-        FLOAT pm25_concentration
-    }
-    pollen_daily {
-        DATE date PK
-        INTEGER grass_pollen_index
-        INTEGER tree_pollen_index
-        INTEGER weed_pollen_index
-    }
-```
+<pre class="mermaid not-content">{"erDiagram\n    air_quality_hourly {\n        TIMESTAMP datetime PK\n        INTEGER baqi_aqi\n        STRING baqi_dominant_pollutant\n        FLOAT pm25_concentration\n    }\n    pollen_daily {\n        DATE date PK\n        INTEGER grass_pollen_index\n        INTEGER tree_pollen_index\n        INTEGER weed_pollen_index\n    }"}</pre>
 
 ***
 

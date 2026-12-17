@@ -23,6 +23,7 @@ import re
 import shutil
 import subprocess
 import sys
+import textwrap
 from datetime import date, timedelta
 from urllib.parse import quote, unquote
 
@@ -219,7 +220,14 @@ class Page:
 
     # ---- text that must not be touched: code
     def keep(self, match):
-        self.kept.append(match.group(0))
+        text = match.group(0)
+        # A Mermaid diagram is drawn in the browser by src/components/Mermaid.astro.
+        # Its text goes in as a JavaScript string, so MDX reads none of it.
+        diagram = re.match(r'([ \t]*)(?:```|~~~)mermaid[ \t]*\n(.*)\n[ \t]*(?:```|~~~)[ \t]*$', text, re.S)
+        if diagram:
+            source = textwrap.dedent(diagram.group(2))
+            text = f'{diagram.group(1)}<pre class="mermaid not-content">{{{json.dumps(source)}}}</pre>'
+        self.kept.append(text)
         return f'@@KEPT{len(self.kept) - 1}@@'
 
     def restore(self, body):

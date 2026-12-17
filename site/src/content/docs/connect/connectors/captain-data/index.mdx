@@ -55,22 +55,7 @@ The connector uses your Captain Data **API key**, together with the UID of your 
 
 ## Data Model
 
-```mermaid
-erDiagram
-    workflows {
-        STRING uid PK
-        STRING name
-        TIMESTAMP created_at
-    }
-    jobs {
-        STRING uid PK
-        STRING workflow_uid
-        STRING status
-        TIMESTAMP start_time
-        INTEGER total_row_count
-    }
-    workflows ||--o{ jobs : "runs"
-```
+<pre class="mermaid not-content">{"erDiagram\n    workflows {\n        STRING uid PK\n        STRING name\n        TIMESTAMP created_at\n    }\n    jobs {\n        STRING uid PK\n        STRING workflow_uid\n        STRING status\n        TIMESTAMP start_time\n        INTEGER total_row_count\n    }\n    workflows ||--o{ jobs : \"runs\""}</pre>
 
 ***
 

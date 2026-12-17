@@ -52,21 +52,7 @@ The connector uses an **API key**. Paste your Alpha Vantage API key in the setup
 
 ## Data Model
 
-```mermaid
-erDiagram
-    company_overview {
-        STRING symbol PK
-        STRING name
-        STRING sector
-        FLOAT market_capitalization
-    }
-    daily_prices {
-        STRING symbol PK
-        FLOAT close
-        INTEGER volume
-    }
-    company_overview ||--o{ daily_prices : "symbol"
-```
+<pre class="mermaid not-content">{"erDiagram\n    company_overview {\n        STRING symbol PK\n        STRING name\n        STRING sector\n        FLOAT market_capitalization\n    }\n    daily_prices {\n        STRING symbol PK\n        FLOAT close\n        INTEGER volume\n    }\n    company_overview ||--o{ daily_prices : \"symbol\""}</pre>
 
 ***
 

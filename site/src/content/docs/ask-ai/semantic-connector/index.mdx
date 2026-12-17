@@ -17,43 +17,7 @@ QUANTI: connectors (File Connectors, App Connectors) feed into the Semantic Laye
 
 Once exposed via the Semantic View, these external tables become part of the Semantic Layer alongside your QUANTI: data. The Semantic Layer is then made available to the **QUANTI: MCP**, which allows AI tools (Claude, ChatGPT, Copilot and others) to intelligently query and cross-reference your data.
 
-```mermaid
-flowchart LR
-    subgraph ext["Other data sources"]
-        extdata["External tables\nalready in BigQuery"]
-    end
-
-    subgraph qconn["QUANTI: connectors"]
-        file["File Connector\nGoogle Sheets · CSV · SFTP · Webhooks"]
-        app["App Connector\nGoogle Ads · GA4 · ..."]
-    end
-
-    subgraph semantic["Quanti Semantic View"]
-        sc["Semantic View"]
-        sl["Semantic Layer"]
-        pq["Pre-built queries"]
-    end
-
-    mcp["Quanti MCP"]
-
-    subgraph ai["AI tools"]
-        claude["Claude"]
-        chatgpt["ChatGPT"]
-        copilot["Copilot"]
-        etc["..."]
-    end
-
-    extdata --> sc
-    file --> sl
-    app --> sl
-    sc --> sl
-    sl --> pq
-    sl --> mcp
-    mcp --> claude
-    mcp --> chatgpt
-    mcp --> copilot
-    mcp --> etc
-```
+<pre class="mermaid not-content">{"flowchart LR\n    subgraph ext[\"Other data sources\"]\n        extdata[\"External tables\\nalready in BigQuery\"]\n    end\n\n    subgraph qconn[\"QUANTI: connectors\"]\n        file[\"File Connector\\nGoogle Sheets \u00b7 CSV \u00b7 SFTP \u00b7 Webhooks\"]\n        app[\"App Connector\\nGoogle Ads \u00b7 GA4 \u00b7 ...\"]\n    end\n\n    subgraph semantic[\"Quanti Semantic View\"]\n        sc[\"Semantic View\"]\n        sl[\"Semantic Layer\"]\n        pq[\"Pre-built queries\"]\n    end\n\n    mcp[\"Quanti MCP\"]\n\n    subgraph ai[\"AI tools\"]\n        claude[\"Claude\"]\n        chatgpt[\"ChatGPT\"]\n        copilot[\"Copilot\"]\n        etc[\"...\"]\n    end\n\n    extdata --> sc\n    file --> sl\n    app --> sl\n    sc --> sl\n    sl --> pq\n    sl --> mcp\n    mcp --> claude\n    mcp --> chatgpt\n    mcp --> copilot\n    mcp --> etc"}</pre>
 
 ***
 

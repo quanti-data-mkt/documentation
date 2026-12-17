@@ -52,30 +52,7 @@ Le connecteur utilise des **identifiants client OAuth 2.0** signés avec votre c
 
 ## Modèle de données
 
-```mermaid
-erDiagram
-    campaign_reports {
-        INTEGER campaign_id PK
-        STRING campaign_name
-        INTEGER impressions
-        FLOAT local_spend
-    }
-    adgroup_reports {
-        INTEGER adgroup_id PK
-        INTEGER campaign_id
-        INTEGER taps
-        FLOAT local_spend
-    }
-    keyword_reports {
-        INTEGER keyword_id PK
-        INTEGER adgroup_id
-        INTEGER campaign_id
-        INTEGER installs
-        FLOAT local_spend
-    }
-    campaign_reports ||--o{ adgroup_reports : "contains"
-    adgroup_reports ||--o{ keyword_reports : "contains"
-```
+<pre class="mermaid not-content">{"erDiagram\n    campaign_reports {\n        INTEGER campaign_id PK\n        STRING campaign_name\n        INTEGER impressions\n        FLOAT local_spend\n    }\n    adgroup_reports {\n        INTEGER adgroup_id PK\n        INTEGER campaign_id\n        INTEGER taps\n        FLOAT local_spend\n    }\n    keyword_reports {\n        INTEGER keyword_id PK\n        INTEGER adgroup_id\n        INTEGER campaign_id\n        INTEGER installs\n        FLOAT local_spend\n    }\n    campaign_reports ||--o{ adgroup_reports : \"contains\"\n    adgroup_reports ||--o{ keyword_reports : \"contains\""}</pre>
 
 ***
 

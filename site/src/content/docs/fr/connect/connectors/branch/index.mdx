@@ -54,28 +54,7 @@ Le connecteur utilise un **Access Token** et votre **App ID** numérique pour li
 
 ## Modèle de données
 
-```mermaid
-erDiagram
-    clicks {
-        STRING ad_partner PK
-        STRING campaign PK
-        STRING os PK
-        STRING country_code PK
-        INTEGER total_count
-    }
-    installs {
-        STRING ad_partner PK
-        STRING campaign PK
-        STRING os PK
-        STRING country_code PK
-        INTEGER total_count
-    }
-    opens {
-        STRING os PK
-        STRING country_code PK
-        INTEGER total_count
-    }
-```
+<pre class="mermaid not-content">{"erDiagram\n    clicks {\n        STRING ad_partner PK\n        STRING campaign PK\n        STRING os PK\n        STRING country_code PK\n        INTEGER total_count\n    }\n    installs {\n        STRING ad_partner PK\n        STRING campaign PK\n        STRING os PK\n        STRING country_code PK\n        INTEGER total_count\n    }\n    opens {\n        STRING os PK\n        STRING country_code PK\n        INTEGER total_count\n    }"}</pre>
 
 ***
 

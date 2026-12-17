@@ -62,35 +62,7 @@ Le connecteur utilise une **API key**. Vous renseignez deux champs :
 
 ## Modèle de données
 
-```mermaid
-erDiagram
-    customers {
-        STRING id PK
-        STRING email
-        STRING currency_code
-    }
-    subscriptions {
-        STRING id PK
-        STRING customer_id
-        STRING status
-        INTEGER mrr
-    }
-    invoices {
-        STRING id PK
-        STRING customer_id
-        STRING subscription_id
-        INTEGER date
-        INTEGER total
-    }
-    plans {
-        STRING id PK
-        STRING name
-        INTEGER price
-    }
-    customers ||--o{ subscriptions : "owns"
-    customers ||--o{ invoices : "billed"
-    subscriptions ||--o{ invoices : "generates"
-```
+<pre class="mermaid not-content">{"erDiagram\n    customers {\n        STRING id PK\n        STRING email\n        STRING currency_code\n    }\n    subscriptions {\n        STRING id PK\n        STRING customer_id\n        STRING status\n        INTEGER mrr\n    }\n    invoices {\n        STRING id PK\n        STRING customer_id\n        STRING subscription_id\n        INTEGER date\n        INTEGER total\n    }\n    plans {\n        STRING id PK\n        STRING name\n        INTEGER price\n    }\n    customers ||--o{ subscriptions : \"owns\"\n    customers ||--o{ invoices : \"billed\"\n    subscriptions ||--o{ invoices : \"generates\""}</pre>
 
 ***
 
