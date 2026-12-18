@@ -1,45 +1,12 @@
 ---
 description: >-
-  QUANTI: synchronise des pre-built reports pour simplifier l'analyse des
-  données. Passons aux transformations.
+  Décrivez chaque compte connecté pour que votre assistant IA choisisse les bonnes données.
 hidden: true
 ---
 
 # Semantic Layer
 
 ***
-
-## Pourquoi des transformations pre-built ?
-
-QUANTI: gère certaines transformations, toujours utiles pour 100 % de nos clients.
-
-<figure><img src="../.gitbook/assets/Capture d’écran 2024-05-18 à 09.40.21.png" alt=""><figcaption></figcaption></figure>
-
-## Comment
-
-Ce chapitre traite de la **transformation** et du travail d'agrégation, aussi appelé [**RÉCONCILIATION**](../transformations/the-principle-of-reconciliation.md)**.** Cela est rendu possible grâce à :
-
-* Une parfaite connaissance des spécificités des API des partenaires publicitaires, qui nous permet d'extraire correctement les données et de centraliser leur stockage dans des data warehouses dédiés à chaque client.
-* Une méthode pour standardiser et harmoniser des données qui proviennent à l'origine de plateformes publicitaires différentes.
-* Une méthode pour aligner les données de navigation (site-centric, par exemple Google Analytics 4) sur les données de campagne (ad-centric, par exemple Meta), afin d'automatiser le calcul des indicateurs clés de performance (par exemple le Return On Ads Spend).
-
-<figure><img src="../.gitbook/assets/Capture d’écran 2024-05-15 à 10.38.14.png" alt=""><figcaption><p>Réconciliation = champs calculés automatiques</p></figcaption></figure>
-
-L'idée générale de cette étape de transformation est de rendre les données plus digestes et plus exploitables pour la visualisation, l'analyse et la prise de décision.
-
-## Pre-built reports
-
-{% content-ref url="../transformations/pre-built-tables/ads_import.md" %}
-[ads\_import.md](../transformations/pre-built-tables/ads_import.md)
-{% endcontent-ref %}
-
-{% content-ref url="../transformations/pre-built-tables/ads_import_conv.md" %}
-[ads\_import\_conv.md](../transformations/pre-built-tables/ads_import_conv.md)
-{% endcontent-ref %}
-
-{% content-ref url="../transformations/pre-built-tables/quanti_ids.md" %}
-[quanti\_ids.md](../transformations/pre-built-tables/quanti_ids.md)
-{% endcontent-ref %}
 
 ## Décrire un compte connecté
 

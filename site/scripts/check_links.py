@@ -5,6 +5,7 @@
 
 Fails (exit 1) on:
 - a link to a page or a file of the site that does not exist;
+- a link still pointing to a .md file (its target is not a published page);
 - a link to an anchor that no heading of the target page carries;
 - a link of the pre-built reports menu that leads nowhere;
 - a column list of a pre-built report left folded.
@@ -42,6 +43,10 @@ def main(dist):
                     problems.append(f'missing  {url} -> {path}')
             elif anchor and unquote(html.unescape(anchor)) not in ids[target]:
                 problems.append(f'anchor   {url} -> {path}#{anchor}')
+        # The import turns a link to a published page into a /learn address:
+        # a .md left in the page means the target is not published.
+        for path in re.findall(r'href="([^":#?]+\.md)(?:#[^"]*)?"', text):
+            problems.append(f'source   {url} -> {path}')
 
         if '<div class="q-reports' in text:
             menu = text[text.index('<div class="q-reports'):]

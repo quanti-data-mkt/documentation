@@ -1,6 +1,14 @@
 {
  "en": [
   {
+   "href": "/learn/connect/connectors/google-ads",
+   "title": "Google Ads",
+   "section": "Connect",
+   "description": "Follow our setup guide to connect Google Ads to QUANTI:",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
    "href": "/learn/connect/data-insertion-strategies/insertion-method-selection-guide",
    "title": "Insertion method selection guide",
    "section": "Connect",
@@ -39,17 +47,17 @@
    "description": "Follow our setup guide to interger the QUANTI: tag",
    "new": false,
    "date": "2026-12-17"
-  },
-  {
-   "href": "/learn/connect/connectors",
-   "title": "All connectors",
-   "section": "Connect",
-   "description": "Every QUANTI: connector, from A to Z.",
-   "new": false,
-   "date": "2026-12-17"
   }
  ],
  "fr": [
+  {
+   "href": "/learn/fr/connect/connectors/google-ads",
+   "title": "Google Ads",
+   "section": "Connect",
+   "description": "Connectez Google Ads à QUANTI: en suivant notre guide de configuration.",
+   "new": false,
+   "date": "2026-12-17"
+  },
   {
    "href": "/learn/fr/connect/data-insertion-strategies/insertion-method-selection-guide",
    "title": "Guide de choix de la méthode d'insertion",
@@ -87,14 +95,6 @@
    "title": "Configuration du tag",
    "section": "Track",
    "description": "Intégrez le tag QUANTI: en suivant notre guide de configuration",
-   "new": false,
-   "date": "2026-12-17"
-  },
-  {
-   "href": "/learn/fr/connect/connectors",
-   "title": "Tous les connecteurs",
-   "section": "Connect",
-   "description": "Tous les connecteurs QUANTI:, de A à Z.",
    "new": false,
    "date": "2026-12-17"
   }
