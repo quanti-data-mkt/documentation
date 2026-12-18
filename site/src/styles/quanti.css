@@ -224,4 +224,36 @@ pre.mermaid {
 }
 pre.mermaid[data-processed] { white-space: normal; }
 pre.mermaid svg { max-width: 100%; height: auto; }
-pre.mermaid.q-wide { text-align: left; }
+/* A wide diagram: a frame to zoom and move in (src/components/Mermaid.astro). */
+pre.mermaid.q-zoom {
+	position: relative;
+	height: var(--q-zoom-height, min(70vh, 640px));
+	padding: 0;
+	overflow: hidden;
+	cursor: grab;
+	touch-action: none;
+}
+pre.mermaid.q-zoom.q-dragging { cursor: grabbing; user-select: none; }
+pre.mermaid.q-zoom > svg { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; }
+pre.mermaid.q-zoom:fullscreen { height: 100vh; border: 0; border-radius: 0; }
+.q-zoom-bar {
+	position: absolute;
+	right: 0.75rem;
+	bottom: 0.75rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+.q-zoom-bar button {
+	display: grid;
+	place-items: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0;
+	background: #fff;
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	color: #374151;
+	cursor: pointer;
+}
+.q-zoom-bar button:hover { background: #f3f4f6; }
