@@ -10,7 +10,7 @@ description: 'Follow our setup guide to connect Google Ads Transparency to QUANT
 
 ## Overview
 
-The Google Ads Transparency connector gives you the ads served through Google in the European Economic Area (EEA) and Turkey, as published by Google in the [Google Ads Transparency Center](https://adstransparency.google.com/): advertiser, ad format, serving countries, first and last serving dates, impression ranges and audience selection criteria. Use it to see which competitors advertise on Google, where, since when and with which targeting.
+The Google Ads Transparency connector gives you the ads served through Google in the European Economic Area (EEA), Türkiye and Brazil, as published by Google in the [Google Ads Transparency Center](https://adstransparency.google.com/): advertiser, ad format, serving countries, first and last serving dates, impression ranges and audience selection criteria. Use it to see which competitors advertise on Google, where, since when and with which targeting.
 
 {% hint style="info" %}
 Google Ads Transparency is a **Market Insights** connector: QUANTI loads Google's public dataset once a day for all clients, and your project reads it through views limited to the advertisers you follow. Nothing runs in your project and no data is copied into it.
@@ -81,7 +81,7 @@ Once created, open the **Share** tab of the connector to see the shared dataset,
 | `advertiser_id` | STRING | Unique identifier of the advertiser (`AR…`). |
 | `creative_id` | STRING | Unique identifier of the ad. |
 | `creative_page_url` | STRING | Link to the ad page in the Google Ads Transparency Center. The ad itself (text, image, video) is only visible there. |
-| `ad_format_type` | STRING | Ad format (text, image, video). |
+| `ad_format_type` | STRING | Ad format: `TEXT`, `IMAGE` or `VIDEO`. |
 | `advertiser_disclosed_name` | STRING | Advertiser name used for transparency disclosures. |
 | `advertiser_legal_name` | STRING | Legal name of the advertiser. |
 | `advertiser_location` | STRING | Advertiser country (ISO 3166-1 alpha-2 code, e.g. `FR`). |
@@ -97,7 +97,7 @@ Once created, open the **Share** tab of the connector to see the shared dataset,
 | Field | Type | Description |
 |---|---|---|
 | `region_code` | STRING | Serving country (ISO 3166-1 alpha-2 code, e.g. `FR`), or `EEA` for the whole European Economic Area. |
-| `first_shown` | STRING | First day the ad was shown in the region (`YYYY-MM-DD`). |
+| `first_shown` | STRING | First day the ad was shown in the region (`YYYY-MM-DD`). Ads first shown before March 1, 2023 report `2023-03-01`. |
 | `last_shown` | STRING | Last day the ad was shown in the region (`YYYY-MM-DD`). |
 | `times_shown_lower_bound` | INTEGER | Lower bound of the number of impressions in the region. |
 | `times_shown_upper_bound` | INTEGER | Upper bound of the number of impressions in the region. |
@@ -150,7 +150,7 @@ ORDER BY active_ads DESC
 
 ## Notes
 
-* **Coverage**: all ads (not only political ones) shown in the EEA and Turkey since March 2023. An advertiser that does not advertise in Europe does not appear.
+* **Coverage**: all ads (not only political ones) shown in the EEA, Türkiye and Brazil since March 1, 2023. An advertiser that does not advertise in these regions does not appear.
 * **Refresh**: QUANTI reloads the full dataset once a day. Serving dates (`first_shown`, `last_shown`) go up to the previous day.
 * **Impressions are published late**: Google publishes impression ranges about 90 days after serving (`times_shown_availability_date`). Use serving dates for recent activity, impressions for older periods.
 * **No history**: the table is replaced on every load and reflects Google's current state.
