@@ -31,19 +31,19 @@ Le connecteur s'authentifie avec une clé API Google. La même clé lit l'API qu
 
 {% stepper %}
 {% step %}
-#### Activez l'API
+#### Comment activer l'API ?
 
 Dans la [console Google Cloud](https://console.cloud.google.com/), ouvrez **APIs & Services > Library**, recherchez **Chrome UX Report API** et cliquez sur **Enable**.
 {% endstep %}
 
 {% step %}
-#### Créez la clé
+#### Comment créer la clé ?
 
 Ouvrez **APIs & Services > Credentials**, cliquez sur **Create credentials > API key** et copiez la clé (elle commence par `AIza`).
 {% endstep %}
 
 {% step %}
-#### Restreignez la clé
+#### Comment restreindre la clé ?
 
 Cliquez sur la clé, réglez **API restrictions** sur **Restrict key**, sélectionnez **Chrome UX Report API** et enregistrez. La clé ne peut alors plus être utilisée pour aucune autre API Google.
 {% endstep %}

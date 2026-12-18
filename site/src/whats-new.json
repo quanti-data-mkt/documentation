@@ -1,55 +1,95 @@
 {
  "en": [
   {
+   "href": "/learn/connect/data-insertion-strategies/insertion-method-selection-guide",
+   "title": "Insertion method selection guide",
+   "section": "Connect",
+   "description": "",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
+   "href": "/learn/track/server-side-tagging",
+   "title": "Server-side tagging",
+   "section": "Track",
+   "description": "",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
+   "href": "/learn/track/server-side-tagging/field-reference",
+   "title": "Field reference",
+   "section": "Track",
+   "description": "",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
+   "href": "/learn/track/tag-tracker/tag-data-model/advanced_attribution",
+   "title": "advanced_attribution",
+   "section": "Track",
+   "description": "The advanced attribution table is a “conversion” scope table. It records all conversions made and attributes them to the sessions that participated.",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
+   "href": "/learn/track/tag-tracker/tag-setup",
+   "title": "Tag setup",
+   "section": "Track",
+   "description": "Follow our setup guide to interger the QUANTI: tag",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
    "href": "/learn/connect/connectors",
    "title": "All connectors",
    "section": "Connect",
    "description": "Every QUANTI: connector, from A to Z.",
    "new": false,
    "date": "2026-12-17"
-  },
-  {
-   "href": "/learn/connect/exogenous-connectors",
-   "title": "Market Insights",
-   "section": "Connect",
-   "description": "Outside context for your analyses: calendar, weather, demographic and economic data.",
-   "new": false,
-   "date": "2026-12-17"
-  },
-  {
-   "href": "/learn/connect/marketing-connectors",
-   "title": "Marketing",
-   "section": "Connect",
-   "description": "Ad platforms, social networks, affiliate networks and email tools.",
-   "new": false,
-   "date": "2026-12-17"
-  },
-  {
-   "href": "/learn/connect/sales-analytics-connectors",
-   "title": "Sales",
-   "section": "Connect",
-   "description": "E-commerce, CRM, payment, accounting and other business tools.",
-   "new": false,
-   "date": "2026-12-17"
-  },
-  {
-   "href": "/learn/track/use-cases/bid-on-margin-google-ads",
-   "title": "Bid on profit margin in Google Ads with server-side GTM",
-   "section": "Track",
-   "description": "Send the profit margin of each order to Google Ads as the conversion value, from your server-side GTM container, without exposing your margins in the page.",
-   "new": true,
-   "date": "2026-12-15"
-  },
-  {
-   "href": "/learn/track/use-cases",
-   "title": "Use cases",
-   "section": "Track",
-   "description": "Concrete problems solved with Track, step by step.",
-   "new": true,
-   "date": "2026-12-15"
   }
  ],
  "fr": [
+  {
+   "href": "/learn/fr/connect/data-insertion-strategies/insertion-method-selection-guide",
+   "title": "Guide de choix de la méthode d'insertion",
+   "section": "Connect",
+   "description": "",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
+   "href": "/learn/fr/track/server-side-tagging",
+   "title": "Tagging server-side",
+   "section": "Track",
+   "description": "",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
+   "href": "/learn/fr/track/server-side-tagging/field-reference",
+   "title": "sGTM : référence des champs",
+   "section": "Track",
+   "description": "",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
+   "href": "/learn/fr/track/tag-tracker/tag-data-model/advanced_attribution",
+   "title": "advanced_attribution",
+   "section": "Track",
+   "description": "La table advanced attribution est une table de niveau « conversion ». Elle enregistre toutes les conversions réalisées et les attribue aux sessions qui y ont participé.",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
+   "href": "/learn/fr/track/tag-tracker/tag-setup",
+   "title": "Configuration du tag",
+   "section": "Track",
+   "description": "Intégrez le tag QUANTI: en suivant notre guide de configuration",
+   "new": false,
+   "date": "2026-12-17"
+  },
   {
    "href": "/learn/fr/connect/connectors",
    "title": "Tous les connecteurs",
@@ -57,46 +97,6 @@
    "description": "Tous les connecteurs QUANTI:, de A à Z.",
    "new": false,
    "date": "2026-12-17"
-  },
-  {
-   "href": "/learn/fr/connect/exogenous-connectors",
-   "title": "Market Insights",
-   "section": "Connect",
-   "description": "Le contexte extérieur de vos analyses : données calendaires, météorologiques, démographiques et économiques.",
-   "new": false,
-   "date": "2026-12-17"
-  },
-  {
-   "href": "/learn/fr/connect/marketing-connectors",
-   "title": "Marketing",
-   "section": "Connect",
-   "description": "Plateformes publicitaires, réseaux sociaux, réseaux d'affiliation et outils d'e-mailing.",
-   "new": false,
-   "date": "2026-12-17"
-  },
-  {
-   "href": "/learn/fr/connect/sales-analytics-connectors",
-   "title": "Ventes",
-   "section": "Connect",
-   "description": "E-commerce, CRM, paiement, comptabilité et autres outils métier.",
-   "new": false,
-   "date": "2026-12-17"
-  },
-  {
-   "href": "/learn/fr/track/use-cases/bid-on-margin-google-ads",
-   "title": "Enchérir sur la marge dans Google Ads avec GTM server-side",
-   "section": "Track",
-   "description": "Envoyez la marge de chaque commande à Google Ads comme valeur de conversion, depuis votre conteneur GTM server-side, sans exposer vos marges dans la page.",
-   "new": true,
-   "date": "2026-12-15"
-  },
-  {
-   "href": "/learn/fr/track/use-cases",
-   "title": "Cas d'usage",
-   "section": "Track",
-   "description": "Des problèmes concrets résolus avec Track, pas à pas.",
-   "new": true,
-   "date": "2026-12-15"
   }
  ]
 }

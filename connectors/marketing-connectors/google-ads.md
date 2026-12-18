@@ -1029,6 +1029,596 @@ Table: `shopping_performance_view_campaign`
 
 <!-- End of the pre-built reports -->
 
+## Data Model
+
+The diagram below shows the 24 prebuilt tables and how they join. Dimension tables (account, campaign, ad group, ad, label, criterion, product, change history) are linked to metric tables through `customer_id`, `campaign_id`, `ad_group_id`, `ad_id`, `criterion_id` and `product_item_id`. Technical columns (`_quanti_*`) are not shown.
+
+```mermaid
+erDiagram
+    account_history {
+        INTEGER id PK
+        BOOLEAN auto_tagging_enabled
+        STRING currency_code
+        STRING descriptive_name
+        STRING final_url_suffix
+        BOOLEAN manager
+        FLOAT optimization_score
+        STRING pay_per_conversion_eligibility_failure_reasons
+        BOOLEAN test_account
+        STRING time_zone
+        STRING tracking_url_template
+    }
+    campaign_history {
+        INTEGER id PK
+        INTEGER customer_id FK
+        STRING name
+        STRING status
+        STRING serving_status
+        STRING ad_serving_optimization_status
+        STRING advertising_channel_type
+        STRING advertising_channel_sub_type
+        STRING start_date_time
+        STRING end_date_time
+        STRING base_campaign_id
+        STRING experiment_type
+        FLOAT optimization_score
+        STRING payment_mode
+        STRING final_url_suffix
+        STRING tracking_url_template
+        STRING frequency_caps
+        STRING vanity_pharma_display_url_mode
+        STRING vanity_pharma_text
+    }
+    ad_group_history {
+        INTEGER id PK
+        INTEGER campaign_id FK
+        STRING campaign_name
+        STRING name
+        STRING status
+        STRING type
+        STRING ad_rotation_mode
+        STRING base_ad_group_id
+        STRING display_custom_bid_dimension
+        BOOLEAN optimized_targeting_enabled
+        STRING targeting_setting_target_restrictions
+        STRING final_url_suffix
+        STRING tracking_url_template
+    }
+    ad_history {
+        INTEGER id PK
+        INTEGER ad_group_id FK
+        STRING name
+        STRING headline_1
+        STRING type
+        STRING status
+        STRING policy_summary_approval_status
+        STRING policy_summary_review_status
+        STRING action_items
+        BOOLEAN added_by_google_ads
+        STRING system_managed_resource_source
+        STRING device_preference
+        STRING display_url
+        STRING final_urls
+        STRING final_mobile_urls
+        STRING final_app_urls
+        STRING final_url_suffix
+        STRING tracking_url_template
+        STRING url_collections
+    }
+    ad_label {
+        INTEGER customer_id PK, FK
+        INTEGER ad_group_id PK, FK
+        INTEGER ad_id PK, FK
+        INTEGER label_id PK
+        STRING label_name
+        STRING label_status
+        STRING label_description
+        STRING label_background_color
+    }
+    criterion {
+        STRING id PK
+        STRING ad_group_id PK, FK
+        STRING topic_constant_id
+        STRING user_interest_id
+        STRING user_list_id
+        STRING age_range_type
+        STRING app_payment_model_type
+        STRING approval_status
+        FLOAT bid_modifier
+        STRING cpc_bid_micros
+        STRING cpm_bid_micros
+        STRING cpv_bid_micros
+        STRING custom_affinity_id
+        STRING custom_audience_id
+        STRING custom_intent_id
+        STRING display_name
+        STRING effective_cpc_bid_micros
+        STRING effective_cpm_bid_micros
+        STRING effective_cpv_bid_micros
+        STRING final_mobile_urls
+        STRING final_urls
+        STRING gender_type
+        STRING income_range_type
+        STRING keyword_match_type
+        STRING keyword_text
+        STRING labels
+        STRING mobile_app_category_id
+        STRING mobile_application_app_id
+        STRING mobile_application_name
+        BOOLEAN negative
+        STRING parental_status_type
+        STRING placement_url
+        STRING quality_info_creative_quality_score
+        STRING quality_info_post_click_quality_score
+        INTEGER quality_info_quality_score
+        STRING quality_info_search_predicted_ctr
+        STRING resource_name
+        STRING status
+        STRING system_serving_status
+        STRING top_of_page_cpc_micros
+        STRING tracking_url_template
+        STRING type
+        STRING url_custom_parameters
+        STRING webpage_conditions
+        STRING youtube_video_id
+        STRING youtube_channel_id
+    }
+    shopping_product {
+        STRING customer_id PK, FK
+        STRING resource_name PK
+        STRING item_id
+        STRING feed_label
+        STRING merchant_center_id
+        STRING channel
+        STRING language_code
+        STRING status
+        STRING title
+        STRING brand
+        STRING category_level1
+        STRING category_level2
+        STRING category_level3
+        STRING category_level4
+        STRING category_level5
+        STRING product_type_level1
+        STRING product_type_level2
+        STRING condition
+        STRING custom_attribute0
+        STRING custom_attribute1
+        STRING custom_attribute2
+        STRING custom_attribute3
+        STRING custom_attribute4
+    }
+    campaign_change_history {
+        STRING change_date_time PK
+        STRING customer_id PK, FK
+        STRING campaign_id PK, FK
+        STRING campaign_name
+        STRING change_resource_type
+        STRING resource_change_operation
+        STRING changed_fields
+        STRING old_resource
+        STRING new_resource
+        STRING client_type
+        STRING user_email
+    }
+    ad_group_change_history {
+        STRING change_date_time PK
+        STRING customer_id PK, FK
+        STRING campaign_id PK, FK
+        STRING campaign_name
+        STRING ad_group_id PK, FK
+        STRING ad_group_name
+        STRING change_resource_type
+        STRING resource_change_operation
+        STRING changed_fields
+        STRING old_resource
+        STRING new_resource
+        STRING client_type
+        STRING user_email
+    }
+    ad_change_history {
+        STRING change_date_time PK
+        STRING customer_id PK, FK
+        STRING campaign_id PK, FK
+        STRING campaign_name
+        STRING ad_group_id PK, FK
+        STRING ad_group_name
+        STRING ad_id PK, FK
+        STRING change_resource_type
+        STRING resource_change_operation
+        STRING changed_fields
+        STRING old_resource
+        STRING new_resource
+        STRING client_type
+        STRING user_email
+    }
+    ad_stats {
+        DATE date PK
+        INTEGER customer_id PK, FK
+        STRING customer_descriptive_name
+        INTEGER campaign_id PK, FK
+        STRING campaign_name
+        INTEGER ad_group_id PK, FK
+        STRING ad_group_name
+        INTEGER ad_id PK, FK
+        STRING ad_name
+        STRING headline_1
+        STRING device PK
+        STRING ad_network_type PK
+        INTEGER impressions
+        INTEGER clicks
+        INTEGER cost_micros
+        FLOAT conversions
+        FLOAT conversions_value
+        INTEGER interactions
+        STRING interaction_event_types
+        INTEGER view_through_conversions
+        INTEGER active_view_impressions
+        FLOAT active_view_measurability
+        INTEGER active_view_measurable_cost_micros
+        INTEGER active_view_measurable_impressions
+        FLOAT active_view_viewability
+    }
+    ad_conv {
+        DATE date PK
+        INTEGER customer_id PK, FK
+        STRING customer_descriptive_name
+        INTEGER campaign_id PK, FK
+        STRING campaign_name
+        INTEGER ad_group_id PK, FK
+        STRING ad_group_name
+        INTEGER ad_id PK, FK
+        STRING ad_name
+        STRING conversion_action PK
+        STRING conversion_action_category
+        STRING conversion_action_name
+        FLOAT conversions
+        FLOAT conversions_value
+        FLOAT all_conversions
+        FLOAT all_conversions_value
+        INTEGER view_through_conversions
+    }
+    campaign_stats {
+        DATE date PK
+        INTEGER customer_id PK, FK
+        STRING customer_descriptive_name
+        INTEGER campaign_id PK, FK
+        STRING campaign_name
+        STRING device PK
+        STRING ad_network_type PK
+        INTEGER impressions
+        INTEGER clicks
+        INTEGER cost_micros
+        FLOAT conversions
+        FLOAT conversions_value
+        INTEGER interactions
+        STRING interaction_event_types
+        INTEGER view_through_conversions
+        INTEGER active_view_impressions
+        FLOAT active_view_measurability
+        INTEGER active_view_measurable_cost_micros
+        INTEGER active_view_measurable_impressions
+        FLOAT active_view_viewability
+        FLOAT search_impression_share
+        FLOAT search_budget_lost_impression_share
+        FLOAT search_rank_lost_impression_share
+    }
+    campaign_conv {
+        DATE date PK
+        INTEGER customer_id PK, FK
+        STRING customer_descriptive_name
+        INTEGER campaign_id PK, FK
+        STRING campaign_name
+        STRING conversion_action PK
+        STRING conversion_action_category
+        STRING conversion_action_name
+        FLOAT conversions
+        FLOAT conversions_value
+        FLOAT all_conversions
+        FLOAT all_conversions_value
+        INTEGER view_through_conversions
+    }
+    search_term_stats {
+        DATE date PK
+        STRING customer_id PK, FK
+        STRING campaign_id PK, FK
+        STRING ad_group_id PK, FK
+        STRING resource_name PK
+        STRING search_term PK
+        STRING search_term_match_type
+        STRING status
+        INTEGER impressions
+        INTEGER clicks
+        STRING cost_micros
+        FLOAT conversions
+        FLOAT ctr
+        STRING average_cpc
+        FLOAT conversions_from_interactions_rate
+        FLOAT conversions_from_interactions_value_per_interaction
+        FLOAT absolute_top_impression_percentage
+        FLOAT top_impression_percentage
+        INTEGER view_through_conversions
+    }
+    audience_stats {
+        DATE date PK
+        STRING customer_id PK, FK
+        STRING campaign_id PK, FK
+        STRING campaign_name
+        STRING ad_group_id PK, FK
+        STRING ad_group_name
+        STRING criterion_id PK, FK
+        STRING audience_display_name
+        STRING audience_type
+        INTEGER impressions
+        INTEGER clicks
+        STRING cost_micros
+        FLOAT ctr
+        STRING average_cpc_micros
+        STRING average_cpm_micros
+        FLOAT conversions
+        FLOAT conversions_value
+        STRING cost_per_conversion_micros
+        FLOAT conversions_from_interactions_rate
+        INTEGER interactions
+        FLOAT interaction_rate
+        INTEGER engagements
+        FLOAT video_quartile_p25_rate
+        FLOAT video_quartile_p50_rate
+        FLOAT video_quartile_p75_rate
+        FLOAT video_quartile_p100_rate
+    }
+    keyword_stats {
+        DATE date PK
+        STRING customer_id PK, FK
+        STRING campaign_id PK, FK
+        STRING campaign_name
+        STRING ad_group_id PK, FK
+        STRING ad_group_name
+        STRING criterion_id PK, FK
+        STRING keyword_text
+        STRING keyword_match_type
+        STRING keyword_status
+        INTEGER quality_score
+        STRING creative_quality_score
+        STRING expected_ctr
+        STRING post_click_quality_score
+        STRING cpc_bid_micros
+        STRING effective_cpc_bid_micros
+        INTEGER impressions
+        INTEGER clicks
+        STRING cost_micros
+        FLOAT ctr
+        STRING average_cpc_micros
+        STRING average_cpm_micros
+        FLOAT conversions
+        FLOAT conversions_value
+        STRING cost_per_conversion_micros
+        FLOAT conversions_from_interactions_rate
+        FLOAT all_conversions
+        FLOAT all_conversions_value
+        FLOAT search_impression_share
+        FLOAT search_top_impression_share
+        FLOAT search_absolute_top_impression_share
+        FLOAT search_rank_lost_impression_share
+        FLOAT top_impression_percentage
+        FLOAT absolute_top_impression_percentage
+        INTEGER interactions
+        FLOAT interaction_rate
+    }
+    age_range_stats {
+        DATE date PK
+        STRING customer_id PK, FK
+        STRING campaign_id PK, FK
+        STRING campaign_name
+        STRING ad_group_id PK, FK
+        STRING ad_group_name
+        STRING age_range_type PK
+        INTEGER impressions
+        INTEGER clicks
+        STRING cost_micros
+        FLOAT conversions
+        FLOAT conversions_value
+    }
+    gender_stats {
+        DATE date PK
+        STRING customer_id PK, FK
+        STRING campaign_id PK, FK
+        STRING campaign_name
+        STRING ad_group_id PK, FK
+        STRING ad_group_name
+        STRING gender_type PK
+        INTEGER impressions
+        INTEGER clicks
+        STRING cost_micros
+        FLOAT conversions
+        FLOAT conversions_value
+    }
+    landing_page_view {
+        DATE date PK
+        STRING customer_id PK, FK
+        STRING campaign_id PK, FK
+        STRING campaign_name
+        STRING campaign_advertising_channel_type
+        STRING ad_group_id PK, FK
+        STRING ad_group_name
+        STRING unexpanded_final_url PK
+        STRING device PK
+        STRING ad_network_type PK
+        INTEGER impressions
+        INTEGER clicks
+        STRING cost_micros
+        FLOAT conversions
+        FLOAT conversions_value
+        FLOAT all_conversions
+        FLOAT all_conversions_value
+        INTEGER speed_score
+        FLOAT mobile_friendly_clicks_percentage
+        FLOAT valid_accelerated_mobile_pages_clicks_percentage
+    }
+    product_group_view {
+        DATE date PK
+        STRING customer_id PK, FK
+        STRING campaign_id PK, FK
+        STRING campaign_name
+        STRING ad_group_id PK, FK
+        STRING ad_group_name
+        STRING criterion_id PK, FK
+        STRING listing_group_type
+        INTEGER impressions
+        INTEGER clicks
+        STRING cost_micros
+        FLOAT conversions
+        FLOAT conversions_value
+        FLOAT all_conversions
+        FLOAT all_conversions_value
+        FLOAT ctr
+        STRING average_cpc
+    }
+    asset_group_product_group_view {
+        DATE date PK
+        STRING customer_id PK, FK
+        STRING campaign_id PK, FK
+        STRING campaign_name
+        STRING asset_group_id PK
+        STRING asset_group_name
+        STRING asset_group_listing_group_filter_id PK
+        STRING asset_group_listing_group_filter_type
+        INTEGER impressions
+        INTEGER clicks
+        STRING cost_micros
+        FLOAT conversions
+        FLOAT conversions_value
+        FLOAT all_conversions
+        FLOAT all_conversions_value
+    }
+    shopping_performance_view {
+        DATE date PK
+        STRING customer_id PK, FK
+        STRING campaign_id PK, FK
+        STRING campaign_name
+        STRING ad_group_id PK, FK
+        STRING ad_group_name
+        STRING product_item_id PK, FK
+        STRING product_title PK
+        STRING product_brand
+        STRING product_category_level1
+        STRING product_category_level2
+        STRING product_category_level3
+        STRING product_type_l1
+        STRING product_type_l2
+        STRING product_channel PK
+        STRING product_condition PK
+        STRING device PK
+        INTEGER impressions
+        INTEGER clicks
+        STRING cost_micros
+        FLOAT conversions
+        FLOAT conversions_value
+        FLOAT all_conversions
+        FLOAT all_conversions_value
+        FLOAT ctr
+        STRING average_cpc
+    }
+    shopping_performance_view_campaign {
+        DATE date PK
+        STRING customer_id PK, FK
+        STRING campaign_id PK, FK
+        STRING campaign_name
+        STRING campaign_advertising_channel_type
+        STRING product_item_id PK, FK
+        STRING product_title PK
+        STRING product_brand
+        STRING product_category_level1
+        STRING product_category_level2
+        STRING product_category_level3
+        STRING product_type_l1 PK
+        STRING product_type_l2 PK
+        STRING product_custom_attribute0 PK
+        STRING product_custom_attribute1 PK
+        STRING product_custom_attribute2 PK
+        STRING product_custom_attribute3 PK
+        STRING product_custom_attribute4 PK
+        STRING product_channel PK
+        STRING product_condition PK
+        STRING device PK
+        INTEGER impressions
+        INTEGER clicks
+        INTEGER cost_micros
+        FLOAT conversions
+        FLOAT conversions_value
+        FLOAT all_conversions
+        FLOAT all_conversions_value
+        FLOAT ctr
+        FLOAT average_cpc
+    }
+    account_history ||--o{ campaign_history : "customer_id"
+    campaign_history ||--o{ ad_group_history : "campaign_id"
+    ad_group_history ||--o{ ad_history : "ad_group_id"
+    account_history ||--o{ ad_label : "customer_id"
+    ad_group_history ||--o{ ad_label : "ad_group_id"
+    ad_history ||--o{ ad_label : "ad_id"
+    ad_group_history ||--o{ criterion : "ad_group_id"
+    account_history ||--o{ shopping_product : "customer_id"
+    account_history ||--o{ campaign_change_history : "customer_id"
+    campaign_history ||--o{ campaign_change_history : "campaign_id"
+    account_history ||--o{ ad_group_change_history : "customer_id"
+    campaign_history ||--o{ ad_group_change_history : "campaign_id"
+    ad_group_history ||--o{ ad_group_change_history : "ad_group_id"
+    account_history ||--o{ ad_change_history : "customer_id"
+    campaign_history ||--o{ ad_change_history : "campaign_id"
+    ad_group_history ||--o{ ad_change_history : "ad_group_id"
+    ad_history ||--o{ ad_change_history : "ad_id"
+    account_history ||--o{ ad_stats : "customer_id"
+    campaign_history ||--o{ ad_stats : "campaign_id"
+    ad_group_history ||--o{ ad_stats : "ad_group_id"
+    ad_history ||--o{ ad_stats : "ad_id"
+    account_history ||--o{ ad_conv : "customer_id"
+    campaign_history ||--o{ ad_conv : "campaign_id"
+    ad_group_history ||--o{ ad_conv : "ad_group_id"
+    ad_history ||--o{ ad_conv : "ad_id"
+    account_history ||--o{ campaign_stats : "customer_id"
+    campaign_history ||--o{ campaign_stats : "campaign_id"
+    account_history ||--o{ campaign_conv : "customer_id"
+    campaign_history ||--o{ campaign_conv : "campaign_id"
+    account_history ||--o{ search_term_stats : "customer_id"
+    campaign_history ||--o{ search_term_stats : "campaign_id"
+    ad_group_history ||--o{ search_term_stats : "ad_group_id"
+    account_history ||--o{ audience_stats : "customer_id"
+    campaign_history ||--o{ audience_stats : "campaign_id"
+    ad_group_history ||--o{ audience_stats : "ad_group_id"
+    criterion ||--o{ audience_stats : "criterion_id"
+    account_history ||--o{ keyword_stats : "customer_id"
+    campaign_history ||--o{ keyword_stats : "campaign_id"
+    ad_group_history ||--o{ keyword_stats : "ad_group_id"
+    criterion ||--o{ keyword_stats : "criterion_id"
+    account_history ||--o{ age_range_stats : "customer_id"
+    campaign_history ||--o{ age_range_stats : "campaign_id"
+    ad_group_history ||--o{ age_range_stats : "ad_group_id"
+    account_history ||--o{ gender_stats : "customer_id"
+    campaign_history ||--o{ gender_stats : "campaign_id"
+    ad_group_history ||--o{ gender_stats : "ad_group_id"
+    account_history ||--o{ landing_page_view : "customer_id"
+    campaign_history ||--o{ landing_page_view : "campaign_id"
+    ad_group_history ||--o{ landing_page_view : "ad_group_id"
+    account_history ||--o{ product_group_view : "customer_id"
+    campaign_history ||--o{ product_group_view : "campaign_id"
+    ad_group_history ||--o{ product_group_view : "ad_group_id"
+    criterion ||--o{ product_group_view : "criterion_id"
+    account_history ||--o{ asset_group_product_group_view : "customer_id"
+    campaign_history ||--o{ asset_group_product_group_view : "campaign_id"
+    account_history ||--o{ shopping_performance_view : "customer_id"
+    campaign_history ||--o{ shopping_performance_view : "campaign_id"
+    ad_group_history ||--o{ shopping_performance_view : "ad_group_id"
+    shopping_product ||--o{ shopping_performance_view : "product_item_id"
+    account_history ||--o{ shopping_performance_view_campaign : "customer_id"
+    campaign_history ||--o{ shopping_performance_view_campaign : "campaign_id"
+    shopping_product ||--o{ shopping_performance_view_campaign : "product_item_id"
+```
+
+<a href="https://dbdiagram.io/e/67a6375d263d6cf9a069bf46/67a63980263d6cf9a069f135" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
+
+***
+
 ## Custom reports
 
 {% stepper %}
