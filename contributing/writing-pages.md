@@ -109,6 +109,11 @@ lui-même (pas de service de traduction automatique).
   longs, marque). Faux positifs connus : libellés d'écran contenant « Quanti »,
   `QUANTI Integration` (valeur Stripe), chemins d'images.
 - Après une traduction : `python3 scripts/fr_sync.py` (liens et retard de traduction).
+- Une page signalée en retard alors que le changement anglais n'appelle aucune
+  traduction (coquille) : vérifier la page française, puis
+  `python3 scripts/fr_sync.py --reviewed <chemin anglais>`. L'empreinte de la page
+  anglaise est notée dans `reference/fr-reviewed.json` ; l'alerte revient au
+  prochain changement de l'anglais.
 
 Textes des rapports : `reference/prebuilds.fr.json` (texte anglais → texte français).
 Un texte absent sort en anglais ; `build_report_sections.py --missing <fichier>` liste
