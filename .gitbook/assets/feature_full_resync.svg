@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="FEATURE: Full resync">
+  <rect width="1600" height="900" fill="#f9fafb"/>
+  <path d="M1240,0 v180 h-180 A180,180 0 0 1 1240,0 Z" fill="#ff12bf"/>
+  <path d="M1240,0 h180 A180,180 0 0 1 1240,180 Z" fill="#ffe3fb"/>
+  <rect x="1420" y="0" width="180" height="180" fill="#ff12bf"/>
+  <path d="M1240,180 v180 h-180 A180,180 0 0 1 1240,180 Z" fill="#e5e7eb"/>
+  <path d="M1240,180 h180 v180 A180,180 0 0 1 1240,180 Z" fill="#ff58df"/>
+  <rect x="1420" y="180" width="180" height="180" fill="#ff12bf"/>
+  <rect x="1060" y="360" width="180" height="180" fill="#e5e7eb"/>
+  <path d="M1420,360 v180 h-180 A180,180 0 0 1 1420,360 Z" fill="#ffe3fb"/>
+  <path d="M1420,360 h180 v180 A180,180 0 0 1 1420,360 Z" fill="#f3f4f6"/>
+  <path d="M1060,540 h180 v180 A180,180 0 0 1 1060,540 Z" fill="#ff12bf"/>
+  <path d="M1240,540 h180 v180 A180,180 0 0 1 1240,540 Z" fill="#ff58df"/>
+  <rect x="1420" y="540" width="180" height="180" fill="#ffc6f7"/>
+  <path d="M1060,720 A180,180 0 0 1 1240,900 h-180 Z" fill="#f3f4f6"/>
+  <path d="M1420,720 v180 h-180 A180,180 0 0 1 1420,720 Z" fill="#ff12bf"/>
+  <path d="M1420,720 A180,180 0 0 1 1600,900 h-180 Z" fill="#f3f4f6"/>
+  <rect x="96" y="120" width="361" height="92" rx="46" fill="#ff12bf"/>
+  <text x="276.5" y="184" text-anchor="middle" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="52" letter-spacing="7" fill="#ffffff">FEATURE</text>
+  <text x="96" y="470" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="120" font-weight="500" letter-spacing="-3" fill="#030712">Full resync</text>
+  <text x="96" y="790" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="50" letter-spacing="6" fill="#6b7280">REVERSE CONNECTORS</text>
+</svg>
