@@ -16,8 +16,8 @@ The Pennylane API connector centralizes your accounting and financial data into 
 
 Data is split into two types:
 
-* **Dimension tables** (append-only) — reference data fetched in full on every run: `companies`, `fiscal_years`, `customers`, `suppliers`, `bank_accounts`, `tags`
-* **Transaction tables** (delete-insert on `_quanti_date`) — fact data fetched day by day using a lookback window: `bank_transactions`, `customer_invoices`, `supplier_invoices`, `general_ledger`, `analytical_ledger`
+* **Dimension tables** (append-only) — reference data fetched in full on every run: `companies`, `fiscal_years`, `customers`, `suppliers`, `bank_accounts`, `quotes`, `tags` (`quotes` is replaced in full on every run instead of appended)
+* **Transaction tables** (delete-insert on `_quanti_date`) — fact data fetched day by day using a lookback window: `bank_transactions`, `customer_invoices`, `customer_invoice_lines`, `supplier_invoices`, `general_ledger`, `analytical_ledger`
 
 {% hint style="warning" %}
 **`_quanti_date` semantics differ from the Pennylane (Redshift) connector.** On this connector, `_quanti_date` maps to the **accounting or issue date** (the date field used as the API filter), not the record creation timestamp. A migration from the Redshift connector may produce gaps or overlaps on historical data for ledger and invoice tables.
@@ -77,6 +77,17 @@ erDiagram
         string tag_group
         float tag_weight
     }
+    quotes {
+        int id PK
+        string quote_number
+        date quote_date
+        date expiry_date
+        int customer_id FK
+        float amount
+        string status
+        timestamp created_at
+        timestamp updated_at
+    }
     bank_transactions {
         int id PK
         date execution_date
@@ -93,8 +104,21 @@ erDiagram
         date issue_date
         date deadline
         int customer_id FK
+        int quote_id FK
         float amount
         string status
+        timestamp created_at
+        timestamp updated_at
+    }
+    customer_invoice_lines {
+        int id PK
+        int invoice_id FK
+        date issue_date
+        int product_id
+        float quantity
+        float amount
+        date imputation_start_date
+        date imputation_end_date
         timestamp created_at
         timestamp updated_at
     }
@@ -135,7 +159,10 @@ erDiagram
     bank_accounts ||--o{ bank_transactions : "bank_account_id"
     customers ||--o{ bank_transactions : "customer_id"
     suppliers ||--o{ bank_transactions : "supplier_id"
+    customers ||--o{ quotes : "customer_id"
     customers ||--o{ customer_invoices : "customer_id"
+    quotes ||--o{ customer_invoices : "quote_id"
+    customer_invoices ||--o{ customer_invoice_lines : "invoice_id"
     suppliers ||--o{ supplier_invoices : "supplier_id"
     analytical_ledger ||--o{ tags : "analytical_ledger_id"
     fiscal_years ||--o{ analytical_ledger : "fiscal dates"
@@ -160,7 +187,7 @@ No API token or manual credential generation is required — authentication is h
 
 Click **Continue with Pennylane**. You will be redirected to Pennylane to authorize QUANTI: to access your accounting data in read-only mode.
 
-QUANTI: requests the following scopes: `fiscal_years`, `customers`, `suppliers`, `bank_accounts`, `transactions`, `customer_invoices`, `supplier_invoices`, `ledger_entries`, `journals`, `categories` — all read-only.
+QUANTI: requests the following scopes: `fiscal_years`, `customers`, `suppliers`, `bank_accounts`, `transactions`, `customer_invoices`, `supplier_invoices`, `ledger_entries`, `journals`, `categories`, `quotes` — all read-only.
 
 {% hint style="info" %}
 **Refresh token rotation**: Pennylane invalidates the refresh token on every use and issues a new one. QUANTI: automatically persists the new token after each renewal — no manual re-authorization is needed as long as runs occur at least once every 90 days.
@@ -622,7 +649,7 @@ Two Pennylane connectors are available in QUANTI:. Choose based on your setup:
 | | **Pennylane API** (this connector) | **Pennylane** (Redshift) |
 |---|---|---|
 | Auth | OAuth2 | Redshift Data Sharing credentials |
-| Tables | 11 | 13 |
+| Tables | 13 | 13 |
 | Missing tables | `company_users`, `tax_declarations` | — |
 | `_quanti_date` on ledger/invoices | Accounting / issue date | Record creation date |
 | Field count | Fewer (API surface is limited) | More (full Redshift schema) |
@@ -642,7 +669,7 @@ Two Pennylane connectors are available in QUANTI:. Choose based on your setup:
 {% hint style="info" %}
 A 30-day lookback is recommended to capture invoices and ledger entries that are entered or modified after their accounting date (e.g. a January invoice entered in February).
 
-Dimension tables (`companies`, `fiscal_years`, `customers`, `suppliers`, `bank_accounts`) are always fetched in full, regardless of the lookback window.
+Dimension tables (`companies`, `fiscal_years`, `customers`, `suppliers`, `bank_accounts`, `quotes`) are always fetched in full, regardless of the lookback window.
 {% endhint %}
 
 ***
