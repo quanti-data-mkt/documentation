@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720" role="img" aria-label="Les connecteurs synchronisent les données de vos plateformes dans votre data warehouse selon un planning. Les webhooks temps réel reçoivent les événements de tout autre outil sur un point d'entrée HTTPS dédié et les écrivent dans votre data warehouse.">
+  <defs>
+    <marker id="f" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="#ff9570"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1598" height="718" fill="#111827" stroke="#1f2937" stroke-width="2"/>
+  <path d="M1599,539 v180 h-180 A180,180 0 0 1 1599,539 Z" fill="#1f2937"/>
+  <path d="M1,1 h180 A180,180 0 0 1 1,181 Z" fill="#1f2937"/>
+  <text x="72" y="92" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="24" letter-spacing="4" fill="#9ca3af">VOS OUTILS</text>
+  <text x="540" y="92" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="24" letter-spacing="4" fill="#9ca3af">CONNECT</text>
+  <text x="1168" y="92" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="24" letter-spacing="4" fill="#9ca3af">DESTINATION</text>
+  <path d="M436,240.0 C482.0,240.0 482.0,240.0 528,240.0" fill="none" stroke="#ff9570" stroke-width="4" marker-end="url(#f)"/>
+  <circle cx="436" cy="240.0" r="8" fill="#ff9570"/>
+  <path d="M436,550.0 C482.0,550.0 482.0,550.0 528,550.0" fill="none" stroke="#ff9570" stroke-width="4" marker-end="url(#f)"/>
+  <circle cx="436" cy="550.0" r="8" fill="#ff9570"/>
+  <path d="M1000,240.0 C1078.0,240.0 1078.0,355.0 1156,355.0" fill="none" stroke="#ff9570" stroke-width="4" marker-end="url(#f)"/>
+  <circle cx="1000" cy="240.0" r="8" fill="#ff9570"/>
+  <path d="M1000,550.0 C1078.0,550.0 1078.0,435.0 1156,435.0" fill="none" stroke="#ff9570" stroke-width="4" marker-end="url(#f)"/>
+  <circle cx="1000" cy="550.0" r="8" fill="#ff9570"/>
+  <rect x="72" y="150.0" width="364" height="180" fill="#030712" stroke="#374151" stroke-width="2"/>
+  <rect x="72" y="150.0" width="8" height="180" fill="#374151"/>
+  <text x="112" y="232.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#ffffff">Vos plateformes</text>
+  <text x="112" y="270.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#9ca3af" opacity="1">pub, analytics, ventes, fichiers</text>
+  <rect x="72" y="460.0" width="364" height="180" fill="#030712" stroke="#374151" stroke-width="2"/>
+  <rect x="72" y="460.0" width="8" height="180" fill="#374151"/>
+  <text x="112" y="542.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#ffffff">Tout autre outil</text>
+  <text x="112" y="580.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#9ca3af" opacity="1">les événements en direct</text>
+  <rect x="540" y="150.0" width="460" height="180" fill="#ff340f"/>
+  <text x="580" y="232.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#ffffff">Connecteurs</text>
+  <text x="580" y="270.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#ffffff" opacity="0.85">synchronisations planifiées</text>
+  <rect x="540" y="460.0" width="460" height="180" fill="#ff340f"/>
+  <text x="580" y="542.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#ffffff">Webhooks temps réel</text>
+  <text x="580" y="580.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#ffffff" opacity="0.85">un point d'entrée HTTPS dédié</text>
+  <rect x="1168" y="295.0" width="360" height="200" fill="#030712" stroke="#374151" stroke-width="2"/>
+  <rect x="1168" y="295.0" width="8" height="200" fill="#374151"/>
+  <text x="1208" y="387.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" font-weight="500" fill="#ffffff">Votre data warehouse</text>
+  <text x="1208" y="425.0" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#9ca3af" opacity="1">des tables prêtes à l'emploi</text>
+</svg>

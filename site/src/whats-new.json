@@ -1,0 +1,102 @@
+{
+ "en": [
+  {
+   "href": "/learn/ask-ai/semantic-layer",
+   "title": "Semantic Layer",
+   "section": "Ask AI",
+   "description": "Describe each connected account so that your AI assistant picks the right data.",
+   "new": false,
+   "date": "2026-12-18"
+  },
+  {
+   "href": "/learn/connect/connectors/google-ads",
+   "title": "Google Ads",
+   "section": "Connect",
+   "description": "Follow our setup guide to connect Google Ads to QUANTI:",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
+   "href": "/learn/connect/data-insertion-strategies/insertion-method-selection-guide",
+   "title": "Insertion method selection guide",
+   "section": "Connect",
+   "description": "",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
+   "href": "/learn/track/server-side-tagging",
+   "title": "Server-side tagging",
+   "section": "Track",
+   "description": "",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
+   "href": "/learn/track/server-side-tagging/field-reference",
+   "title": "Field reference",
+   "section": "Track",
+   "description": "",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
+   "href": "/learn/track/tag-tracker/tag-data-model/advanced_attribution",
+   "title": "advanced_attribution",
+   "section": "Track",
+   "description": "The advanced attribution table is a “conversion” scope table. It records all conversions made and attributes them to the sessions that participated.",
+   "new": false,
+   "date": "2026-12-17"
+  }
+ ],
+ "fr": [
+  {
+   "href": "/learn/fr/ask-ai/semantic-layer",
+   "title": "Semantic Layer",
+   "section": "Ask AI",
+   "description": "Décrivez chaque compte connecté pour que votre assistant IA choisisse les bonnes données.",
+   "new": false,
+   "date": "2026-12-18"
+  },
+  {
+   "href": "/learn/fr/connect/connectors/google-ads",
+   "title": "Google Ads",
+   "section": "Connect",
+   "description": "Connectez Google Ads à QUANTI: en suivant notre guide de configuration.",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
+   "href": "/learn/fr/connect/data-insertion-strategies/insertion-method-selection-guide",
+   "title": "Guide de choix de la méthode d'insertion",
+   "section": "Connect",
+   "description": "",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
+   "href": "/learn/fr/track/server-side-tagging",
+   "title": "Tagging server-side",
+   "section": "Track",
+   "description": "",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
+   "href": "/learn/fr/track/server-side-tagging/field-reference",
+   "title": "sGTM : référence des champs",
+   "section": "Track",
+   "description": "",
+   "new": false,
+   "date": "2026-12-17"
+  },
+  {
+   "href": "/learn/fr/track/tag-tracker/tag-data-model/advanced_attribution",
+   "title": "advanced_attribution",
+   "section": "Track",
+   "description": "La table advanced attribution est une table de niveau « conversion ». Elle enregistre toutes les conversions réalisées et les attribue aux sessions qui y ont participé.",
+   "new": false,
+   "date": "2026-12-17"
+  }
+ ]
+}

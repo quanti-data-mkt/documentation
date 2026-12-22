@@ -68,11 +68,51 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
+
+This connector comes with 2 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
+
+### Ad Performance
+
+Daily creative-level performance metrics broken down by ad, ad type, platform, and country.
+
+Table: `ad_performance`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `day` | DATE | Reporting date (YYYY-MM-DD) |
+| `campaign_id_external` (key) | STRING | Unique campaign reference ID |
+| `creative_set_id` (key) | STRING | Unique creative set identifier |
+| `ad` | STRING | Name of the advertisement |
+| `ad_type` (key) | STRING | Ad type (APPOPEN, GRAPHIC, PLAY, REWARD, VIDEO) |
+| `platform` (key) | STRING | Target platform (android, fireos, ios, tvos) |
+| `country` (key) | STRING | ISO 3166-1 alpha-2 country code |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Number of ad impressions served |
+| `clicks` | INTEGER | Number of ad clicks |
+| `cost` | FLOAT | Total advertiser spend in USD |
+| `ctr` | FLOAT | Click-through rate (clicks / impressions) |
+
+</details>
 
 ### Campaign Performance
 
-Daily performance by campaign, platform and country.
+Daily campaign performance metrics broken down by campaign, platform, and country.
+
+Table: `campaign_performance`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
@@ -80,9 +120,9 @@ Daily performance by campaign, platform and country.
 |---|---|---|
 | `day` | DATE | Reporting date (YYYY-MM-DD) |
 | `campaign` | STRING | Campaign name |
-| `campaign_id_external` | STRING | Unique campaign reference ID (primary key) |
-| `platform` | STRING | Target platform (android, fireos, ios, tvos) (primary key) |
-| `country` | STRING | ISO 3166-1 alpha-2 country code (primary key) |
+| `campaign_id_external` (key) | STRING | Unique campaign reference ID |
+| `platform` (key) | STRING | Target platform (android, fireos, ios, tvos) |
+| `country` (key) | STRING | ISO 3166-1 alpha-2 country code |
 
 #### Metrics
 
@@ -96,32 +136,9 @@ Daily performance by campaign, platform and country.
 | `conversion_rate` | FLOAT | Conversion rate (conversions / clicks) |
 | `average_cpa` | FLOAT | Average cost per conversion in USD |
 
-### Ad Performance
+</details>
 
-Daily creative-level performance by campaign, creative set, ad type, platform and country.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `day` | DATE | Reporting date (YYYY-MM-DD) |
-| `campaign_id_external` | STRING | Unique campaign reference ID (primary key) |
-| `creative_set_id` | STRING | Unique creative set identifier (primary key) |
-| `ad` | STRING | Name of the advertisement |
-| `ad_type` | STRING | Ad type (APPOPEN, GRAPHIC, PLAY, REWARD, VIDEO) (primary key) |
-| `platform` | STRING | Target platform (android, fireos, ios, tvos) (primary key) |
-| `country` | STRING | ISO 3166-1 alpha-2 country code (primary key) |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `impressions` | INTEGER | Number of ad impressions served |
-| `clicks` | INTEGER | Number of ad clicks |
-| `cost` | FLOAT | Total advertiser spend in USD |
-| `ctr` | FLOAT | Click-through rate (clicks / impressions) |
-
-***
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

@@ -62,17 +62,60 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Actor Runs
+This connector comes with 2 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-One row per actor run, with execution metrics and compute usage.
+## Dimension tables
+
+### Actors
+
+Current list of the user's Apify actors with metadata and run statistics.
+
+Table: `actors`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `run_id` | STRING | Unique identifier of the actor run (primary key) |
+| `actor_id` (key) | STRING | Unique identifier of the actor |
+| `name` | STRING | Internal actor slug name |
+| `username` | STRING | Username of the actor owner |
+| `title` | STRING | Display title of the actor |
+| `description` | STRING | Description of what the actor does |
+| `created_at` | TIMESTAMP | Timestamp when the actor was created |
+| `modified_at` | TIMESTAMP | Timestamp of the last modification |
+| `last_run_started_at` | TIMESTAMP | Timestamp of the most recent run |
+| `is_public` | BOOLEAN | Whether the actor is publicly available on the Apify marketplace |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `total_runs` | INTEGER | Total number of runs for this actor |
+
+</details>
+
+## Fact tables
+
+### Actor Runs
+
+Daily history of Apify actor runs with execution metrics and compute usage.
+
+Table: `actor_runs`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `run_id` (key) | STRING | Unique identifier of the actor run |
 | `actor_id` | STRING | ID of the actor that was run |
 | `user_id` | STRING | ID of the user who initiated the run |
 | `actor_task_id` | STRING | ID of the actor task if run was triggered by a scheduled task |
@@ -100,31 +143,9 @@ One row per actor run, with execution metrics and compute usage.
 | `restart_count` | INTEGER | Number of times the actor process restarted |
 | `resurrect_count` | INTEGER | Number of times the run was resurrected after failure |
 
-### Actors
+</details>
 
-One row per actor of your account, with its metadata and run statistics.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `actor_id` | STRING | Unique identifier of the actor (primary key) |
-| `name` | STRING | Internal actor slug name |
-| `username` | STRING | Username of the actor owner |
-| `title` | STRING | Display title of the actor |
-| `description` | STRING | Description of what the actor does |
-| `created_at` | TIMESTAMP | Timestamp when the actor was created |
-| `modified_at` | TIMESTAMP | Timestamp of the last modification |
-| `last_run_started_at` | TIMESTAMP | Timestamp of the most recent run |
-| `is_public` | BOOLEAN | Whether the actor is publicly available on the Apify marketplace |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `total_runs` | INTEGER | Total number of runs for this actor |
-
-***
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

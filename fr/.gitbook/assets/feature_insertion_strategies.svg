@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="FONCTIONNALITÉ: Stratégies d'insertion">
+  <rect width="1600" height="900" fill="#f9fafb"/>
+  <path d="M1060,0 h180 A180,180 0 0 1 1060,180 Z" fill="#ff5e37"/>
+  <path d="M1240,0 h180 v180 A180,180 0 0 1 1240,0 Z" fill="#e5e7eb"/>
+  <rect x="1420" y="0" width="180" height="180" fill="#ff340f"/>
+  <path d="M880,180 h180 v180 A180,180 0 0 1 880,180 Z" fill="#ff9570"/>
+  <path d="M1060,180 A180,180 0 0 1 1240,360 h-180 Z" fill="#e5e7eb"/>
+  <path d="M1240,180 h180 v180 A180,180 0 0 1 1240,180 Z" fill="#ff5e37"/>
+  <path d="M1420,180 h180 A180,180 0 0 1 1420,360 Z" fill="#ff9570"/>
+  <rect x="880" y="360" width="180" height="180" fill="#ff5e37"/>
+  <rect x="1060" y="360" width="180" height="180" fill="#e5e7eb"/>
+  <path d="M1240,360 h180 v180 A180,180 0 0 1 1240,360 Z" fill="#ff340f"/>
+  <path d="M1600,360 v180 h-180 A180,180 0 0 1 1600,360 Z" fill="#e5e7eb"/>
+  <path d="M1060,540 h180 A180,180 0 0 1 1060,720 Z" fill="#f3f4f6"/>
+  <rect x="1240" y="540" width="180" height="180" fill="#ffc1a8"/>
+  <rect x="1420" y="540" width="180" height="180" fill="#f3f4f6"/>
+  <path d="M1240,720 v180 h-180 A180,180 0 0 1 1240,720 Z" fill="#ffc1a8"/>
+  <circle cx="1330.0" cy="810.0" r="90.0" fill="#ff340f"/>
+  <path d="M1600,720 v180 h-180 A180,180 0 0 1 1600,720 Z" fill="#ff9570"/>
+  <rect x="96" y="120" width="662" height="92" rx="46" fill="#ff340f"/>
+  <text x="427.0" y="184" text-anchor="middle" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="52" letter-spacing="7" fill="#ffffff">FONCTIONNALITÉ</text>
+  <text x="96" y="402" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="120" font-weight="500" letter-spacing="-3" fill="#030712">Stratégies</text><text x="96" y="538" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="120" font-weight="500" letter-spacing="-3" fill="#030712">d'insertion</text>
+  <text x="96" y="790" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="50" letter-spacing="6" fill="#6b7280">VOS TABLES</text>
+</svg>

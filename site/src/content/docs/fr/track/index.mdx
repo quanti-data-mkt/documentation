@@ -1,0 +1,106 @@
+---
+title: "Track : tracking server-side et tags de suivi"
+description: "Collectez les événements de vos sites et apps avec un serveur Google Tag Manager server-side sur votre propre domaine, ou avec des tags de suivi qui écrivent directement dans votre data warehouse."
+sidebar:
+  label: "Track"
+tableOfContents: false
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+import QCard from '../../../../components/QCard.astro';
+import QGrid from '../../../../components/QGrid.astro';
+import ThemedImage from '../../../../components/ThemedImage.astro';
+
+<img class="q-product-icon" src="/learn/assets/fr/product-track.svg" alt="Track" />
+
+Track collecte les événements de vos sites web et de vos apps. Il vous donne deux façons de le faire, que vous pouvez combiner : un serveur de tagging server-side qui vous appartient, et des tags de suivi qui envoient les événements directement dans votre data warehouse.
+
+<ThemedImage light="/learn/assets/fr/track-overview.svg" dark="/learn/assets/fr/track-overview_dark.svg" alt="Votre site envoie ses événements à votre propre serveur de tagging, qui les transmet à GA4 et à vos autres destinations. Les tags de suivi écrivent les événements directement dans votre data warehouse. Enrichment permet à vos tags de lire votre data warehouse." />
+
+## Deux façons de collecter
+
+<div class="q-columns">
+<div>
+
+### Tagging server-side
+
+Un serveur de tagging sur votre propre domaine, par exemple `tag.votresite.com`. Il fait tourner le conteneur **serveur** officiel de Google Tag Manager et transmet les données à GA4 et à vos autres destinations.
+
+Nous hébergeons et opérons le serveur. Le compte Tag Manager, les tags et les décisions restent les vôtres.
+
+<LinkButton href="/learn/fr/track/server-side-tagging" variant="secondary">Tagging server-side</LinkButton>
+
+</div>
+
+<div>
+
+### Tags de suivi
+
+Un tag JavaScript qui capte les événements web et app et les envoie en continu dans votre data warehouse.
+
+Vous obtenez trois tables : chaque hit, chaque session, et chaque conversion attribuée aux sessions qui y ont mené.
+
+<LinkButton href="/learn/fr/track/tag-tracker" variant="secondary">Tags de suivi</LinkButton>
+
+</div>
+</div>
+
+## Cas d'usage : ce que vous pouvez faire avec Track
+
+Des problèmes concrets, résolus pas à pas.
+
+<QGrid cols={2}>
+<QCard title="Enchérir sur la marge dans Google Ads" description="Envoyez la marge de chaque commande comme valeur de conversion, sans publier vos marges dans la page." href="/learn/fr/track/use-cases/bid-on-margin-google-ads" cover="/learn/assets/fr/usecase_margin_google_ads.svg" />
+<QCard title="Tous les cas d'usage" description="Tous les cas d'usage Track, au même endroit." href="/learn/fr/track/use-cases" cover="/learn/assets/fr/usecase_all_track.svg" />
+</QGrid>
+
+## Ce que change le tagging server-side
+
+<div class="q-columns">
+<div>
+
+**La mesure passe en first-party.**
+
+Les requêtes partent vers un sous-domaine de votre propre domaine, via des enregistrements DNS que vous contrôlez.
+
+**Moins de requêtes sont bloquées.**
+
+Les chemins et l'identifiant du conteneur sont propres à votre serveur : les listes de filtrage publiées ne les reconnaissent pas.
+
+</div>
+
+<div>
+
+**Vos pages s'allègent.**
+
+Les scripts des fournisseurs que vous faites passer par le serveur sont servis depuis votre domaine.
+
+**Vous voyez ce qui sort.**
+
+Tout passe par votre conteneur : vous décidez de ce que reçoit chaque destination.
+
+</div>
+</div>
+
+:::note
+**Ce n'est pas une immunité contre les bloqueurs.** Une part des requêtes reste blocable sur ses seuls paramètres, que nous ne modifions volontairement pas. Nous vérifions nos chemins sur les vraies listes de filtrage au lieu de le supposer.
+:::
+
+## Aller plus loin
+
+<QGrid cols={2}>
+<QCard title="Ajoutez les données de votre data warehouse à vos événements" description="Avec Enrichment, vos tags lisent des données de votre data warehouse pendant le traitement d'un hit : la marge et le stock d'un produit, le segment d'un client, tout champ que votre site ne connaît pas ou ne doit pas exposer." href="/learn/fr/track/server-side-tagging/enrichment" cover="/learn/assets/fr/feature_enrichment.svg" />
+<QCard title="Reliez chaque visite à l'annonce qui l'a générée" description="Les Tracking Templates ajoutent un identifiant de clic à vos URL d'annonces, pour rattacher chaque visite à son annonce." href="/learn/fr/track/tracking-templates" cover="/learn/assets/fr/feature_tracking_templates.svg" />
+</QGrid>
+
+## Documentation
+
+La documentation de référence est pour l'instant en anglais.
+
+<QGrid cols={3}>
+<QCard title="Tagging server-side" description="Un serveur de tagging à vous, sur votre propre domaine." href="/learn/fr/track/server-side-tagging" />
+<QCard title="Tags de suivi" description="Suivez les événements web et app directement dans votre data warehouse." href="/learn/fr/track/tag-tracker" />
+<QCard title="Tracking Templates" description="Ajoutez un identifiant de clic à vos URL d'annonces pour relier chaque visite à l'annonce qui l'a générée." href="/learn/fr/track/tracking-templates" />
+</QGrid>
+
+<LinkButton href="https://www.quanti.io/contact" variant="primary">Demander une démo</LinkButton>

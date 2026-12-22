@@ -57,83 +57,126 @@ Review the available prebuilt reports and select the ones you want to activate.
 
 ***
 
-## Prebuilt reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-* **marketplace**: Reference catalog of marketplaces connected to the account — allowed actions, carriers, valid statuses, country and currency.
-* **order**: Marketplace orders with status, amounts and order lines across all connected channels — product details, pricing, commissions, shipping costs, discounts and payment information.
-* **order\_tracking**: Shipment tracking information per order package — carrier, tracking number, relay point, shipped date and delivery by marketplace flag.
+This connector comes with 3 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-```mermaid
-erDiagram
-    marketplace {
-        TIMESTAMP _quanti_loaded_at PK
-        INTEGER   account_id PK
-        STRING    marketplace_code PK
-        STRING    marketplace_name
-        STRING    marketplace_country
-        STRING    marketplace_currency
-        STRING    allowed_actions
-        STRING    allowed_carriers
-        STRING    valid_statuses
-    }
-    order {
-        STRING    _quanti_ad_account
-        DATE      _quanti_date PK
-        STRING    _quanti_id
-        STRING    _quanti_process_id
-        STRING    _quanti_connector_version
-        TIMESTAMP _quanti_loaded_at
-        INTEGER   account_id PK
-        STRING    marketplace PK
-        STRING    marketplace_order_id PK
-        STRING    marketplace_order_line_id PK
-        TIMESTAMP marketplace_order_date
-        STRING    lengow_status
-        STRING    marketplace_status
-        STRING    currency
-        FLOAT     total_order
-        FLOAT     total_tax
-        FLOAT     commission
-        FLOAT     shipping
-        FLOAT     discount
-        STRING    merchant_order_id
-        STRING    marketplace_product_id
-        STRING    product_title
-        INTEGER   line_quantity
-        FLOAT     line_amount
-        FLOAT     line_shipping
-        FLOAT     line_discount
-        STRING    line_lengow_status
-        TIMESTAMP max_shipping_date
-        TIMESTAMP imported_at
-        TIMESTAMP updated_at
-        BOOLEAN   anonymized
-    }
-    order_tracking {
-        TIMESTAMP _quanti_loaded_at PK
-        INTEGER   account_id PK
-        STRING    marketplace PK
-        STRING    marketplace_order_id PK
-        STRING    tracking_number PK
-        STRING    carrier
-        STRING    method
-        STRING    tracking_url
-        BOOLEAN   is_delivered_by_marketplace
-        FLOAT     parcel_weight
-        TIMESTAMP shipped_at
-        STRING    relay
-        TIMESTAMP updated_at
-    }
+## Dimension tables
 
-    marketplace  ||--o{ order          : "marketplace_code / marketplace"
-    order        ||--o{ order_tracking : "marketplace_order_id"
-```
+### Marketplace
 
-***
+Reference catalog of marketplaces connected to the account with their allowed actions and carriers. Reference table for marketplace channels: join with order data to enrich with marketplace names, countries and operational constraints.
 
-<a href="https://dbdiagram.io/e/69df52558089629684a0502f/69df52710f7c9ef2c0005210" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
+Table: `marketplace`
 
-***
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `account_id` (key) | INTEGER | Lengow account ID |
+| `marketplace_code` (key) | STRING | Unique marketplace identifier used as key across all Lengow endpoints |
+| `marketplace_name` | STRING | Human-readable display name of the marketplace |
+| `marketplace_country` | STRING | ISO 3166-2 country code of the marketplace |
+| `marketplace_currency` | STRING | ISO 4217 default currency code of the marketplace |
+| `allowed_actions` | STRING | JSON array of allowed order actions with their required and optional parameters |
+| `allowed_carriers` | STRING | JSON array of carrier codes and labels accepted by the marketplace for ship actions |
+| `valid_statuses` | STRING | JSON array of valid order statuses recognized by the marketplace and their Lengow equivalents |
+
+</details>
+
+### Order Tracking
+
+Shipment tracking information per order package (carrier, tracking number, relay point). Analyze shipment logistics: carriers, delivery methods, tracking coverage and marketplace fulfillment (FBA/ZFS) rates.
+
+Table: `order_tracking`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `account_id` (key) | INTEGER | Lengow account ID |
+| `marketplace` (key) | STRING | Marketplace code (e.g. amazon, zalando, cdiscount) |
+| `marketplace_order_id` (key) | STRING | Marketplace-assigned order identifier |
+| `tracking_number` (key) | STRING | Shipment tracking number assigned by the carrier |
+| `carrier` | STRING | Carrier name (e.g. UPS, DPD, La Poste) |
+| `method` | STRING | Shipping method label as provided by the marketplace |
+| `tracking_url` | STRING | Carrier tracking URL for this shipment |
+| `is_delivered_by_marketplace` | BOOLEAN | Whether the package is fulfilled and delivered by the marketplace (e.g. Amazon FBA, Zalando ZFS) |
+| `shipped_at` | TIMESTAMP | Date and time the package was shipped (UTC) |
+| `relay` | STRING | JSON object with relay point details (id, name, type) — null if home delivery |
+| `updated_at` | TIMESTAMP | Date and time the parent order was last updated in Lengow |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `parcel_weight` | FLOAT | Package weight as declared at shipment |
+
+</details>
+
+## Fact tables
+
+### Order
+
+Marketplace orders with status, amounts and order lines across all connected channels. Analyze multi-marketplace sales: revenue, commissions, shipping costs, discounts and order status across all connected channels.
+
+Table: `order`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `account_id` (key) | INTEGER | Lengow account ID |
+| `marketplace` (key) | STRING | Marketplace code (e.g. amazon, zalando, cdiscount) |
+| `marketplace_order_id` (key) | STRING | Marketplace-assigned order identifier |
+| `marketplace_order_line_id` (key) | STRING | Marketplace-assigned order line identifier |
+| `marketplace_order_date` | TIMESTAMP | Order creation date on the marketplace (UTC) |
+| `lengow_status` | STRING | Normalized Lengow order status (waiting_shipment, shipped, closed, canceled, refunded, etc.) |
+| `marketplace_status` | STRING | Raw status as reported by the marketplace |
+| `marketplace_country_iso2` | STRING | ISO 3166-2 country code of the marketplace |
+| `currency` | STRING | ISO 4217 currency code of the account |
+| `original_currency` | STRING | ISO 4217 currency code of the marketplace |
+| `merchant_order_id` | STRING | Merchant's internal order identifier |
+| `marketplace_product_id` | STRING | Marketplace product identifier for this order line |
+| `merchant_product_id` | STRING | Merchant's internal product identifier for this order line |
+| `product_title` | STRING | Product title as stored in the merchant's catalog |
+| `line_lengow_status` | STRING | Lengow status at order line level |
+| `max_shipping_date` | TIMESTAMP | Shipping deadline for this line (UTC) |
+| `payments` | STRING | JSON array of payment objects (id, type, status, settled_at) |
+| `tax` | STRING | JSON object of marketplace tax information |
+| `imported_at` | TIMESTAMP | Date and time the order was first imported into Lengow |
+| `updated_at` | TIMESTAMP | Date and time the order was last updated in Lengow |
+| `anonymized` | BOOLEAN | Whether personal data has been anonymized (GDPR) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `total_order` | FLOAT | Total order amount including shipping and taxes (account currency) |
+| `total_tax` | FLOAT | Total tax amount on the order (account currency) |
+| `commission` | FLOAT | Marketplace commission amount (account currency) |
+| `shipping` | FLOAT | Total shipping amount paid by the buyer (account currency) |
+| `discount` | FLOAT | Total discount amount on the order (account currency) |
+| `original_total_order` | FLOAT | Total order amount in marketplace currency |
+| `line_quantity` | INTEGER | Ordered quantity for this line |
+| `line_amount` | FLOAT | Total line amount (unit price x quantity, account currency) |
+| `line_tax` | FLOAT | Tax amount for this line (account currency) |
+| `line_shipping` | FLOAT | Shipping fees for this line (account currency) |
+| `line_discount` | FLOAT | Discount amount for this line (account currency) |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Notes
 

@@ -70,86 +70,27 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Active Users
+This connector comes with 5 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-Daily number of active users, one row per segment per day.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `segment_label` | STRING | Segment label (defaults to 'All Users' when no grouping is applied) (primary key) |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `count` | INTEGER | Number of active users |
-
-### New Users
-
-Daily number of new users, one row per segment per day.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `segment_label` | STRING | Segment label (defaults to 'All Users' when no grouping is applied) (primary key) |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `count` | INTEGER | Number of new users |
-
-### Average Session Length
-
-Daily average session length in seconds, one row per segment per day.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `segment_label` | STRING | Segment label (defaults to 'All Users' when no grouping is applied) (primary key) |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `avg_session_seconds` | FLOAT | Average session length in seconds |
-
-### Events List
-
-One row per tracked event, with its metadata and total count.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `event_name` | STRING | Event type name (e.g. 'AddedToCart') (primary key) |
-| `hidden` | BOOLEAN | Whether the event is hidden from charts |
-| `deleted` | BOOLEAN | Whether the event has been deleted |
-| `non_active` | BOOLEAN | Whether the event is considered non-active |
-| `flow_hidden` | BOOLEAN | Whether the event is hidden from the user flows chart |
-| `display_name` | STRING | Display name override for the event |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `totals` | INTEGER | Total number of times this event has been triggered |
+## Dimension tables
 
 ### Cohorts
 
-One row per behavioral cohort defined in Amplitude.
+List of behavioral cohorts defined in Amplitude.
+
+Table: `cohorts`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Unique identifier of the cohort (primary key) |
+| `id` (key) | STRING | Unique identifier of the cohort |
 | `name` | STRING | Display name of the cohort |
 | `cohort_type` | STRING | Type of the cohort (e.g. 'custom', 'predictive') |
 | `created_at` | INTEGER | Unix timestamp (ms) when the cohort was created |
@@ -162,7 +103,108 @@ One row per behavioral cohort defined in Amplitude.
 |---|---|---|
 | `size` | INTEGER | Number of users in the cohort |
 
-***
+</details>
+
+### Events List
+
+List of all tracked events with their metadata and total counts.
+
+Table: `events_list`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `event_name` (key) | STRING | Event type name (e.g. 'AddedToCart') |
+| `hidden` | BOOLEAN | Whether the event is hidden from charts |
+| `deleted` | BOOLEAN | Whether the event has been deleted |
+| `non_active` | BOOLEAN | Whether the event is considered non-active |
+| `flow_hidden` | BOOLEAN | Whether the event is hidden from the user flows chart |
+| `display_name` | STRING | Display name override for the event |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `totals` | INTEGER | Total number of times this event has been triggered |
+
+</details>
+
+## Fact tables
+
+### Active Users
+
+Daily count of active users per segment.
+
+Table: `active_users`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `segment_label` (key) | STRING | Segment label (defaults to 'All Users' when no grouping is applied) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `count` | INTEGER | Number of active users |
+
+</details>
+
+### Average Session Length
+
+Daily average session length in seconds.
+
+Table: `average_session_length`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `segment_label` (key) | STRING | Segment label (defaults to 'All Users' when no grouping is applied) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `avg_session_seconds` | FLOAT | Average session length in seconds |
+
+</details>
+
+### New Users
+
+Daily count of new users per segment.
+
+Table: `new_users`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `segment_label` (key) | STRING | Segment label (defaults to 'All Users' when no grouping is applied) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `count` | INTEGER | Number of new users |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

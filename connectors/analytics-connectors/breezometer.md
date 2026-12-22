@@ -61,17 +61,25 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
+
+This connector comes with 2 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
 ### Air Quality (Hourly)
 
-Hourly historical air quality data including AQI, pollutant concentrations and health recommendations for the configured location.
+Hourly historical air quality data including AQI, pollutant concentrations, and health recommendations for the configured location.
+
+Table: `air_quality_hourly`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `datetime` | TIMESTAMP | Hour timestamp, UTC ISO 8601 (primary key) |
+| `datetime` (key) | TIMESTAMP | Hour timestamp (UTC ISO 8601) |
 | `data_available` | BOOLEAN | Whether data is available for this hour |
 | `baqi_category` | STRING | Air quality category (e.g. Good air quality) |
 | `baqi_dominant_pollutant` | STRING | Dominant pollutant code (e.g. pm25, o3) |
@@ -101,15 +109,22 @@ Hourly historical air quality data including AQI, pollutant concentrations and h
 | `co_concentration` | FLOAT | Carbon monoxide (CO) concentration value |
 | `so2_concentration` | FLOAT | Sulfur dioxide (SO2) concentration value |
 
+</details>
+
 ### Pollen (Daily Forecast)
 
-Daily pollen forecast (up to 5 days) for grass, tree and weed pollen at the configured location.
+Daily pollen forecast (up to 5 days) for grass, tree, and weed pollen at the configured location.
+
+Table: `pollen_daily`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `date` | DATE | Forecast date (primary key) |
+| `date` (key) | DATE | Forecast date |
 | `grass_pollen_category` | STRING | Grass pollen risk category (e.g. Low, Moderate, High) |
 | `grass_pollen_in_season` | BOOLEAN | Whether grass pollen is in season |
 | `grass_pollen_data_available` | BOOLEAN | Whether grass pollen data is available |
@@ -128,7 +143,9 @@ Daily pollen forecast (up to 5 days) for grass, tree and weed pollen at the conf
 | `tree_pollen_index` | INTEGER | Tree pollen index value (0-100) |
 | `weed_pollen_index` | INTEGER | Weed pollen index value (0-100) |
 
-***
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

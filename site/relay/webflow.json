@@ -1,0 +1,18 @@
+{
+  "cloud": {
+    "framework": "astro",
+    "entrypoint_path": "./entry.mjs",
+    "deployment_type": "ssr",
+    "skip_no_bundle": true,
+    "assets_source_skip_mount_path": true,
+    "project_id": "58efaae5-1341-4205-ab00-654fdce203c2"
+  },
+  "telemetry": {
+    "global": {
+      "allowTelemetry": true,
+      "lastPrompted": 1797353810027,
+      "version": "1.23.0"
+    }
+  },
+  "siteId": "686b77b54e7c2eff7d5e5b8e"
+}

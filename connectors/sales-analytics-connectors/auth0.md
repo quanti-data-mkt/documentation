@@ -83,17 +83,65 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Users
+This connector comes with 4 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-All users in the Auth0 tenant with their profile and login statistics.
+## Dimension tables
+
+### Organizations
+
+All organizations defined in the Auth0 tenant.
+
+Table: `organizations`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `user_id` | STRING | Unique user identifier (primary key) |
+| `id` (key) | STRING | Unique organization identifier |
+| `name` | STRING | Machine-readable name of the organization |
+| `display_name` | STRING | Human-readable display name of the organization |
+
+</details>
+
+### Roles
+
+All roles defined in the Auth0 tenant.
+
+Table: `roles`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique role identifier |
+| `name` | STRING | Role name |
+| `description` | STRING | Role description |
+
+</details>
+
+### Users
+
+All users in the Auth0 tenant with their profile and login statistics.
+
+Table: `users`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `user_id` (key) | STRING | Unique user identifier |
 | `email` | STRING | User email address |
 | `email_verified` | BOOLEAN | Whether the user email address has been verified |
 | `name` | STRING | Full display name |
@@ -113,13 +161,24 @@ All users in the Auth0 tenant with their profile and login statistics.
 |---|---|---|
 | `logins_count` | INTEGER | Total number of logins |
 
+</details>
+
+## Fact tables
+
 ### Logs
 
 Auth0 tenant activity log events, one entry per authentication or management event.
 
+Table: `logs`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
 | Column | Type | Description |
 |---|---|---|
-| `log_id` | STRING | Unique log event identifier (primary key) |
+| `log_id` (key) | STRING | Unique log event identifier |
 | `date` | TIMESTAMP | Timestamp of the log event (ISO 8601) |
 | `type` | STRING | Event type code (e.g. 's' for success, 'f' for failure, 'sapi' for Management API call) |
 | `description` | STRING | Human-readable description of the event |
@@ -131,27 +190,9 @@ Auth0 tenant activity log events, one entry per authentication or management eve
 | `connection` | STRING | Name of the connection (identity provider) used for the event |
 | `is_mobile` | BOOLEAN | Whether the event originated from a mobile device |
 
-### Organizations
+</details>
 
-All organizations defined in the Auth0 tenant.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Unique organization identifier (primary key) |
-| `name` | STRING | Machine-readable name of the organization |
-| `display_name` | STRING | Human-readable display name of the organization |
-
-### Roles
-
-All roles defined in the Auth0 tenant.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Unique role identifier (primary key) |
-| `name` | STRING | Role name |
-| `description` | STRING | Role description |
-
-***
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

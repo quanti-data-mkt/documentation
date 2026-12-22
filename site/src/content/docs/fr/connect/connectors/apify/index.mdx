@@ -1,0 +1,151 @@
+---
+title: "Apify"
+description: "Connectez Apify à QUANTI: en suivant notre guide de configuration."
+sidebar:
+  label: "Apify"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+:::note
+Synchronisez vos actors Apify et l'historique de leurs exécutions (statut, durée, consommation de calcul et coût) dans votre data warehouse.
+:::
+
+***
+
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">2</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Tables de dimensions</p><ul><li><a href="#actors">Actors</a> <code>actors</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Tables de faits</p><ul><li><a href="#actor-runs">Actor Runs</a> <code>actor_runs</code></li></ul></div>
+</div>
+</div>
+
+## Prérequis
+
+* Un compte Apify.
+* Un jeton d'API Apify.
+
+***
+
+## Authentification
+
+Le connecteur utilise un **API token**. Générez-le dans **Apify Console > Settings > API & Integrations** et collez-le dans l'écran de configuration.
+
+***
+
+## Instructions de configuration
+
+<Steps>
+
+1. **Saisissez votre jeton d'API**
+
+   Collez votre **Apify API Token**.
+
+2. **Choisissez vos rapports**
+
+   Sélectionnez les rapports à synchroniser.
+
+</Steps>
+
+***
+
+## Modèle de données
+
+<pre class="mermaid not-content">{"erDiagram\n    actors {\n        STRING actor_id PK\n        STRING name\n        INTEGER total_runs\n    }\n    actor_runs {\n        STRING run_id PK\n        STRING actor_id\n        STRING status\n        TIMESTAMP started_at\n        FLOAT usage_total_usd\n    }\n    actors ||--o{ actor_runs : \"runs\""}</pre>
+
+***
+
+
+## Pre-built reports
+
+Ce connecteur propose 2 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
+
+## Tables de dimensions
+
+### Actors
+
+Liste actuelle des actors Apify de l'utilisateur, avec métadonnées et statistiques d'exécution.
+
+Table: `actors`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `actor_id` (clé) | STRING | Identifiant unique de l'actor |
+| `name` | STRING | Slug interne de l'actor |
+| `username` | STRING | Nom d'utilisateur du propriétaire de l'actor |
+| `title` | STRING | Titre d'affichage de l'actor |
+| `description` | STRING | Description de ce que fait l'actor |
+| `created_at` | TIMESTAMP | Horodatage de création de l'actor |
+| `modified_at` | TIMESTAMP | Horodatage de la dernière modification |
+| `last_run_started_at` | TIMESTAMP | Horodatage de l'exécution la plus récente |
+| `is_public` | BOOLEAN | Indique si l'actor est publiquement disponible sur la marketplace Apify |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `total_runs` | INTEGER | Nombre total d'exécutions de cet actor |
+
+</details>
+
+## Tables de faits
+
+### Actor Runs
+
+Historique quotidien des exécutions d'actors Apify avec métriques d'exécution et consommation de calcul.
+
+Table: `actor_runs`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `run_id` (clé) | STRING | Identifiant unique de l'exécution de l'actor |
+| `actor_id` | STRING | ID de l'actor exécuté |
+| `user_id` | STRING | ID de l'utilisateur qui a lancé l'exécution |
+| `actor_task_id` | STRING | ID de la tâche de l'actor si l'exécution a été déclenchée par une tâche planifiée |
+| `status` | STRING | Statut d'exécution final (SUCCEEDED, FAILED, ABORTED, TIMED-OUT, etc.) |
+| `started_at` | TIMESTAMP | Horodatage de début de l'exécution |
+| `finished_at` | TIMESTAMP | Horodatage de fin de l'exécution |
+| `build_id` | STRING | ID du build de l'actor utilisé pour cette exécution |
+| `build_number` | STRING | Numéro de version du build de l'actor |
+| `default_dataset_id` | STRING | ID du dataset de sortie par défaut pour cette exécution |
+| `meta_origin` | STRING | Mode de déclenchement de l'exécution (API, MANUAL, SCHEDULER, WEBHOOK, etc.) |
+| `meta_schedule_id` | STRING | ID de la planification qui a déclenché cette exécution, le cas échéant |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `usage_total_usd` | FLOAT | Coût total de l'exécution en USD |
+| `compute_units` | FLOAT | Unités de calcul consommées par cette exécution (unité de facturation Apify) |
+| `duration_millis` | FLOAT | Durée totale réelle de l'exécution en millisecondes |
+| `run_time_secs` | FLOAT | Temps d'exécution actif en secondes |
+| `mem_avg_bytes` | FLOAT | Utilisation moyenne de la RAM en octets pendant l'exécution |
+| `mem_max_bytes` | FLOAT | Pic d'utilisation de la RAM en octets pendant l'exécution |
+| `net_rx_bytes` | FLOAT | Total des données réseau reçues en octets |
+| `net_tx_bytes` | FLOAT | Total des données réseau transmises en octets |
+| `restart_count` | INTEGER | Nombre de redémarrages du processus de l'actor |
+| `resurrect_count` | INTEGER | Nombre de relances de l'exécution après un échec |
+
+</details>
+
+
+
+## Planification
+
+| Paramètre | Valeur par défaut | Options |
+|---|---|---|
+| **Fréquence** | Quotidienne | Quotidienne, hebdomadaire |
+| **Heure de synchronisation** | 3 h 00 | - |
+| **Fenêtre de rattrapage** | 5 jours | 1, 3, 5 jours |
+| **Chargement de l'historique** | Jusqu'à 1 an | 3 mois, 6 mois, 12 mois ou dates personnalisées |

@@ -81,17 +81,93 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Orders
+This connector comes with 3 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-Orders placed in the store, one partition per order date.
+## Dimension tables
+
+### Customers
+
+Customer list with registration, contact information, and status.
+
+Table: `customers`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | INTEGER | Unique order ID (primary key) |
+| `id` (key) | INTEGER | Unique customer ID |
+| `customer_number` | STRING | Human-readable customer number |
+| `first_name` | STRING | Customer first name |
+| `last_name` | STRING | Customer last name |
+| `email` | STRING | Customer email address |
+| `phone_number` | STRING | Customer phone number |
+| `company` | STRING | Company name associated with the customer |
+| `customer_type_id` | INTEGER | Customer type / segment ID |
+| `registered_at` | TIMESTAMP | Timestamp when the customer registered |
+| `last_visit_at` | TIMESTAMP | Timestamp of the customer's last visit |
+| `is_inactive` | BOOLEAN | Whether the customer account is inactive |
+| `is_affiliate_customer` | BOOLEAN | Whether the customer is an affiliate |
+| `updated_at` | TIMESTAMP | Timestamp when the customer record was last updated |
+
+</details>
+
+### Products
+
+Full product catalog with pricing, inventory levels, and status.
+
+Table: `products`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Unique product ID |
+| `item_number` | STRING | Product SKU / item number |
+| `item_name` | STRING | Product name |
+| `product_status_id` | INTEGER | Product status ID (active, inactive, etc.) |
+| `primary_category_id` | INTEGER | Primary category ID |
+| `manufacturer_id` | INTEGER | Manufacturer ID |
+| `is_hidden` | BOOLEAN | Whether the product is hidden from the storefront |
+| `is_discontinued` | BOOLEAN | Whether the product has been discontinued |
+| `created_at` | TIMESTAMP | Timestamp when the product was created |
+| `updated_at` | TIMESTAMP | Timestamp when the product was last updated |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `price` | FLOAT | Retail selling price |
+| `cost` | FLOAT | Product cost (purchase price) |
+| `retail` | FLOAT | MSRP / suggested retail price |
+| `quantity_on_hand` | INTEGER | Current quantity in stock |
+
+</details>
+
+## Fact tables
+
+### Orders
+
+Daily snapshot of orders placed in the store, filtered by order date.
+
+Table: `orders`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Unique order ID |
 | `order_number` | STRING | Human-readable order number |
 | `customer_id` | INTEGER | Customer ID associated with the order |
 | `order_status_id` | INTEGER | Order status ID |
@@ -114,55 +190,9 @@ Orders placed in the store, one partition per order date.
 | `discount_total` | FLOAT | Total discount amount applied to the order |
 | `grand_total` | FLOAT | Grand total of the order including all charges |
 
-### Customers
+</details>
 
-Customer list with registration, contact information, and status.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Unique customer ID (primary key) |
-| `customer_number` | STRING | Human-readable customer number |
-| `first_name` | STRING | Customer first name |
-| `last_name` | STRING | Customer last name |
-| `email` | STRING | Customer email address |
-| `phone_number` | STRING | Customer phone number |
-| `company` | STRING | Company name associated with the customer |
-| `customer_type_id` | INTEGER | Customer type / segment ID |
-| `registered_at` | TIMESTAMP | Timestamp when the customer registered |
-| `last_visit_at` | TIMESTAMP | Timestamp of the customer's last visit |
-| `is_inactive` | BOOLEAN | Whether the customer account is inactive |
-| `is_affiliate_customer` | BOOLEAN | Whether the customer is an affiliate |
-| `updated_at` | TIMESTAMP | Timestamp when the customer record was last updated |
-
-### Products
-
-Full product catalog with pricing, inventory levels, and status.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Unique product ID (primary key) |
-| `item_number` | STRING | Product SKU / item number |
-| `item_name` | STRING | Product name |
-| `product_status_id` | INTEGER | Product status ID (active, inactive, etc.) |
-| `primary_category_id` | INTEGER | Primary category ID |
-| `manufacturer_id` | INTEGER | Manufacturer ID |
-| `is_hidden` | BOOLEAN | Whether the product is hidden from the storefront |
-| `is_discontinued` | BOOLEAN | Whether the product has been discontinued |
-| `created_at` | TIMESTAMP | Timestamp when the product was created |
-| `updated_at` | TIMESTAMP | Timestamp when the product was last updated |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `price` | FLOAT | Retail selling price |
-| `cost` | FLOAT | Product cost (purchase price) |
-| `retail` | FLOAT | MSRP / suggested retail price |
-| `quantity_on_hand` | INTEGER | Current quantity in stock |
-
-***
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

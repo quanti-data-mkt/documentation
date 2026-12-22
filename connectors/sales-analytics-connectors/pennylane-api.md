@@ -170,7 +170,7 @@ QUANTI: requests the following scopes: `fiscal_years`, `customers`, `suppliers`,
 {% step %}
 **Select your Prebuilt reports**
 
-Choose which tables to activate. You can enable all reports or select only those relevant to your use case. See the [Prebuilt Reports](#prebuilt-reports) section for a description of each table.
+Choose which tables to activate. You can enable all reports or select only those relevant to your use case. See the [Prebuilt Reports](#pre-built-reports) section for a description of each table.
 {% endstep %}
 
 {% step %}
@@ -182,214 +182,14 @@ Give the connector a unique name within your QUANTI: project, then click **Creat
 
 ***
 
-## Prebuilt Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-The connector provides **11 tables** grouped into dimensions and transaction tables.
-
-### Reference tables (append-only)
-
-Reference data is always fetched in full — there is no date filter on these endpoints.
-
-#### `companies`
-
-The Pennylane company the connection is scoped to. Populated from `GET /me` — Pennylane's public API has no company list or detail endpoint, so this table only contains the three fields exposed on the current user's company.
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Company identifier (quantiId) |
-| `name` | STRING | Company legal name |
-| `registration_number` | STRING | SIREN/SIRET or local equivalent |
-
-#### `fiscal_years`
-
-Fiscal year periods defined in Pennylane. Used as a reference for scoping accounting reports to an open or closed exercise.
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Fiscal year identifier (quantiId) |
-| `start_date` | DATE | Start date of the fiscal year |
-| `end_date` | DATE | End date of the fiscal year |
-| `status` | STRING | `open`, `reopen`, `closed`, or `frozen` |
-| `created_at` | TIMESTAMP | Creation timestamp |
-| `updated_at` | TIMESTAMP | Last update timestamp |
-
-#### `customers`
-
-All client records declared in Pennylane, fetched in full on every run.
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Customer identifier (quantiId) |
-| `name` | STRING | Customer name |
-| `customer_type` | STRING | `company` or `individual` |
-| `ledger_account_id` | INTEGER | Linked ledger account identifier |
-| `registration_number` | STRING | SIREN/SIRET or equivalent |
-| `vat_number` | STRING | VAT number |
-| `postal_code` | STRING | Billing address postal code |
-| `city` | STRING | Billing address city |
-| `country_alpha2` | STRING | Billing address country (ISO 3166-1 alpha-2) |
-| `external_reference` | STRING | Reference to an external system (CRM, ERP…) |
-| `created_at` | TIMESTAMP | Creation timestamp |
-| `updated_at` | TIMESTAMP | Last update timestamp |
-
-#### `suppliers`
-
-All vendor records declared in Pennylane, fetched in full on every run.
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Supplier identifier (quantiId) |
-| `name` | STRING | Supplier name |
-| `ledger_account_id` | INTEGER | Linked ledger account identifier |
-| `registration_number` | STRING | SIREN/SIRET or equivalent |
-| `vat_number` | STRING | VAT number |
-| `postal_code` | STRING | Postal address postal code |
-| `city` | STRING | Postal address city |
-| `country_alpha2` | STRING | Postal address country (ISO 3166-1 alpha-2) |
-| `external_reference` | STRING | Reference to an external system |
-| `created_at` | TIMESTAMP | Creation timestamp |
-| `updated_at` | TIMESTAMP | Last update timestamp |
-
-#### `bank_accounts`
-
-All bank accounts linked to Pennylane, fetched in full on every run. The `balance` field reflects the current balance at sync time.
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Bank account identifier (quantiId) |
-| `name` | STRING | Bank account name |
-| `currency` | STRING | Account currency (ISO 4217) |
-| `balance` | FLOAT | Current account balance |
-| `bank_establishment_id` | INTEGER | Bank establishment identifier |
-| `journal_id` | INTEGER | Linked journal identifier |
-| `ledger_account_id` | INTEGER | Linked ledger account identifier |
-| `created_at` | TIMESTAMP | Creation timestamp |
-| `updated_at` | TIMESTAMP | Last update timestamp |
-
-#### `tags`
-
-Analytical tag assignments on ledger entry lines, one row per `(line, tag)`. A single line can carry multiple weighted analytical tags — this table exposes the full breakdown. Use `analytical_ledger.analytical_code` for the primary tag only.
-
-Fetched incrementally: new lines since `startDate` are added on each run (not a full reload).
-
-| Field | Type | Description |
-|---|---|---|
-| `analytical_ledger_id` | INTEGER | Ledger entry line this tag belongs to (quantiId, composite with `tag_label` + `tag_group` + `tag_weight`) |
-| `tag_label` | STRING | Analytical tag label (quantiId component) |
-| `tag_group` | STRING | Analytical tag group label, resolved from the `category_groups` dictionary (quantiId component) |
-| `tag_weight` | FLOAT | Share of the line amount allocated to this tag, between 0 and 1 (quantiId component) |
-
-***
-
-### Transaction tables (delete-insert on `_quanti_date`)
-
-Transaction tables are partitioned by date and refreshed using a lookback window. The `_quanti_date` column maps to the **accounting or issue date** used as the API filter — not the record creation timestamp.
-
-#### `bank_transactions`
-
-Bank transactions from all connected bank accounts. `_quanti_date` = `execution_date` (transaction date as recorded by the bank).
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Transaction identifier (quantiId) |
-| `execution_date` | DATE | Transaction date (`_quanti_date`) |
-| `label` | STRING | Transaction label |
-| `amount` | FLOAT | Transaction amount in the account currency (positive = credit, negative = debit) |
-| `currency` | STRING | Account currency (ISO 4217) |
-| `currency_amount` | FLOAT | Amount in the original transaction currency (for foreign currency transactions) |
-| `outstanding_balance` | FLOAT | Bank account balance after this transaction |
-| `bank_account_id` | INTEGER | Bank account identifier — join to `bank_accounts.id` |
-| `customer_id` | INTEGER | Matched customer identifier, if Pennylane has reconciled this transaction — join to `customers.id` |
-| `supplier_id` | INTEGER | Matched supplier identifier, if Pennylane has reconciled this transaction — join to `suppliers.id` |
-| `archived_at` | TIMESTAMP | Archival timestamp — null if not archived |
-| `created_at` | TIMESTAMP | Record creation timestamp |
-| `updated_at` | TIMESTAMP | Last update timestamp |
-
-#### `customer_invoices`
-
-Invoices issued to customers. `_quanti_date` = `issue_date` (the invoice date, not the creation date in Pennylane).
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Invoice identifier (quantiId) |
-| `issue_date` | DATE | Invoice issue date (`_quanti_date`) |
-| `deadline` | DATE | Payment deadline |
-| `customer_id` | INTEGER | Customer identifier — join to `customers.id` |
-| `invoice_number` | STRING | Invoice number as displayed in Pennylane |
-| `label` | STRING | Invoice label |
-| `amount` | FLOAT | Total invoice amount, tax included, in `currency` |
-| `tax` | FLOAT | Total tax amount |
-| `currency` | STRING | Invoice currency (ISO 4217) |
-| `status` | STRING | Invoice status: `draft`, `pending`, `paid`, `partially_paid`, `late`, `cancelled` |
-| `is_paid` | BOOLEAN | Whether the invoice is fully paid |
-| `is_draft` | BOOLEAN | Whether the invoice is still a draft |
-| `outstanding_balance` | FLOAT | Remaining amount to be paid, tax included |
-| `external_reference` | STRING | Reference to an external system (order ID, CRM deal…) |
-| `created_at` | TIMESTAMP | Record creation timestamp |
-| `updated_at` | TIMESTAMP | Last update timestamp |
+This connector comes with 13 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
 {% hint style="info" %}
 `amount` is always in the invoice `currency`. The Pennylane API does not expose an EUR-converted amount for foreign-currency invoices — for multi-currency analysis, apply your own exchange rate conversion.
 {% endhint %}
-
-#### `supplier_invoices`
-
-Invoices received from suppliers. `_quanti_date` = `issue_date` (the invoice date).
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Invoice identifier (quantiId) |
-| `issue_date` | DATE | Invoice issue date (`_quanti_date`) |
-| `deadline` | DATE | Payment deadline |
-| `supplier_id` | INTEGER | Supplier identifier — join to `suppliers.id` |
-| `invoice_number` | STRING | Invoice number |
-| `amount` | FLOAT | Total invoice amount, tax included, in `currency` |
-| `tax` | FLOAT | Total tax amount |
-| `currency` | STRING | Invoice currency (ISO 4217) |
-| `payment_status` | STRING | `to_be_paid`, `paid`, or similar |
-| `is_paid` | BOOLEAN | Whether the invoice is fully paid |
-| `outstanding_balance` | FLOAT | Remaining amount to be paid, tax included |
-| `source` | STRING | Import channel: `dropbox`, `email`, `manual`, etc. |
-| `external_reference` | STRING | Reference to an external system |
-| `created_at` | TIMESTAMP | Record creation timestamp |
-| `updated_at` | TIMESTAMP | Last update timestamp |
-
-#### `general_ledger`
-
-All journal entry lines at the most granular level, joined with their parent ledger entries and the journals dictionary. `_quanti_date` = `date` (the accounting date on the line).
-
-The table is built by QUANTI: by joining three API resources: `ledger_entry_lines` (line data), `ledger_entries` (parent document header), and `journals` (resolved in-memory cache). Fields with no API equivalent (`thirdparty_*`, `created_by`, `lettering`) are intentionally absent — see the Pennylane vs Redshift connector note below.
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | INTEGER | Ledger entry line identifier (quantiId) |
-| `date` | DATE | Accounting date (`_quanti_date`) |
-| `label` | STRING | Line label |
-| `debit` | FLOAT | Debit amount (0 if credit line) |
-| `credit` | FLOAT | Credit amount (0 if debit line) |
-| `plan_item_number` | STRING | Chart of accounts (Plan Comptable) account number — e.g. `411000` |
-| `journal_code` | STRING | Journal code, resolved from the journals dictionary — e.g. `VT`, `ACH` |
-| `journal_label` | STRING | Journal label, resolved from the journals dictionary |
-| `document_id` | INTEGER | Parent ledger entry identifier — joins lines from the same accounting document |
-| `document_label` | STRING | Parent ledger entry label (document header) |
-| `invoice_number` | STRING | Related invoice number, if this entry is linked to an invoice |
-| `fec_pieceref` | STRING | FEC piece reference (`piece_number`) — used for French regulatory export (FEC) |
-| `invoice_link` | STRING | URL of the attached document (invoice PDF or receipt), if any |
-| `document_created_at` | TIMESTAMP | Parent ledger entry creation timestamp |
-| `document_updated_at` | TIMESTAMP | Parent ledger entry last update timestamp |
-
-#### `analytical_ledger`
-
-All journal entry lines enriched with their **primary analytical tag** and the bounds of their fiscal year. Identical structure to `general_ledger` plus three additional columns. `_quanti_date` = `date`.
-
-For lines with multiple analytical tags, only `categories[0]` (the primary tag) is exposed here — use the `tags` table for the full multi-tag breakdown with weights.
-
-| Field | Type | Description |
-|---|---|---|
-| *(all `general_ledger` fields)* | — | Same columns as `general_ledger` |
-| `analytical_code` | STRING | Primary analytical tag code (`categories[0].analytical_code`) — null if no tag is assigned |
-| `fiscal_start_date` | DATE | Start date of the fiscal year containing this entry |
-| `fiscal_end_date` | DATE | End date of the fiscal year containing this entry |
 
 {% hint style="warning" %}
 **`general_ledger` and `analytical_ledger` — modifications to existing entries are not automatically re-synced**
@@ -399,7 +199,421 @@ The accounting date (`date`) used as `_quanti_date` is set when the entry is cre
 To capture updates to existing entries, go to the connector's **Historical data** tab and launch a reload over the affected period.
 {% endhint %}
 
-***
+## Dimension tables
+
+### Bank accounts
+
+Bank accounts linked to Pennylane. Bank accounts linked to Pennylane. Fetched in full on every run - the bank_accounts endpoint has no filter param at all.
+
+Table: `bank_accounts`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Bank account identifier |
+| `name` | STRING | Bank account name |
+| `currency` | STRING | Account currency |
+| `bank_establishment_id` | INTEGER | Bank establishment identifier |
+| `journal_id` | INTEGER | Linked journal identifier |
+| `ledger_account_id` | INTEGER | Linked ledger account identifier |
+| `created_at` | TIMESTAMP | Creation timestamp |
+| `updated_at` | TIMESTAMP | Last update timestamp |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `balance` | FLOAT | Current account balance |
+
+</details>
+
+### Companies
+
+Legal entity for the connected company. Identify the Pennylane company this connection is scoped to. The public API only exposes the current company profile via /me (id, name, registration number) - it has no company detail/list endpoint, so this table is intentionally thin compared to the Data Sharing 'companies' export.
+
+Table: `companies`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Company identifier |
+| `name` | STRING | Company legal name |
+| `registration_number` | STRING | Company registration number (SIREN/SIRET or local equivalent) |
+
+</details>
+
+### Customers
+
+Client data with identification and location. Client data with identification and location. Fetched in full on every run - the customers endpoint has no documented date filter.
+
+Table: `customers`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Customer identifier |
+| `name` | STRING | Customer name |
+| `customer_type` | STRING | 'company' or 'individual' |
+| `ledger_account_id` | INTEGER | Linked ledger account identifier |
+| `registration_number` | STRING | Customer registration number |
+| `vat_number` | STRING | Customer VAT number |
+| `postal_code` | STRING | Billing address postal code |
+| `city` | STRING | Billing address city |
+| `country_alpha2` | STRING | Billing address country (ISO alpha-2) |
+| `external_reference` | STRING | External system reference |
+| `created_at` | TIMESTAMP | Creation timestamp |
+| `updated_at` | TIMESTAMP | Last update timestamp |
+
+</details>
+
+### Fiscal years
+
+Fiscal year periods. Fiscal year periods, used to bound accounting reports to a closed or open exercise.
+
+Table: `fiscal_years`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Fiscal year identifier |
+| `start_date` | DATE | Fiscal year start date |
+| `end_date` | DATE | Fiscal year end date |
+| `status` | STRING | Fiscal year status: open, reopen, closed or frozen |
+| `created_at` | TIMESTAMP | Creation timestamp |
+| `updated_at` | TIMESTAMP | Last update timestamp |
+
+</details>
+
+### Quotes
+
+Customer quotes with status and amounts. Join to customer_invoices on customer_invoices.quote_id = quotes.id. Customer quotes, to follow quote -> invoice -> payment via customer_invoices.quote_id. Fetched in full on every run - the quotes endpoint only filters on id, customer_id and status.
+
+Table: `quotes`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Quote identifier |
+| `quote_number` | STRING | Quote number |
+| `label` | STRING | Quote label |
+| `external_reference` | STRING | External system reference |
+| `customer_id` | INTEGER | Customer identifier |
+| `quote_date` | DATE | Quote issue date |
+| `expiry_date` | DATE | Quote expiry date |
+| `status` | STRING | Quote status: pending, accepted, denied, invoiced, expired |
+| `currency` | STRING | Quote currency (ISO 4217) |
+| `archived_at` | TIMESTAMP | Archive timestamp, null if not archived |
+| `created_at` | TIMESTAMP | Creation timestamp |
+| `updated_at` | TIMESTAMP | Last update timestamp |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `amount` | FLOAT | Total quote amount, tax included, in euros |
+| `currency_amount` | FLOAT | Total quote amount, tax included, in the quote currency |
+| `currency_amount_before_tax` | FLOAT | Quote amount before tax, in the quote currency |
+| `tax` | FLOAT | Total tax amount |
+| `currency_tax` | FLOAT | Total tax amount, in the quote currency |
+
+</details>
+
+### Suppliers
+
+Vendor legal entities. Vendor legal entities. Fetched in full on every run - the suppliers endpoint has no documented date filter.
+
+Table: `suppliers`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Supplier identifier |
+| `name` | STRING | Supplier name |
+| `ledger_account_id` | INTEGER | Linked ledger account identifier |
+| `registration_number` | STRING | Supplier registration number |
+| `vat_number` | STRING | Supplier VAT number |
+| `postal_code` | STRING | Postal address postal code |
+| `city` | STRING | Postal address city |
+| `country_alpha2` | STRING | Postal address country (ISO alpha-2) |
+| `external_reference` | STRING | External system reference |
+| `created_at` | TIMESTAMP | Creation timestamp |
+| `updated_at` | TIMESTAMP | Last update timestamp |
+| `due_date_delay` | INTEGER | Default payment term granted by the supplier, in days (e.g. 30, 60). Applied according to due_date_rule. Null when not set on the supplier |
+| `due_date_rule` | STRING | How the due date is computed from due_date_delay: days (invoice date + N days) or days_or_end_of_month (N days, end of month). Null when not set on the supplier |
+| `payment_method` | STRING | Default method used to pay the supplier: automatic_transfer, manual_transfer, automatic_debiting, bill_of_exchange, check, cash, card or other. Null when not set on the supplier |
+
+</details>
+
+### Tags
+
+Analytical tag assignments on ledger entry lines, exploded one row per (line, tag). Analytical tag assignments on ledger entry lines, exploded one row per (line, tag) - a line can carry several weighted tags. Modeled as a dimension (like the Redshift version) but fetched incrementally since ledger_entry_lines' date filter is documented, unlike this connector's other dimensions - re-scanning the full ledger every run would be wasteful.
+
+Table: `tags`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `analytical_ledger_id` (key) | INTEGER | Ledger entry line this tag assignment belongs to |
+| `tag_label` (key) | STRING | Analytical tag label |
+| `tag_group` (key) | STRING | Analytical tag group label, resolved from the category_groups dictionary |
+| `tag_weight` (key) | FLOAT | Share of the line amount allocated to this tag (0-1) |
+
+</details>
+
+## Fact tables
+
+### Analytical ledger
+
+All accounting entry lines with their primary analytical tag, at the most granular level. All accounting entry lines with their primary analytical tag. A line can carry several weighted analytical tags in Pennylane; this table exposes only the first/primary one to mirror the single-column Redshift shape - see the 'tags' prebuild for the fully exploded (line x tag) breakdown with weights.
+
+Table: `analytical_ledger`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Ledger entry line identifier |
+| `date` | DATE | Accounting date |
+| `label` | STRING | Line label |
+| `credit` | FLOAT | Credit amount |
+| `plan_item_number` | STRING | Chart of accounts account number |
+| `journal_code` | STRING | Journal code, resolved from the journals dictionary |
+| `journal_label` | STRING | Journal label, resolved from the journals dictionary |
+| `document_id` | INTEGER | Parent ledger entry identifier |
+| `document_label` | STRING | Parent ledger entry label |
+| `invoice_number` | STRING | Related invoice number, if any |
+| `invoice_link` | STRING | Link to the attached document, if any |
+| `fec_pieceref` | STRING | FEC piece reference (piece_number) |
+| `document_created_at` | TIMESTAMP | Parent ledger entry creation timestamp |
+| `document_updated_at` | TIMESTAMP | Parent ledger entry last update timestamp |
+| `analytical_code` | STRING | Primary analytical tag code assigned to this line (see the 'tags' table for the full multi-tag breakdown with weights) |
+| `fiscal_start_date` | DATE | Start date of the fiscal year containing this entry |
+| `fiscal_end_date` | DATE | End date of the fiscal year containing this entry |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `debit` | FLOAT | Debit amount |
+
+</details>
+
+### Bank transactions
+
+Bank transactions with execution dates and reconciliation status. Bank transactions with execution dates, matched customer/supplier and reconciliation status.
+
+Table: `bank_transactions`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Transaction identifier |
+| `execution_date` | DATE | Transaction date |
+| `label` | STRING | Transaction label |
+| `currency` | STRING | Transaction currency |
+| `currency_amount` | FLOAT | Amount in the transaction currency |
+| `outstanding_balance` | FLOAT | Bank account balance after this transaction |
+| `bank_account_id` | INTEGER | Bank account identifier |
+| `customer_id` | INTEGER | Matched customer identifier, if any |
+| `supplier_id` | INTEGER | Matched supplier identifier, if any |
+| `archived_at` | TIMESTAMP | Archival timestamp, if archived |
+| `created_at` | TIMESTAMP | Creation timestamp |
+| `updated_at` | TIMESTAMP | Last update timestamp |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `amount` | FLOAT | Transaction amount |
+
+</details>
+
+### Customer invoice lines
+
+Line items of the invoices and credit notes issued to customers, with their imputation period. Invoice line items with their imputation period, to allocate invoiced amounts to the period they cover.
+
+Table: `customer_invoice_lines`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Invoice line identifier |
+| `invoice_id` | INTEGER | Identifier of the parent invoice or credit note (joins customer_invoices.id) |
+| `invoice_number` | STRING | Number of the parent invoice or credit note |
+| `issue_date` | DATE | Issue date of the parent invoice or credit note |
+| `label` | STRING | Line label |
+| `description` | STRING | Line description |
+| `product_id` | INTEGER | Identifier of the product sold on the line, null if none |
+| `unit` | STRING | Unit of the quantity |
+| `currency` | STRING | Currency of the parent invoice, applies to currency_amount_before_tax |
+| `vat_rate` | STRING | VAT rate code (e.g. FR_200, exempt) |
+| `imputation_start_date` | DATE | Start date of the imputation period of the line, null if not set |
+| `imputation_end_date` | DATE | End date of the imputation period of the line, null if not set |
+| `created_at` | TIMESTAMP | Creation timestamp |
+| `updated_at` | TIMESTAMP | Last update timestamp |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `quantity` | FLOAT | Number of units |
+| `amount` | FLOAT | Line total in euros, tax included, after discount |
+| `tax` | FLOAT | Line tax amount in euros |
+| `currency_amount_before_tax` | FLOAT | Line total before tax, in the invoice currency |
+
+</details>
+
+### Customer invoices
+
+Invoices issued to customers. Invoices issued to customers, with payment status and outstanding balance.
+
+Table: `customer_invoices`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Invoice identifier |
+| `issue_date` | DATE | Invoice issue date |
+| `deadline` | DATE | Payment deadline |
+| `customer_id` | INTEGER | Customer identifier |
+| `invoice_number` | STRING | Invoice number |
+| `label` | STRING | Invoice label |
+| `currency` | STRING | Invoice currency |
+| `status` | STRING | Invoice status (e.g. paid, partially_paid, late, cancelled, partially_cancelled, credit_note). A cancelled invoice still has is_paid = true and outstanding_balance = 0: rely on this field |
+| `is_paid` | BOOLEAN | Whether the invoice is fully paid |
+| `is_draft` | BOOLEAN | Whether the invoice is still a draft |
+| `outstanding_balance` | FLOAT | Remaining amount to be paid, tax included |
+| `external_reference` | STRING | External system reference |
+| `quote_id` | INTEGER | Identifier of the quote at the origin of the invoice, null if none (joins quotes.id) |
+| `credited_invoice_id` | INTEGER | On a credit note, identifier of the invoice it cancels (joins customer_invoices.id); null on a regular invoice |
+| `created_at` | TIMESTAMP | Creation timestamp |
+| `updated_at` | TIMESTAMP | Last update timestamp |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `amount` | FLOAT | Total invoice amount, tax included |
+| `tax` | FLOAT | Total tax amount |
+
+</details>
+
+### General ledger
+
+All journal entry lines at the most granular level for comprehensive accounting records. All journal entry lines at the most granular level for comprehensive accounting records. Built by joining ledger_entry_lines with their parent ledger_entries (for invoice/document header fields) and the journals dictionary (for journal code/label) client-side, since the API doesn't inline those on the line object. Fields with no API equivalent (thirdparty_*, created_by, lettering, plan_item_label) are intentionally omitted - see CONNECTOR_SPEC.md.
+
+Table: `general_ledger`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Ledger entry line identifier |
+| `date` | DATE | Accounting date |
+| `label` | STRING | Line label |
+| `plan_item_number` | STRING | Chart of accounts account number |
+| `journal_code` | STRING | Journal code, resolved from the journals dictionary |
+| `journal_label` | STRING | Journal label, resolved from the journals dictionary |
+| `document_id` | INTEGER | Parent ledger entry identifier |
+| `document_label` | STRING | Parent ledger entry label |
+| `invoice_number` | STRING | Related invoice number, if any |
+| `fec_pieceref` | STRING | FEC piece reference (piece_number) |
+| `invoice_link` | STRING | Link to the attached document, if any |
+| `document_created_at` | TIMESTAMP | Parent ledger entry creation timestamp |
+| `document_updated_at` | TIMESTAMP | Parent ledger entry last update timestamp |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `debit` | FLOAT | Debit amount |
+| `credit` | FLOAT | Credit amount |
+
+</details>
+
+### Supplier invoices
+
+Supplier invoices received through various channels. Supplier invoices received through various channels, with payment status and outstanding balance.
+
+Table: `supplier_invoices`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Invoice identifier |
+| `issue_date` | DATE | Invoice issue date |
+| `deadline` | DATE | Payment deadline |
+| `supplier_id` | INTEGER | Supplier identifier |
+| `invoice_number` | STRING | Invoice number |
+| `currency` | STRING | Invoice currency |
+| `payment_status` | STRING | Payment status (e.g. to_be_paid, paid) |
+| `is_paid` | BOOLEAN | Whether the invoice is fully paid |
+| `outstanding_balance` | FLOAT | Remaining amount to be paid, tax included |
+| `source` | STRING | Import channel (e.g. dropbox, email, manual) |
+| `external_reference` | STRING | External system reference |
+| `created_at` | TIMESTAMP | Creation timestamp |
+| `updated_at` | TIMESTAMP | Last update timestamp |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `amount` | FLOAT | Total invoice amount, tax included |
+| `tax` | FLOAT | Total tax amount |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Pennylane API vs Pennylane (Redshift)
 

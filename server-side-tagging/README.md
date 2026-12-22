@@ -91,7 +91,7 @@ its own domain, so its measurement stays first-party.
 
 The main domain is included with the server; each additional domain is billed
 separately. All the domains of a server share its included hits. Details in the
-[field reference](field-reference.md#extra_domains).
+[field reference](field-reference.md#extra_domains-collecting-on-several-domains).
 
 ## What is measured
 

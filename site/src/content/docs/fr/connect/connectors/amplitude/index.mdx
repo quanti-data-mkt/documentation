@@ -1,0 +1,209 @@
+---
+title: "Amplitude"
+description: "Connectez Amplitude à QUANTI: en suivant notre guide de configuration."
+sidebar:
+  label: "Amplitude"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+:::note
+Synchronisez vos données d'analyse produit Amplitude (utilisateurs actifs, nouveaux utilisateurs, durée des sessions, événements et cohortes) dans votre data warehouse.
+:::
+
+***
+
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">5</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Tables de dimensions</p><ul><li><a href="#cohorts">Cohorts</a> <code>cohorts</code></li><li><a href="#events-list">Events List</a> <code>events_list</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Tables de faits</p><ul><li><a href="#active-users">Active Users</a> <code>active_users</code></li><li><a href="#average-session-length">Average Session Length</a> <code>average_session_length</code></li><li><a href="#new-users">New Users</a> <code>new_users</code></li></ul></div>
+</div>
+</div>
+
+## Prérequis
+
+* Un projet Amplitude.
+* L'**API Key** et la **Secret Key** du projet.
+
+***
+
+## Authentification
+
+Le connecteur utilise l'**API Key** et la **Secret Key** de votre projet. Vous les trouverez toutes les deux dans **Amplitude > Settings > Projects > [your project] > General**. Collez-les dans l'écran de configuration.
+
+***
+
+## Instructions de configuration
+
+<Steps>
+
+1. **Saisissez vos clés**
+
+   Collez votre **API Key** et votre **Secret Key** Amplitude.
+
+2. **Choisissez vos rapports**
+
+   Sélectionnez les rapports à synchroniser.
+
+</Steps>
+
+***
+
+## Modèle de données
+
+<pre class="mermaid not-content">{"erDiagram\n    active_users {\n        STRING segment_label PK\n        INTEGER count\n    }\n    new_users {\n        STRING segment_label PK\n        INTEGER count\n    }\n    average_session_length {\n        STRING segment_label PK\n        FLOAT avg_session_seconds\n    }\n    events_list {\n        STRING event_name PK\n        INTEGER totals\n    }\n    cohorts {\n        STRING id PK\n        STRING name\n        INTEGER size\n    }"}</pre>
+
+***
+
+
+## Pre-built reports
+
+Ce connecteur propose 5 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
+
+## Tables de dimensions
+
+### Cohorts
+
+Liste des cohortes comportementales définies dans Amplitude.
+
+Table: `cohorts`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | STRING | Identifiant unique de la cohorte |
+| `name` | STRING | Nom d'affichage de la cohorte |
+| `cohort_type` | STRING | Type de la cohorte (par exemple 'custom', 'predictive') |
+| `created_at` | INTEGER | Horodatage Unix (ms) de création de la cohorte |
+| `last_mod` | INTEGER | Horodatage Unix (ms) de la dernière modification de la cohorte |
+| `last_computed` | INTEGER | Horodatage Unix (ms) du dernier calcul de la cohorte |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `size` | INTEGER | Nombre d'utilisateurs dans la cohorte |
+
+</details>
+
+### Events List
+
+Liste de tous les événements suivis avec leurs métadonnées et leurs totaux.
+
+Table: `events_list`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `event_name` (clé) | STRING | Nom du type d'événement (ex. 'AddedToCart') |
+| `hidden` | BOOLEAN | Indique si l'événement est masqué dans les graphiques |
+| `deleted` | BOOLEAN | Indique si l'événement a été supprimé |
+| `non_active` | BOOLEAN | Indique si l'événement est considéré comme non actif |
+| `flow_hidden` | BOOLEAN | Indique si l'événement est masqué dans le graphique des parcours utilisateurs |
+| `display_name` | STRING | Nom d'affichage de remplacement de l'événement |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `totals` | INTEGER | Nombre total de déclenchements de cet événement |
+
+</details>
+
+## Tables de faits
+
+### Active Users
+
+Nombre quotidien d'utilisateurs actifs par segment.
+
+Table: `active_users`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `segment_label` (clé) | STRING | Libellé du segment ('All Users' par défaut quand aucun regroupement n'est appliqué) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `count` | INTEGER | Nombre d'utilisateurs actifs |
+
+</details>
+
+### Average Session Length
+
+Durée moyenne quotidienne des sessions en secondes.
+
+Table: `average_session_length`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `segment_label` (clé) | STRING | Libellé du segment ('All Users' par défaut quand aucun regroupement n'est appliqué) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `avg_session_seconds` | FLOAT | Durée moyenne des sessions en secondes |
+
+</details>
+
+### New Users
+
+Nombre quotidien de nouveaux utilisateurs par segment.
+
+Table: `new_users`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `segment_label` (clé) | STRING | Libellé du segment ('All Users' par défaut quand aucun regroupement n'est appliqué) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `count` | INTEGER | Nombre de nouveaux utilisateurs |
+
+</details>
+
+
+
+## Planification
+
+| Paramètre | Valeur par défaut | Options |
+|---|---|---|
+| **Fréquence** | Quotidienne | Quotidienne, hebdomadaire |
+| **Heure de synchronisation** | 4 h 00 | - |
+| **Fenêtre de rattrapage** | 3 jours | 1, 3 ou 7 jours |
+| **Chargement de l'historique** | Jusqu'à 1 an | 3 mois, 6 mois, 12 mois ou dates personnalisées |
+
+***
+
+## Notes
+
+* Dans `cohorts`, `created_at`, `last_mod` et `last_computed` sont des horodatages Unix en millisecondes.
+* Les rapports quotidiens n'ont pas de colonne de date qui leur soit propre : le jour du rapport est stocké dans la colonne `_quanti_date`, que QUANTI: ajoute.

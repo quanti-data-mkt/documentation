@@ -1,0 +1,129 @@
+---
+// Draws the <pre class="mermaid"> blocks written by scripts/import_gitbook.py.
+// The library is bundled with the site (no CDN) and only loaded on pages that
+// have a diagram.
+---
+
+<script>
+	const fr = document.documentElement.lang.startsWith('fr');
+	const labels = fr
+		? { in: 'Zoom avant', out: 'Zoom arrière', fit: 'Voir tout le diagramme', full: 'Plein écran' }
+		: { in: 'Zoom in', out: 'Zoom out', fit: 'Show the whole diagram', full: 'Full screen' };
+	const icons = {
+		in: '<path d="M12 5v14M5 12h14"/>',
+		out: '<path d="M5 12h14"/>',
+		fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+		full: '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5M4 4l6 6M20 4l-6 6M4 20l6-6M20 20l-6-6"/>',
+	};
+
+	// A wide diagram (a data model) shrunk to the column is unreadable, and shown
+	// at its own size it only scrolls sideways: it gets a frame to zoom and move
+	// in, opened on the whole diagram. The plain wheel still scrolls the page;
+	// Ctrl or Cmd + wheel (a trackpad pinch) zooms.
+	const panZoom = (frame: HTMLElement, svg: SVGSVGElement) => {
+		const { width, height } = svg.viewBox.baseVal;
+		svg.style.maxWidth = 'none';
+		svg.style.width = `${width}px`;
+		svg.style.height = `${height}px`;
+		frame.classList.add('q-zoom');
+		// As tall as the diagram shown across the column, within bounds.
+		const tall = Math.min(height * (frame.clientWidth / width), window.innerHeight * 0.7, 640);
+		frame.style.setProperty('--q-zoom-height', `${Math.round(Math.max(tall, 240))}px`);
+
+		let scale = 1, x = 0, y = 0, fitted = 1;
+		const apply = () => {
+			svg.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+		};
+		const fit = () => {
+			const w = frame.clientWidth, h = frame.clientHeight;
+			fitted = scale = Math.min(w / width, h / height);
+			x = (w - width * scale) / 2;
+			y = (h - height * scale) / 2;
+			apply();
+		};
+		// Zooms keeping the point (px, py) of the frame where it is.
+		const zoom = (factor: number, px = frame.clientWidth / 2, py = frame.clientHeight / 2) => {
+			const next = Math.min(Math.max(scale * factor, fitted / 2), 4);
+			x = px - (px - x) * (next / scale);
+			y = py - (py - y) * (next / scale);
+			scale = next;
+			apply();
+		};
+		const at = (e: MouseEvent) => {
+			const box = frame.getBoundingClientRect();
+			return [e.clientX - box.left, e.clientY - box.top] as const;
+		};
+
+		let drag: { x: number; y: number } | null = null;
+		frame.addEventListener('pointerdown', (e) => {
+			if ((e.target as Element).closest('button')) return;
+			drag = { x: e.clientX - x, y: e.clientY - y };
+			frame.setPointerCapture(e.pointerId);
+			frame.classList.add('q-dragging');
+		});
+		frame.addEventListener('pointermove', (e) => {
+			if (!drag) return;
+			x = e.clientX - drag.x;
+			y = e.clientY - drag.y;
+			apply();
+		});
+		const stop = () => {
+			drag = null;
+			frame.classList.remove('q-dragging');
+		};
+		frame.addEventListener('pointerup', stop);
+		frame.addEventListener('pointercancel', stop);
+		frame.addEventListener('wheel', (e) => {
+			if (!e.ctrlKey && !e.metaKey) return;
+			e.preventDefault();
+			zoom(Math.exp(-e.deltaY / 300), ...at(e));
+		}, { passive: false });
+		frame.addEventListener('dblclick', (e) => zoom(2, ...at(e)));
+
+		const bar = document.createElement('div');
+		bar.className = 'q-zoom-bar';
+		const button = (name: keyof typeof labels, action: () => void) => {
+			const b = document.createElement('button');
+			b.type = 'button';
+			b.title = labels[name];
+			b.setAttribute('aria-label', labels[name]);
+			b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+			b.addEventListener('click', action);
+			bar.append(b);
+		};
+		button('in', () => zoom(1.5));
+		button('out', () => zoom(1 / 1.5));
+		button('fit', fit);
+		// Not offered where a block cannot go full screen (iPhone Safari).
+		if (document.fullscreenEnabled) {
+			button('full', () => (document.fullscreenElement ? document.exitFullscreen() : frame.requestFullscreen()));
+			frame.addEventListener('fullscreenchange', fit);
+		}
+		frame.append(bar);
+		fit();
+	};
+
+	const draw = async (blocks: HTMLElement[]) => {
+		const { default: mermaid } = await import('mermaid');
+		mermaid.initialize({
+			startOnLoad: false,
+			theme: 'base',
+			securityLevel: 'strict',
+			fontFamily: 'Inter Variable, Arial, sans-serif',
+			themeVariables: {
+				primaryColor: '#f3f4f6',
+				primaryBorderColor: '#d1d5db',
+				primaryTextColor: '#030712',
+				lineColor: '#6b7280',
+				fontSize: '14px',
+			},
+		});
+		await mermaid.run({ nodes: blocks });
+		for (const block of blocks) {
+			const svg = block.querySelector('svg');
+			if (svg && svg.viewBox.baseVal.width > block.clientWidth * 1.3) panZoom(block, svg);
+		}
+	};
+	const blocks = [...document.querySelectorAll<HTMLElement>('pre.mermaid')];
+	if (blocks.length) draw(blocks);
+</script>

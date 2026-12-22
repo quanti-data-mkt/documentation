@@ -60,70 +60,103 @@ Click **Next**
 {% endstep %}
 {% endstepper %}
 
-## Data Schema
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-[View schema on dbdiagram.io](https://dbdiagram.io/e/6a905637698f76ad5cd2a902/6a905647698f76ad5cd2a9d7)
+This connector comes with 3 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-### Domain Overview — `domain_ranks`
+### Domain Overview (All Databases)
 
-Daily snapshot of a domain's Semrush visibility across all regional databases: rank, organic and paid keywords, traffic and cost.
+Daily snapshot of a domain's Semrush visibility across all regional databases: rank, organic and paid keywords, traffic and cost. Track a domain's overall SEO/SEA footprint on Semrush over time and compare visibility across regional databases.
 
-```mermaid
-erDiagram
-    domain_ranks {
-        date _quanti_date PK
-        string database PK
-        string domain
-        int rank
-        int organic_keywords
-        int organic_traffic
-        float organic_cost
-        int adwords_keywords
-        int adwords_traffic
-        float adwords_cost
-        int pla_keywords
-        int pla_uniques
-    }
-```
+Table: `domain_ranks`
 
-### Organic Search Keywords — `domain_organic`
+<details>
+<summary>Columns</summary>
 
-Daily snapshot of the keywords a domain ranks for in Google's top organic results, with position, search volume, CPC and traffic share.
+#### Dimensions
 
-```mermaid
-erDiagram
-    domain_organic {
-        date _quanti_date PK
-        string phrase PK
-        int position
-        int previous_position
-        int search_volume
-        float cpc
-        string url
-        float traffic_percent
-        float traffic_cost_percent
-        float competition
-        int number_of_results
-    }
-```
+| Column | Type | Description |
+|---|---|---|
+| `database` (key) | STRING | Semrush regional database code (e.g. us, fr, uk). |
+| `domain` | STRING | Analyzed domain. |
+| `rank` | INTEGER | Semrush rank of the domain in the given regional database. |
 
-### Organic Competitors — `domain_organic_competitors`
+#### Metrics
 
-Daily snapshot of domains competing in organic search, with relevance score and shared keywords.
+| Column | Type | Description |
+|---|---|---|
+| `organic_keywords` | INTEGER | Number of keywords the domain ranks for in organic search. |
+| `organic_traffic` | INTEGER | Estimated monthly organic search traffic to the domain. |
+| `organic_cost` | FLOAT | Estimated monetary value of the domain's organic traffic. |
+| `adwords_keywords` | INTEGER | Number of keywords the domain buys in paid search. |
+| `adwords_traffic` | INTEGER | Estimated monthly paid search traffic to the domain. |
+| `adwords_cost` | FLOAT | Estimated monthly paid search budget of the domain. |
+| `pla_keywords` | INTEGER | Number of keywords the domain promotes via Product Listing Ads. |
+| `pla_uniques` | INTEGER | Number of unique Product Listing Ads for the domain. |
 
-```mermaid
-erDiagram
-    domain_organic_competitors {
-        date _quanti_date PK
-        string competitor_domain PK
-        float competitor_relevance
-        int common_keywords
-        int organic_keywords
-        int organic_traffic
-        float organic_cost
-        int adwords_keywords
-    }
-```
+</details>
+
+### Organic Competitors
+
+Daily snapshot of domains competing with the analyzed domain in organic search, with relevance and shared keywords. Map the organic competitive landscape of a domain: identify rivals, shared keywords and their traffic strength.
+
+Table: `domain_organic_competitors`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `competitor_domain` (key) | STRING | Competing domain in organic search. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `competitor_relevance` | FLOAT | Competition level between the analyzed domain and the competitor (0-1). |
+| `common_keywords` | INTEGER | Number of keywords both domains rank for in organic search. |
+| `organic_keywords` | INTEGER | Total number of organic keywords the competitor ranks for. |
+| `organic_traffic` | INTEGER | Estimated monthly organic traffic of the competitor. |
+| `organic_cost` | FLOAT | Estimated monetary value of the competitor's organic traffic. |
+| `adwords_keywords` | INTEGER | Number of paid keywords the competitor buys in paid search. |
+
+</details>
+
+### Organic Search Keywords
+
+Daily snapshot of the keywords a domain ranks for in Google's top organic results, with position, search volume, CPC and traffic share. Monitor the organic keyword portfolio of a domain: positions, search volume and traffic share, to steer SEO strategy.
+
+Table: `domain_organic`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `phrase` (key) | STRING | Keyword phrase the domain ranks for. |
+| `position` | INTEGER | Current position of the domain in organic results for the keyword. |
+| `previous_position` | INTEGER | Position of the domain for the keyword in the previous period. |
+| `url` | STRING | Ranking URL of the domain for the keyword. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `search_volume` | INTEGER | Average monthly number of searches for the keyword. |
+| `cpc` | FLOAT | Average cost-per-click for the keyword in paid search. |
+| `traffic_percent` | FLOAT | Share of the domain's organic traffic driven by this keyword (%). |
+| `traffic_cost_percent` | FLOAT | Share of the domain's organic traffic cost driven by this keyword (%). |
+| `competition` | FLOAT | Competitive density of advertisers bidding on the keyword (0-1). |
+| `number_of_results` | INTEGER | Number of organic results returned by the search engine for the keyword. |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

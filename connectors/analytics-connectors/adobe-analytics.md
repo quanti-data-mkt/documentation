@@ -65,16 +65,69 @@ Select the pre-built reports you want to activate, and/or create your own custom
 
 ***
 
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
 ## Pre-built reports
 
-* **campaign\_performance**: Visits, visitors, bounces, revenue, orders, and pageviews per tracking code (campaign).
-* **pages\_performance**: Pageviews, visitors, visits, exits, and bounces per page.
+This connector comes with 2 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-***
+### Campaign Performance
 
-<a href="https://dbdiagram.io/e/69cd3699fb2db18e3b5a416b/69cd36b5fb2db18e3b5a42d9" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
+Visits, visitors, bounces, revenue, and orders per tracking code (campaign). Analyze campaign performance: visits, visitors, bounces, revenue and orders by tracking code.
 
-***
+Table: `campaign_performance`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Report date |
+| `campaign` (key) | STRING | Tracking code / Campaign |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `visits` | FLOAT | Number of visits |
+| `visitors` | FLOAT | Unique visitors |
+| `bounces` | FLOAT | Number of bounces |
+| `revenue` | FLOAT | Total revenue |
+| `orders` | FLOAT | Number of orders |
+| `pageviews` | FLOAT | Number of page views |
+
+</details>
+
+### Pages Performance
+
+Page views, visitors, visits, exits, and bounces per page. Analyze page performance: page views, visitors, visits, exits and bounces by page name.
+
+Table: `pages_performance`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Report date |
+| `page` (key) | STRING | Page name |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `pageviews` | FLOAT | Number of page views |
+| `visitors` | FLOAT | Unique visitors |
+| `visits` | FLOAT | Number of visits |
+| `exits` | FLOAT | Number of exits |
+| `bounces` | FLOAT | Number of bounces |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Custom reports
 

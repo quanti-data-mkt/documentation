@@ -96,43 +96,938 @@ Select the pre-built reports you want to activate, and/or create your own custom
 
 ***
 
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
 ## Pre-built reports
 
-#### Dimension Tables
+This connector comes with 24 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-These tables track the historical evolution of your Google Ads account structure and configuration. They enable audit trails and analysis of how settings changes impact performance over time.
+## Dimension tables
 
-* **Account History**: Account-level configuration and settings including currency, time zone, auto-tagging status, optimization score, and manager account relationships. Tracks whether the account is a test account, payment eligibility status, and URL tracking templates. Essential for multi-account management and configuration audit trails.
-* **Campaign History**: Campaign configuration history including status (enabled, paused, removed), serving status, campaign dates, advertising channel type (Search, Display, Video, Shopping, etc.), channel subtypes, optimization scores, experiment settings, payment modes, URL tracking templates, frequency caps, and video brand safety settings. Enables analysis of campaign evolution and A/B test tracking.
-* **Ad Group History**: Ad group configuration including status, type (search standard, display standard, etc.), ad rotation mode, optimized targeting settings, display custom bid dimensions, targeting restrictions, URL tracking templates, and experiment base ad group relationships. Tracks how ad group settings change over time for optimization analysis.
-* **Ad History**: Individual ad creative history including ad type (text ad, responsive search ad, etc.), status, policy approval and review status, action items for compliance, system-managed ad indicators, device preferences, display URLs, final URLs (desktop, mobile, app), URL suffixes, tracking templates, and URL collections. Critical for creative performance analysis and policy compliance monitoring.
-* **Ad Label**: Labels attached to ads, with the label name, status, description and background color resolved. Search ads have no name field in the Google Ads API, so labels are the supported way to identify them. Join on `ad_id` with Ad Stats or Ad History to get a readable identifier per ad.
-* **Campaign Change History**: Campaign-level change events from the Google Ads change history API. Records every modification made to campaigns — budget changes, bidding strategy updates, target CPA/ROAS adjustments, status changes. Each row includes the operation type (ADD, SET, REMOVE), the list of changed fields, the old and new resource states (as JSON), and the user or client type that made the change. Enables correlation between campaign configuration changes and performance metrics.
-* **Ad Group Change History**: Ad group-level change events from the Google Ads change history API. Records every modification made to ad groups — bid changes, status updates, targeting modifications, CPC bid adjustments. Same structure as Campaign Change History with campaign and ad group identifiers. Enables correlation between ad group configuration changes and performance metrics.
-* **Ad Change History**: Ad-level change events from the Google Ads change history API. Records every modification made to ads — creative updates, status changes, policy review updates, URL changes. Most granular of the three change history tables, adding `ad_id` to the composite key. Critical for tracking creative iteration and correlating creative changes with performance shifts.
-* **Criterion**: Targeting criteria at ad group level including keywords, audiences, placements, topics, and other targeting methods. Contains detailed criterion configuration including type, text, match type (for keywords), bid adjustments, status, quality scores, final URLs, tracking templates, and user list information. Essential for understanding what triggers ad delivery and for optimizing targeting strategies.
-* **Shopping Product**: Shopping product catalog with eligibility status and issues tracking. Includes item ID, Merchant Center account, channel (online/local), language, status (eligible, not eligible), title, brand, Google taxonomy categories (up to 5 levels), merchant-defined product types, condition, and custom attributes (0–4). Useful for identifying product issues and optimization opportunities. ⚠️ Large dimension table — use date-filtered queries and avoid MERGE on the full table.
+### Account History
 
-#### Metric Tables
+Account configuration and settings history with manager hierarchy. Track historical changes to Google Ads account configuration including currency, time zone, optimization score, and manager account relationships. Enables analysis of account setting evolution over time and audit trail for configuration changes.
 
-These are the essential performance tables providing daily metrics at different aggregation levels. They form the foundation for standard campaign performance analysis.
+Table: `account_history`
 
-* **Ad Stats**: Daily ad-level advertising performance metrics including impressions, clicks, cost (in micros), conversions, conversion value, interactions, view-through conversions, and Active View metrics (viewable impressions, measurability, viewability percentages). Segmented by device type (desktop, mobile, tablet) and ad network type (Search, Display, YouTube). Essential for analyzing individual ad creative performance and device/network breakdowns. Includes interaction event types to understand engagement patterns.
-* **Ad Conversions**: Daily ad-level conversion data broken down by conversion action type. Contains conversion action resource name, category (purchase, lead, signup, etc.), action name, conversion counts, conversion values, all conversions (including cross-device), and view-through conversions. Uses Google Ads platform attribution (default 30-day post-click). Critical for understanding which ads drive specific conversion types and calculating ROI by conversion action. Enables analysis of both online conversion events from Google Ads tags and offline conversions uploaded via offline events.
-* **Campaign Stats**: Daily campaign-level performance metrics aggregated across all ad groups and ads. Includes impressions, clicks, cost, conversions, conversion value, interactions, view-through conversions, and Active View metrics. Segmented by device and ad network type. Provides high-level campaign performance overview for quick analysis of campaign delivery, spend tracking, and year-over-year comparisons. Ideal for executive dashboards and campaign-level budget management.
-* **Campaign Conversions**: Daily campaign-level conversion metrics broken down by conversion action. Contains the same conversion action details as ad conversions (action name, category, counts, values) but aggregated at campaign level. Enables quick comparison of which campaigns drive the most valuable conversion actions and ROI analysis by campaign. Useful for budget allocation decisions based on conversion performance rather than just clicks or impressions.
-* **Search Term Stats**: Actual user search queries that triggered your ads. Contains the exact search terms (not just matched keywords), match type that was used, search term status (added as keyword, excluded, or none), impressions, clicks, cost, conversions, CTR, average CPC, conversion rates, position metrics (absolute top and top impression percentages), and view-through conversions. Critical for search query mining, negative keyword discovery, and understanding user intent vs keyword targeting.
-* **Audience Stats**: Performance metrics segmented by audience targeting. Includes audience resource names, user list details, criterion IDs, combined audience information, custom affinity/intent audiences, demographic segments (age, gender, income, parental status), and standard performance metrics. Enables analysis of which audience segments drive the best results and ROI by demographic or behavior-based targeting.
-* **Keyword Stats**: Comprehensive keyword-level performance including the keyword text, match type (broad, phrase, exact), approval status, quality score components (quality score, ad relevance, landing page experience, expected CTR), first page CPC estimates, top of page CPC estimates, historical quality scores, search impression share metrics, budget lost impression shares, rank lost impression shares, absolute top impression percentage, top impression percentage, and all standard performance metrics. Essential for keyword optimization, bid management, and quality score improvement.
-* **Age Range Stats**: Daily performance metrics broken down by age range targeting (18–24, 25–34, 35–44, 45–54, 55–64, 65+, undetermined) at ad group level. Includes impressions, clicks, cost (micros), conversions, and conversion value. Useful for optimizing bid adjustments and budget allocation across age demographics.
-* **Gender Stats**: Daily performance metrics broken down by gender targeting (male, female, undetermined) at ad group level. Includes impressions, clicks, cost (micros), conversions, and conversion value. Enables analysis of gender-based performance differences to refine targeting strategies.
-* **Landing Page View**: Daily landing page performance metrics segmented by URL, device, and ad network type. Includes standard traffic metrics (impressions, clicks, cost, conversions) alongside page quality indicators: mobile speed score (1–100), percentage of clicks on mobile-friendly pages, and percentage of clicks on valid AMP pages. Useful for identifying underperforming landing pages and prioritizing UX improvements.
-* **Product Group View**: Daily performance metrics for product listing groups in Shopping campaigns. Segmented by campaign, ad group, criterion, and listing group type (subdivision or unit). Includes impressions, clicks, cost (micros), conversions, conversion value, all conversions, CTR, and average CPC. Useful for optimizing product group bids and Shopping campaign structure.
-* **Asset Group Product Group View**: Daily performance metrics for product targeting within Performance Max campaigns, at the asset group and listing group filter level. Includes impressions, clicks, cost (micros), conversions, conversion value, and all conversions. Enables granular analysis of which product groups perform best within PMax asset groups.
-* **Shopping Performance View**: Daily performance by campaign, ad group, product (item ID) and device. Includes product attributes (title, brand, Google categories, product types, channel, condition) alongside standard performance metrics (impressions, clicks, cost, conversions, conversion value, all conversions). Only campaigns serving Merchant Center products through ad groups are included (e.g. Shopping, Demand Gen). ⚠️ Performance Max campaigns are excluded by nature, as they have no ad groups: use **Shopping Performance View by Campaign** for total product-level spend including Performance Max. Campaigns without Merchant Center products (Search, standard Display) never appear in this view.
-* **Shopping Performance View by Campaign**: Daily performance by campaign and product (item ID), without the ad group level, covering all campaign types that serve Merchant Center products, including Performance Max. Adds the campaign type (`campaign_advertising_channel_type`: SHOPPING, PERFORMANCE_MAX, DEMAND_GEN…) and the five Merchant Center custom labels (`product_custom_attribute0` to `4`), with cost in micros as an integer. Use this table alone for product-level spend analysis, for example to join Google Ads spend with e-commerce sales and margin by item ID. ⚠️ Do not add it to Shopping Performance View: Shopping and Demand Gen rows exist in both tables and would be counted twice. To get ad group detail plus Performance Max, combine all rows of Shopping Performance View with the rows of this table where `campaign_advertising_channel_type = 'PERFORMANCE_MAX'`.
+<details>
+<summary>Columns</summary>
 
-***
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Google Ads customer account ID |
+| `auto_tagging_enabled` | BOOLEAN | Whether auto-tagging is enabled for tracking URLs |
+| `currency_code` | STRING | Currency code for the account in ISO 4217 format |
+| `descriptive_name` | STRING | Descriptive name of the account |
+| `final_url_suffix` | STRING | Final URL suffix applied to landing page URLs |
+| `manager` | BOOLEAN | Whether this is a manager account |
+| `optimization_score` | FLOAT | Optimization score of the account from 0 to 100 |
+| `pay_per_conversion_eligibility_failure_reasons` | STRING | Reasons why the account is not eligible for pay-per-conversion bidding |
+| `test_account` | BOOLEAN | Whether this is a test account |
+| `time_zone` | STRING | Time zone of the account in IANA format |
+| `tracking_url_template` | STRING | Tracking URL template for the account |
+
+</details>
+
+### Ad Change History
+
+Ad-level change events from the Google Ads change history API. Records every modification made to ads including creative updates, status changes, policy review updates, and URL changes. Enables correlation between ad creative changes and performance metrics. Track all modifications applied to ads over time (creative content, status, URLs, policy status). Designed to be joined with ad_stats on ad_id and date to correlate ad-level changes with performance variations. The change_event API returns data for a rolling 30-day window only.
+
+Table: `ad_change_history`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `change_date_time` (key) | STRING | Timestamp of the change event in ISO 8601 format (YYYY-MM-DD HH:MM:SS timezone). Use this field to correlate changes with performance data. |
+| `customer_id` (key) | STRING | Google Ads customer account ID where the change occurred. |
+| `campaign_id` (key) | STRING | Unique identifier of the parent campaign. |
+| `campaign_name` | STRING | Name of the parent campaign |
+| `ad_group_id` (key) | STRING | Unique identifier of the parent ad group. |
+| `ad_group_name` | STRING | Name of the parent ad group |
+| `ad_id` (key) | STRING | Unique identifier for the ad that was modified. Parsed from change_event.change_resource_name (segment after '~' in customers/{customer_id}/adGroupAds/{ad_group_id}~{ad_id}). Join with ad_stats.ad_id to correlate creative changes with performance. |
+| `change_resource_type` | STRING | Type of resource that was changed (AD, AD_GROUP_AD, etc.) |
+| `resource_change_operation` | STRING | Type of operation performed on the resource (CREATE, UPDATE, REMOVE) |
+| `changed_fields` | STRING | Comma-separated list of fields that were modified (e.g. ad_group_ad.status, ad_group_ad.ad.responsive_search_ad.headlines, ad_group_ad.ad.final_urls) |
+| `old_resource` | STRING | JSON snapshot of the ad state before the change. Parse to extract previous headlines, descriptions, URLs, or status. |
+| `new_resource` | STRING | JSON snapshot of the ad state after the change. Parse to extract new headlines, descriptions, URLs, or status. |
+| `client_type` | STRING | Interface or API used to make the change (GOOGLE_ADS_WEB_CLIENT, API, GOOGLE_ADS_AUTOMATED_RULE, GOOGLE_ADS_SCRIPTS, etc.) |
+| `user_email` | STRING | Email address of the user who made the change. Empty for automated changes (scripts, rules). |
+
+</details>
+
+### Ad Group Change History
+
+Ad group-level change events from the Google Ads change history API. Records every modification made to ad groups including bid changes, status updates, targeting modifications, and CPC bid adjustments. Enables correlation between ad group configuration changes and performance metrics. Track all modifications applied to ad groups over time (bids, status, targeting, CPC). Designed to be joined with ad_stats or keyword_stats on ad_group_id and date to correlate configuration changes with performance variations. The change_event API returns data for a rolling 30-day window only.
+
+Table: `ad_group_change_history`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `change_date_time` (key) | STRING | Timestamp of the change event in ISO 8601 format (YYYY-MM-DD HH:MM:SS timezone). Use this field to correlate changes with performance data. |
+| `customer_id` (key) | STRING | Google Ads customer account ID where the change occurred. |
+| `campaign_id` (key) | STRING | Unique identifier of the parent campaign. Join with campaign_stats.campaign_id for campaign-level context. |
+| `campaign_name` | STRING | Name of the parent campaign |
+| `ad_group_id` (key) | STRING | Unique identifier for the ad group that was modified. Join with ad_stats.ad_group_id or keyword_stats.ad_group_id to correlate changes with performance. |
+| `ad_group_name` | STRING | Name of the ad group that was modified |
+| `change_resource_type` | STRING | Type of resource that was changed (AD_GROUP, AD_GROUP_BID_MODIFIER, AD_GROUP_CRITERION, etc.) |
+| `resource_change_operation` | STRING | Type of operation performed on the resource (CREATE, UPDATE, REMOVE) |
+| `changed_fields` | STRING | Comma-separated list of fields that were modified in this change event (e.g. ad_group.cpc_bid_micros, ad_group.status, ad_group.target_cpa_micros) |
+| `old_resource` | STRING | JSON snapshot of the ad group state before the change. Parse to extract previous CPC bids, status, or targeting values. |
+| `new_resource` | STRING | JSON snapshot of the ad group state after the change. Parse to extract new CPC bids, status, or targeting values. |
+| `client_type` | STRING | Interface or API used to make the change (GOOGLE_ADS_WEB_CLIENT, API, GOOGLE_ADS_AUTOMATED_RULE, GOOGLE_ADS_SCRIPTS, etc.) |
+| `user_email` | STRING | Email address of the user who made the change. Empty for automated changes (scripts, rules). |
+
+</details>
+
+### Ad Group History
+
+Ad group configuration and settings history with targeting and optimization. Track historical changes to ad group configuration including status, rotation mode, targeting restrictions, and optimization settings. Enables analysis of ad group evolution over time and audit trail for configuration changes.
+
+Table: `ad_group_history`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Unique identifier for the ad group |
+| `campaign_id` | INTEGER | Unique identifier for the parent campaign |
+| `campaign_name` | STRING | Name of the parent campaign |
+| `name` | STRING | Name of the ad group |
+| `status` | STRING | Status of the ad group (ENABLED, PAUSED, REMOVED) |
+| `type` | STRING | Type of the ad group (SEARCH_STANDARD, DISPLAY_STANDARD, etc.) |
+| `ad_rotation_mode` | STRING | Ad rotation mode for optimizing ad delivery |
+| `base_ad_group_id` | STRING | ID of the base ad group for experiments |
+| `display_custom_bid_dimension` | STRING | Custom bid dimension for display campaigns |
+| `optimized_targeting_enabled` | BOOLEAN | Whether optimized targeting is enabled for the ad group |
+| `targeting_setting_target_restrictions` | STRING | Targeting restrictions applied to the ad group |
+| `final_url_suffix` | STRING | Final URL suffix applied to landing page URLs |
+| `tracking_url_template` | STRING | Tracking URL template for the ad group |
+
+</details>
+
+### Ad History
+
+Ad creative history with policy status and performance strength tracking. Track historical changes to ad creatives including status, policy approval, ad strength, URLs, and device preferences. Enables analysis of ad evolution, policy compliance monitoring, and creative performance optimization over time.
+
+Table: `ad_history`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Unique identifier for the ad |
+| `ad_group_id` | INTEGER | Unique identifier for the parent ad group |
+| `name` | STRING | Name of the ad |
+| `headline_1` | STRING | First headline of the responsive search ad, used as a readable label when name is empty |
+| `type` | STRING | Type of the ad (TEXT_AD, RESPONSIVE_SEARCH_AD, etc.) |
+| `status` | STRING | Status of the ad (ENABLED, PAUSED, REMOVED) |
+| `policy_summary_approval_status` | STRING | Policy approval status (APPROVED, DISAPPROVED, etc.) |
+| `policy_summary_review_status` | STRING | Policy review status (REVIEWED, UNDER_REVIEW, etc.) |
+| `action_items` | STRING | Required actions to improve ad performance or compliance |
+| `added_by_google_ads` | BOOLEAN | Whether the ad was automatically added by Google Ads |
+| `system_managed_resource_source` | STRING | Source system for system-managed ads |
+| `device_preference` | STRING | Device preference for ad serving (MOBILE, etc.) |
+| `display_url` | STRING | Display URL shown in the ad |
+| `final_urls` | STRING | Final landing page URLs |
+| `final_mobile_urls` | STRING | Mobile-specific final landing page URLs |
+| `final_app_urls` | STRING | App-specific final landing page URLs |
+| `final_url_suffix` | STRING | Final URL suffix applied to landing page URLs |
+| `tracking_url_template` | STRING | Tracking URL template for the ad |
+| `url_collections` | STRING | Collections of URLs for dynamic ad features |
+
+</details>
+
+### Ad Label
+
+Labels attached to ads, with their readable name. Expose the labels advertisers attach to their ads, with the label name resolved. Search ads have no name field in the Google Ads API, so labels are the supported way to identify them. Join on ad_id with ad_stats or ad_history to get a readable identifier per ad.
+
+Table: `ad_label`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `customer_id` (key) | INTEGER | Unique identifier of the Google Ads account |
+| `ad_group_id` (key) | INTEGER | Unique identifier of the parent ad group |
+| `ad_id` (key) | INTEGER | Unique identifier of the ad the label is attached to |
+| `label_id` (key) | INTEGER | Unique identifier of the label |
+| `label_name` | STRING | Name of the label, used by advertisers to identify and group their ads |
+| `label_status` | STRING | Status of the label (ENABLED, REMOVED, UNKNOWN) |
+| `label_description` | STRING | Short description of the label |
+| `label_background_color` | STRING | Background color of the label in HEX format |
+
+</details>
+
+### Campaign Change History
+
+Campaign-level change events from the Google Ads change history API. Records every modification made to campaigns including budget changes, bidding strategy updates, target CPA/ROAS adjustments, status changes, and keyword modifications. Enables correlation between campaign configuration changes and performance metrics. Track all modifications applied to campaigns over time (budget, bidding strategy, target CPA/ROAS, status, keywords). Designed to be joined with campaign_stats on campaign_id and date to correlate configuration changes with performance variations. The change_event API returns data for a rolling 30-day window only.
+
+Table: `campaign_change_history`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `change_date_time` (key) | STRING | Timestamp of the change event in ISO 8601 format (YYYY-MM-DD HH:MM:SS timezone). Use this field to correlate changes with performance data. |
+| `customer_id` (key) | STRING | Google Ads customer account ID where the change occurred. |
+| `campaign_id` (key) | STRING | Unique identifier for the campaign that was modified. Join with campaign_stats.campaign_id to correlate changes with performance. |
+| `campaign_name` | STRING | Name of the campaign that was modified |
+| `change_resource_type` | STRING | Type of resource that was changed (CAMPAIGN, AD_GROUP, AD, CRITERION, etc.) |
+| `resource_change_operation` | STRING | Type of operation performed on the resource (CREATE, UPDATE, REMOVE) |
+| `changed_fields` | STRING | Comma-separated list of fields that were modified in this change event (e.g. campaign.campaign_budget, campaign.target_cpa.target_cpa_micros) |
+| `old_resource` | STRING | JSON snapshot of the resource state before the change. Parse this field to extract previous budget, bidding strategy or target values. |
+| `new_resource` | STRING | JSON snapshot of the resource state after the change. Parse this field to extract new budget, bidding strategy or target values. |
+| `client_type` | STRING | Interface or API used to make the change (GOOGLE_ADS_WEB_CLIENT, API, GOOGLE_ADS_AUTOMATED_RULE, GOOGLE_ADS_SCRIPTS, etc.) |
+| `user_email` | STRING | Email address of the user who made the change. Empty for automated changes (scripts, rules). |
+
+</details>
+
+### Campaign History
+
+Campaign configuration and settings history with optimization tracking. Track historical changes to campaign configuration including status, dates, budget settings, optimization scores, and channel types. Enables analysis of campaign evolution over time and audit trail for configuration changes.
+
+Table: `campaign_history`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Unique identifier for the campaign |
+| `customer_id` | INTEGER | Google Ads customer account ID |
+| `name` | STRING | Name of the campaign |
+| `status` | STRING | Status of the campaign (ENABLED, PAUSED, REMOVED) |
+| `serving_status` | STRING | Serving status of the campaign |
+| `ad_serving_optimization_status` | STRING | Ad serving optimization status for the campaign |
+| `advertising_channel_type` | STRING | Primary advertising channel type (SEARCH, DISPLAY, VIDEO, etc.) |
+| `advertising_channel_sub_type` | STRING | Subtype of the advertising channel (APP_CAMPAIGN, SMART_CAMPAIGN, etc.) |
+| `start_date_time` | STRING | Start datetime of the campaign in YYYY-MM-DD HH:MM:SS format (renamed from start_date in API v23) |
+| `end_date_time` | STRING | End datetime of the campaign in YYYY-MM-DD HH:MM:SS format (renamed from end_date in API v23) |
+| `base_campaign_id` | STRING | ID of the base campaign for experiments |
+| `experiment_type` | STRING | Type of experiment for this campaign |
+| `optimization_score` | FLOAT | Optimization score of the campaign from 0 to 100 |
+| `payment_mode` | STRING | Payment mode for the campaign |
+| `final_url_suffix` | STRING | Final URL suffix applied to landing page URLs |
+| `tracking_url_template` | STRING | Tracking URL template for the campaign |
+| `frequency_caps` | STRING | Frequency cap settings for limiting ad impressions |
+| `vanity_pharma_display_url_mode` | STRING | Display URL mode for pharmaceutical vanity URLs |
+| `vanity_pharma_text` | STRING | Vanity pharma text for pharmaceutical campaigns |
+
+</details>
+
+### Criterion
+
+Ad group targeting criteria. Ad group targeting criteria including keywords (with match types), audience segments (remarketing lists, custom audiences, user interests), demographic targeting (age, gender, income, parental status), placements (URLs, mobile apps, YouTube channels/videos). Includes bid modifiers, quality scores, policy approval status, and system serving status. Enables analysis of targeting strategy evolution, quality optimization, and policy compliance monitoring over time.
+
+Table: `criterion`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique identifier of the criterion within Google Ads |
+| `ad_group_id` (key) | STRING | Foreign key to the ad group containing this criterion |
+| `topic_constant_id` | STRING | Topic constant identifier for topic-based targeting |
+| `user_interest_id` | STRING | User interest category identifier for interest-based targeting |
+| `user_list_id` | STRING | User list identifier for remarketing list targeting |
+| `age_range_type` | STRING | Age range targeting type (e.g., AGE_RANGE_18_24, AGE_RANGE_25_34) |
+| `app_payment_model_type` | STRING | App payment model targeting type (e.g., PAID) |
+| `approval_status` | STRING | Policy approval status of the criterion (e.g., APPROVED, DISAPPROVED, UNDER_REVIEW) |
+| `bid_modifier` | FLOAT | Bid adjustment percentage for this criterion (e.g., 1.5 for +50% bid) |
+| `cpc_bid_micros` | STRING | Cost-per-click bid amount in micros (1 million micros = 1 currency unit) |
+| `cpm_bid_micros` | STRING | Cost-per-thousand-impressions bid amount in micros |
+| `cpv_bid_micros` | STRING | Cost-per-view bid amount in micros for video campaigns |
+| `custom_affinity_id` | STRING | Custom affinity audience identifier for targeting |
+| `custom_audience_id` | STRING | Custom audience identifier for targeting |
+| `custom_intent_id` | STRING | Custom intent audience identifier for targeting |
+| `display_name` | STRING | Human-readable name of the criterion |
+| `effective_cpc_bid_micros` | STRING | Effective CPC bid including bid modifiers and strategy adjustments |
+| `effective_cpm_bid_micros` | STRING | Effective CPM bid including bid modifiers and strategy adjustments |
+| `effective_cpv_bid_micros` | STRING | Effective CPV bid including bid modifiers and strategy adjustments |
+| `final_mobile_urls` | STRING | Mobile-specific landing page URLs |
+| `final_urls` | STRING | Landing page URLs for clicks on this criterion |
+| `gender_type` | STRING | Gender targeting type (MALE, FEMALE, UNDETERMINED) |
+| `income_range_type` | STRING | Income range targeting type (e.g., INCOME_RANGE_50_TO_60) |
+| `keyword_match_type` | STRING | Keyword match type (EXACT, PHRASE, BROAD) |
+| `keyword_text` | STRING | Keyword text for keyword targeting |
+| `labels` | STRING | Labels attached to this criterion for organization |
+| `mobile_app_category_id` | STRING | Mobile app category identifier for app targeting |
+| `mobile_application_app_id` | STRING | Mobile app ID (bundle ID) for app placement targeting |
+| `mobile_application_name` | STRING | Mobile app name for app placement targeting |
+| `negative` | BOOLEAN | Whether this is a negative criterion (exclusion) |
+| `parental_status_type` | STRING | Parental status targeting type (PARENT, NOT_A_PARENT) |
+| `placement_url` | STRING | URL for managed placement targeting |
+| `quality_info_creative_quality_score` | STRING | Creative quality component of Quality Score |
+| `quality_info_post_click_quality_score` | STRING | Post-click experience component of Quality Score |
+| `quality_info_quality_score` | INTEGER | Overall Quality Score (1-10 scale) |
+| `quality_info_search_predicted_ctr` | STRING | Expected click-through rate component of Quality Score |
+| `resource_name` | STRING | Resource name of the criterion |
+| `status` | STRING | Criterion status (ENABLED, PAUSED, REMOVED) |
+| `system_serving_status` | STRING | System-determined serving status indicating if criterion is eligible to serve |
+| `top_of_page_cpc_micros` | STRING | Estimated CPC bid needed to reach top of page in micros |
+| `tracking_url_template` | STRING | Tracking template for generating tracking URLs with ValueTrack parameters |
+| `type` | STRING | Criterion type (KEYWORD, PLACEMENT, USER_LIST, AGE_RANGE, GENDER, etc.) |
+| `url_custom_parameters` | STRING | Custom URL parameters for tracking in key-value format |
+| `webpage_conditions` | STRING | Dynamic search ad webpage targeting conditions |
+| `youtube_video_id` | STRING | YouTube video ID for video placement targeting |
+| `youtube_channel_id` | STRING | YouTube channel ID for channel placement targeting |
+
+</details>
+
+### Shopping Product
+
+Shopping product catalog with eligibility status and issues tracking. WARNING: Large dimension table - use date-filtered queries and avoid MERGE on full table. Track product catalog eligibility and status for Google Ads Shopping campaigns. Useful for identifying product issues and optimization opportunities.
+
+Table: `shopping_product`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `customer_id` (key) | STRING | Google Ads customer account ID |
+| `resource_name` (key) | STRING | Resource name of the shopping product |
+| `item_id` | STRING | Product item ID from Merchant Center |
+| `feed_label` | STRING | Feed label for multi-country feeds |
+| `merchant_center_id` | STRING | Merchant Center account ID |
+| `channel` | STRING | Product channel (ONLINE, LOCAL) |
+| `language_code` | STRING | Language code of the product |
+| `status` | STRING | Product status (ELIGIBLE, NOT_ELIGIBLE, etc.) |
+| `title` | STRING | Product title |
+| `brand` | STRING | Product brand |
+| `category_level1` | STRING | Top-level product category (Google taxonomy) |
+| `category_level2` | STRING | Second-level product category |
+| `category_level3` | STRING | Third-level product category |
+| `category_level4` | STRING | Fourth-level product category |
+| `category_level5` | STRING | Fifth-level product category |
+| `product_type_level1` | STRING | Product type level 1 (merchant-defined) |
+| `product_type_level2` | STRING | Product type level 2 (merchant-defined) |
+| `condition` | STRING | Product condition (NEW, REFURBISHED, USED) |
+| `custom_attribute0` | STRING | Custom attribute 0 |
+| `custom_attribute1` | STRING | Custom attribute 1 |
+| `custom_attribute2` | STRING | Custom attribute 2 |
+| `custom_attribute3` | STRING | Custom attribute 3 |
+| `custom_attribute4` | STRING | Custom attribute 4 |
+
+</details>
+
+## Fact tables
+
+### Ad Conversions
+
+Ad-level conversion data (actions, purchases, leads, etc.) by day per connected advertising account. Analyze conversion results and return on investment (ROI) per ad using platform attribution (default 30-day post-click on Google Ads). For example, this table enables analysis of online conversion events reported by Google Ads Tags, as well as all offline conversion events uploaded via offline events.
+
+Table: `ad_conv`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Report date for daily aggregated metrics |
+| `customer_id` (key) | INTEGER | Google Ads customer account ID |
+| `customer_descriptive_name` | STRING | Descriptive name of the customer account |
+| `campaign_id` (key) | INTEGER | Unique identifier for the campaign |
+| `campaign_name` | STRING | Name of the campaign |
+| `ad_group_id` (key) | INTEGER | Unique identifier for the ad group |
+| `ad_group_name` | STRING | Name of the ad group |
+| `ad_id` (key) | INTEGER | Unique identifier for the ad |
+| `ad_name` | STRING | Name of the ad |
+| `conversion_action` (key) | STRING | Resource name of the conversion action |
+| `conversion_action_category` | STRING | Category of the conversion action |
+| `conversion_action_name` | STRING | Name of the conversion action |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `conversions` | FLOAT | Number of conversions attributed to the ad |
+| `conversions_value` | FLOAT | Total value of conversions in the account currency |
+| `all_conversions` | FLOAT | Total conversions including cross-device and other conversion types |
+| `all_conversions_value` | FLOAT | Total value of all conversions |
+| `view_through_conversions` | INTEGER | Conversions that occurred after viewing but not clicking the ad |
+
+</details>
+
+### Ad Stats
+
+Ad-level advertising performance statistics (impressions, clicks, spend, reach, etc.). Analyze ad delivery results: impressions, clicks, reach, and campaign spend. Compare versus last year and over time.
+
+Table: `ad_stats`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Report date for daily aggregated metrics |
+| `customer_id` (key) | INTEGER | Google Ads customer account ID |
+| `customer_descriptive_name` | STRING | Descriptive name of the customer account |
+| `campaign_id` (key) | INTEGER | Unique identifier for the campaign |
+| `campaign_name` | STRING | Name of the campaign |
+| `ad_group_id` (key) | INTEGER | Unique identifier for the ad group |
+| `ad_group_name` | STRING | Name of the ad group |
+| `ad_id` (key) | INTEGER | Unique identifier for the ad |
+| `ad_name` | STRING | Name of the ad |
+| `headline_1` | STRING | First headline of the responsive search ad, used as a readable label when ad name is empty |
+| `device` (key) | STRING | Device type where the ad was shown |
+| `ad_network_type` (key) | STRING | Network type where the ad was served |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Number of times the ad was shown |
+| `clicks` | INTEGER | Number of clicks on the ad |
+| `cost_micros` | INTEGER | Cost in micros (divide by 1,000,000 for currency) |
+| `conversions` | FLOAT | Number of conversions attributed to the ad |
+| `conversions_value` | FLOAT | Total value of conversions in the account currency |
+| `interactions` | INTEGER | Number of interactions with the ad |
+| `interaction_event_types` | STRING | Types of interactions that occurred |
+| `view_through_conversions` | INTEGER | Conversions that occurred after viewing but not clicking the ad |
+| `active_view_impressions` | INTEGER | Number of viewable impressions |
+| `active_view_measurability` | FLOAT | Percentage of impressions that were measurable for viewability |
+| `active_view_measurable_cost_micros` | INTEGER | Cost of measurable impressions in micros |
+| `active_view_measurable_impressions` | INTEGER | Number of impressions that were measurable for viewability |
+| `active_view_viewability` | FLOAT | Percentage of measurable impressions that were viewable |
+
+</details>
+
+### Age Range Stats
+
+Demographic performance metrics by age range targeting. Analyze campaign performance by age demographics to optimize targeting and budget allocation across different age groups.
+
+Table: `age_range_stats`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Report date for daily aggregated metrics |
+| `customer_id` (key) | STRING | Google Ads customer account ID |
+| `campaign_id` (key) | STRING | Unique identifier for the campaign |
+| `campaign_name` | STRING | Name of the campaign |
+| `ad_group_id` (key) | STRING | Unique identifier for the ad group |
+| `ad_group_name` | STRING | Name of the ad group |
+| `age_range_type` (key) | STRING | Age range type (AGE_RANGE_18_24, AGE_RANGE_25_34, AGE_RANGE_35_44, AGE_RANGE_45_54, AGE_RANGE_55_64, AGE_RANGE_65_UP, AGE_RANGE_UNDETERMINED) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Number of times the ad was shown |
+| `clicks` | INTEGER | Number of clicks on the ad |
+| `cost_micros` | STRING | Cost in micros (divide by 1,000,000 for currency) |
+| `conversions` | FLOAT | Number of conversions attributed to the ad |
+| `conversions_value` | FLOAT | Total value of conversions in the account currency |
+
+</details>
+
+### Asset Group Product Group View
+
+Performance Max asset group product targeting and performance. Analyze Performance Max campaign performance at the asset group product targeting level to optimize product listings and asset groups.
+
+Table: `asset_group_product_group_view`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Report date for daily aggregated metrics |
+| `customer_id` (key) | STRING | Google Ads customer account ID |
+| `campaign_id` (key) | STRING | Unique identifier for the campaign |
+| `campaign_name` | STRING | Name of the campaign |
+| `asset_group_id` (key) | STRING | Unique identifier for the asset group |
+| `asset_group_name` | STRING | Name of the asset group |
+| `asset_group_listing_group_filter_id` (key) | STRING | Unique identifier for the listing group filter |
+| `asset_group_listing_group_filter_type` | STRING | Listing group filter type (SUBDIVISION, UNIT_INCLUDED, UNIT_EXCLUDED) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Number of times the ad was shown |
+| `clicks` | INTEGER | Number of clicks on the ad |
+| `cost_micros` | STRING | Cost in micros (divide by 1,000,000 for currency) |
+| `conversions` | FLOAT | Number of conversions attributed to the ad |
+| `conversions_value` | FLOAT | Total value of conversions in the account currency |
+| `all_conversions` | FLOAT | All conversions including cross-device |
+| `all_conversions_value` | FLOAT | Value of all conversions including cross-device |
+
+</details>
+
+### Audience Stats
+
+Audience performance metrics with demographic targeting and user list analysis. Track daily performance metrics for audience segments including remarketing lists, custom audiences, user interests, and combined audiences. Enables analysis of audience targeting effectiveness, user list performance, engagement rates, and video metrics for display and video campaigns.
+
+Table: `audience_stats`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Report date for daily aggregated metrics |
+| `customer_id` (key) | STRING | Google Ads customer account ID |
+| `campaign_id` (key) | STRING | Unique identifier for the campaign |
+| `campaign_name` | STRING | Name of the campaign |
+| `ad_group_id` (key) | STRING | Unique identifier for the ad group |
+| `ad_group_name` | STRING | Name of the ad group |
+| `criterion_id` (key) | STRING | Unique identifier for the audience criterion |
+| `audience_display_name` | STRING | Display name of the audience |
+| `audience_type` | STRING | Type of audience criterion (USER_LIST, USER_INTEREST, CUSTOM_AUDIENCE, COMBINED_AUDIENCE) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Number of impressions |
+| `clicks` | INTEGER | Number of clicks |
+| `cost_micros` | STRING | Cost in micros (divide by 1,000,000 to get currency amount) |
+| `ctr` | FLOAT | Click-through rate (clicks / impressions) |
+| `average_cpc_micros` | STRING | Average cost per click in micros |
+| `average_cpm_micros` | STRING | Average cost per thousand impressions in micros |
+| `conversions` | FLOAT | Number of conversions |
+| `conversions_value` | FLOAT | Total value of conversions |
+| `cost_per_conversion_micros` | STRING | Cost per conversion in micros |
+| `conversions_from_interactions_rate` | FLOAT | Conversion rate from interactions (conversions / interactions) |
+| `interactions` | INTEGER | Number of interactions |
+| `interaction_rate` | FLOAT | Interaction rate |
+| `engagements` | INTEGER | Number of engagements for video and display campaigns |
+| `video_quartile_p25_rate` | FLOAT | Rate of viewers who watched 25% of the video |
+| `video_quartile_p50_rate` | FLOAT | Rate of viewers who watched 50% of the video |
+| `video_quartile_p75_rate` | FLOAT | Rate of viewers who watched 75% of the video |
+| `video_quartile_p100_rate` | FLOAT | Rate of viewers who watched 100% of the video |
+
+</details>
+
+### Campaign Conversions
+
+Campaign-level conversion data (actions, purchases, leads, etc.). Compare campaign results on specific conversion actions (purchases, lead generation, add to cart, etc.) using Google Ads platform attribution.
+
+Table: `campaign_conv`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Report date for daily aggregated metrics |
+| `customer_id` (key) | INTEGER | Google Ads customer account ID |
+| `customer_descriptive_name` | STRING | Descriptive name of the customer account |
+| `campaign_id` (key) | INTEGER | Unique identifier for the campaign |
+| `campaign_name` | STRING | Name of the campaign |
+| `conversion_action` (key) | STRING | Resource name of the conversion action |
+| `conversion_action_category` | STRING | Category of the conversion action |
+| `conversion_action_name` | STRING | Name of the conversion action |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `conversions` | FLOAT | Number of conversions attributed to the ad |
+| `conversions_value` | FLOAT | Total value of conversions in the account currency |
+| `all_conversions` | FLOAT | Total conversions including cross-device and other conversion types |
+| `all_conversions_value` | FLOAT | Total value of all conversions |
+| `view_through_conversions` | INTEGER | Conversions that occurred after viewing but not clicking the ad |
+
+</details>
+
+### Campaign Stats
+
+Campaign-level performance statistics by day. Analyze campaign delivery results (impressions, clicks, reach, spend). Compare versus last year and over time.
+
+Table: `campaign_stats`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Report date for daily aggregated metrics |
+| `customer_id` (key) | INTEGER | Google Ads customer account ID |
+| `customer_descriptive_name` | STRING | Descriptive name of the customer account |
+| `campaign_id` (key) | INTEGER | Unique identifier for the campaign |
+| `campaign_name` | STRING | Name of the campaign |
+| `device` (key) | STRING | Device type where the ad was shown |
+| `ad_network_type` (key) | STRING | Network type where the ad was served |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Number of times the ad was shown |
+| `clicks` | INTEGER | Number of clicks on the ad |
+| `cost_micros` | INTEGER | Cost in micros (divide by 1,000,000 for currency) |
+| `conversions` | FLOAT | Number of conversions attributed to the ad |
+| `conversions_value` | FLOAT | Total value of conversions in the account currency |
+| `interactions` | INTEGER | Number of interactions with the ad |
+| `interaction_event_types` | STRING | Types of interactions that occurred |
+| `view_through_conversions` | INTEGER | Conversions that occurred after viewing but not clicking the ad |
+| `active_view_impressions` | INTEGER | Number of viewable impressions |
+| `active_view_measurability` | FLOAT | Percentage of impressions that were measurable for viewability |
+| `active_view_measurable_cost_micros` | INTEGER | Cost of measurable impressions in micros |
+| `active_view_measurable_impressions` | INTEGER | Number of impressions that were measurable for viewability |
+| `active_view_viewability` | FLOAT | Percentage of measurable impressions that were viewable |
+| `search_impression_share` | FLOAT | Percentage of impressions received out of total eligible impressions on the Search Network |
+| `search_budget_lost_impression_share` | FLOAT | Percentage of impressions lost due to insufficient budget on the Search Network |
+| `search_rank_lost_impression_share` | FLOAT | Percentage of impressions lost due to low ad rank on the Search Network |
+
+</details>
+
+### Gender Stats
+
+Demographic performance metrics by gender targeting. Analyze campaign performance by gender demographics to optimize targeting and budget allocation across different gender groups.
+
+Table: `gender_stats`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Report date for daily aggregated metrics |
+| `customer_id` (key) | STRING | Google Ads customer account ID |
+| `campaign_id` (key) | STRING | Unique identifier for the campaign |
+| `campaign_name` | STRING | Name of the campaign |
+| `ad_group_id` (key) | STRING | Unique identifier for the ad group |
+| `ad_group_name` | STRING | Name of the ad group |
+| `gender_type` (key) | STRING | Gender type (MALE, FEMALE, UNDETERMINED) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Number of times the ad was shown |
+| `clicks` | INTEGER | Number of clicks on the ad |
+| `cost_micros` | STRING | Cost in micros (divide by 1,000,000 for currency) |
+| `conversions` | FLOAT | Number of conversions attributed to the ad |
+| `conversions_value` | FLOAT | Total value of conversions in the account currency |
+
+</details>
+
+### Keyword Stats
+
+Keyword performance metrics with Quality Score and search impression share analysis. Track daily performance metrics for search keywords including Quality Score components, bid amounts, position metrics, impression share, and conversion data. Enables optimization of keyword bidding strategy, quality improvement, and search visibility analysis.
+
+Table: `keyword_stats`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Report date for daily aggregated metrics |
+| `customer_id` (key) | STRING | Google Ads customer account ID |
+| `campaign_id` (key) | STRING | Unique identifier for the campaign |
+| `campaign_name` | STRING | Name of the campaign |
+| `ad_group_id` (key) | STRING | Unique identifier for the ad group |
+| `ad_group_name` | STRING | Name of the ad group |
+| `criterion_id` (key) | STRING | Unique identifier for the keyword criterion |
+| `keyword_text` | STRING | Text of the keyword |
+| `keyword_match_type` | STRING | Match type of the keyword (EXACT, PHRASE, BROAD) |
+| `keyword_status` | STRING | Status of the keyword (ENABLED, PAUSED, REMOVED) |
+| `quality_score` | INTEGER | Quality Score from 1 to 10 |
+| `creative_quality_score` | STRING | Ad quality component (BELOW_AVERAGE, AVERAGE, ABOVE_AVERAGE) |
+| `expected_ctr` | STRING | Expected click-through rate (BELOW_AVERAGE, AVERAGE, ABOVE_AVERAGE) |
+| `post_click_quality_score` | STRING | Post-click quality component (BELOW_AVERAGE, AVERAGE, ABOVE_AVERAGE) |
+| `cpc_bid_micros` | STRING | Maximum CPC bid amount in micros |
+| `effective_cpc_bid_micros` | STRING | Effective CPC bid amount in micros after bid modifiers |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Number of impressions |
+| `clicks` | INTEGER | Number of clicks |
+| `cost_micros` | STRING | Cost in micros (divide by 1,000,000 to get currency amount) |
+| `ctr` | FLOAT | Click-through rate (clicks / impressions) |
+| `average_cpc_micros` | STRING | Average cost per click in micros |
+| `average_cpm_micros` | STRING | Average cost per thousand impressions in micros |
+| `conversions` | FLOAT | Number of conversions |
+| `conversions_value` | FLOAT | Total value of conversions |
+| `cost_per_conversion_micros` | STRING | Cost per conversion in micros |
+| `conversions_from_interactions_rate` | FLOAT | Conversion rate from interactions (conversions / interactions) |
+| `all_conversions` | FLOAT | All conversions including cross-device |
+| `all_conversions_value` | FLOAT | Value of all conversions including cross-device |
+| `search_impression_share` | FLOAT | Percentage of impressions received out of total eligible |
+| `search_top_impression_share` | FLOAT | Percentage of impressions shown at top of search results |
+| `search_absolute_top_impression_share` | FLOAT | Percentage of impressions shown in first position |
+| `search_rank_lost_impression_share` | FLOAT | Percentage of impressions lost due to low ad rank |
+| `top_impression_percentage` | FLOAT | Percentage of impressions at top of search results |
+| `absolute_top_impression_percentage` | FLOAT | Percentage of impressions in first absolute position |
+| `interactions` | INTEGER | Number of interactions |
+| `interaction_rate` | FLOAT | Interaction rate |
+
+</details>
+
+### Landing Page View
+
+Landing page performance metrics with page speed and mobile-friendliness analysis. Analyze landing page performance including speed scores and mobile-friendliness to optimize user experience and conversion rates.
+
+Table: `landing_page_view`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Report date for daily aggregated metrics |
+| `customer_id` (key) | STRING | Google Ads customer account ID |
+| `campaign_id` (key) | STRING | Unique identifier for the campaign |
+| `campaign_name` | STRING | Name of the campaign |
+| `campaign_advertising_channel_type` | STRING | Campaign channel type (SEARCH, DISPLAY, SHOPPING, etc.) |
+| `ad_group_id` (key) | STRING | Unique identifier for the ad group |
+| `ad_group_name` | STRING | Name of the ad group |
+| `unexpanded_final_url` (key) | STRING | Landing page URL without value track parameter expansion |
+| `device` (key) | STRING | Device type where the ad was shown (MOBILE, DESKTOP, TABLET, UNKNOWN) |
+| `ad_network_type` (key) | STRING | Network type where the ad was served (SEARCH, DISPLAY, etc.) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Number of times the ad was shown |
+| `clicks` | INTEGER | Number of clicks on the ad |
+| `cost_micros` | STRING | Cost in micros (divide by 1,000,000 for currency) |
+| `conversions` | FLOAT | Number of conversions attributed to the ad |
+| `conversions_value` | FLOAT | Total value of conversions in the account currency |
+| `all_conversions` | FLOAT | All conversions including cross-device conversions |
+| `all_conversions_value` | FLOAT | Value of all conversions including cross-device |
+| `speed_score` | INTEGER | Mobile speed score from 1-100 based on page load time |
+| `mobile_friendly_clicks_percentage` | FLOAT | Percentage of clicks on mobile-friendly landing pages |
+| `valid_accelerated_mobile_pages_clicks_percentage` | FLOAT | Percentage of clicks on valid AMP (Accelerated Mobile Pages) |
+
+</details>
+
+### Product Group View
+
+Product group targeting and performance for shopping campaigns. Analyze shopping campaign performance at the product group level to optimize product listing groups and bidding strategies.
+
+Table: `product_group_view`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Report date for daily aggregated metrics |
+| `customer_id` (key) | STRING | Google Ads customer account ID |
+| `campaign_id` (key) | STRING | Unique identifier for the campaign |
+| `campaign_name` | STRING | Name of the campaign |
+| `ad_group_id` (key) | STRING | Unique identifier for the ad group |
+| `ad_group_name` | STRING | Name of the ad group |
+| `criterion_id` (key) | STRING | Product group criterion ID |
+| `listing_group_type` | STRING | Listing group type (SUBDIVISION or UNIT) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Number of times the ad was shown |
+| `clicks` | INTEGER | Number of clicks on the ad |
+| `cost_micros` | STRING | Cost in micros (divide by 1,000,000 for currency) |
+| `conversions` | FLOAT | Number of conversions attributed to the ad |
+| `conversions_value` | FLOAT | Total value of conversions in the account currency |
+| `all_conversions` | FLOAT | All conversions including cross-device |
+| `all_conversions_value` | FLOAT | Value of all conversions including cross-device |
+| `ctr` | FLOAT | Click-through rate (clicks / impressions) |
+| `average_cpc` | STRING | Average cost per click in micros |
+
+</details>
+
+### Search Term Stats
+
+Search term performance metrics. Track actual user search queries that triggered ads with match type and position metrics.
+
+Table: `search_term_stats`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Date of the search term activity |
+| `customer_id` (key) | STRING | Customer account ID |
+| `campaign_id` (key) | STRING | Campaign ID |
+| `ad_group_id` (key) | STRING | Ad group ID |
+| `resource_name` (key) | STRING | Resource name of the search term view |
+| `search_term` (key) | STRING | Actual user search query that triggered the ad |
+| `search_term_match_type` | STRING | Match type of the keyword that was matched to the search term (BROAD, EXACT, PHRASE) |
+| `status` | STRING | Status of the search term (ADDED, EXCLUDED, NONE) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Number of impressions |
+| `clicks` | INTEGER | Number of clicks |
+| `cost_micros` | STRING | Cost in micros (1 million micros = 1 currency unit) |
+| `conversions` | FLOAT | Number of conversions |
+| `ctr` | FLOAT | Click-through rate (clicks / impressions) |
+| `average_cpc` | STRING | Average cost per click in micros |
+| `conversions_from_interactions_rate` | FLOAT | Conversion rate from ad interactions (conversions / interactions) |
+| `conversions_from_interactions_value_per_interaction` | FLOAT | Average conversion value per interaction |
+| `absolute_top_impression_percentage` | FLOAT | Percentage of impressions shown in the absolute top location |
+| `top_impression_percentage` | FLOAT | Percentage of impressions shown anywhere above organic search results |
+| `view_through_conversions` | INTEGER | View-through conversions (impressions that later converted without click) |
+
+</details>
+
+### Shopping Performance View
+
+Daily Google Ads performance by campaign, ad group, product (item_id) and device. Only campaigns serving Merchant Center products through ad groups are included (e.g. Shopping, Demand Gen). Performance Max campaigns are excluded by nature (no ad groups): use the campaign-level shopping performance prebuild for total product-level spend including PMax. Campaigns without Merchant Center products (Search, standard Display) never appear in this view. Analyze shopping campaign performance at product level to optimize product listings, bids, and inventory allocation.
+
+Table: `shopping_performance_view`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Report date for daily aggregated metrics |
+| `customer_id` (key) | STRING | Google Ads customer account ID |
+| `campaign_id` (key) | STRING | Unique identifier for the campaign |
+| `campaign_name` | STRING | Name of the campaign |
+| `ad_group_id` (key) | STRING | Unique identifier for the ad group |
+| `ad_group_name` | STRING | Name of the ad group |
+| `product_item_id` (key) | STRING | Product item ID from Merchant Center |
+| `product_title` (key) | STRING | Product title from Merchant Center |
+| `product_brand` | STRING | Product brand from Merchant Center |
+| `product_category_level1` | STRING | Product category level 1 (top-level) |
+| `product_category_level2` | STRING | Product category level 2 |
+| `product_category_level3` | STRING | Product category level 3 |
+| `product_type_l1` | STRING | Product type level 1 (merchant-defined) |
+| `product_type_l2` | STRING | Product type level 2 (merchant-defined) |
+| `product_channel` (key) | STRING | Product channel (ONLINE, LOCAL) |
+| `product_condition` (key) | STRING | Product condition (NEW, REFURBISHED, USED) |
+| `device` (key) | STRING | Device type where the ad was shown |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Number of times the ad was shown |
+| `clicks` | INTEGER | Number of clicks on the ad |
+| `cost_micros` | STRING | Cost in micros (divide by 1,000,000 for currency) |
+| `conversions` | FLOAT | Number of conversions attributed to the ad |
+| `conversions_value` | FLOAT | Total value of conversions in the account currency |
+| `all_conversions` | FLOAT | All conversions including cross-device |
+| `all_conversions_value` | FLOAT | Value of all conversions including cross-device |
+| `ctr` | FLOAT | Click-through rate (clicks / impressions) |
+| `average_cpc` | STRING | Average cost per click in micros |
+
+</details>
+
+### Shopping Performance View by Campaign
+
+Daily Google Ads performance by campaign and product (item_id), covering all campaign types including Performance Max (no ad group level). Use this table alone for product-level spend analysis. Do NOT sum it with shopping_performance_view: Shopping and Demand Gen rows exist in both tables and would be double counted. To get ad group detail plus PMax, UNION ALL shopping_performance_view with the rows of this table where campaign_advertising_channel_type = 'PERFORMANCE_MAX'. Analyze product-level spend, conversions and revenue across Shopping, Performance Max and Demand Gen campaigns, to join with e-commerce sales and margin by item_id.
+
+Table: `shopping_performance_view_campaign`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Report date for daily aggregated metrics |
+| `customer_id` (key) | STRING | Google Ads customer account ID |
+| `campaign_id` (key) | STRING | Unique identifier for the campaign |
+| `campaign_name` | STRING | Name of the campaign |
+| `campaign_advertising_channel_type` | STRING | Campaign type (SHOPPING, PERFORMANCE_MAX, DEMAND_GEN...) |
+| `product_item_id` (key) | STRING | Product item ID from Merchant Center |
+| `product_title` (key) | STRING | Product title from Merchant Center |
+| `product_brand` | STRING | Product brand from Merchant Center |
+| `product_category_level1` | STRING | Product category level 1 (top-level) |
+| `product_category_level2` | STRING | Product category level 2 |
+| `product_category_level3` | STRING | Product category level 3 |
+| `product_type_l1` | STRING | Product type level 1 (merchant-defined) |
+| `product_type_l2` | STRING | Product type level 2 (merchant-defined) |
+| `product_custom_attribute0` | STRING | Custom attribute 0 of the product (Merchant Center custom_label_0) |
+| `product_custom_attribute1` | STRING | Custom attribute 1 of the product (Merchant Center custom_label_1) |
+| `product_custom_attribute2` | STRING | Custom attribute 2 of the product (Merchant Center custom_label_2) |
+| `product_custom_attribute3` | STRING | Custom attribute 3 of the product (Merchant Center custom_label_3) |
+| `product_custom_attribute4` | STRING | Custom attribute 4 of the product (Merchant Center custom_label_4) |
+| `product_channel` (key) | STRING | Product channel (ONLINE, LOCAL) |
+| `product_condition` (key) | STRING | Product condition (NEW, REFURBISHED, USED) |
+| `device` (key) | STRING | Device type where the ad was shown |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Number of times the ad was shown |
+| `clicks` | INTEGER | Number of clicks on the ad |
+| `cost_micros` | INTEGER | Cost in micros (divide by 1,000,000 for currency) |
+| `conversions` | FLOAT | Number of conversions attributed to the ad |
+| `conversions_value` | FLOAT | Total value of conversions in the account currency |
+| `all_conversions` | FLOAT | All conversions including cross-device |
+| `all_conversions_value` | FLOAT | Value of all conversions including cross-device |
+| `ctr` | FLOAT | Click-through rate (clicks / impressions) |
+| `average_cpc` | FLOAT | Average cost per click in micros |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Data Model
 
@@ -839,4 +1734,3 @@ Once all fields are correctly mapped, click **Save** to create the custom report
 Contact QUANTI support at [support@quanti.io](mailto:support@quanti.io) or consult our comprehensive documentation at [https://docs.quanti.io](https://docs.quanti.io/)
 
 </details>
-

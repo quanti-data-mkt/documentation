@@ -71,49 +71,25 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Campaign Reports
-
-Daily performance, one row per campaign per day.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `campaign_id` | INTEGER | Unique identifier for the campaign (primary key) |
-| `campaign_name` | STRING | Name of the campaign |
-| `status` | STRING | Campaign serving status (ENABLED, PAUSED, DELETED) |
-| `adam_id` | INTEGER | App Store application ID linked to the campaign |
-| `currency` | STRING | Currency code for spend and cost metrics (e.g. USD) |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `impressions` | INTEGER | Number of ad impressions |
-| `taps` | INTEGER | Number of taps on the ad |
-| `installs` | INTEGER | Total number of app installs |
-| `new_downloads` | INTEGER | Number of first-time app downloads |
-| `redownloads` | INTEGER | Number of app re-downloads |
-| `lat_on_installs` | INTEGER | Installs from users with Limit Ad Tracking (LAT) enabled |
-| `lat_off_installs` | INTEGER | Installs from users with Limit Ad Tracking (LAT) disabled |
-| `ttr` | FLOAT | Tap-through rate (taps divided by impressions) |
-| `conversion_rate` | FLOAT | Conversion rate (installs divided by taps) |
-| `local_spend` | FLOAT | Total spend in the account local currency |
-| `avg_cpa` | FLOAT | Average cost per acquisition in account currency |
-| `avg_cpt` | FLOAT | Average cost per tap in account currency |
-| `avg_cpm` | FLOAT | Average cost per thousand impressions in account currency |
+This connector comes with 3 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
 ### Ad Group Reports
 
-Daily performance, one row per ad group per day.
+Daily ad group performance metrics from Apple Search Ads.
+
+Table: `adgroup_reports`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `adgroup_id` | INTEGER | Unique identifier for the ad group (primary key) |
+| `adgroup_id` (key) | INTEGER | Unique identifier for the ad group |
 | `adgroup_name` | STRING | Name of the ad group |
 | `campaign_id` | INTEGER | Unique identifier for the parent campaign |
 | `status` | STRING | Ad group serving status (ENABLED, PAUSED, DELETED) |
@@ -137,15 +113,61 @@ Daily performance, one row per ad group per day.
 | `avg_cpt` | FLOAT | Average cost per tap in account currency |
 | `avg_cpm` | FLOAT | Average cost per thousand impressions in account currency |
 
-### Keyword Reports
+</details>
 
-Daily performance, one row per keyword per day.
+### Campaign Reports
+
+Daily campaign performance metrics from Apple Search Ads.
+
+Table: `campaign_reports`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `keyword_id` | INTEGER | Unique identifier for the keyword (primary key) |
+| `campaign_id` (key) | INTEGER | Unique identifier for the campaign |
+| `campaign_name` | STRING | Name of the campaign |
+| `status` | STRING | Campaign serving status (ENABLED, PAUSED, DELETED) |
+| `adam_id` | INTEGER | App Store application ID linked to the campaign |
+| `currency` | STRING | Currency code for spend and cost metrics (e.g. USD) |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Number of ad impressions |
+| `taps` | INTEGER | Number of taps on the ad |
+| `installs` | INTEGER | Total number of app installs |
+| `new_downloads` | INTEGER | Number of first-time app downloads |
+| `redownloads` | INTEGER | Number of app re-downloads |
+| `lat_on_installs` | INTEGER | Installs from users with Limit Ad Tracking (LAT) enabled |
+| `lat_off_installs` | INTEGER | Installs from users with Limit Ad Tracking (LAT) disabled |
+| `ttr` | FLOAT | Tap-through rate (taps divided by impressions) |
+| `conversion_rate` | FLOAT | Conversion rate (installs divided by taps) |
+| `local_spend` | FLOAT | Total spend in the account local currency |
+| `avg_cpa` | FLOAT | Average cost per acquisition in account currency |
+| `avg_cpt` | FLOAT | Average cost per tap in account currency |
+| `avg_cpm` | FLOAT | Average cost per thousand impressions in account currency |
+
+</details>
+
+### Keyword Reports
+
+Daily keyword performance metrics from Apple Search Ads.
+
+Table: `keyword_reports`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `keyword_id` (key) | INTEGER | Unique identifier for the keyword |
 | `keyword` | STRING | Keyword text used for targeting |
 | `match_type` | STRING | Keyword match type (BROAD or EXACT) |
 | `status` | STRING | Keyword serving status (ACTIVE, PAUSED, DELETED) |
@@ -169,7 +191,9 @@ Daily performance, one row per keyword per day.
 | `avg_cpa` | FLOAT | Average cost per acquisition for this keyword in account currency |
 | `avg_cpt` | FLOAT | Average cost per tap for this keyword in account currency |
 
-***
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

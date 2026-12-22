@@ -60,31 +60,52 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
+
+This connector comes with 2 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
 ### Bases
 
-One row per Airtable base accessible with the token.
+Dimension table listing all Airtable bases accessible by the authenticated token.
+
+Table: `bases`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Unique base identifier (appXXXXXXXX) (primary key) |
+| `id` (key) | STRING | Unique base identifier (appXXXXXXXX) |
 | `name` | STRING | Base name |
 | `permission_level` | STRING | Permission level for the authenticated user (none, read, comment, edit, create) |
 
+</details>
+
 ### Tables
 
-One row per table across all accessible bases.
+Dimension table listing all tables across all accessible Airtable bases, including field count and view count.
+
+Table: `tables`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Unique table identifier (tblXXXXXXXX) (primary key) |
-| `base_id` | STRING | Parent base identifier (appXXXXXXXX) (primary key) |
+| `id` (key) | STRING | Unique table identifier (tblXXXXXXXX) |
+| `base_id` (key) | STRING | Parent base identifier (appXXXXXXXX) |
 | `name` | STRING | Table name |
 | `description` | STRING | Table description |
 | `primary_field_id` | STRING | Primary field identifier for this table |
 
-***
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

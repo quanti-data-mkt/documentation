@@ -72,15 +72,51 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Candidates
+This connector comes with 4 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-One row per candidate, with contact details and metadata.
+### Applications
+
+Full list of job applications with stage, status and sourcing information.
+
+Table: `applications`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Candidate unique identifier (primary key) |
+| `id` (key) | STRING | Application unique identifier |
+| `candidate_id` | STRING | Candidate ID associated with this application |
+| `job_id` | STRING | Job ID this application belongs to |
+| `interview_stage_id` | STRING | Current interview stage ID |
+| `status` | STRING | Application status (Active, Hired, Archived, Lead) |
+| `source_id` | STRING | Sourcing channel ID |
+| `source_label` | STRING | Sourcing channel label (e.g. LinkedIn, Referral) |
+| `credited_to_user_id` | STRING | ID of the user credited for sourcing this application |
+| `created_at` | TIMESTAMP | Timestamp when the application was created |
+| `updated_at` | TIMESTAMP | Timestamp when the application was last updated |
+
+</details>
+
+### Candidates
+
+Full list of candidates with contact details and metadata.
+
+Table: `candidates`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Candidate unique identifier |
 | `name` | STRING | Full name of the candidate |
 | `primary_email` | STRING | Primary email address value |
 | `primary_email_type` | STRING | Primary email address type (Work, Personal, etc.) |
@@ -96,47 +132,22 @@ One row per candidate, with contact details and metadata.
 | `created_at` | TIMESTAMP | Timestamp when the candidate record was created |
 | `updated_at` | TIMESTAMP | Timestamp when the candidate record was last updated |
 
-### Applications
-
-One row per job application, with its stage, status and source.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Application unique identifier (primary key) |
-| `candidate_id` | STRING | Candidate ID associated with this application |
-| `job_id` | STRING | Job ID this application belongs to |
-| `interview_stage_id` | STRING | Current interview stage ID |
-| `status` | STRING | Application status (Active, Hired, Archived, Lead) |
-| `source_id` | STRING | Sourcing channel ID |
-| `source_label` | STRING | Sourcing channel label (e.g. LinkedIn, Referral) |
-| `credited_to_user_id` | STRING | ID of the user credited for sourcing this application |
-| `created_at` | TIMESTAMP | Timestamp when the application was created |
-| `updated_at` | TIMESTAMP | Timestamp when the application was last updated |
-
-### Jobs
-
-One row per job, with its status, department and location.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Job unique identifier (primary key) |
-| `title` | STRING | Job title |
-| `status` | STRING | Job status (Draft, Open, Closed, Archived) |
-| `employment_type` | STRING | Employment type (FullTime, PartTime, Intern, Contract, Temporary) |
-| `department_id` | STRING | Department ID this job belongs to |
-| `location_ids` | STRING | Location IDs for this job as JSON array |
-| `interview_plan_id` | STRING | Interview plan ID assigned to this job |
-| `requisition_id` | STRING | Requisition ID for this job (if configured) |
-| `created_at` | TIMESTAMP | Timestamp when the job was created |
-| `updated_at` | TIMESTAMP | Timestamp when the job was last updated |
+</details>
 
 ### Job Postings
 
-One row per job posting, published or not.
+Published and unpublished job postings with workplace type and application URLs.
+
+Table: `job_postings`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Job posting unique identifier (primary key) |
+| `id` (key) | STRING | Job posting unique identifier |
 | `job_id` | STRING | Job ID this posting belongs to |
 | `title` | STRING | Job posting title |
 | `status` | STRING | Posting status (Published, Unpublished) |
@@ -148,7 +159,35 @@ One row per job posting, published or not.
 | `apply_url` | STRING | URL to apply for this job posting |
 | `job_url` | STRING | URL of the job posting page |
 
-***
+</details>
+
+### Jobs
+
+Full list of jobs with their status, department and location.
+
+Table: `jobs`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Job unique identifier |
+| `title` | STRING | Job title |
+| `status` | STRING | Job status (Draft, Open, Closed, Archived) |
+| `employment_type` | STRING | Employment type (FullTime, PartTime, Intern, Contract, Temporary) |
+| `department_id` | STRING | Department ID this job belongs to |
+| `location_ids` | STRING | Location IDs for this job as JSON array |
+| `interview_plan_id` | STRING | Interview plan ID assigned to this job |
+| `requisition_id` | STRING | Requisition ID for this job (if configured) |
+| `created_at` | TIMESTAMP | Timestamp when the job was created |
+| `updated_at` | TIMESTAMP | Timestamp when the job was last updated |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

@@ -1,0 +1,68 @@
+---
+title: "Store: a managed data warehouse, or your own BigQuery, Snowflake or ClickHouse"
+description: "Store your marketing data in a BigQuery data warehouse that QUANTI: runs for you, or in your own BigQuery, Snowflake or ClickHouse."
+sidebar:
+  label: "Store"
+tableOfContents: false
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+import QCard from '../../../components/QCard.astro';
+import QGrid from '../../../components/QGrid.astro';
+import ThemedImage from '../../../components/ThemedImage.astro';
+
+<img class="q-product-icon" src="/learn/assets/en/product-store.svg" alt="Store" />
+
+Store is where your data lives: in a BigQuery warehouse that QUANTI: runs for you, or in your own BigQuery, Snowflake or ClickHouse, where you keep your data, your warehouse and your bill.
+
+<ThemedImage light="/learn/assets/en/store-overview.svg" dark="/learn/assets/en/store-overview_dark.svg" alt="Connect and Track write into your data warehouse, which QUANTI: runs for you or which is your own BigQuery, Snowflake or ClickHouse. Activate and Ask AI read it." />
+
+## Two ways to store
+
+<div class="q-columns">
+<div>
+
+### A warehouse we run for you
+
+QUANTI: provisions and manages a Google BigQuery data warehouse on your behalf. No GCP account and no infrastructure setup on your side.
+
+Managed BigQuery is available on all plans. Storage and compute capacity vary by plan.
+
+<LinkButton href="/learn/store/managed-bigquery" variant="secondary">Managed BigQuery</LinkButton>
+
+</div>
+
+<div>
+
+### Your own warehouse
+
+QUANTI: loads your data into your own BigQuery project, Snowflake account or ClickHouse database. You keep your data, your warehouse and your bill.
+
+You provide the place where the data lands and give QUANTI: access to it. QUANTI: then creates one dataset (BigQuery) or one schema (Snowflake) per data source.
+
+<LinkButton href="/learn/store/byod-bigquery" variant="secondary">BigQuery</LinkButton> <LinkButton href="/learn/store/byod-snowflake" variant="secondary">Snowflake</LinkButton> <LinkButton href="/learn/store/byod-clickhouse" variant="secondary">ClickHouse</LinkButton>
+
+</div>
+</div>
+
+:::note
+**ClickHouse is available on the Enterprise plan only.** Managed BigQuery and your own BigQuery are available on all plans.
+:::
+
+## Go further
+
+<QGrid cols={2}>
+<QCard title="Know what QUANTI: can do in your Snowflake account" description="What the setup script grants, how to share your own tables, how to cut access, and what it costs." href="/learn/store/byod-snowflake/byod-snowflake-security" cover="/learn/assets/en/feature_snowflake_security.svg" />
+<QCard title="Give QUANTI: access to your GCP project" description="How to give rights to a service account in Google Cloud Platform." href="/learn/store/byod-bigquery/bigquery" cover="/learn/assets/en/feature_configure_gcp.svg" />
+</QGrid>
+
+## Documentation
+
+<QGrid cols={2}>
+<QCard title="Managed BigQuery" description="QUANTI: provisions and runs a BigQuery warehouse for you. No GCP setup on your side." href="/learn/store/managed-bigquery" icon="/learn/assets/en/destination-managed-bigquery.svg" />
+<QCard title="BigQuery" description="Load your data into your own Google BigQuery project." href="/learn/store/byod-bigquery" icon="/learn/assets/en/destination-bigquery.svg" />
+<QCard title="Snowflake" description="Load your data into your own Snowflake account." href="/learn/store/byod-snowflake" icon="/learn/assets/en/destination-snowflake.svg" />
+<QCard title="ClickHouse" description="Load your data into your own ClickHouse database." href="/learn/store/byod-clickhouse" icon="/learn/assets/en/destination-clickhouse.svg" />
+</QGrid>
+
+<LinkButton href="https://www.quanti.io/contact" variant="primary">Book a demo</LinkButton>

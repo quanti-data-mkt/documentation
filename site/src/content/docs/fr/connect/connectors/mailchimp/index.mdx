@@ -1,0 +1,100 @@
+---
+title: "Mailchimp"
+description: "Connectez Mailchimp à QUANTI: en suivant notre guide de configuration."
+sidebar:
+  label: "Mailchimp"
+---
+
+
+
+<a href="https://dbdiagram.io/e/684ae5df1dff20a534caede9/684ae84a1dff20a534cb4a46" class="button primary" data-icon="table-tree">Pre-built reports et définitions  </a>
+
+***
+
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">5</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Tables de dimensions</p><ul><li><a href="#campaigns-history">Campaigns history</a> <code>campaigns_history</code></li><li><a href="#lists-history">Lists history</a> <code>lists_history</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Tables de faits</p><ul><li><a href="#campaign-recipient-activity">Campaign recipient activity</a> <code>campaigns_recipient_activity</code></li><li><a href="#campaign-recipient-history">Campaign recipient history</a> <code>campaigns_recipient_history</code></li><li><a href="#members-history">Members history</a> <code>members_history</code></li></ul></div>
+</div>
+</div>
+
+## Prérequis
+
+La connexion de Mailchimp à QUANTI: nécessite l'accès à un compte [Mailchimp](https://login.mailchimp.com/?locale=en).
+
+***
+
+## Instructions de configuration
+
+* Autorisez votre compte : connectez votre compte Mailchimp pour permettre à QUANTI: d'accéder à vos données
+* Informations du connecteur
+  1. Connector Name : donnez un nom à votre connecteur. Il doit être unique.
+  2. Dataset ID : définissez l'identifiant du dataset. Il ne doit pas encore exister, car il sera créé et les données y seront envoyées.
+* Sélectionnez les requêtes : vous pouvez sélectionner les requêtes prédéfinies que vous souhaitez synchroniser.
+
+***
+
+
+## Pre-built reports
+
+Ce connecteur propose 5 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
+
+## Tables de dimensions
+
+### Campaigns history
+
+Table contenant la configuration complète et les métadonnées de toutes les campagnes e-mail (newsletters, promotions, tests A/B, RSS). Stocke des attributs tels que le type de campagne, les paramètres d'envoi, les options de suivi, les réglages de personnalisation et les résultats des tests multivariés.
+
+Table: `campaigns_history`
+
+<details open>
+<summary>Colonnes</summary>
+
+</details>
+
+### Lists history
+
+Contient l'historique des listes/audiences e-mail : coordonnées, paramètres par défaut des campagnes et paramètres d'abonnement.
+
+Table: `lists_history`
+
+<details open>
+<summary>Colonnes</summary>
+
+</details>
+
+## Tables de faits
+
+### Campaign recipient activity
+
+Enregistre les actions des destinataires sur les campagnes e-mail, dont ouvertures, clics et rebonds, avec horodatages et adresses IP.
+
+Table: `campaigns_recipient_activity`
+
+<details open>
+<summary>Colonnes</summary>
+
+</details>
+
+### Campaign recipient history
+
+Liste les destinataires ciblés par chaque campagne avec leurs associations de campagne, de membre et de liste.
+
+Table: `campaigns_recipient_history`
+
+<details open>
+<summary>Colonnes</summary>
+
+</details>
+
+### Members history
+
+Suit le détail des abonnés et leurs listes, dont l'e-mail, la localisation, le statut d'abonnement et les métriques d'engagement.
+
+Table: `members_history`
+
+<details open>
+<summary>Colonnes</summary>
+
+</details>

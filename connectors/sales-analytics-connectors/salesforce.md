@@ -206,7 +206,10 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
+
+This connector comes with 24 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
 {% hint style="info" %}
 Most reports reload every record at each sync and keep only the current state of each record. **Tasks** and **Events** keep one row per version of a record: keep the latest row per `id`. **Opportunity history**, **Opportunity field history** and **Lead history** keep one row per change.
@@ -216,17 +219,22 @@ Most reports reload every record at each sync and keep only the current state of
 Some reports depend on a Salesforce feature: **Products** (opportunity products, products), **Orders** (orders, order products), **field history tracking** (opportunity field history, lead history), **Customizable Campaign Influence** (campaign influence) and **Collaborative Forecasts with quotas** (quotas). When the feature isn't enabled in your org, the report stays empty and the sync doesn't fail.
 {% endhint %}
 
-### CRM records
+## Dimension tables
 
-#### Accounts
+### Accounts
 
-Companies and organizations: industry, size, revenue and owner. Table `account`.
+Companies and organizations: industry, size, revenue and owner.
 
-**Dimensions**
+Table: `account`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Account ID |
+| `id` (key) | STRING | Account ID |
 | `name` | STRING | Account name |
 | `type` | STRING | Account type (customer, partner…) |
 | `industry` | STRING | Industry |
@@ -242,19 +250,132 @@ Companies and organizations: industry, size, revenue and owner. Table `account`.
 | `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
 | `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
 
-**Metrics**
+#### Metrics
 
 | Column | Type | Description |
 |---|---|---|
 | `annual_revenue` | FLOAT | Estimated annual revenue |
 
-#### Contacts
+</details>
 
-People linked to accounts: identity, contact details and lead source. Table `contact`.
+### Campaign influence
+
+Campaigns credited on each opportunity, with their share of revenue (requires Customizable Campaign Influence).
+
+Table: `campaign_influence`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Contact ID |
+| `id` (key) | STRING | Campaign influence ID (primary key) |
+| `campaign_id` | STRING | ID of the campaign |
+| `opportunity_id` | STRING | ID of the opportunity |
+| `contact_id` | STRING | ID of the contact |
+| `model_id` | STRING | ID of the attribution model |
+| `influence` | FLOAT | Influence percentage |
+| `created_date` | TIMESTAMP | Creation date and time |
+| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
+| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `revenue_share` | FLOAT | Share of the opportunity amount credited to the campaign |
+
+</details>
+
+### Campaign members
+
+Leads and contacts linked to a campaign, with their response status.
+
+Table: `campaign_member`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Campaign member ID (primary key) |
+| `campaign_id` | STRING | ID of the campaign |
+| `lead_id` | STRING | ID of the lead, if the member is a lead |
+| `contact_id` | STRING | ID of the contact, if the member is a contact |
+| `lead_or_contact_id` | STRING | ID of the lead or contact |
+| `status` | STRING | Member status |
+| `has_responded` | BOOLEAN | Whether the member responded |
+| `first_responded_date` | DATE | Date of the first response |
+| `created_date` | TIMESTAMP | Creation date and time |
+| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
+| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
+
+</details>
+
+### Campaigns
+
+Marketing campaigns: type, status, dates, budget, cost and results.
+
+Table: `campaign`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Campaign ID (primary key) |
+| `name` | STRING | Campaign name |
+| `parent_id` | STRING | ID of the parent campaign |
+| `type` | STRING | Campaign type |
+| `status` | STRING | Campaign status |
+| `start_date` | DATE | Start date |
+| `end_date` | DATE | End date |
+| `is_active` | BOOLEAN | Whether the campaign is active |
+| `expected_response` | FLOAT | Expected response rate (percent) |
+| `owner_id` | STRING | ID of the user who owns the record |
+| `created_date` | TIMESTAMP | Creation date and time |
+| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
+| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `budgeted_cost` | FLOAT | Budgeted cost |
+| `actual_cost` | FLOAT | Actual cost |
+| `expected_revenue` | FLOAT | Expected revenue |
+| `number_sent` | FLOAT | Number of people targeted |
+| `number_of_leads` | INTEGER | Number of leads |
+| `number_of_converted_leads` | INTEGER | Number of converted leads |
+| `number_of_contacts` | INTEGER | Number of contacts |
+| `number_of_responses` | INTEGER | Number of responses |
+| `number_of_opportunities` | INTEGER | Number of opportunities |
+| `number_of_won_opportunities` | INTEGER | Number of won opportunities |
+| `amount_all_opportunities` | FLOAT | Amount of all opportunities |
+| `amount_won_opportunities` | FLOAT | Amount of won opportunities |
+
+</details>
+
+### Contacts
+
+People linked to accounts: identity, contact details and lead source.
+
+Table: `contact`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Contact ID |
 | `account_id` | STRING | ID of the related account |
 | `first_name` | STRING | First name |
 | `last_name` | STRING | Last name |
@@ -270,13 +391,73 @@ People linked to accounts: identity, contact details and lead source. Table `con
 | `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
 | `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
 
-#### Leads
+</details>
 
-Prospects not yet converted: status, source and conversion links. Table `lead`.
+### Fiscal periods
+
+Fiscal years, quarters and months of the org.
+
+Table: `period`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Lead ID |
+| `id` (key) | STRING | Period ID (primary key) |
+| `fiscal_year_settings_id` | STRING | ID of the fiscal year |
+| `type` | STRING | Period type (year, quarter, month…) |
+| `start_date` | DATE | Start date |
+| `end_date` | DATE | End date |
+| `number` | INTEGER | Period number within its parent |
+| `period_label` | STRING | Period label |
+| `quarter_label` | STRING | Quarter label |
+| `is_forecast_period` | BOOLEAN | Whether the period is used for forecasts |
+| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
+
+</details>
+
+### Lead statuses
+
+Lead statuses of the org: order and whether they mean converted.
+
+Table: `lead_status`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Lead status ID (primary key) |
+| `api_name` | STRING | Status value, as stored in lead.status |
+| `master_label` | STRING | Status label |
+| `sort_order` | INTEGER | Position in the lead process |
+| `is_default` | BOOLEAN | Whether this is the default status |
+| `is_converted` | BOOLEAN | Whether the status means converted |
+| `created_date` | TIMESTAMP | Creation date and time |
+| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
+| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
+
+</details>
+
+### Leads
+
+Prospects not yet converted: status, source and conversion links.
+
+Table: `lead`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Lead ID |
 | `first_name` | STRING | First name |
 | `last_name` | STRING | Last name |
 | `name` | STRING | Full name |
@@ -298,15 +479,22 @@ Prospects not yet converted: status, source and conversion links. Table `lead`.
 | `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
 | `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
 
-#### Opportunities
+</details>
 
-Sales pipeline: stage, amount, probability and close date. Table `opportunity`.
+### Opportunities
 
-**Dimensions**
+Sales pipeline: stage, amount, probability and close date.
+
+Table: `opportunity`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Opportunity ID |
+| `id` (key) | STRING | Opportunity ID |
 | `account_id` | STRING | ID of the related account |
 | `name` | STRING | Opportunity name |
 | `stage_name` | STRING | Sales stage |
@@ -323,19 +511,294 @@ Sales pipeline: stage, amount, probability and close date. Table `opportunity`.
 | `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
 | `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
 
-**Metrics**
+#### Metrics
 
 | Column | Type | Description |
 |---|---|---|
 | `amount` | FLOAT | Estimated total amount |
 
-#### Users
+</details>
 
-Salesforce users: sales reps and owners of CRM records. Table `user`.
+### Opportunity contact roles
+
+Contacts involved in each opportunity and their role.
+
+Table: `opportunity_contact_role`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | User ID |
+| `id` (key) | STRING | Contact role ID (primary key) |
+| `opportunity_id` | STRING | ID of the opportunity |
+| `contact_id` | STRING | ID of the contact |
+| `role` | STRING | Role of the contact |
+| `is_primary` | BOOLEAN | Whether this is the primary contact |
+| `created_date` | TIMESTAMP | Creation date and time |
+| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
+| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
+
+</details>
+
+### Opportunity products
+
+Products sold on each opportunity: quantity, prices and total (requires Products).
+
+Table: `opportunity_line_item`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Opportunity product ID (primary key) |
+| `opportunity_id` | STRING | ID of the opportunity |
+| `product_id` | STRING | ID of the product |
+| `pricebook_entry_id` | STRING | ID of the price book entry |
+| `product_code` | STRING | Product code |
+| `name` | STRING | Line name |
+| `unit_price` | FLOAT | Sales price per unit |
+| `list_price` | FLOAT | List price per unit |
+| `discount` | FLOAT | Discount (percent) |
+| `service_date` | DATE | Service date |
+| `created_date` | TIMESTAMP | Creation date and time |
+| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
+| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `quantity` | FLOAT | Quantity |
+| `total_price` | FLOAT | Total price |
+
+</details>
+
+### Opportunity stages
+
+Sales stages of the org: order, probability and whether they mean closed or won.
+
+Table: `opportunity_stage`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Stage ID (primary key) |
+| `api_name` | STRING | Stage value, as stored in opportunity.stage_name |
+| `master_label` | STRING | Stage label |
+| `sort_order` | INTEGER | Position in the sales process |
+| `is_active` | BOOLEAN | Whether the stage is active |
+| `is_closed` | BOOLEAN | Whether the stage closes the opportunity |
+| `is_won` | BOOLEAN | Whether the stage means won |
+| `default_probability` | FLOAT | Default probability (percent) |
+| `forecast_category_name` | STRING | Forecast category |
+| `created_date` | TIMESTAMP | Creation date and time |
+| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
+| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
+
+</details>
+
+### Order products
+
+Products of each order: quantity, prices and total (requires Orders).
+
+Table: `order_item`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Order product ID (primary key) |
+| `order_id` | STRING | ID of the order |
+| `product_id` | STRING | ID of the product |
+| `pricebook_entry_id` | STRING | ID of the price book entry |
+| `unit_price` | FLOAT | Price per unit |
+| `list_price` | FLOAT | List price per unit |
+| `service_date` | DATE | Start date |
+| `end_date` | DATE | End date |
+| `created_date` | TIMESTAMP | Creation date and time |
+| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
+| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `quantity` | FLOAT | Quantity |
+| `total_price` | FLOAT | Total price |
+
+</details>
+
+### Orders
+
+Orders booked after signature: account, status, dates and amount (requires Orders).
+
+Table: `orders`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Order ID (primary key) |
+| `order_number` | STRING | Order number |
+| `account_id` | STRING | ID of the account |
+| `opportunity_id` | STRING | ID of the opportunity |
+| `contract_id` | STRING | ID of the contract |
+| `status` | STRING | Order status |
+| `type` | STRING | Order type |
+| `effective_date` | DATE | Start date |
+| `end_date` | DATE | End date |
+| `activated_date` | TIMESTAMP | Activation date and time |
+| `owner_id` | STRING | ID of the user who owns the record |
+| `created_date` | TIMESTAMP | Creation date and time |
+| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
+| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `total_amount` | FLOAT | Total amount |
+
+</details>
+
+### Products
+
+Product catalog: name, code, family and status (requires Products).
+
+Table: `product`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Product ID (primary key) |
+| `name` | STRING | Product name |
+| `product_code` | STRING | Product code |
+| `family` | STRING | Product family |
+| `description` | STRING | Description |
+| `is_active` | BOOLEAN | Whether the product is active |
+| `quantity_unit_of_measure` | STRING | Unit of measure |
+| `created_date` | TIMESTAMP | Creation date and time |
+| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
+| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
+
+</details>
+
+### Quotas
+
+Sales quotas per user and period (requires Collaborative Forecasts with quotas).
+
+Table: `forecasting_quota`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Quota ID (primary key) |
+| `quota_owner_id` | STRING | ID of the user the quota applies to |
+| `period_id` | STRING | ID of the period |
+| `start_date` | DATE | Start date of the quota period |
+| `forecasting_type_id` | STRING | ID of the forecast type |
+| `product_family` | STRING | Product family |
+| `is_amount` | BOOLEAN | Whether the quota is an amount |
+| `is_quantity` | BOOLEAN | Whether the quota is a quantity |
+| `created_date` | TIMESTAMP | Creation date and time |
+| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
+| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `quota_amount` | FLOAT | Quota amount |
+| `quota_quantity` | FLOAT | Quota quantity |
+
+</details>
+
+### Record types
+
+Record types of the org, used to separate pipelines and processes.
+
+Table: `record_type`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Record type ID (primary key) |
+| `name` | STRING | Record type name |
+| `developer_name` | STRING | API name |
+| `sobject_type` | STRING | Object the record type applies to |
+| `description` | STRING | Description |
+| `is_active` | BOOLEAN | Whether the record type is active |
+| `created_date` | TIMESTAMP | Creation date and time |
+| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
+| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
+
+</details>
+
+### User roles
+
+Role hierarchy of the org, to group users by team or region.
+
+Table: `user_role`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Role ID (primary key) |
+| `name` | STRING | Role name |
+| `developer_name` | STRING | API name |
+| `parent_role_id` | STRING | ID of the parent role |
+| `rollup_description` | STRING | Label used in reports |
+| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
+| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
+
+</details>
+
+### Users
+
+Salesforce users: sales reps and owners of CRM records.
+
+Table: `user`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | User ID |
 | `name` | STRING | Full name |
 | `first_name` | STRING | First name |
 | `last_name` | STRING | Last name |
@@ -352,100 +815,142 @@ Salesforce users: sales reps and owners of CRM records. Table `user`.
 | `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
 | `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
 
-### Marketing and attribution
+</details>
 
-#### Campaigns
+## Fact tables
 
-Marketing campaigns: type, status, dates, budget, cost and results. Table `campaign`.
+### Events
 
-**Dimensions**
+Meetings and calendar events logged by sales reps, one row per version (keep the latest row per id).
+
+Table: `event`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Campaign ID (primary key) |
-| `name` | STRING | Campaign name |
-| `parent_id` | STRING | ID of the parent campaign |
-| `type` | STRING | Campaign type |
-| `status` | STRING | Campaign status |
-| `start_date` | DATE | Start date |
-| `end_date` | DATE | End date |
-| `is_active` | BOOLEAN | Whether the campaign is active |
-| `expected_response` | FLOAT | Expected response rate (percent) |
+| `id` (key) | STRING | Event ID |
+| `who_id` | STRING | ID of the related lead or contact |
+| `what_id` | STRING | ID of the related record (opportunity, account…) |
+| `account_id` | STRING | ID of the related account |
 | `owner_id` | STRING | ID of the user who owns the record |
+| `subject` | STRING | Subject |
+| `type` | STRING | Type |
+| `event_subtype` | STRING | Subtype |
+| `activity_date` | DATE | Event date |
+| `start_date_time` | TIMESTAMP | Start date and time |
+| `end_date_time` | TIMESTAMP | End date and time |
+| `is_all_day_event` | BOOLEAN | Whether the event lasts all day |
+| `is_archived` | BOOLEAN | Whether Salesforce archived the event |
 | `created_date` | TIMESTAMP | Creation date and time |
 | `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
 | `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
 
-**Metrics**
+#### Metrics
 
 | Column | Type | Description |
 |---|---|---|
-| `budgeted_cost` | FLOAT | Budgeted cost |
-| `actual_cost` | FLOAT | Actual cost |
-| `expected_revenue` | FLOAT | Expected revenue |
-| `number_sent` | FLOAT | Number of people targeted |
-| `number_of_leads` | INTEGER | Number of leads |
-| `number_of_converted_leads` | INTEGER | Number of converted leads |
-| `number_of_contacts` | INTEGER | Number of contacts |
-| `number_of_responses` | INTEGER | Number of responses |
-| `number_of_opportunities` | INTEGER | Number of opportunities |
-| `number_of_won_opportunities` | INTEGER | Number of won opportunities |
-| `amount_all_opportunities` | FLOAT | Amount of all opportunities |
-| `amount_won_opportunities` | FLOAT | Amount of won opportunities |
+| `duration_in_minutes` | INTEGER | Duration in minutes |
 
-#### Campaign members
+</details>
 
-Leads and contacts linked to a campaign, with their response status. Table `campaign_member`.
+### Lead history
+
+Changes of the lead fields tracked in the org, such as status (requires field history tracking).
+
+Table: `lead_history`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Campaign member ID (primary key) |
-| `campaign_id` | STRING | ID of the campaign |
-| `lead_id` | STRING | ID of the lead, if the member is a lead |
-| `contact_id` | STRING | ID of the contact, if the member is a contact |
-| `lead_or_contact_id` | STRING | ID of the lead or contact |
-| `status` | STRING | Member status |
-| `has_responded` | BOOLEAN | Whether the member responded |
-| `first_responded_date` | DATE | Date of the first response |
+| `id` (key) | STRING | History row ID (primary key) |
+| `lead_id` | STRING | ID of the lead |
+| `field` | STRING | API name of the changed field |
+| `data_type` | STRING | Data type of the field |
+| `old_value` | STRING | Value before the change |
+| `new_value` | STRING | Value after the change |
+| `created_by_id` | STRING | ID of the user who made the change |
 | `created_date` | TIMESTAMP | Creation date and time |
-| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
-| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
 
-#### Campaign influence
+</details>
 
-Campaigns credited on each opportunity, with their share of revenue (requires Customizable Campaign Influence). Table `campaign_influence`.
+### Opportunity field history
 
-**Dimensions**
+Changes of the opportunity fields tracked in the org (requires field history tracking).
+
+Table: `opportunity_field_history`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Campaign influence ID (primary key) |
-| `campaign_id` | STRING | ID of the campaign |
+| `id` (key) | STRING | History row ID (primary key) |
 | `opportunity_id` | STRING | ID of the opportunity |
-| `contact_id` | STRING | ID of the contact |
-| `model_id` | STRING | ID of the attribution model |
-| `influence` | FLOAT | Influence percentage |
+| `field` | STRING | API name of the changed field |
+| `data_type` | STRING | Data type of the field |
+| `old_value` | STRING | Value before the change |
+| `new_value` | STRING | Value after the change |
+| `created_by_id` | STRING | ID of the user who made the change |
 | `created_date` | TIMESTAMP | Creation date and time |
-| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
+
+</details>
+
+### Opportunity history
+
+Every change of stage, amount, close date or probability of an opportunity.
+
+Table: `opportunity_history`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | History row ID (primary key) |
+| `opportunity_id` | STRING | ID of the opportunity |
+| `stage_name` | STRING | Stage after the change |
+| `close_date` | DATE | Close date after the change |
+| `probability` | FLOAT | Probability after the change (percent) |
+| `forecast_category` | STRING | Forecast category after the change |
+| `created_by_id` | STRING | ID of the user who made the change |
+| `created_date` | TIMESTAMP | Creation date and time |
 | `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
 
-**Metrics**
+#### Metrics
 
 | Column | Type | Description |
 |---|---|---|
-| `revenue_share` | FLOAT | Share of the opportunity amount credited to the campaign |
+| `amount` | FLOAT | Amount after the change |
+| `expected_revenue` | FLOAT | Expected revenue after the change |
 
-### Sales activity
+</details>
 
-#### Tasks
+### Tasks
 
-Calls, emails and to-dos logged by sales reps, one row per version (keep the latest row per id). Table `task`.
+Calls, emails and to-dos logged by sales reps, one row per version (keep the latest row per id).
 
-**Dimensions**
+Table: `task`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Task ID |
+| `id` (key) | STRING | Task ID |
 | `who_id` | STRING | ID of the related lead or contact |
 | `what_id` | STRING | ID of the related record (opportunity, account…) |
 | `account_id` | STRING | ID of the related account |
@@ -465,331 +970,15 @@ Calls, emails and to-dos logged by sales reps, one row per version (keep the lat
 | `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
 | `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
 
-**Metrics**
+#### Metrics
 
 | Column | Type | Description |
 |---|---|---|
 | `call_duration_in_seconds` | INTEGER | Call duration in seconds |
 
-#### Events
+</details>
 
-Meetings and calendar events logged by sales reps, one row per version (keep the latest row per id). Table `event`.
-
-**Dimensions**
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Event ID |
-| `who_id` | STRING | ID of the related lead or contact |
-| `what_id` | STRING | ID of the related record (opportunity, account…) |
-| `account_id` | STRING | ID of the related account |
-| `owner_id` | STRING | ID of the user who owns the record |
-| `subject` | STRING | Subject |
-| `type` | STRING | Type |
-| `event_subtype` | STRING | Subtype |
-| `activity_date` | DATE | Event date |
-| `start_date_time` | TIMESTAMP | Start date and time |
-| `end_date_time` | TIMESTAMP | End date and time |
-| `is_all_day_event` | BOOLEAN | Whether the event lasts all day |
-| `is_archived` | BOOLEAN | Whether Salesforce archived the event |
-| `created_date` | TIMESTAMP | Creation date and time |
-| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
-| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
-
-**Metrics**
-
-| Column | Type | Description |
-|---|---|---|
-| `duration_in_minutes` | INTEGER | Duration in minutes |
-
-### Products and revenue
-
-#### Opportunity products
-
-Products sold on each opportunity: quantity, prices and total (requires Products). Table `opportunity_line_item`.
-
-**Dimensions**
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Opportunity product ID (primary key) |
-| `opportunity_id` | STRING | ID of the opportunity |
-| `product_id` | STRING | ID of the product |
-| `pricebook_entry_id` | STRING | ID of the price book entry |
-| `product_code` | STRING | Product code |
-| `name` | STRING | Line name |
-| `unit_price` | FLOAT | Sales price per unit |
-| `list_price` | FLOAT | List price per unit |
-| `discount` | FLOAT | Discount (percent) |
-| `service_date` | DATE | Service date |
-| `created_date` | TIMESTAMP | Creation date and time |
-| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
-| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
-
-**Metrics**
-
-| Column | Type | Description |
-|---|---|---|
-| `quantity` | FLOAT | Quantity |
-| `total_price` | FLOAT | Total price |
-
-#### Products
-
-Product catalog: name, code, family and status (requires Products). Table `product`.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Product ID (primary key) |
-| `name` | STRING | Product name |
-| `product_code` | STRING | Product code |
-| `family` | STRING | Product family |
-| `description` | STRING | Description |
-| `is_active` | BOOLEAN | Whether the product is active |
-| `quantity_unit_of_measure` | STRING | Unit of measure |
-| `created_date` | TIMESTAMP | Creation date and time |
-| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
-| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
-
-#### Orders
-
-Orders booked after signature: account, status, dates and amount (requires Orders). Table `orders`.
-
-**Dimensions**
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Order ID (primary key) |
-| `order_number` | STRING | Order number |
-| `account_id` | STRING | ID of the account |
-| `opportunity_id` | STRING | ID of the opportunity |
-| `contract_id` | STRING | ID of the contract |
-| `status` | STRING | Order status |
-| `type` | STRING | Order type |
-| `effective_date` | DATE | Start date |
-| `end_date` | DATE | End date |
-| `activated_date` | TIMESTAMP | Activation date and time |
-| `owner_id` | STRING | ID of the user who owns the record |
-| `created_date` | TIMESTAMP | Creation date and time |
-| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
-| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
-
-**Metrics**
-
-| Column | Type | Description |
-|---|---|---|
-| `total_amount` | FLOAT | Total amount |
-
-#### Order products
-
-Products of each order: quantity, prices and total (requires Orders). Table `order_item`.
-
-**Dimensions**
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Order product ID (primary key) |
-| `order_id` | STRING | ID of the order |
-| `product_id` | STRING | ID of the product |
-| `pricebook_entry_id` | STRING | ID of the price book entry |
-| `unit_price` | FLOAT | Price per unit |
-| `list_price` | FLOAT | List price per unit |
-| `service_date` | DATE | Start date |
-| `end_date` | DATE | End date |
-| `created_date` | TIMESTAMP | Creation date and time |
-| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
-| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
-
-**Metrics**
-
-| Column | Type | Description |
-|---|---|---|
-| `quantity` | FLOAT | Quantity |
-| `total_price` | FLOAT | Total price |
-
-#### Opportunity contact roles
-
-Contacts involved in each opportunity and their role. Table `opportunity_contact_role`.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Contact role ID (primary key) |
-| `opportunity_id` | STRING | ID of the opportunity |
-| `contact_id` | STRING | ID of the contact |
-| `role` | STRING | Role of the contact |
-| `is_primary` | BOOLEAN | Whether this is the primary contact |
-| `created_date` | TIMESTAMP | Creation date and time |
-| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
-| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
-
-### Pipeline history
-
-#### Opportunity history
-
-Every change of stage, amount, close date or probability of an opportunity. Table `opportunity_history`.
-
-**Dimensions**
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | History row ID (primary key) |
-| `opportunity_id` | STRING | ID of the opportunity |
-| `stage_name` | STRING | Stage after the change |
-| `close_date` | DATE | Close date after the change |
-| `probability` | FLOAT | Probability after the change (percent) |
-| `forecast_category` | STRING | Forecast category after the change |
-| `created_by_id` | STRING | ID of the user who made the change |
-| `created_date` | TIMESTAMP | Creation date and time |
-| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
-
-**Metrics**
-
-| Column | Type | Description |
-|---|---|---|
-| `amount` | FLOAT | Amount after the change |
-| `expected_revenue` | FLOAT | Expected revenue after the change |
-
-#### Opportunity field history
-
-Changes of the opportunity fields tracked in the org (requires field history tracking). Table `opportunity_field_history`.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | History row ID (primary key) |
-| `opportunity_id` | STRING | ID of the opportunity |
-| `field` | STRING | API name of the changed field |
-| `data_type` | STRING | Data type of the field |
-| `old_value` | STRING | Value before the change |
-| `new_value` | STRING | Value after the change |
-| `created_by_id` | STRING | ID of the user who made the change |
-| `created_date` | TIMESTAMP | Creation date and time |
-
-#### Lead history
-
-Changes of the lead fields tracked in the org, such as status (requires field history tracking). Table `lead_history`.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | History row ID (primary key) |
-| `lead_id` | STRING | ID of the lead |
-| `field` | STRING | API name of the changed field |
-| `data_type` | STRING | Data type of the field |
-| `old_value` | STRING | Value before the change |
-| `new_value` | STRING | Value after the change |
-| `created_by_id` | STRING | ID of the user who made the change |
-| `created_date` | TIMESTAMP | Creation date and time |
-
-### Reference tables
-
-#### Opportunity stages
-
-Sales stages of the org: order, probability and whether they mean closed or won. Table `opportunity_stage`.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Stage ID (primary key) |
-| `api_name` | STRING | Stage value, as stored in opportunity.stage_name |
-| `master_label` | STRING | Stage label |
-| `sort_order` | INTEGER | Position in the sales process |
-| `is_active` | BOOLEAN | Whether the stage is active |
-| `is_closed` | BOOLEAN | Whether the stage closes the opportunity |
-| `is_won` | BOOLEAN | Whether the stage means won |
-| `default_probability` | FLOAT | Default probability (percent) |
-| `forecast_category_name` | STRING | Forecast category |
-| `created_date` | TIMESTAMP | Creation date and time |
-| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
-| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
-
-#### Lead statuses
-
-Lead statuses of the org: order and whether they mean converted. Table `lead_status`.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Lead status ID (primary key) |
-| `api_name` | STRING | Status value, as stored in lead.status |
-| `master_label` | STRING | Status label |
-| `sort_order` | INTEGER | Position in the lead process |
-| `is_default` | BOOLEAN | Whether this is the default status |
-| `is_converted` | BOOLEAN | Whether the status means converted |
-| `created_date` | TIMESTAMP | Creation date and time |
-| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
-| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
-
-#### Record types
-
-Record types of the org, used to separate pipelines and processes. Table `record_type`.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Record type ID (primary key) |
-| `name` | STRING | Record type name |
-| `developer_name` | STRING | API name |
-| `sobject_type` | STRING | Object the record type applies to |
-| `description` | STRING | Description |
-| `is_active` | BOOLEAN | Whether the record type is active |
-| `created_date` | TIMESTAMP | Creation date and time |
-| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
-| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
-
-#### User roles
-
-Role hierarchy of the org, to group users by team or region. Table `user_role`.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Role ID (primary key) |
-| `name` | STRING | Role name |
-| `developer_name` | STRING | API name |
-| `parent_role_id` | STRING | ID of the parent role |
-| `rollup_description` | STRING | Label used in reports |
-| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
-| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
-
-#### Fiscal periods
-
-Fiscal years, quarters and months of the org. Table `period`.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Period ID (primary key) |
-| `fiscal_year_settings_id` | STRING | ID of the fiscal year |
-| `type` | STRING | Period type (year, quarter, month…) |
-| `start_date` | DATE | Start date |
-| `end_date` | DATE | End date |
-| `number` | INTEGER | Period number within its parent |
-| `period_label` | STRING | Period label |
-| `quarter_label` | STRING | Quarter label |
-| `is_forecast_period` | BOOLEAN | Whether the period is used for forecasts |
-| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
-
-#### Quotas
-
-Sales quotas per user and period (requires Collaborative Forecasts with quotas). Table `forecasting_quota`.
-
-**Dimensions**
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Quota ID (primary key) |
-| `quota_owner_id` | STRING | ID of the user the quota applies to |
-| `period_id` | STRING | ID of the period |
-| `start_date` | DATE | Start date of the quota period |
-| `forecasting_type_id` | STRING | ID of the forecast type |
-| `product_family` | STRING | Product family |
-| `is_amount` | BOOLEAN | Whether the quota is an amount |
-| `is_quantity` | BOOLEAN | Whether the quota is a quantity |
-| `created_date` | TIMESTAMP | Creation date and time |
-| `last_modified_date` | TIMESTAMP | Last modification date and time by a user |
-| `system_modstamp` | TIMESTAMP | Last modification date and time, by a user or an automated process |
-
-**Metrics**
-
-| Column | Type | Description |
-|---|---|---|
-| `quota_amount` | FLOAT | Quota amount |
-| `quota_quantity` | FLOAT | Quota quantity |
-
-***
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

@@ -1,0 +1,118 @@
+---
+title: "Airtable"
+description: "Follow our setup guide to connect Airtable to QUANTI:"
+sidebar:
+  label: "Airtable"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+:::note
+Sync the structure of your Airtable workspace (bases and tables) into your warehouse.
+:::
+
+***
+
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">2</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Pre-built reports</p><ul><li><a href="#bases">Bases</a> <code>bases</code></li><li><a href="#tables">Tables</a> <code>tables</code></li></ul></div>
+</div>
+</div>
+
+## Prerequisites
+
+* An Airtable account with access to the bases you want to sync.
+* A Personal Access Token with the `schema.bases:read` scope.
+
+***
+
+## Authentication
+
+The connector uses a **Personal Access Token**. Create it at **airtable.com/create/tokens** (**Create new token**) and paste it in the setup screen.
+
+***
+
+## Setup Instructions
+
+<Steps>
+
+1. **Enter your token**
+
+   Paste your Airtable **Personal Access Token**.
+
+2. **Choose your reports**
+
+   Select the reports to sync.
+
+</Steps>
+
+***
+
+## Data Model
+
+<pre class="mermaid not-content">{"erDiagram\n    bases {\n        STRING id PK\n        STRING name\n        STRING permission_level\n    }\n    tables {\n        STRING id PK\n        STRING base_id PK\n        STRING name\n    }\n    bases ||--o{ tables : \"contains\""}</pre>
+
+***
+
+
+## Pre-built reports
+
+This connector comes with 2 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
+
+### Bases
+
+Dimension table listing all Airtable bases accessible by the authenticated token.
+
+Table: `bases`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique base identifier (appXXXXXXXX) |
+| `name` | STRING | Base name |
+| `permission_level` | STRING | Permission level for the authenticated user (none, read, comment, edit, create) |
+
+</details>
+
+### Tables
+
+Dimension table listing all tables across all accessible Airtable bases, including field count and view count.
+
+Table: `tables`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique table identifier (tblXXXXXXXX) |
+| `base_id` (key) | STRING | Parent base identifier (appXXXXXXXX) |
+| `name` | STRING | Table name |
+| `description` | STRING | Table description |
+| `primary_field_id` | STRING | Primary field identifier for this table |
+
+</details>
+
+
+
+## Scheduling
+
+| Setting | Default | Options |
+|---|---|---|
+| **Frequency** | Daily | Daily, Weekly |
+| **Sync time** | 3:00 AM | — |
+| **Lookback window** | — | Not available |
+| **Historical load** | — | Not available |
+
+***
+
+## Notes
+
+* The connector syncs workspace metadata only (bases and tables), not the records stored in the tables.

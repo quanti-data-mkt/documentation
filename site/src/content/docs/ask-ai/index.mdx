@@ -1,0 +1,62 @@
+---
+title: "Ask AI: query your marketing data from your own AI assistant"
+description: "Ask questions about your marketing data in plain language from Claude, ChatGPT, Copilot or Le Chat, connected to your data warehouse through the QUANTI: MCP server."
+sidebar:
+  label: "Ask AI"
+tableOfContents: false
+---
+
+import { LinkButton, Steps } from '@astrojs/starlight/components';
+import QCard from '../../../components/QCard.astro';
+import QGrid from '../../../components/QGrid.astro';
+import ThemedImage from '../../../components/ThemedImage.astro';
+
+<img class="q-product-icon" src="/learn/assets/en/product-ask-ai.svg" alt="Ask AI" />
+
+Ask AI connects your own AI assistant (Claude, ChatGPT, Copilot, Le Chat…) to your warehouse through the QUANTI: MCP server. Use cases give it ready-to-use analyses, and dashboards turn its answers into shareable reports.
+
+<ThemedImage light="/learn/assets/en/ask-ai-overview.svg" dark="/learn/assets/en/ask-ai-overview_dark.svg" alt="Your own AI assistant connects to the QUANTI: MCP server, which runs read-only queries on your data warehouse and builds live dashboards." />
+
+:::note
+**QUANTI: does not provide an AI assistant.** You keep using yours, and it queries your data directly.
+:::
+
+## How it works
+
+<Steps>
+
+1. **Connect your assistant**
+
+   Add the QUANTI: MCP server to your AI assistant, with the URL `https://ai.quanti.io/mcp`. Access is granted through OAuth 2.0, project by project.
+
+2. **Ask your question**
+
+   Ask as you think it, for example: "What are my top 10 Google Ads campaigns this month in terms of ROAS?"
+
+3. **Get the answer**
+
+   Your assistant discovers your tables and columns, generates the SQL query, runs it read-only on your data warehouse, and presents the result.
+
+</Steps>
+
+<LinkButton href="/learn/ask-ai/mcp-set-up" variant="secondary">MCP Set-up</LinkButton>
+
+## What you can do with it
+
+<QGrid cols={3}>
+<QCard title="Ask your data in plain language" description="Your assistant writes the SQL, runs it on your data warehouse and presents the result." href="/learn/ask-ai/mcp-overview" cover="/learn/assets/en/guide_ask_your_data.svg" />
+<QCard title="Build a dashboard by describing it" description="Describe the metrics, the time range and the layout. Your assistant builds a live page with a persistent URL you can share." href="/learn/ask-ai/dashboards/create-dashboard" cover="/learn/assets/en/guide_dashboards.svg" />
+<QCard title="Reuse the analyses that work" description="Use cases are ready-to-use analyses built on your pre-built reports. Save your own and share them with your team." href="/learn/ask-ai/use-cases" cover="/learn/assets/en/guide_saved_analyses.svg" />
+</QGrid>
+
+## Documentation
+
+<QGrid cols={3}>
+<QCard title="Use cases" description="Ready-to-use analyses built on your pre-built reports." href="/learn/ask-ai/use-cases" />
+<QCard title="Semantic View" description="Expose tables already in your BigQuery project to the Semantic Layer." href="/learn/ask-ai/semantic-connector" />
+<QCard title="Dashboards" description="Shareable, always up-to-date reports, built with your own AI assistant." href="/learn/ask-ai/dashboards" />
+<QCard title="MCP overview" description="Let your AI assistant query your warehouse." href="/learn/ask-ai/mcp-overview" />
+<QCard title="MCP Set-up" description="Connect QUANTI: to your AI assistant." href="/learn/ask-ai/mcp-set-up" />
+</QGrid>
+
+<LinkButton href="https://www.quanti.io/contact" variant="primary">Book a demo</LinkButton>

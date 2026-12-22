@@ -1,0 +1,7 @@
+---
+// An image with a light and a dark version, switched with the site theme.
+const { light, dark, alt } = Astro.props;
+---
+
+<img class="q-figure q-light" src={light} alt={alt} loading="lazy" />
+<img class="q-figure q-dark" src={dark ?? light} alt={alt} loading="lazy" />

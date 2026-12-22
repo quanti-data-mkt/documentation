@@ -1,0 +1,66 @@
+---
+title: "Use cases"
+description: "Ready-made analyses you run from your AI assistant connected to QUANTI:."
+sidebar:
+  label: "All use cases"
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+
+A **use case** is a ready-made analysis built on top of your [pre-built reports](/learn/get-started/concepts/pre-built-report). Where pre-built reports give you raw data tables, a use case combines and structures that data to answer a specific business question, without requiring any SQL or data modeling knowledge.
+
+You run a use case from your own AI assistant, once it is [connected to QUANTI:](/learn/ask-ai/mcp-set-up).
+
+## Paid acquisition
+
+* [Google Ads full report](/learn/ask-ai/use-cases/google-ads-full-report): Generates a complete 360° Google Ads report as an interactive QUANTI: dashboard you can share.
+* [Google Ads full audit](/learn/ask-ai/use-cases/google-ads-full-audit): A complete, professional audit of a Google Ads account: key metrics, daily performance, keywords, search terms, account structure, bidding, budget and demographics.
+* [Google Ads e-commerce audit](/learn/ask-ai/use-cases/google-ads-ecommerce-audit): A complete Google Ads audit for e-commerce: ROAS, Shopping, Performance Max, product feed, search terms, bidding and measurement.
+* [Google Ads lead generation audit](/learn/ask-ai/use-cases/google-ads-lead-gen-audit): A complete Google Ads audit for lead generation: CPA, keywords, search terms, conversion quality, bidding, and demographics for B2C accounts.
+* [Meta Ads full audit](/learn/ask-ai/use-cases/meta-ads-full-audit): A comprehensive, action-oriented audit of a Meta Ads account over the last 30 days.
+* [Meta Ads creative performance analysis](/learn/ask-ai/use-cases/meta-ads-creative-performance): Analyzes the performance of your Meta Ads creatives across Facebook and Instagram.
+* [Ad performance across all platforms in one view](/learn/ask-ai/use-cases/cross-platform-ad-performance): Compare your advertising platforms (Google Ads, Meta Ads, Effinity, Microsoft Advertising and others) with each other at campaign level, and bring their data together in a single source.
+* [Acquisition performance by campaign](/learn/ask-ai/use-cases/acquisition-performance-by-campaign): Analyze the performance of your paid and free acquisition sources.
+* [Google Ads campaign performance](/learn/ask-ai/use-cases/google-ads-campaign-performance): Retrieves the performance data of your Google Ads accounts at campaign level.
+* [Microsoft Advertising campaign performance](/learn/ask-ai/use-cases/microsoft-advertising-campaign-performance): Retrieves the performance data of your Microsoft Advertising (Bing Ads) accounts at campaign level.
+* [Criteo campaign performance](/learn/ask-ai/use-cases/criteo-campaign-performance): Retrieves the performance data of your Criteo accounts at campaign and ad set level.
+* [Snapchat Ads campaign performance](/learn/ask-ai/use-cases/snapchat-ads-campaign-performance): Retrieves the performance data of your Snapchat Ads accounts at campaign level.
+* [TikTok Ads campaign performance](/learn/ask-ai/use-cases/tiktok-ads-campaign-performance): Retrieves the performance data of your TikTok Ads accounts at campaign level.
+
+## SEO
+
+* [SEO keyword cannibalization between pages](/learn/ask-ai/use-cases/seo-keyword-cannibalization): Identifies the pages that compete against each other on the same search queries, diluting your SEO authority and splitting clicks.
+* [SEO quick wins: keywords in positions 4 to 10](/learn/ask-ai/use-cases/seo-quick-wins): Identifies the keywords close to the top 3, to prioritize the SEO optimizations with the highest impact.
+
+## Attribution and conversion
+
+* [Conversion paths to compare attribution models](/learn/ask-ai/use-cases/conversion-paths): Compare several attribution models on your sales.
+* [Conversion funnel analysis](/learn/ask-ai/use-cases/funnel-analysis): Analyze the journeys of your visitors on your site.
+
+## E-commerce
+
+* [RFM analysis](/learn/ask-ai/use-cases/rfm-analysis): Segments your customer base into RFM cohorts (recency, frequency, monetary value) over a rolling window of four half-years.
+* [Product page performance](/learn/ask-ai/use-cases/product-performance): Analyze the performance of your e-commerce product offer.
+
+## Activation
+
+* [Consented conversions to Google Ads and Meta](/learn/ask-ai/use-cases/consented-conversions-google-ads-meta): Send your orders, with their margin when you have it, to Google Ads and Meta, only for buyers whose ad consent is known and granted.
+
+## Data quality
+
+* [Set up a data quality agent](/learn/ask-ai/use-cases/data-quality-agent): Make sure your data is reliable: a daily check that spots missing data, abnormal values and inconsistencies in your tables, and tells you only when something is wrong.
+* [Table no longer updated](/learn/ask-ai/use-cases/table-no-longer-updated): Detects a table that QUANTI: stopped loading: the last load is older than the usual rhythm of the connector. Works on any table, with or without a business date.
+* [Missing days in a table](/learn/ask-ai/use-cases/missing-days): Detects dates with no rows at all in a daily fact table, distinguishing a real hole from provider latency and from a quiet day.
+* [Reference table losing rows](/learn/ask-ai/use-cases/reference-table-losing-rows): Detects a sudden drop in the number of rows of a table without dates (products, customers, campaigns list), which usually means a partial or failed sync.
+* [Webhook stopped receiving events](/learn/ask-ai/use-cases/webhook-stopped-receiving-events): Detects a real-time source (webhook, QUANTI: tag) that stopped receiving events, or receives far fewer than usual, before the hole shows up in the reports.
+* [Unusual number of rows](/learn/ask-ai/use-cases/unusual-number-of-rows): Detects a day with far fewer or far more rows than the same weekday usually has: a partial sync, a duplicated load or a tracking change.
+* [Truncated or frozen data](/learn/ask-ai/use-cases/truncated-or-frozen-data): Detects a daily row count stuck on an API limit (1,000, 10,000 and so on) or identical several days in a row: the provider probably cut the answer.
+* [Duplicated rows](/learn/ask-ai/use-cases/duplicated-rows): Detects rows that appear twice for the same key in a table that should hold one row per key: every total computed on it is inflated.
+* [Impossible values](/learn/ask-ai/use-cases/impossible-values): Detects values that cannot be true: negative counts, rates above 100 %, dates in the future. Usually a parsing or unit problem in the source.
+* [Spike or drop of a key metric](/learn/ask-ai/use-cases/metric-spike-or-drop): Detects a day where a key metric (spend, revenue, sessions, conversions) is far from what the same weekday usually shows: a tracking break, a duplicated import, or a real business event worth knowing.
+* [Two metrics that stopped agreeing](/learn/ask-ai/use-cases/metrics-that-stopped-agreeing): Detects a broken relation between two metrics of the same table: a part larger than its total, or a ratio that suddenly moves away from its usual level.
+* [Two sources that stopped agreeing](/learn/ask-ai/use-cases/sources-that-stopped-agreeing): Compares the same quantity in two sources (revenue in GA4 and in the shop, conversions in an ad platform and on the site) and detects when their usual ratio breaks.
+* [Ad metrics that contradict each other](/learn/ask-ai/use-cases/contradicting-ad-metrics): Detects ad rows where the metrics cannot all be true: more clicks than impressions, spend without any impression. Works on any ad platform with these columns.
+* [Broken step in the site funnel](/learn/ask-ai/use-cases/broken-funnel-step): Detects a funnel step of the site (product views, add to cart, checkout, purchase) whose conversion rate suddenly moves away from its usual level: usually a tag that stopped firing.
+
+<LinkButton href="https://www.quanti.io/contact" variant="primary">Book a demo</LinkButton>

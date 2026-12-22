@@ -1,0 +1,131 @@
+---
+title: "Attentive"
+description: "Connectez Attentive à QUANTI: en suivant notre guide de configuration."
+sidebar:
+  label: "Attentive"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+:::note
+Synchronisez dans votre data warehouse les données de configuration de votre marketing SMS Attentive (webhooks et imports du catalogue produits) pour le suivi opérationnel.
+:::
+
+***
+
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">2</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Pre-built reports</p><ul><li><a href="#catalog-uploads">Catalog Uploads</a> <code>catalog_upload</code></li><li><a href="#webhooks">Webhooks</a> <code>webhook</code></li></ul></div>
+</div>
+</div>
+
+## Prérequis
+
+* Un compte Attentive avec accès à la **Marketplace**, pour créer une application personnalisée.
+
+***
+
+## Authentification
+
+Le connecteur utilise une **clé API**. Elle est envoyée comme jeton Bearer dans l'en-tête Authorization de chaque requête.
+
+***
+
+## Instructions de configuration
+
+<Steps>
+
+1. **Générez une clé API**
+
+   Dans Attentive, ouvrez **Marketplace > Create App**, donnez à l'application l'accès aux API nécessaires, puis copiez la clé API. Elle n'est affichée qu'une seule fois.
+
+2. **Saisissez la clé API**
+
+   Collez la clé dans le champ **Attentive API Key**.
+
+3. **Choisissez vos rapports**
+
+   Choisissez les rapports à synchroniser.
+
+</Steps>
+
+***
+
+## Modèle de données
+
+<pre class="mermaid not-content">{"erDiagram\n    webhook {\n        STRING id PK\n        STRING type\n        STRING company_id\n    }\n    catalog_upload {\n        STRING upload_id PK\n        STRING status\n        INTEGER products_processed\n    }"}</pre>
+
+***
+
+
+## Pre-built reports
+
+Ce connecteur propose 2 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
+
+### Catalog Uploads
+
+Historique des imports du catalogue produits et de leur statut d'ingestion.
+
+Table: `catalog_upload`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `upload_id` (clé) | STRING | Identifiant unique du job d'import du catalogue |
+| `status` | STRING | Statut du processus d'import : initialized, validating, validated ou completed |
+| `last_updated` | TIMESTAMP | Horodatage de la dernière mise à jour du statut de cet import |
+| `validate_only` | BOOLEAN | Indique si cet import était une simple validation (produits non enregistrés dans le catalogue) |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `products_received` | INTEGER | Nombre total de produits vus pendant la validation |
+| `products_processed` | INTEGER | Nombre de produits validés et intégrés avec succès |
+
+</details>
+
+### Webhooks
+
+Liste des abonnements webhook Attentive configurés, avec leurs types d'événements et leur statut.
+
+Table: `webhook`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `id` (clé) | STRING | Identifiant unique du webhook |
+| `url` | STRING | URL de destination recevant les payloads de webhook |
+| `type` | STRING | Type de webhook : SUBSCRIPTION ou STATIC |
+| `events` | STRING | Liste des types d'événements souscrits, séparés par des virgules (par ex. sms.subscribed, sms.sent) |
+| `company_id` | STRING | Identifiant de l'entreprise Attentive ayant installé ce webhook |
+| `disabled_at` | STRING | Horodatage de désactivation du webhook (null si actif) |
+
+</details>
+
+
+
+## Planification
+
+| Paramètre | Valeur par défaut | Options |
+|---|---|---|
+| **Fréquence** | Quotidienne | Quotidienne, hebdomadaire |
+| **Heure de synchronisation** | 3 h 00 | - |
+| **Fenêtre de rattrapage** | Non disponible | - |
+| **Chargement de l'historique** | Non disponible | - |
+
+***
+
+## Remarques
+
+* `disabled_at` est stocké sous forme de texte (STRING), et non d'horodatage.
+* Catalog Uploads est chargé en mode append : chaque synchronisation ajoute de nouvelles lignes, un même import peut donc apparaître plusieurs fois.

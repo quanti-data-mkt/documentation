@@ -58,19 +58,214 @@ Review the available prebuilt reports and select the ones you want to activate.
 
 ***
 
-## Prebuilt reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-* **campaigns**: Email campaign dimensions — configuration, sender details, A/B testing setup, and UTM parameters.
-* **campaign\_stats**: Global aggregated performance metrics per campaign (all lists combined).
-* **campaign\_lists\_stats**: Campaign performance broken down by recipient list.
-* **contact\_lists**: Metadata about contact lists — names, folder organization, and list type.
-* **contacts**: Individual contacts with email addresses, subscription status, list memberships, and custom attributes.
+This connector comes with 6 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-***
+## Dimension tables
 
-<a href="https://dbdiagram.io/e/694c1666b8f7d8688612560d/694c1685b8f7d86886125905" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
+### Campaigns
 
-***
+Dimension table containing email campaign attributes.
+
+Table: `campaigns`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Campaign ID |
+| `name` | STRING | Campaign name |
+| `subject` | STRING | Email subject |
+| `preview_text` | STRING | Preview text |
+| `type` | STRING | Campaign type (classic, trigger, automation) |
+| `status` | STRING | Campaign status |
+| `scheduled_at` | TIMESTAMP | Scheduled send date |
+| `test_sent` | BOOLEAN | Test email sent |
+| `ab_testing` | BOOLEAN | A/B testing enabled |
+| `subject_a` | STRING | Subject variant A (A/B testing) |
+| `subject_b` | STRING | Subject variant B (A/B testing) |
+| `split_rule` | INTEGER | Split percentage (A/B testing) |
+| `winner_criteria` | STRING | Winner criteria (A/B testing) |
+| `winner_delay` | INTEGER | Winner delay (A/B testing) |
+| `send_at_best_time` | BOOLEAN | Send at best time enabled |
+| `sender_name` | STRING | Sender name |
+| `sender_email` | STRING | Sender email |
+| `sender_id` | INTEGER | Sender ID |
+| `reply_to` | STRING | Reply-to email address |
+| `to_field` | STRING | To field |
+| `html_content` | STRING | HTML content |
+| `share_link` | STRING | Share link URL |
+| `tag` | STRING | Campaign tag |
+| `created_at` | TIMESTAMP | Creation date |
+| `modified_at` | TIMESTAMP | Last modification date |
+| `inline_image_activation` | BOOLEAN | Inline images enabled |
+| `mirror_active` | BOOLEAN | Mirror page active |
+| `recurring` | BOOLEAN | Recurring campaign |
+| `header` | STRING | Email header |
+| `footer` | STRING | Email footer |
+| `params` | STRING | Personalization params (JSON) |
+| `utm_campaign` | STRING | UTM campaign value |
+| `utm_source` | STRING | UTM source value |
+| `utm_medium` | STRING | UTM medium value |
+| `attached_files` | STRING | Attached files (JSON array) |
+| `recipients_lists` | STRING | Recipient lists IDs (JSON array) |
+| `recipients_exclusion_lists` | STRING | Exclusion lists IDs (JSON array) |
+
+</details>
+
+### Contact Lists
+
+Contact lists with their metadata.
+
+Table: `contact_lists`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | List ID |
+| `name` | STRING | List name |
+| `folder_id` | INTEGER | Parent folder ID |
+| `created_at` | TIMESTAMP | Creation date |
+| `dynamic_list` | BOOLEAN | Dynamic list flag |
+
+</details>
+
+### Contacts
+
+Contacts with their attributes and subscription status.
+
+Table: `contacts`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Contact ID |
+| `email` | STRING | Email address |
+| `email_blacklisted` | BOOLEAN | Email blacklisted |
+| `sms_blacklisted` | BOOLEAN | SMS blacklisted |
+| `created_at` | TIMESTAMP | Creation date |
+| `modified_at` | TIMESTAMP | Last modification date |
+| `list_ids` | STRING | List IDs (JSON array) |
+| `list_unsubscribed` | STRING | Unsubscribed list IDs (JSON array) |
+| `attributes` | STRING | Custom attributes (JSON) |
+
+</details>
+
+### Contacts in Lists
+
+Many-to-many relationship between contacts and lists.
+
+Table: `contacts_in_lists`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `list_id` (key) | INTEGER | List ID |
+| `contact_id` (key) | INTEGER | Contact ID |
+| `email` | STRING | Email address |
+| `email_blacklisted` | BOOLEAN | Email blacklisted |
+| `sms_blacklisted` | BOOLEAN | SMS blacklisted |
+| `modified_at` | TIMESTAMP | Last modification date |
+| `attributes` | STRING | Custom attributes (JSON) |
+| `created_at` | TIMESTAMP | Contact creation date |
+| `list_unsubscribed` | STRING | Unsubscription status for the list |
+
+</details>
+
+## Fact tables
+
+### Campaign Lists Stats
+
+Daily snapshot of mailing list campaign performance.
+
+Table: `campaign_lists_stats`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Campaign ID |
+| `list_id` (key) | INTEGER | List ID |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `unique_clicks` | INTEGER | Unique clicks |
+| `clickers` | INTEGER | Number of clickers |
+| `complaints` | INTEGER | Spam complaints |
+| `delivered` | INTEGER | Delivered emails |
+| `sent` | INTEGER | Sent emails |
+| `soft_bounces` | INTEGER | Soft bounces |
+| `hard_bounces` | INTEGER | Hard bounces |
+| `unique_views` | INTEGER | Unique views |
+| `trackable_views` | INTEGER | Trackable views |
+| `unsubscriptions` | INTEGER | Unsubscriptions |
+| `viewed` | INTEGER | Total views |
+| `apple_mpp_opens` | INTEGER | Apple MPP opens |
+| `opens_rate` | FLOAT | Opens rate (%) |
+| `deferred` | INTEGER | Deferred emails (unique to campaignStats) |
+
+</details>
+
+### Campaign Stats
+
+Daily snapshot of campaign performance.
+
+Table: `campaign_stats`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Campaign ID |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `unique_clicks` | INTEGER | Unique clicks |
+| `clickers` | INTEGER | Number of clickers |
+| `complaints` | INTEGER | Spam complaints |
+| `delivered` | INTEGER | Delivered emails |
+| `sent` | INTEGER | Sent emails |
+| `soft_bounces` | INTEGER | Soft bounces |
+| `hard_bounces` | INTEGER | Hard bounces |
+| `unique_views` | INTEGER | Unique views |
+| `trackable_views` | INTEGER | Trackable views |
+| `unsubscriptions` | INTEGER | Unsubscriptions |
+| `viewed` | INTEGER | Total views |
+| `apple_mpp_opens` | INTEGER | Apple MPP opens |
+| `opens_rate` | FLOAT | Opens rate (%) |
+| `trackable_views_rate` | FLOAT | Trackable views rate (%) |
+| `estimated_views` | INTEGER | Estimated views |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Historical data limitation
 

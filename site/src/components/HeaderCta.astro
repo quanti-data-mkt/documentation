@@ -1,0 +1,6 @@
+---
+// Replaces the social icons of the header with the demo button.
+const fr = Astro.locals.starlightRoute?.lang === 'fr';
+---
+
+<a class="q-cta" href="https://www.quanti.io/contact">{fr ? 'Demander une démo' : 'Book a demo'}</a>

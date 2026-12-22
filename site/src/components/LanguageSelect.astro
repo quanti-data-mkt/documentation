@@ -1,0 +1,30 @@
+---
+// The choice of language, as two plain links.
+//
+// Starlight draws a drop-down list here, which only works with JavaScript:
+// crawlers (search engines, AI assistants) do not follow it, so nothing they
+// can read led from the English pages to the French ones. A link does.
+//
+// A page not translated yet still has a French address, which shows the English
+// text: people can go there, crawlers are told not to (nofollow).
+import { french } from '../translated';
+
+const route = Astro.locals.starlightRoute;
+const slug = route.id.replace(/^fr(\/|$)/, '').replace(/\/?index$/, '');
+const known = slug !== '404';
+const page = known && slug ? `/${slug}` : '';
+const translated = !known || french.has(slug);
+const here = route.lang === 'fr' ? 'fr' : 'en';
+---
+
+<nav class="q-lang" aria-label={here === 'fr' ? 'Langue' : 'Language'}>
+	<a href={`/learn${page}`} hreflang="en" lang="en" title="English" aria-current={here === 'en' ? 'true' : undefined}>EN</a>
+	<a
+		href={`/learn/fr${page}`}
+		hreflang="fr"
+		lang="fr"
+		title="Français"
+		rel={translated ? undefined : 'nofollow'}
+		aria-current={here === 'fr' ? 'true' : undefined}>FR</a
+	>
+</nav>

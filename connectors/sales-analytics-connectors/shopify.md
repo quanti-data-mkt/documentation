@@ -177,366 +177,476 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Shop
+This connector comes with 14 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-Configuration table containing general information about your Shopify store.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Unique store identifier (quantiId) |
-| `name` | STRING | Commercial name of the store |
-| `email` | STRING | Store owner email address |
-| `customer_email` | STRING | Public customer service email |
-| `domain` | STRING | Custom primary domain |
-| `myshopify_domain` | STRING | Permanent Shopify domain (name.myshopify.com) |
-| `address1` | STRING | Headquarters address line 1 |
-| `address2` | STRING | Address complement |
-| `city` | STRING | City of headquarters |
-| `province` | STRING | Region/state of headquarters |
-| `province_code` | STRING | 2-letter province ISO code |
-| `zip` | STRING | Postal code |
-| `country` | STRING | Country of establishment |
-| `country_code` | STRING | ISO 3166-1 alpha-2 country code |
-| `country_name` | STRING | Readable country name |
-| `latitude` | DECIMAL | GPS latitude |
-| `longitude` | DECIMAL | GPS longitude |
-| `iana_timezone` | STRING | IANA timezone |
-| `currency` | STRING | Primary currency (ISO 4217) |
-| `enabled_presentment_currencies` | STRING | Enabled display currencies |
-| `money_format` | STRING | Price formatting template |
-| `money_with_currency_format` | STRING | Formatting template with currency |
-| `money_in_emails_format` | STRING | Monetary format used in emails |
-| `money_with_currency_in_emails_format` | STRING | Complete monetary format for emails |
-| `checkout_api_supported` | BOOLEAN | Checkout API compatibility |
-| `eligible_for_payments` | BOOLEAN | Whether store can receive payments |
-| `has_discounts` | BOOLEAN | Active discounts present |
-| `has_gift_cards` | BOOLEAN | Gift cards enabled |
-| `has_storefront` | BOOLEAN | Online storefront exists |
-| `password_enabled` | BOOLEAN | Store is password-protected |
-| `county_taxes` | BOOLEAN | County taxes applied |
-| `auto_configure_tax_inclusivity` | BOOLEAN | Automatic tax inclusion by customer location |
-| `force_ssl` | BOOLEAN | HTTPS forced |
-| `finances` | BOOLEAN | Financial data accessible |
-| `google_apps_domain` | STRING | Associated Google Workspace domain |
-| `google_apps_login_enabled` | BOOLEAN | Google Apps login enabled |
-| `created_at` | DATETIME | Store creation date |
-| `updated_at` | DATETIME | Last settings modification date |
-
-***
-
-### Product
-
-Product catalog with descriptions, categories, and merchandising attributes.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Globally unique product identifier (quantiId) |
-| `title` | STRING | Product name displayed to customers |
-| `handle` | STRING | URL-friendly unique identifier |
-| `vendor` | STRING | Brand or manufacturer name |
-| `product_type` | STRING | Custom product categorization |
-| `status` | STRING | Product status: ACTIVE, ARCHIVED, DRAFT |
-| `description` | STRING | Plain text product description |
-| `tags` | STRING | Comma-separated product tags |
-| `metafields` | STRING | JSON array of product metafields (up to 250) |
-| `created_at` | DATETIME | Product creation date |
-| `updated_at` | DATETIME | Last modification date |
-| `published_at` | DATETIME | Date published to storefront |
-
-***
-
-### Product Variant
-
-Product variants with SKU, pricing, inventory, and option configurations.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Globally unique variant identifier (quantiId) |
-| `product_id` | STRING | Parent product identifier (FK → product) |
-| `inventory_item_id` | STRING | Inventory item identifier (FK → inventory\_items) |
-| `title` | STRING | Display name combining product and variant options |
-| `sku` | STRING | Stock Keeping Unit identifier |
-| `inventory_quantity` | INTEGER | Total available quantity across all locations |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `price` | DECIMAL | Current selling price in shop currency |
-| `compare_at_price` | DECIMAL | Original price before discount |
-| `unit_price` | DECIMAL | Unit price for products sold by weight or volume |
-
-***
+## Dimension tables
 
 ### Inventory Items
 
-Physical inventory items with SKU and cost details.
+Physical inventory items with SKU and cost details. Reference table for physical inventory items enabling cost analysis, margin calculation, and customs compliance tracking.
+
+Table: `inventory_items`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Globally unique inventory item identifier (quantiId) |
-| `sku` | STRING | Stock Keeping Unit identifier |
-| `cost` | DECIMAL | Unit cost in shop currency |
-| `country_code_of_origin` | STRING | ISO 3166-1 alpha-2 country of origin |
-| `province_code_of_origin` | STRING | Province/state code of origin |
-| `harmonized_system_code` | STRING | HS code for customs classification |
-| `tracked` | BOOLEAN | Whether inventory levels are tracked |
+| `id` (key) | STRING | Globally unique identifier in GID format for the inventory item |
+| `sku` | STRING | Stock Keeping Unit identifier defined by merchant |
+| `cost` | FLOAT | Unit cost of the item in shop currency |
+| `country_code_of_origin` | STRING | ISO 3166-1 alpha-2 country code where item originates |
+| `province_code_of_origin` | STRING | Province or state code where item originates |
+| `harmonized_system_code` | STRING | HS code for international customs classification |
+| `tracked` | BOOLEAN | Whether inventory levels are tracked for this item |
 | `requires_shipping` | BOOLEAN | Whether item requires physical shipping |
-| `created_at` | DATETIME | Item creation timestamp |
-| `updated_at` | DATETIME | Last modification timestamp |
+| `created_at` | DATETIME | Item creation timestamp in ISO 8601 format |
+| `updated_at` | DATETIME | Last modification timestamp in ISO 8601 format |
 
-***
+</details>
 
 ### Locations
 
-Physical warehouse and store locations for inventory management.
+Physical warehouse and store locations for inventory management. Reference table for warehouse and store locations enabling geographic inventory analysis and fulfillment routing optimization.
+
+Table: `locations`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Globally unique location identifier (quantiId) |
-| `name` | STRING | Location display name |
-| `address1` | STRING | Address line 1 |
-| `address2` | STRING | Address line 2 |
-| `city` | STRING | City |
-| `province` | STRING | State/province/region |
-| `country` | STRING | Country |
-| `zip` | STRING | Postal code |
-| `phone` | STRING | Contact phone number |
-| `active` | BOOLEAN | Whether location is active for fulfillment |
-| `created_at` | DATETIME | Location creation timestamp |
+| `id` (key) | STRING | Globally unique identifier in GID format for the location |
+| `name` | STRING | Location display name assigned by merchant |
+| `address1` | STRING | First line of location postal address |
+| `address2` | STRING | Second line of postal address |
+| `city` | STRING | City where location is situated |
+| `province` | STRING | State, province or region of location |
+| `country` | STRING | Country where location operates |
+| `zip` | STRING | Postal code of location |
+| `phone` | STRING | Contact phone number for location |
+| `active` | BOOLEAN | Whether location is currently active for fulfillment |
+| `created_at` | DATETIME | Location creation timestamp in ISO 8601 format |
 
-***
+</details>
 
-### Order
+### Market Catalog Price
 
-Central transactional table capturing the complete order lifecycle.
+Per-market catalog prices from Shopify Markets (MarketCatalog + PriceList), one row per catalog x market x country x variant. Requires the read_markets scope (in addition to read_products) to resolve the countries covered by each market. Reference table for per-market, per-country catalog pricing, enabling country-level price comparisons alongside product_variant's default shop-currency price.
+
+Table: `market_catalog_price`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Unique order identifier (quantiId) |
-| `order_number` | INTEGER | Customer-facing order number |
-| `name` | STRING | Readable order reference |
-| `financial_status` | STRING | Payment status: pending, authorized, paid, partially\_refunded, refunded, voided… |
-| `fulfillment_status` | STRING | Shipping status: null (not processed), partial, fulfilled, restocked |
-| `currency` | STRING | Store currency (ISO 4217) |
-| `presentment_currency` | STRING | Currency displayed to customer (ISO 4217) |
-| `source_name` | STRING | Order channel: web, pos, iphone, android… |
-| `gateway` | STRING | Payment gateway |
-| `test` | BOOLEAN | Whether order is a test |
-| `confirmed` | BOOLEAN | Whether order is confirmed |
-| `tax_included` | BOOLEAN | Whether taxes are included in prices |
-| `buyer_accepts_marketing` | BOOLEAN | Customer accepted marketing communications |
-| `cancel_reason` | STRING | Cancellation reason: customer, fraud, inventory, declined, other |
-| `tags` | STRING | Comma-separated order tags |
-| `note` | STRING | Free text from customer or merchant |
-| `referring_site` | STRING | Referring website URL |
-| `landing_site` | STRING | Entry page URL with UTM parameters |
-| `utm_source` | STRING | UTM source (e.g. google, facebook) |
-| `utm_medium` | STRING | UTM medium (e.g. cpc, email) |
-| `utm_campaign` | STRING | UTM campaign name |
-| `utm_content` | STRING | UTM content identifier for A/B testing |
-| `utm_term` | STRING | UTM paid search keyword |
-| `customer_id` | STRING | Customer identifier |
-| `billing_address_city` | STRING | Billing city |
-| `billing_address_country` | STRING | Billing country |
-| `billing_address_country_code` | STRING | Billing country code (ISO 3166-1 alpha-2) |
-| `shipping_address_city` | STRING | Shipping city |
-| `shipping_address_country` | STRING | Shipping country |
-| `shipping_address_country_code` | STRING | Shipping country code (ISO 3166-1 alpha-2) |
-| `created_at` | DATETIME | Order creation date |
-| `updated_at` | DATETIME | Last modification date |
-| `processed_at` | DATETIME | Payment processing date |
-| `closed_at` | DATETIME | Order closure date |
-| `cancelled_at` | DATETIME | Cancellation date |
+| `catalog_id` (key) | STRING | Globally unique identifier in GID format for the market catalog |
+| `catalog_title` | STRING | Display name of the market catalog |
+| `catalog_status` | STRING | Catalog state (ACTIVE, DRAFT, ARCHIVED) |
+| `market_id` (key) | STRING | Globally unique identifier in GID format for the market associated with this catalog |
+| `market_name` | STRING | Internal name of the market (not shown to customers) |
+| `country_code` (key) | STRING | ISO 3166-1 country code covered by the market, resolved via Market.conditions.regionsCondition.regions. Empty when the market has no region-based condition. |
+| `price_list_id` | STRING | Globally unique identifier in GID format for the price list backing this catalog |
+| `currency` | STRING | Currency of the price list (ISO 4217) |
+| `price_adjustment_type` | STRING | Type of relative price adjustment applied by the price list (e.g. PERCENTAGE_INCREASE, PERCENTAGE_DECREASE, FIXED_AMOUNT, FIXED_PRICE), empty for price lists without a relative adjustment |
+| `price_adjustment_value` | FLOAT | Magnitude of the relative price adjustment |
+| `variant_id` (key) | STRING | Globally unique identifier in GID format for the product variant |
+| `origin_type` | STRING | Whether the price is FIXED (set directly on the price list) or RELATIVE (computed from the price list's adjustment) |
 
 #### Metrics
 
 | Column | Type | Description |
 |---|---|---|
-| `total_price` | DECIMAL | Total order amount |
-| `subtotal_price` | DECIMAL | Product subtotal before discounts (excl. taxes and shipping) |
-| `total_tax` | DECIMAL | Total tax amount |
-| `total_discounts` | DECIMAL | Total discount amount applied at checkout |
-| `total_line_items_price` | DECIMAL | Sum of line item prices before discounts (GMV) |
-| `total_shipping` | DECIMAL | Total shipping amount |
+| `price` | FLOAT | Variant price on this market catalog, in the price list's currency |
+| `compare_at_price` | FLOAT | Compare-at price of the variant on this market catalog |
 
-***
+</details>
 
-### Order Line
+### Product
 
-Transactional table detailing each product or variant purchased in an order.
+Product catalog with descriptions, categories, and merchandising attributes. Reference table for product catalog enabling sales enrichment with product details and custom metafields.
 
-#### Dimensions
+Table: `product`
 
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Unique order line identifier |
-| `order_id` | STRING | Parent order identifier (FK → order) |
-| `product_id` | STRING | Product identifier (FK → product; may be null if product deleted) |
-| `variant_id` | STRING | Specific variant purchased |
-| `title` | STRING | Product name at time of purchase (snapshot) |
-| `variant_title` | STRING | Variant title |
-| `sku` | STRING | Stock Keeping Unit code |
-| `vendor` | STRING | Vendor/brand name |
-| `quantity` | INTEGER | Ordered quantity |
-| `price` | DECIMAL | Unit price before discounts in store currency |
-| `unit_cost` | DECIMAL | Unit cost |
-| `unit_cost_currency` | STRING | Unit cost currency |
-| `price_set` | STRING | Unit price in store and customer currency (JSON) |
-| `total_discount` | DECIMAL | Total line discount amount in store currency |
-| `total_discount_set` | STRING | Discount amount in multi-currency (JSON) |
-| `fulfillable_quantity` | INTEGER | Quantity remaining to be shipped |
-| `grams` | INTEGER | Item weight in grams |
-| `requires_shipping` | BOOLEAN | Whether item requires physical shipping |
-| `taxable` | BOOLEAN | Whether item is taxable |
-| `tax_lines` | STRING | JSON array of applied taxes per jurisdiction |
-| `discount_allocations` | STRING | JSON array of discounts broken down by promo code |
-| `properties` | STRING | JSON array of name/value customization pairs |
-
-***
-
-### Transaction
-
-Payment transactions with authorization and settlement details.
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Unique transaction identifier (quantiId) |
-| `order_id` | STRING | Parent order identifier (FK → order) |
-| `currency` | STRING | Transaction currency (ISO 4217) |
-| `gateway` | STRING | Payment gateway used |
-| `kind` | STRING | Transaction type: authorization, capture, sale, void, refund |
-| `status` | STRING | Transaction status: pending, success, failure, error |
-| `created_at` | DATETIME | Transaction creation date |
+| `id` (key) | STRING | Globally unique identifier in GID format for the product |
+| `title` | STRING | Product name displayed to customers |
+| `handle` | STRING | URL-friendly unique identifier used in product URLs |
+| `vendor` | STRING | Brand or manufacturer name |
+| `product_type` | STRING | Custom product categorization |
+| `status` | STRING | Product status: ACTIVE, ARCHIVED, DRAFT |
+| `created_at` | DATETIME | Product creation date in ISO 8601 format |
+| `updated_at` | DATETIME | Last product modification date in ISO 8601 format |
+| `published_at` | DATETIME | Date when product was published to the storefront |
+| `description` | STRING | Plain text product description |
+| `tags` | STRING | Comma-separated list of product tags |
+| `metafields` | STRING | JSON array of product metafields, each entry shaped as {"namespace": ..., "key": ..., "value": ..., "type": ...}. For complex types, value is itself a JSON-encoded string. Capped at the first 250 metafields per product (Shopify API limit per page). |
+
+</details>
+
+### Product Variant
+
+Product variants with SKU, pricing, inventory, and option configurations. Reference table for product variants enabling SKU-based analyses and pricing comparisons.
+
+Table: `product_variant`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Globally unique identifier in GID format for the variant |
+| `title` | STRING | Display name combining product and variant options |
+| `sku` | STRING | Stock Keeping Unit identifier |
+| `inventory_quantity` | INT | Total available quantity across all locations |
+| `product_id` (key) | STRING | Parent product identifier in GID format |
+| `inventory_item_id` (key) | STRING | Inventory item identifier in GID format |
 
 #### Metrics
 
 | Column | Type | Description |
 |---|---|---|
-| `amount` | DECIMAL | Transaction amount in order currency |
+| `price` | FLOAT | Current selling price in shop currency |
+| `compare_at_price` | FLOAT | Original price before discount |
+| `unit_price` | FLOAT | Unit price for products sold by weight or volume |
 
-***
-
-### Refund
-
-Refund events with order adjustments and financial details.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Unique refund identifier (quantiId) |
-| `order_id` | STRING | Parent order identifier (FK → order) |
-| `note` | STRING | Optional refund note |
-| `restock` | BOOLEAN | Whether refunded items were restocked |
-| `created_at` | DATETIME | Refund creation date |
-| `processed_at` | DATETIME | Refund processing timestamp |
-
-***
-
-### Refund Line
-
-Refund line items with product details and amounts.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Unique refund line identifier (quantiId) |
-| `refund_id` | STRING | Parent refund identifier (FK → refund) |
-| `line_item_id` | STRING | Original order line item (FK → order\_line) |
-| `quantity` | INTEGER | Quantity of items refunded |
-
-#### Metrics
-
-| Column | Type | Description |
-|---|---|---|
-| `subtotal` | DECIMAL | Refunded amount excluding taxes |
-| `total_tax` | DECIMAL | Refunded tax amount |
-
-***
-
-### Return
-
-Return requests with workflow status and financial outcome details.
-
-#### Dimensions
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Globally unique return identifier (quantiId) |
-| `order_id` | STRING | Parent order identifier (FK → order) |
-| `name` | STRING | Return reference number |
-| `status` | STRING | Return status: REQUESTED, OPEN, CLOSED, DECLINED, CANCELLED |
-| `total_quantity` | INTEGER | Total number of items being returned |
-| `created_at` | DATETIME | Return creation date |
-
-***
+</details>
 
 ### Return Line Item
 
-Individual returned items with customer notes and standardized return reasons.
+Return line items with customer notes and return reasons. Reference table for individual returned items with reasons, notes, and workflow quantities.
+
+Table: `return_line_item`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | STRING | Globally unique return line identifier (quantiId) |
+| `id` (key) | STRING | Globally unique identifier in GID format for the return line item |
+| `customer_note` | STRING | Customer's explanation for returning the item. Maximum 300 characters |
+| `quantity` | INT | Total quantity of the item being returned |
+| `refundable_quantity` | INT | Quantity eligible for refund processing |
+| `refunded_quantity` | INT | Quantity already refunded to the customer |
 | `return_reason` | STRING | Standardized reason code from ReturnReason enum |
-| `return_reason_note` | STRING | Additional details about return reason (max 255 chars) |
-| `customer_note` | STRING | Customer's explanation for returning the item (max 300 chars) |
-| `quantity` | INTEGER | Total quantity being returned |
-| `refundable_quantity` | INTEGER | Quantity eligible for refund |
-| `refunded_quantity` | INTEGER | Quantity already refunded |
-| `processable_quantity` | INTEGER | Quantity that can be processed |
-| `processed_quantity` | INTEGER | Quantity already processed |
-| `unprocessed_quantity` | INTEGER | Quantity not yet processed |
+| `return_reason_note` | STRING | Additional details about return reason. Maximum 255 characters |
+| `processable_quantity` | INT | Quantity that can be processed for return |
+| `processed_quantity` | INT | Quantity already processed in the return workflow |
+| `unprocessed_quantity` | INT | Quantity not yet processed in the return workflow |
 
-***
+</details>
+
+### Shop
+
+Configuration table containing general information about the Shopify store. Contextualize e-commerce analyses by segmenting by merchant characteristics. Enables identification of active vs development stores, internationalization strategy analysis, and data filtering by tax jurisdiction.
+
+Table: `shop`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique numeric identifier automatically assigned by Shopify to each store. |
+| `name` (key) | STRING | Commercial name of the store defined by the merchant. |
+| `email` (key) | STRING | Email address of the store owner used by Shopify for administrative communications. |
+| `customer_email` (key) | STRING | Public contact email displayed to customers for customer service. |
+| `domain` (key) | STRING | Custom primary domain of the store. |
+| `myshopify_domain` (key) | STRING | Permanent domain assigned by Shopify in the format name.myshopify.com. |
+| `address1` (key) | STRING | First line of the company headquarters postal address. |
+| `address2` (key) | STRING | Address complement. |
+| `city` (key) | STRING | City of the store headquarters. |
+| `province` (key) | STRING | Region, state or province of the headquarters. |
+| `province_code` (key) | STRING | 2-letter ISO code of the region/province. |
+| `zip` (key) | STRING | Postal code of the company headquarters. |
+| `country` (key) | STRING | Country of establishment. |
+| `country_code` (key) | STRING | ISO 3166-1 alpha-2 country code. |
+| `country_name` (key) | STRING | Country name in readable and normalized format. |
+| `latitude` (key) | FLOAT | GPS latitude coordinate. |
+| `longitude` (key) | FLOAT | GPS longitude coordinate. |
+| `iana_timezone` (key) | STRING | Timezone in IANA format. |
+| `currency` (key) | STRING | Primary currency of the store in ISO 4217 format. |
+| `enabled_presentment_currencies` (key) | STRING | List of currencies enabled for display to customers. |
+| `money_format` (key) | STRING | Price formatting template without currency code. |
+| `money_with_currency_format` (key) | STRING | Formatting template including currency code. |
+| `money_in_emails_format` (key) | STRING | Monetary format used in transactional emails. |
+| `money_with_currency_in_emails_format` (key) | STRING | Complete monetary format for emails. |
+| `checkout_api_supported` (key) | BOOLEAN | Boolean indicating whether the store supports the Checkout API for direct payments. |
+| `eligible_for_payments` (key) | BOOLEAN | Boolean indicating whether the store can receive payments. |
+| `has_discounts` (key) | BOOLEAN | Boolean indicating the presence of active discounts. |
+| `has_gift_cards` (key) | BOOLEAN | Boolean indicating gift card activation. |
+| `has_storefront` (key) | BOOLEAN | Boolean indicating the existence of an online storefront. |
+| `password_enabled` (key) | BOOLEAN | Boolean indicating a password-protected store. |
+| `county_taxes` (key) | BOOLEAN | Boolean indicating application of county taxes. |
+| `auto_configure_tax_inclusivity` (key) | BOOLEAN | Automatic tax inclusion parameter based on customer location. |
+| `created_at` (key) | DATETIME | Store creation date and time in ISO 8601 format. |
+| `updated_at` | DATETIME | Last modification date and time of settings. |
+| `google_apps_domain` (key) | STRING | Associated Google Workspace domain for authentication. |
+| `google_apps_login_enabled` (key) | BOOLEAN | Boolean enabling Google Apps login. |
+| `force_ssl` (key) | BOOLEAN | Boolean forcing HTTPS. |
+| `finances` (key) | BOOLEAN | Boolean indicating access to financial data. |
+
+</details>
+
+## Fact tables
 
 ### Daily Inventory Snapshot
 
-Historical fact table tracking daily inventory levels across multiple states for each item and location.
+Daily inventory snapshots with stock levels across multiple states. Historical fact table tracking daily inventory levels across multiple states for stock evolution analysis, stockout detection, and replenishment planning.
+
+Table: `daily_inventory_snapshot`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `snapshot_date` | DATE | Date of the inventory snapshot (quantiId — composite PK) |
-| `inventory_item_id` | STRING | Inventory item identifier (FK → inventory\_items) |
-| `location_id` | STRING | Location identifier (FK → locations) |
-| `updated_at` | DATETIME | Last update timestamp from Shopify |
+| `snapshot_date` (key) | DATE | Date of the inventory snapshot |
+| `inventory_item_id` (key) | STRING | Inventory item identifier in GID format |
+| `location_id` (key) | STRING | Location identifier in GID format |
+| `updated_at` | DATETIME | Last update timestamp from Shopify in ISO 8601 format |
 
 #### Metrics
 
 | Column | Type | Description |
 |---|---|---|
-| `available` | INTEGER | Quantity available for sale |
-| `on_hand` | INTEGER | Total physical stock quantity |
-| `committed` | INTEGER | Quantity committed to pending orders |
-| `reserved` | INTEGER | Quantity reserved in carts and draft orders |
-| `incoming` | INTEGER | Quantity in transit from suppliers |
-| `damaged` | INTEGER | Quantity marked as damaged |
-| `quality_control` | INTEGER | Quantity undergoing quality inspection |
-| `safety_stock` | INTEGER | Minimum stock level threshold |
+| `available` | INT | Quantity available for sale |
+| `on_hand` | INT | Total physical stock quantity |
+| `committed` | INT | Quantity committed to pending orders |
+| `reserved` | INT | Quantity reserved in shopping carts and draft orders |
+| `incoming` | INT | Quantity in transit from suppliers |
+| `damaged` | INT | Quantity marked as damaged |
+| `quality_control` | INT | Quantity undergoing quality inspection |
+| `safety_stock` | INT | Minimum stock level threshold |
 
-***
+</details>
+
+### Order
+
+Central transactional table capturing the complete order lifecycle. Analyze revenue and average order value (AOV), measure marketing attribution by channel and campaign, track operational KPIs, calculate customer CLV, evaluate promotion ROI, and identify cancellation causes.
+
+Table: `order`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique auto-generated identifier assigned by Shopify to each order. |
+| `order_number` | INTEGER | Customer-facing calculated number. |
+| `name` | STRING | Readable order reference. |
+| `email` | STRING | Email address entered by the customer for the order (personal data). |
+| `created_at` | DATETIME | Order creation date and time in ISO 8601 format. |
+| `updated_at` | DATETIME | Last order modification date and time. |
+| `processed_at` | DATETIME | Effective payment processing date and time. |
+| `closed_at` | DATETIME | Order closure date and time. |
+| `cancelled_at` | DATETIME | Order cancellation date and time in ISO 8601 format. |
+| `cancel_reason` | STRING | Cancellation reason: customer, fraud, inventory, declined, or other. |
+| `financial_status` | STRING | Payment status: pending, authorized, partially_paid, paid, partially_refunded, refunded, or voided. |
+| `fulfillment_status` | STRING | Shipping status: null (not processed), partial, fulfilled, or restocked. |
+| `tax_included` | BOOLEAN | Indicates whether taxes are included in the order prices. |
+| `currency` | STRING | Store currency in ISO 4217 code. |
+| `presentment_currency` | STRING | Currency displayed to customer at purchase in ISO 4217 code. |
+| `source_name` | STRING | Order origin channel: web, pos, iphone, android, or app identifier. |
+| `gateway` | STRING | The names of the payment gateways used for the order (paymentGatewayNames), e.g. Shopify Payments or Cash on Delivery. |
+| `test` | BOOLEAN | Whether the order is a test order, created with the Bogus Gateway or a payment provider in test mode. |
+| `confirmed` | BOOLEAN | Whether inventory has been reserved for the order's line items. |
+| `buyer_accepts_marketing` | BOOLEAN | Boolean indicating whether customer accepted marketing communications. |
+| `referring_site` | STRING | Full URL of external site that referred the customer to the store. |
+| `landing_site` | STRING | Entry page URL path with UTM parameters. |
+| `note` | STRING | Free text entered by customer or merchant about the order. |
+| `tags` | STRING | Comma-separated tags assigned to the order. |
+| `customer_id` | STRING | The ID of the customer who placed the order. Null for orders without customer authentication, such as guest checkouts. |
+| `utm_source` | STRING | Traffic source from UTM parameters (e.g. google, facebook, newsletter). |
+| `utm_medium` | STRING | Marketing medium from UTM parameters (e.g. cpc, email, social). |
+| `utm_campaign` | STRING | Campaign name from UTM parameters. |
+| `utm_content` | STRING | Content identifier from UTM parameters for A/B testing. |
+| `utm_term` | STRING | Paid search keyword from UTM parameters. |
+| `billing_address_city` | STRING | City of the order's billing address. |
+| `billing_address_country` | STRING | Country name of the order's billing address. |
+| `billing_address_country_code` | STRING | ISO 3166-1 alpha-2 country code of the order's billing address. |
+| `shipping_address_city` | STRING | City of the order's shipping address. |
+| `shipping_address_country` | STRING | Country name of the order's shipping address. |
+| `shipping_address_country_code` | STRING | ISO 3166-1 alpha-2 country code of the order's shipping address. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `total_shipping` | FLOAT | The total shipping costs returned to the customer, in shop and presentment currencies. This includes fees and any related discounts that were refunded. |
+| `total_price` | FLOAT | Original total order amount. |
+| `subtotal_price` | FLOAT | Original product subtotal before discounts, excluding taxes and shipping. |
+| `total_tax` | FLOAT | Original total tax amount on the order. |
+| `total_discounts` | FLOAT | Original total discount amount applied at checkout. |
+| `total_line_items_price` | FLOAT | Sum of unit prices of all lines before discounts. |
+
+</details>
+
+### Order Line
+
+Transactional table detailing each product/variant purchased in an order. Analyze product performance, measure promotional campaign ROI through discount attribution, manage logistics, and understand product mix by vendor or category.
+
+Table: `order_line`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` | STRING | Unique order line identifier. |
+| `order_id` (key) | STRING | Parent order identifier. |
+| `product_id` (key) | STRING | Product identifier (may be null if product deleted). |
+| `variant_id` | STRING | Specific variant purchased identifier. |
+| `title` | STRING | Product name at time of purchase (snapshot). |
+| `variant_title` | STRING | Variant title. |
+| `sku` | STRING | Stock Keeping Unit code defined by merchant. |
+| `vendor` | STRING | Vendor/brand name of the product. |
+| `quantity` | INTEGER | Ordered quantity. |
+| `price` | FLOAT | Unit price before discounts in store currency. |
+| `unit_cost` | FLOAT | Unit cost associated with the inventory item, in the shop's currency. |
+| `unit_cost_currency` | STRING |  |
+| `price_set` | STRING | Unit price in store currency AND customer currency (JSON object). |
+| `total_discount` | FLOAT | Total line discount amount in store currency. |
+| `total_discount_set` | STRING | Discount amount in multi-currency (JSON object). |
+| `fulfillable_quantity` | INTEGER | Quantity remaining to be shipped after deducting returns and shipments. |
+| `grams` | INTEGER | Item weight in grams. |
+| `requires_shipping` | BOOLEAN | Boolean indicating whether item requires physical shipping. |
+| `taxable` | BOOLEAN | Boolean indicating whether item is subject to taxation. |
+| `tax_lines` | STRING | JSON array detailing each applied tax. |
+| `discount_allocations` | STRING | JSON array of discounts broken down by promo code. |
+| `properties` | STRING | JSON array of name/value pairs for customizations. |
+
+</details>
+
+### Refund
+
+Refund transactions with adjustments and financial details. Track refund events with order adjustments for return analysis and financial reconciliation.
+
+Table: `refund`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique refund identifier automatically assigned by Shopify |
+| `order_id` (key) | STRING | Parent order identifier for which refund was issued |
+| `created_at` | DATETIME | Refund creation date and time in ISO 8601 format |
+| `processed_at` | DATETIME | Refund processing timestamp |
+| `note` | STRING | Optional note about the refund |
+| `restock` | BOOLEAN | Whether refunded items were restocked |
+
+</details>
+
+### Refund Line
+
+Refund line items with product details and amounts. Track individual refunded items with financial amounts for product-level refund analysis.
+
+Table: `refund_line`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique refund line item identifier |
+| `refund_id` (key) | STRING | Parent refund identifier |
+| `line_item_id` (key) | STRING | Original order line item being refunded |
+| `quantity` | INT | Quantity of items refunded |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `subtotal` | FLOAT | Refunded amount excluding taxes |
+| `total_tax` | FLOAT | Refunded tax amount |
+
+</details>
+
+### Return
+
+Return requests with status and financial outcome details. Track customer return requests with workflow status for return management and financial impact analysis.
+
+Table: `return`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Globally unique identifier in GID format for the return |
+| `name` | STRING | Return reference number displayed to merchants |
+| `status` | STRING | Return status: REQUESTED, OPEN, CLOSED, DECLINED, CANCELLED |
+| `created_at` | DATETIME | Return creation date and time in ISO 8601 format |
+| `total_quantity` | INTEGER | Total number of items being returned |
+| `order_id` (key) | STRING | Parent order identifier in GID format |
+
+</details>
+
+### Transaction
+
+Payment transactions with authorization and settlement details. Track payment transactions with authorization and settlement details for financial reconciliation and revenue analysis.
+
+Table: `transaction`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Unique transaction identifier automatically assigned by Shopify |
+| `order_id` (key) | STRING | Parent order identifier to which this transaction belongs |
+| `created_at` | DATETIME | Transaction creation date and time in ISO 8601 format |
+| `currency` | STRING | Transaction currency in ISO 4217 code |
+| `gateway` | STRING | Payment gateway used for the transaction |
+| `kind` | STRING | Transaction type: authorization, capture, sale, void, refund |
+| `status` | STRING | Transaction status: pending, success, failure, error |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `amount` | FLOAT | Transaction amount in the order currency |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

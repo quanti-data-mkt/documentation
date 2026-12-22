@@ -1,0 +1,78 @@
+name: Learn
+
+# Every push to main rebuilds the documentation and publishes it on
+# www.quanti.io/learn (and preprod.quanti.io/learn: same folder on the server).
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'site/relay/**'
+  workflow_dispatch:
+
+concurrency:
+  group: learn-preview
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Full history: the "What's new" block of the home page is read from it.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      # The pages and their images are generated from the GitBook sources:
+      # site/public is not versioned, so this step is not optional.
+      - name: Convert the GitBook pages
+        run: python3 site/scripts/import_gitbook.py
+
+      - name: Build
+        working-directory: site
+        env:
+          ASTRO_TELEMETRY_DISABLED: 1
+          # Open to search engines (see site/src/routeData.ts)
+          LEARN_INDEXABLE: 1
+        run: |
+          npm ci
+          npm run build
+
+      # A broken conversion must not empty the site: rsync runs with --delete.
+      - name: Check the build
+        run: |
+          pages=$(find site/dist -name index.html | wc -l)
+          echo "$pages pages built"
+          test "$pages" -ge 300
+          test -f site/dist/index.html
+
+      # Links to missing pages, files or anchors, report menus leading nowhere,
+      # column lists left folded: the build is not published.
+      - name: Check the links
+        run: python3 site/scripts/check_links.py site/dist
+
+      - name: Copy to the preview server
+        env:
+          DEPLOY_KEY: ${{ secrets.LEARN_DEPLOY_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo "51.15.255.24 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID+t9qtPHUsfi1LR0c+KhVmYCaxMabEO9wixy8yWer7O" > ~/.ssh/known_hosts
+          # The account on the server can only write the site folder (rrsync).
+          rsync -az --delete -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" site/dist/ deploy@51.15.255.24:./
+
+      - name: Check the site answers
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://preprod.quanti.io/learn/)
+          echo "preprod.quanti.io/learn/ -> $code"
+          test "$code" = 200

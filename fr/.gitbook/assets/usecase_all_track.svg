@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="CAS D'USAGE: Tous les cas d'usage Track">
+  <rect width="1600" height="900" fill="#030712"/>
+  <path d="M1060,0 h180 A180,180 0 0 1 1060,180 Z" fill="#103ffa"/>
+  <path d="M1420,0 v180 h-180 A180,180 0 0 1 1420,0 Z" fill="#88bdff"/>
+  <path d="M1600,0 v180 h-180 A180,180 0 0 1 1600,0 Z" fill="#3470ff"/>
+  <path d="M880,180 h180 v180 A180,180 0 0 1 880,180 Z" fill="#111827"/>
+  <path d="M1060,180 h180 A180,180 0 0 1 1060,360 Z" fill="#88bdff"/>
+  <path d="M1240,180 h180 A180,180 0 0 1 1240,360 Z" fill="#111827"/>
+  <path d="M1420,180 h180 v180 A180,180 0 0 1 1420,180 Z" fill="#103ffa"/>
+  <path d="M1060,360 v180 h-180 A180,180 0 0 1 1060,360 Z" fill="#3470ff"/>
+  <path d="M1240,360 v180 h-180 A180,180 0 0 1 1240,360 Z" fill="#103ffa"/>
+  <path d="M1240,360 h180 A180,180 0 0 1 1240,540 Z" fill="#111827"/>
+  <path d="M1420,360 h180 A180,180 0 0 1 1420,540 Z" fill="#103ffa"/>
+  <path d="M1060,540 v180 h-180 A180,180 0 0 1 1060,540 Z" fill="#3470ff"/>
+  <path d="M1060,540 h180 A180,180 0 0 1 1060,720 Z" fill="#111827"/>
+  <path d="M1240,540 A180,180 0 0 1 1420,720 h-180 Z" fill="#103ffa"/>
+  <circle cx="1510.0" cy="630.0" r="90.0" fill="#111827"/>
+  <path d="M1060,720 h180 A180,180 0 0 1 1060,900 Z" fill="#1f2937"/>
+  <path d="M1240,720 h180 A180,180 0 0 1 1240,900 Z" fill="#103ffa"/>
+  <path d="M1420,720 A180,180 0 0 1 1600,900 h-180 Z" fill="#d6ebff"/>
+  <rect x="96" y="120" width="533" height="92" rx="46" fill="#103ffa"/>
+  <text x="362.5" y="184" text-anchor="middle" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="52" letter-spacing="7" fill="#ffffff">CAS D'USAGE</text>
+  <text x="96" y="413" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="101" font-weight="500" letter-spacing="-3" fill="#ffffff">Tous les cas</text><text x="96" y="528" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="101" font-weight="500" letter-spacing="-3" fill="#ffffff">d'usage Track</text>
+  <text x="96" y="790" font-family="'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="50" letter-spacing="6" fill="#9ca3af">PAS À PAS</text>
+</svg>

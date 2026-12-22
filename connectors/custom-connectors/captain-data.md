@@ -68,30 +68,25 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Workflows
-
-Captain Data workflow definitions in the project.
-
-| Column | Type | Description |
-|---|---|---|
-| `uid` | STRING | Workflow unique identifier (primary key) |
-| `name` | STRING | Workflow name |
-| `created_at` | TIMESTAMP | Workflow creation timestamp |
-| `project_id` | STRING | Associated project identifier |
-| `template_uid` | STRING | Template unique identifier used to create this workflow |
-| `steps` | STRING | Workflow steps as JSON array |
+This connector comes with 2 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
 ### Jobs
 
-Job executions across all Captain Data workflows, with status and row counts.
+List of job executions across all Captain Data workflows with status and row counts.
+
+Table: `jobs`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `uid` | STRING | Job unique identifier (primary key) |
+| `uid` (key) | STRING | Job unique identifier |
 | `name` | STRING | Job name |
 | `status` | STRING | Job execution status (e.g. running, finished, failed) |
 | `workflow_uid` | STRING | UID of the workflow that triggered this job |
@@ -112,7 +107,31 @@ Job executions across all Captain Data workflows, with status and row counts.
 | `row_count` | INTEGER | Number of rows extracted in this step |
 | `number_inputs` | INTEGER | Number of input rows provided to the job |
 
-***
+</details>
+
+### Workflows
+
+List of Captain Data workflow definitions in the project.
+
+Table: `workflows`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `uid` (key) | STRING | Workflow unique identifier |
+| `name` | STRING | Workflow name |
+| `created_at` | TIMESTAMP | Workflow creation timestamp |
+| `project_id` | STRING | Associated project identifier |
+| `template_uid` | STRING | Template unique identifier used to create this workflow |
+| `steps` | STRING | Workflow steps as JSON array |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

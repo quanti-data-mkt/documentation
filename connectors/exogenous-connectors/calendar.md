@@ -43,49 +43,64 @@ Review the available prebuilt reports and select the ones you want to activate.
 
 ***
 
-## Prebuilt reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-**calendar\_days**: Daily calendar flags by country and zone. One row per day per country per zone. Each row contains a set of boolean flags indicating the nature of the day — ideal for direct JOIN with marketing data on `date` and `country`. Dimensions: date, country, zone. Additional fields: day\_of\_week, week\_number, month, quarter, year. Flags: is\_weekend, is\_holiday, is\_school\_vacation, is\_commercial\_event, is\_local\_event, is\_sporting\_event.
+This connector comes with 2 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-**calendar\_events**: Detailed calendar events — one row per event per day. Contains the event name, type (holiday, school\_vacation, commercial, local, sporting) and zone. Use for detailed event-level analysis or to join with `calendar_days` for enriched context. Dimensions: date, country, event\_id, event\_name, event\_type, zone.
+### Calendar Days
 
-```mermaid
-erDiagram
-    calendar_days {
-        TIMESTAMP _quanti_loaded_at PK
-        DATE      date PK
-        STRING    country PK
-        STRING    zone PK
-        INTEGER   day_of_week
-        INTEGER   week_number
-        INTEGER   month
-        INTEGER   quarter
-        INTEGER   year
-        BOOLEAN   is_weekend
-        BOOLEAN   is_holiday
-        BOOLEAN   is_school_vacation
-        BOOLEAN   is_commercial_event
-        BOOLEAN   is_local_event
-        BOOLEAN   is_sporting_event
-    }
-    calendar_events {
-        TIMESTAMP _quanti_loaded_at PK
-        DATE      date PK
-        STRING    country PK
-        STRING    event_id PK
-        STRING    event_name
-        STRING    event_type
-        STRING    zone
-    }
+Daily calendar flags by country: holidays, school vacations, commercial events, local events and sporting events. One row per day per country. Designed for easy JOIN with marketing data in MMM analysis. Join calendar flags with marketing data to analyze the impact of seasonality, holidays and events on campaign performance. Essential for Marketing Mix Modeling (MMM).
 
-    calendar_days ||--o{ calendar_events : "date + country"
-```
+Table: `calendar_days`
 
-***
+<details>
+<summary>Columns</summary>
 
-<a href="https://dbdiagram.io/e/6a0c7e16697f99c167b3ae47/6a0c7e2e697f99c167b3afaa" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
+#### Dimensions
 
-***
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Calendar date |
+| `country` (key) | STRING | Country code (ISO 3166-1 alpha-2) |
+| `zone` (key) | STRING | Sub-region or zone (e.g. A, B, C for France school zones) |
+| `day_of_week` | INTEGER | Day of week (1=Monday, 7=Sunday) |
+| `week_number` | INTEGER | ISO week number |
+| `month` | INTEGER | Month (1-12) |
+| `quarter` | INTEGER | Quarter (1-4) |
+| `year` | INTEGER | Year |
+| `is_weekend` | BOOLEAN | Whether the day is a weekend (Saturday or Sunday) |
+| `is_holiday` | BOOLEAN | Whether the day is a public holiday |
+| `is_school_vacation` | BOOLEAN | Whether the day falls within school vacation period |
+| `is_commercial_event` | BOOLEAN | Whether the day is a commercial event (Black Friday, sales, etc.) |
+| `is_local_event` | BOOLEAN | Whether the day is a local event (Braderie de Lille, Oktoberfest, etc.) |
+| `is_sporting_event` | BOOLEAN | Whether the day falls within a major sporting event |
+
+</details>
+
+### Calendar Events
+
+Detailed calendar events by country: one row per event per day. Includes event name, type and zone. Use for detailed event analysis or join with calendar_days for enriched context. Explore calendar events in detail: which events occurred on a given day, their type and zone. Use for granular event analysis or cross-reference with marketing data.
+
+Table: `calendar_events`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Event date |
+| `country` (key) | STRING | Country code (ISO 3166-1 alpha-2) |
+| `event_id` (key) | STRING | Unique event identifier (slug) |
+| `event_name` | STRING | Event display name |
+| `event_type` | STRING | Event type: holiday, school_vacation, commercial, local, sporting |
+| `zone` | STRING | Sub-region or zone (e.g. A, B, C for France school zones) |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Notes
 

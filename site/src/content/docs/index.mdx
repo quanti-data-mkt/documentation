@@ -1,0 +1,30 @@
+---
+title: "QUANTI:"
+description: "Setup guides, connector and destination reference, and ready-made use cases for the five QUANTI: products."
+template: splash
+hero:
+  title: "QUANTI: Documentation"
+  tagline: "Setup guides, connector and destination reference, and ready-made use cases for the five QUANTI: products."
+---
+
+import HomeSearch from '../../components/HomeSearch.astro';
+import HomeStart from '../../components/HomeStart.astro';
+import QCard from '../../components/QCard.astro';
+import QGrid from '../../components/QGrid.astro';
+import WhatsNew from '../../components/WhatsNew.astro';
+
+<HomeSearch lang="en" />
+
+<WhatsNew lang="en" />
+
+<HomeStart lang="en" />
+
+<h2 class="q-home-title q-home-block not-content">Explore the products</h2>
+
+<QGrid cols={3}>
+<QCard title="Track" description="Collect events from your sites and apps, server-side and straight into your warehouse." href="/learn/track" cover="/learn/assets/en/track_card.svg" coverDark="/learn/assets/en/track_card_dark.svg" />
+<QCard title="Connect" description="Every marketing source in your warehouse, daily." href="/learn/connect" cover="/learn/assets/en/connect_card.svg" coverDark="/learn/assets/en/connect_card_dark.svg" />
+<QCard title="Store" description="A managed warehouse, or your own BigQuery, Snowflake or ClickHouse." href="/learn/store" cover="/learn/assets/en/store_card.svg" coverDark="/learn/assets/en/store_card_dark.svg" />
+<QCard title="Activate" description="Push audiences and conversions back to your ad and analytics platforms." href="/learn/activate" cover="/learn/assets/en/activate_card.svg" coverDark="/learn/assets/en/activate_card_dark.svg" />
+<QCard title="Ask AI" description="Ask questions about your data in plain language, from your own AI assistant connected to QUANTI:." href="/learn/ask-ai" cover="/learn/assets/en/askAI_card.svg" coverDark="/learn/assets/en/askAI_card_dark.svg" />
+</QGrid>

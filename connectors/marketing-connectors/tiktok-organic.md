@@ -78,93 +78,163 @@ Only one TikTok Business account can be connected per connector. To sync a diffe
 
 ***
 
-## Prebuilt reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
+
+This connector comes with 4 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
+
+## Dimension tables
 
 ### Profile
 
-**profile**: Account profile attributes — static descriptive data about the TikTok Business account. One row per account, updated at each sync. Dimensions: username. Fields: display\_name, bio\_description, profile\_image, profile\_deep\_link, is\_verified, is\_business\_account.
+Account profile attributes and information.
 
-**profile\_snapshot\_metric**: Cumulative account metrics captured at each sync time — a new row is inserted at every sync to historize the evolution of account KPIs. Dimensions: username, \_quanti\_sync\_date. Metrics: followers\_count, following\_count, total\_likes, videos\_count. Also includes audience demographics as JSON arrays: audience\_countries, audience\_cities, audience\_ages, audience\_genders.
+Table: `profile`
 
-**profile\_daily\_metric**: Daily engagement metrics at account level. Each row represents one day for one account. Dimensions: username, date. Metrics: video\_views, unique\_video\_views, profile\_views, likes, comments, shares, daily\_new\_followers, daily\_lost\_followers, daily\_total\_followers, engaged\_audience, bio\_link\_clicks. Business-only metrics (populated only for accounts with a configured business profile): phone\_number\_clicks, lead\_submissions, app\_download\_clicks, email\_clicks, address\_clicks. Also includes audience\_activity (hourly follower activity, stored as JSON array).
+<details>
+<summary>Columns</summary>
 
-***
+#### Dimensions
 
-### Video
+| Column | Type | Description |
+|---|---|---|
+| `username` (key) | STRING | TikTok account username (handle). |
+| `display_name` | STRING | Display name of the account (nickname). |
+| `bio_description` | STRING | Profile biography description. |
+| `profile_image` | STRING | Temporary URL to the profile picture (with expiration parameter). |
+| `profile_deep_link` | STRING | Deep link to the TikTok profile page. |
+| `is_verified` | BOOLEAN | Verification status of the account (verified badge). |
+| `is_business_account` | BOOLEAN | Indicates whether the account is a TikTok Business account. |
 
-**video\_snapshot\_metric**: Video-level metrics captured at each sync time — a new row is inserted per video at every sync to track the evolution of engagement over time. Dimensions: item\_id, \_quanti\_sync\_date. Fields: create\_time, caption, thumbnail\_url, embed\_url, share\_url. Lifetime cumulative metrics: likes, comments, shares, video\_views, reach, video\_duration, total\_time\_watched, average\_time\_watched, full\_video\_watched\_rate. Also includes impression\_sources and audience\_countries (stored as JSON arrays).
+</details>
 
-***
+### Profile snapshot metric
 
-```mermaid
-erDiagram
-    profile {
-        TIMESTAMP _quanti_loaded_at PK
-        STRING    username PK
-        STRING    display_name
-        STRING    bio_description
-        BOOLEAN   is_verified
-        BOOLEAN   is_business_account
-    }
-    profile_snapshot_metric {
-        TIMESTAMP _quanti_loaded_at PK
-        STRING    username PK
-        TIMESTAMP _quanti_sync_date PK
-        INTEGER   followers_count
-        INTEGER   following_count
-        INTEGER   total_likes
-        INTEGER   videos_count
-        STRING    audience_countries
-        STRING    audience_ages
-        STRING    audience_genders
-    }
-    profile_daily_metric {
-        STRING  _quanti_ad_account
-        DATE    _quanti_date PK
-        STRING  _quanti_id
-        STRING  username PK
-        DATE    date PK
-        INTEGER video_views
-        INTEGER unique_video_views
-        INTEGER profile_views
-        INTEGER likes
-        INTEGER comments
-        INTEGER shares
-        INTEGER daily_new_followers
-        INTEGER daily_lost_followers
-        INTEGER daily_total_followers
-        INTEGER engaged_audience
-        INTEGER bio_link_clicks
-        STRING  audience_activity
-    }
-    video_snapshot_metric {
-        TIMESTAMP _quanti_loaded_at PK
-        STRING    item_id PK
-        TIMESTAMP _quanti_sync_date PK
-        TIMESTAMP create_time
-        STRING    caption
-        INTEGER   likes
-        INTEGER   comments
-        INTEGER   shares
-        INTEGER   video_views
-        INTEGER   reach
-        FLOAT     video_duration
-        FLOAT     total_time_watched
-        FLOAT     average_time_watched
-        FLOAT     full_video_watched_rate
-        STRING    impression_sources
-        STRING    audience_countries
-    }
+Current cumulative account metrics.
 
-    profile ||--o{ profile_snapshot_metric : "username"
-    profile ||--o{ profile_daily_metric    : "username"
-```
+Table: `profile_snapshot_metric`
 
-***
+<details>
+<summary>Columns</summary>
 
-<a href="https://dbdiagram.io/e/69bd5d7d78c6c4bc7a302be3/69bd5ddefb2db18e3bcabd49" class="button primary" data-icon="table-tree">Prebuilt reports and definition</a>
+#### Dimensions
 
-***
+| Column | Type | Description |
+|---|---|---|
+| `username` (key) | STRING | TikTok account username (composite primary key). |
+| `_quanti_sync_date` (key) | TIMESTAMP | Date and time of data collection (composite primary key for historization). |
+| `audience_countries` | STRING | Geographic distribution of followers by country (stored as JSON array). |
+| `audience_cities` | STRING | Geographic distribution of followers by city (stored as JSON array). |
+| `audience_ages` | STRING | Demographic distribution of followers by age range (stored as JSON array). |
+| `audience_genders` | STRING | Demographic distribution of followers by gender (stored as JSON array). |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `followers_count` | INTEGER | Total number of followers. |
+| `following_count` | INTEGER | Total number of accounts followed. |
+| `total_likes` | INTEGER | Total number of likes received across all published videos. |
+| `videos_count` | INTEGER | Total number of public videos published. |
+
+</details>
+
+### Video snapshot metric
+
+Video-level snapshot metrics captured at sync time.
+
+Table: `video_snapshot_metric`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `item_id` (key) | STRING | Unique identifier of the TikTok post. |
+| `_quanti_sync_date` (key) | TIMESTAMP | Date and time of data collection (composite primary key for historization). |
+| `media_type` | STRING | Type of post: VIDEO or PHOTO. |
+| `create_time` | TIMESTAMP | Date and time of post publication (converted from Unix timestamp). |
+| `caption` | STRING | Post caption/description. |
+| `thumbnail_url` | STRING | Temporary URL for post thumbnail. |
+| `embed_url` | STRING | Embeddable URL for the post. |
+| `share_url` | STRING | Public sharing URL of the post. |
+| `video_duration` | FLOAT | Duration of the video in seconds. |
+| `impression_sources` | STRING | Traffic source breakdown (JSON array: For You, Follow, Sound, Personal Profile, Search, Others, Direct Message). |
+| `audience_genders` | STRING | Distribution of viewers by gender (JSON array: Female, Male, Other). |
+| `audience_countries` | STRING | Top countries/regions of viewers (JSON array, max 10, ISO 3166-1 alpha-2). |
+| `audience_cities` | STRING | Top cities of viewers (JSON array, max 10). |
+| `audience_types` | STRING | Viewer types breakdown (JSON array: NEW_VIEWER, RETURN_VIEWER, FOLLOWER_PERCENT, NON_FOLLOWER_PERCENT). |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `likes` | INTEGER | Total number of likes on the post (lifetime). |
+| `comments` | INTEGER | Total number of comments on the post (lifetime). |
+| `shares` | INTEGER | Total number of shares of the post (lifetime, includes external + internal). |
+| `favorites` | INTEGER | Total number of times the post has been added to favorites. |
+| `video_views` | INTEGER | Total number of video views (includes organic + paid). |
+| `reach` | INTEGER | Number of unique users who watched the post at least once. |
+| `total_time_watched` | FLOAT | Total play time in seconds across all views. Requires video.insights scope. |
+| `average_time_watched` | FLOAT | Average watch time per view in seconds. Requires video.insights scope. |
+| `full_video_watched_rate` | FLOAT | Percentage of viewers who watched the full video (0 to 1). Requires video.insights scope. |
+| `new_followers` | INTEGER | Number of viewers who started following after viewing the post. Requires video.insights scope. |
+| `profile_views` | INTEGER | Profile views from users who visited through this post. Business Accounts only. |
+| `website_clicks` | INTEGER | Clicks on website link from users who visited profile through this post. Registered Business Accounts only. |
+| `phone_number_clicks` | INTEGER | Clicks on phone number from users who visited profile through this post. Registered Business Accounts only. |
+| `lead_submissions` | INTEGER | Total leads collected from users who visited profile through this post. Registered Business Accounts only. |
+| `app_download_clicks` | INTEGER | Clicks on app download link from users who visited profile through this post. Registered Business Accounts only. |
+| `email_clicks` | INTEGER | Clicks on Email button from users who viewed this post. Registered Business Accounts only. |
+| `address_clicks` | INTEGER | Clicks on Address button from users who viewed this post. Registered Business Accounts only. |
+
+</details>
+
+## Fact tables
+
+### Profile daily metric
+
+Daily engagement metrics and activity.
+
+Table: `profile_daily_metric`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `username` (key) | STRING | TikTok account username (composite primary key). |
+| `date` (key) | DATE | Date of the daily metrics in YYYY-MM-DD format (composite primary key). |
+| `followers_count` | INTEGER | Snapshot of total followers count at this date. |
+| `audience_activity` | STRING | Hourly activity of followers (stored as JSON array with hour and count breakdown). |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `video_views` | INTEGER | Daily number of video views. |
+| `unique_video_views` | INTEGER | Daily number of unique users who viewed at least one video. |
+| `profile_views` | INTEGER | Daily number of profile views. |
+| `likes` | INTEGER | Daily number of likes received on videos. |
+| `comments` | INTEGER | Daily number of comments received on videos. |
+| `shares` | INTEGER | Daily number of video shares. |
+| `daily_new_followers` | INTEGER | Daily number of new followers gained. |
+| `daily_lost_followers` | INTEGER | Daily number of followers lost. |
+| `daily_total_followers` | INTEGER | Daily net follower growth (new followers minus lost followers). |
+| `engaged_audience` | INTEGER | Daily number of users who interacted with at least one video. |
+| `phone_number_clicks` | INTEGER | Daily number of clicks on the profile phone number (Registered Business Accounts only). |
+| `lead_submissions` | INTEGER | Daily number of leads collected (Registered Business Accounts only). |
+| `app_download_clicks` | INTEGER | Daily number of clicks on the app download link (Registered Business Accounts only). |
+| `bio_link_clicks` | INTEGER | Daily number of clicks on the bio link. |
+| `email_clicks` | INTEGER | Daily number of clicks on the profile email button (Registered Business Accounts only). |
+| `address_clicks` | INTEGER | Daily number of clicks on the profile address button (Registered Business Accounts only). |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Notes
 

@@ -1,0 +1,32 @@
+---
+title: "Chemins de conversion pour comparer les modèles d'attribution"
+description: "Comparez plusieurs modèles d'attribution sur vos ventes."
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+
+Comparez plusieurs modèles d'attribution sur vos ventes.
+
+Ce cas d'usage construit une table d'agrégation des chemins de conversion : toutes les sessions ayant contribué à une conversion, avec leur source, sur une fenêtre de temps passée.
+
+Vous pouvez ensuite analyser les conversions selon plusieurs hypothèses d'attribution (dernier clic, dernier clic hors accès direct, premier clic et d'autres) sur différentes fenêtres (30, 60 ou 90 jours).
+
+Il est propre aux tags de suivi QUANTI: et utilise les tables `raw_hits` et `raw_sessions`.
+
+## Ce dont vous avez besoin
+
+* **Connecteurs** : [QUANTI: tracking tags](/learn/fr/track/tag-tracker)
+* Un assistant IA [connecté à QUANTI:](/learn/fr/ask-ai/mcp-set-up).
+* **Niveau** : Avancé
+
+## Ce que vous obtenez
+
+* **Dimensions** : `conversion_id`, `session_id`, `source`, `medium`, `campaign`
+* **Métriques** : `conversion_value`, `path_index`, `lookback_window`, `is_last_click`, `is_last_click_non_direct`, `is_first_click_30`
+
+## Comment le lancer
+
+Demandez ce cas d'usage par son nom à votre assistant IA, connecté à QUANTI:.
+
+<LinkButton href="/learn/fr/ask-ai/mcp-set-up" variant="primary">Connecter votre assistant</LinkButton>
+<LinkButton href="https://www.quanti.io/contact" variant="secondary">Demander une démo</LinkButton>

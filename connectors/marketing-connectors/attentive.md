@@ -64,30 +64,25 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-### Webhooks
-
-List of configured Attentive webhook subscriptions with their event types and status.
-
-| Column | Type | Description |
-|---|---|---|
-| `id` | STRING | Webhook unique identifier (primary key) |
-| `url` | STRING | Destination URL receiving webhook payloads |
-| `type` | STRING | Webhook type: SUBSCRIPTION or STATIC |
-| `events` | STRING | Comma-separated list of subscribed event types (e.g. sms.subscribed, sms.sent) |
-| `company_id` | STRING | Attentive company identifier that installed this webhook |
-| `disabled_at` | STRING | Timestamp when the webhook was disabled (null if active) |
+This connector comes with 2 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
 ### Catalog Uploads
 
 History of product catalog uploads and their ingestion status.
 
+Table: `catalog_upload`
+
+<details>
+<summary>Columns</summary>
+
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `upload_id` | STRING | Unique identifier for the catalog upload job (primary key) |
+| `upload_id` (key) | STRING | Unique identifier for the catalog upload job |
 | `status` | STRING | Upload workflow status: initialized, validating, validated, or completed |
 | `last_updated` | TIMESTAMP | Timestamp of the most recent status update for this upload |
 | `validate_only` | BOOLEAN | Whether this upload was validation-only (products not saved to catalog) |
@@ -99,7 +94,31 @@ History of product catalog uploads and their ingestion status.
 | `products_received` | INTEGER | Total number of products seen during validation |
 | `products_processed` | INTEGER | Number of products successfully validated and ingested |
 
-***
+</details>
+
+### Webhooks
+
+List of configured Attentive webhook subscriptions with their event types and status.
+
+Table: `webhook`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | STRING | Webhook unique identifier |
+| `url` | STRING | Destination URL receiving webhook payloads |
+| `type` | STRING | Webhook type: SUBSCRIPTION or STATIC |
+| `events` | STRING | Comma-separated list of subscribed event types (e.g. sms.subscribed, sms.sent) |
+| `company_id` | STRING | Attentive company identifier that installed this webhook |
+| `disabled_at` | STRING | Timestamp when the webhook was disabled (null if active) |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 

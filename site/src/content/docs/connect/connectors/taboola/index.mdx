@@ -1,0 +1,272 @@
+---
+title: "Taboola"
+description: "Follow our setup guide to connect Taboola to QUANTI:"
+sidebar:
+  label: "Taboola"
+---
+
+
+
+<a href="https://dbdiagram.io/e/68d2990c7c85fb9961f96134/68d299e47c85fb9961f98ba6" class="button primary" data-icon="table-tree">Prebuilt reports and definition  </a>
+
+***
+
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">5</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Dimension tables</p><ul><li><a href="#account-history">Account History</a> <code>account_history</code></li><li><a href="#campaign-history">Campaign History</a> <code>campaign_history</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Fact tables</p><ul><li><a href="#campaign-item-report">Campaign Item Report</a> <code>campaign_item_report</code></li><li><a href="#campaign-site-day-report">Campaign Site Day Report</a> <code>campaign_site_day_report</code></li><li><a href="#user-segment-report">User Segment Report</a> <code>user_segment_report</code></li></ul></div>
+</div>
+</div>
+
+## Prerequisites
+
+To connect Taboola to Quanti:, you need to access a [Taboola](https://authentication.taboola.com/authentication/login) account as well as a Client ID and Secret ID, which are only available by contacting your Taboola Account Manager.
+
+***
+
+## Setup instructions
+
+1. Connect your Taboola account to permit Quanti: to access to your data
+2. Connector information
+   1. Connector Name : Name your connector. It must be unique.
+   2. Dataset ID : Define the ID of the dataset. It must not exist yet, as it will be created and data will be sent there.
+3. Select accounts to sync.
+4. Select queries: You can select pre-built queries you want to sync.
+
+***
+
+
+## Pre-built reports
+
+This connector comes with 5 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
+
+## Dimension tables
+
+### Account History
+
+Account dimension data for Taboola advertisers.
+
+Table: `account_history`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `id` (key) | INTEGER | Numeric ID of the Taboola account. |
+| `account_id` (key) | STRING | Alphabetic ID of the Taboola account (e.g. taboola-demo-advertiser). |
+| `is_active` | BOOLEAN |  |
+| `language` | STRING |  |
+| `name` | STRING | Account name. |
+| `parent_network` | STRING | Account ID of the account the API credentials belong to (users/current/account), e.g. the network account. |
+| `timezone` | STRING | Time zone name of the account (e.g. US/Eastern). |
+| `type` | STRING | Account type (e.g. PARTNER). |
+
+</details>
+
+### Campaign History
+
+Campaign dimension data for Taboola advertisers.
+
+Table: `campaign_history`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `account_id` (key) | STRING | Alphabetic ID of the advertiser account that created the campaign. |
+| `id` (key) | INTEGER | Unique ID of the campaign (numeric). |
+| `approval_state` | STRING | Approval state of the campaign: APPROVED, REJECTED or PENDING. Only APPROVED campaigns can serve. |
+| `cpc` | FLOAT | Cost per click bid of the campaign. |
+| `daily_ad_delivery_model` | STRING | Daily delivery model: BALANCED (daily cap balanced against the monthly budget) or STRICT (daily_cap enforced). |
+| `daily_cap` | FLOAT | Daily upper budget of the campaign, applied when daily_ad_delivery_model is STRICT (0 means unlimited). |
+| `end_date` | DATE | End date of the campaign (9999-12-31 when open-ended). |
+| `is_active` | BOOLEAN | Whether the campaign is active and may serve ads (when status is RUNNING). |
+| `name` | STRING | Campaign name. |
+| `spending_limit` | FLOAT | Maximum amount of money the campaign can consume. |
+| `spending_limit_model` | STRING | Budget type: MONTHLY (recurring monthly budget), ENTIRE (non-recurring budget) or NONE (no spending limit). |
+| `spent` | FLOAT | Estimated amount of money the campaign has consumed. |
+| `start_date` | DATE | Start date of the campaign. |
+| `status` | STRING | Serving status of the campaign (e.g. RUNNING, PAUSED, PENDING_START_DATE, DEPLETED, EXPIRED, TERMINATED, FROZEN, PENDING_APPROVAL). |
+| `tracking_code` | STRING | Query string added to the URL of the campaign items to track Taboola traffic. |
+| `traffic_allocation_mode` | STRING | Item exposure mode: OPTIMIZED (algorithm favors engaging items) or EVEN (A/B test giving items equal opportunity). |
+
+</details>
+
+## Fact tables
+
+### Campaign Item Report
+
+Daily performance by promoted item (article) including destination URL for Taboola.
+
+Table: `campaign_item_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | TIMESTAMP |  |
+| `campaign_id` (key) | INTEGER | Taboola campaign ID (numeric). |
+| `campaign_name` | STRING | Human-readable campaign name. |
+| `item_id` (key) | STRING | Unique ID of the item (ad), as a numeric string. |
+| `item_name` | STRING | Title (display name) of the item. |
+| `url` | STRING | Destination URL of the item. |
+| `thumbnail_url` | STRING | Thumbnail image URL of the item. |
+| `content_provider` | STRING | Machine-readable advertiser name (account ID). |
+| `currency` | STRING | ISO 4217 currency code of the money columns. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Total number of served ads. Use visible_impressions to measure impressions (MRC guidelines). |
+| `visible_impressions` | INTEGER | Total number of viewable impressions (at least 50% of the pixels visible). Recommended impressions metric. |
+| `clicks` | INTEGER | Total number of clicks. |
+| `spent` | FLOAT | Total amount spent, in the report currency. |
+| `conversions_value` | FLOAT | Total revenue from conversions, in the report currency. |
+| `ctr` | FLOAT | Click-through rate, as a percentage (clicks / impressions). Deprecated by Taboola in favor of vctr. |
+| `vctr` | FLOAT | Viewable click-through rate, as a percentage (clicks / visible_impressions). Recommended CTR metric. |
+| `cpc` | FLOAT | Average cost per click (spent / clicks). |
+| `cpm` | FLOAT | Cost per 1,000 served impressions (spent / impressions * 1000). Deprecated by Taboola in favor of vcpm. |
+| `vcpm` | FLOAT | Cost per 1,000 viewable impressions (spent / visible_impressions * 1000). Recommended CPM metric. |
+| `cpa` | FLOAT | Average cost per action (spent / actions). |
+| `cvr` | FLOAT | Average conversion rate, as a percentage (actions / clicks). |
+| `roas` | FLOAT | Return on ad spend: total conversion value divided by total ad spend. |
+
+</details>
+
+### Campaign Site Day Report
+
+Daily campaign performance report by site for Taboola.
+
+Table: `campaign_site_day_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | TIMESTAMP | Start date of the reporting period (same as date_end_period for daily data). |
+| `date_end_period` | TIMESTAMP | End date of the reporting period (same as date for daily data). |
+| `blocking_level` | STRING | Blocking level of the site: NONE, CAMPAIGN, ADVERTISER or AUTO. |
+| `campaign_id` (key) | INTEGER | Taboola campaign ID (numeric). |
+| `campaign_name` | STRING | Human-readable campaign name. |
+| `currency` | STRING | ISO 4217 currency code of the money columns. |
+| `date_time` | TIMESTAMP |  |
+| `site` (key) | STRING | Alphabetic site (publisher account) ID. |
+| `site_name` | STRING | Site (publisher) name. |
+| `timezone` | STRING | Time zone of the report data, as returned in the report response. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `clicks` | INTEGER | Total clicks. |
+| `conversions_value` | FLOAT | Total revenue from conversions, in the report currency. |
+| `cpa` | FLOAT | Cost per action, considering all conversions (spent / conversions). |
+| `cpa_actions_num` | INTEGER | Total number of actions (conversions). |
+| `cpa_actions_num_from_clicks` | INTEGER | Number of click-through actions (conversions); look-back window set per conversion rule (default 30 days). |
+| `cpa_actions_num_from_views` | INTEGER | Number of view-through actions (conversions); look-back window set per conversion rule (default 24 hours). |
+| `cpa_clicks` | FLOAT | Cost per action for click-through conversions only (spent / click-through conversions). |
+| `cpa_conversion_rate` | FLOAT | Conversion rate, as a percentage, considering all conversions (conversions / clicks). |
+| `cpa_conversion_rate_clicks` | FLOAT | Click-through conversion rate, as a percentage (click-through conversions / clicks). |
+| `cpa_conversion_rate_views` | FLOAT | View-through conversion rate, as a percentage (view-through conversions / clicks). |
+| `cpa_views` | FLOAT | Cost per action for view-through conversions only (spent / view-through conversions). |
+| `cpc` | FLOAT | Actual cost per click (spent / clicks). |
+| `cpm` | FLOAT | Cost per 1,000 served impressions (spent / impressions * 1000). |
+| `ctr` | FLOAT | Click-through rate, as a percentage (clicks / impressions). Deprecated by Taboola in favor of vctr. |
+| `impressions` | INTEGER | Total number of served ads. Use visible_impressions to measure impressions (MRC guidelines). |
+| `roas` | FLOAT | Return on ad spend, as a percentage (conversions_value / spent). |
+| `roas_clicks` | FLOAT | Return on ad spend for click-through conversions, as a percentage. |
+| `roas_views` | FLOAT | Return on ad spend for view-through conversions, as a percentage. |
+| `spent` | FLOAT | Total amount spent on campaign bidding, in the report currency. |
+| `vcpm` | FLOAT | Cost per 1,000 viewable impressions (spent / visible_impressions * 1000). Recommended CPM metric. |
+| `vctr` | FLOAT | Viewable click-through rate, as a percentage (clicks / visible_impressions). Recommended CTR metric. |
+| `visible_impressions` | INTEGER | Total number of viewable impressions (at least 50% of the pixels visible). Recommended impressions metric. |
+
+</details>
+
+### User Segment Report
+
+Daily campaign performance broken down by 3rd party audience segment (Marketplace Audiences) for Taboola.
+
+Table: `user_segment_report`
+
+<details open>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | TIMESTAMP | Reporting day of the statistics. |
+| `campaign_id` (key) | INTEGER | Taboola campaign ID (numeric) the audience statistics belong to. |
+| `data_partner_audience_id` (key) | STRING | Machine-readable data partner audience ID. |
+| `partner_name` | STRING | Human-readable name of the data partner providing the audience. |
+| `audience_name` | STRING | Human-readable audience (segment) name. |
+| `audience_description` | STRING | Description of the audience segment, as provided by the data partner. |
+| `currency` | STRING | ISO 4217 currency code of the money columns. |
+| `timezone` | STRING | Time zone of the report data, as returned in the report response. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `impressions` | INTEGER | Total number of served ads. Use visible_impressions to measure impressions (MRC guidelines). |
+| `visible_impressions` | INTEGER | Total number of viewable impressions (at least 50% of the pixels visible). Recommended impressions metric. |
+| `clicks` | INTEGER | Total clicks. |
+| `spent` | FLOAT | Total amount spent on campaign bidding, in the report currency. |
+| `conversions_value` | FLOAT | Total revenue from conversions, in the report currency. |
+| `ctr` | FLOAT | Click-through rate, as a percentage (clicks / impressions). Deprecated by Taboola in favor of vctr. |
+| `vctr` | FLOAT | Viewable click-through rate, as a percentage (clicks / visible_impressions). Recommended CTR metric. |
+| `cpc` | FLOAT | Actual cost per click (spent / clicks). |
+| `cpm` | FLOAT | Cost per 1,000 served impressions (spent / impressions * 1000). |
+| `vcpm` | FLOAT | Cost per 1,000 viewable impressions (spent / visible_impressions * 1000). Recommended CPM metric. |
+| `cpa` | FLOAT | Cost per action, considering all conversions (spent / conversions). |
+| `cvr` | FLOAT |  |
+| `roas` | FLOAT | Return on ad spend, as a percentage (conversions_value / spent). |
+
+</details>
+
+
+
+## Data Schema
+
+### Dimensions
+
+#### `account_history`
+
+<pre class="mermaid not-content">{"erDiagram\n    account_history {\n        timestamp _quanti_loaded_at PK\n        int id PK\n        string account_id PK\n        boolean is_active\n        string language\n        string name\n        string parent_network\n        string timezone\n        string type\n    }"}</pre>
+
+#### `campaign_history`
+
+<pre class="mermaid not-content">{"erDiagram\n    campaign_history {\n        timestamp _quanti_loaded_at PK\n        string account_id PK\n        int id PK\n        string approval_state\n        float cpc\n        string daily_ad_delivery_model\n        float daily_cap\n        date end_date\n        boolean is_active\n        string name\n        float spending_limit\n        string spending_limit_model\n        float spent\n        date start_date\n        string status\n        string tracking_code\n        string traffic_allocation_mode\n    }"}</pre>
+
+### Reports
+
+#### `campaign_site_day_report`
+
+<pre class="mermaid not-content">{"erDiagram\n    campaign_site_day_report {\n        timestamp _quanti_date PK\n        int campaign_id PK\n        string site PK\n        string campaign_name\n        string site_name\n        int impressions\n        int visible_impressions\n        int clicks\n        float spent\n        float ctr\n        float vctr\n        float cpc\n        float cpm\n        float vcpm\n        float cpa\n        float roas\n        float conversions_value\n        string currency\n        string timezone\n    }"}</pre>
+
+#### `campaign_item_report`
+
+<pre class="mermaid not-content">{"erDiagram\n    campaign_item_report {\n        timestamp _quanti_date PK\n        int campaign_id PK\n        string item_id PK\n        string campaign_name\n        string item_name\n        string url\n        string thumbnail_url\n        string content_provider\n        int impressions\n        int visible_impressions\n        int clicks\n        float spent\n        float conversions_value\n        float ctr\n        float vctr\n        float cpc\n        float cpm\n        float vcpm\n        float cpa\n        float cvr\n        float roas\n        string currency\n    }"}</pre>
+
+#### `user_segment_report`
+
+<pre class="mermaid not-content">{"erDiagram\n    user_segment_report {\n        timestamp _quanti_date PK\n        int campaign_id PK\n        string data_partner_audience_id PK\n        string partner_name\n        string audience_name\n        string audience_description\n        int impressions\n        int visible_impressions\n        int clicks\n        float spent\n        float conversions_value\n        float ctr\n        float vctr\n        float cpc\n        float cpm\n        float vcpm\n        float cpa\n        float cvr\n        float roas\n        string currency\n        string timezone\n    }"}</pre>
+
+***
+
+<a href="https://dbdiagram.io/e/68d2990c7c85fb9961f96134/68d299e47c85fb9961f98ba6" class="button primary" data-icon="table-tree">Prebuilt reports and definition  </a>

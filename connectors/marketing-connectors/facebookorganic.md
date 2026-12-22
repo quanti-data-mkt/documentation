@@ -73,20 +73,184 @@ Before connecting Facebook Organic to QUANTI, ensure you have:
 
 ***
 
-## Prebuilt reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
 
-* **Lifetime\_page\_info** : Basic information about Facebook Pages including page ID, name, category, and follower metrics.
-* **Page\_posts** : Posts published on Facebook Pages with message content, creation time, and permalink.
-* **Daily\_page\_insights** : Daily aggregated insights metrics for Facebook Pages including impressions, reach, and engagement.
-* **Daily\_post\_insights** : Lifetime engagement metrics for individual posts including reach, clicks, reactions, and activity breakdown.
-* **Daily\_page\_views** : Daily page views metrics tracking total visits to the Facebook Page.
-* **Lifetime\_video\_insights** : Lifetime performance metrics for video posts including plays, watch time, replays, reactions, and social actions (cumulative data, not daily).
+This connector comes with 6 pre-built reports. Each report is a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
-***
+## Dimension tables
 
-<a href="https://dbdiagram.io/e/6943dbc1e4bb1dd3a98c5af8/6944301ee4bb1dd3a9961b6b" class="button primary" data-icon="table-tree">Prebuilt reports and definition  </a>
+### Lifetime page info
 
-***
+Basic information about Facebook Pages.
+
+Table: `lifetime_page_info`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `page_id` (key) | STRING | The ID representing a Facebook Page. |
+| `page_name` (key) | STRING | The name of the Page. |
+| `category` (key) | STRING | The Page's category, such as Product/Service or Computers/Technology. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `fan_count` (key) | INTEGER | The number of users who like the Page. |
+| `followers_count` (key) | INTEGER | The number of Page followers. |
+
+</details>
+
+### Lifetime Post Insights
+
+Lifetime engagement metrics for individual posts (API v24.0 compatible).
+
+Table: `lifetime_post_insights`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `post_id` (key) | STRING | The ID of the Page post. |
+| `reactions_like` (key) | INTEGER | Number of 'like' reactions on the post, extracted from post_reactions_by_type_total. |
+| `reactions_love` (key) | INTEGER | Number of 'love' reactions on the post, extracted from post_reactions_by_type_total. |
+| `reactions_wow` (key) | INTEGER | Number of 'wow' reactions on the post, extracted from post_reactions_by_type_total. |
+| `reactions_haha` (key) | INTEGER | Number of 'haha' reactions on the post, extracted from post_reactions_by_type_total. |
+| `reactions_sorry` (key) | INTEGER | Number of 'sorry' reactions on the post, extracted from post_reactions_by_type_total. |
+| `reactions_anger` (key) | INTEGER | Number of 'anger' reactions on the post, extracted from post_reactions_by_type_total. |
+| `activity_like` (key) | INTEGER | Number of 'like' stories created about the post, extracted from post_activity_by_action_type. |
+| `activity_share` (key) | INTEGER | Number of 'share' stories created about the post, extracted from post_activity_by_action_type. |
+| `activity_comment` (key) | INTEGER | Number of 'comment' stories created about the post, extracted from post_activity_by_action_type. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `post_total_media_view_unique` (key) | INTEGER | The number of total unique media viewers for the post (lifetime). |
+| `post_clicks` (key) | INTEGER | The number of times people clicked anywhere on the post without generating a story (lifetime). |
+| `post_reactions` (key) | STRING | Total reactions to the post, broken down by reaction type (post_reactions_by_type_total, lifetime). |
+| `post_activity_by_action` (key) | STRING | The number of stories created about the Page post, grouped by action type (post_activity_by_action_type, lifetime). |
+
+</details>
+
+### Lifetime video insights
+
+Lifetime performance metrics for video posts (cumulative, not daily).
+
+Table: `lifetime_video_insights`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `video_id` (key) | STRING | The ID of the Page video. |
+| `likes_by_reaction_type` (key) | STRING | Reels metric: the number of likes on a reel (post_video_likes_by_reaction_type, lifetime). |
+| `social_actions` (key) | STRING | Reels metric combining the number of comments on a reel with the number of times it was shared (post_video_social_actions, lifetime). |
+| `video_reactions_like` (key) | INTEGER | Number of 'like' likes/reactions on the video, extracted from post_video_likes_by_reaction_type. |
+| `video_reactions_love` (key) | INTEGER | Number of 'love' likes/reactions on the video, extracted from post_video_likes_by_reaction_type. |
+| `video_reactions_wow` (key) | INTEGER | Number of 'wow' likes/reactions on the video, extracted from post_video_likes_by_reaction_type. |
+| `video_reactions_haha` (key) | INTEGER | Number of 'haha' likes/reactions on the video, extracted from post_video_likes_by_reaction_type. |
+| `video_reactions_sorry` (key) | INTEGER | Number of 'sorry' likes/reactions on the video, extracted from post_video_likes_by_reaction_type. |
+| `video_reactions_anger` (key) | INTEGER | Number of 'anger' likes/reactions on the video, extracted from post_video_likes_by_reaction_type. |
+| `video_actions_like` (key) | INTEGER | Number of 'like' social actions on the video, extracted from post_video_social_actions. |
+| `video_actions_share` (key) | INTEGER | Number of 'share' social actions on the video, extracted from post_video_social_actions. |
+| `video_actions_comment` (key) | INTEGER | Number of 'comment' social actions on the video, extracted from post_video_social_actions. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `total_plays` (key) | INTEGER | The number of times the reel starts playing after an impression has been counted (fb_reels_total_plays, lifetime). Replays within the same session are included. |
+| `impressions_unique` (key) | INTEGER | The number of distinct people who saw the reel at least once (post_impressions_unique, lifetime). The figure is estimated. |
+| `avg_time_watched_ms` (key) | INTEGER | Average video watch time in milliseconds (post_video_avg_time_watched). |
+| `total_view_time_ms` (key) | INTEGER | Total video watch time in milliseconds, including short views and replays (post_video_view_time). |
+| `replay_count` (key) | INTEGER | The number of times the reel starts to play again after an initial play (fb_reels_replay_count). |
+
+</details>
+
+### Page post
+
+Posts published on Facebook Pages.
+
+Table: `page_posts`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `post_id` (key) | STRING | The ID of the Page post. |
+| `message` (key) | STRING | The message written in the post. |
+| `created_time` (key) | TIMESTAMP | The time the post was published. |
+| `permalink_url` (key) | STRING | The permanent static URL to the post on www.facebook.com. |
+
+</details>
+
+## Fact tables
+
+### Daily page insight
+
+Daily insights metrics for Facebook Pages.
+
+Table: `daily_page_insights`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Date the metric value applies to. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `page_media_view` | INTEGER | The number of times your content was played or displayed. Content includes videos, posts, stories and ads. |
+| `page_total_media_view_unique` | INTEGER | The number of total unique media viewers for the Page. |
+| `page_post_engagements` | INTEGER | The number of times people engaged with your posts through reactions, comments, shares and more. |
+| `page_follows` | INTEGER | The Page's total followers: people who started following minus those who unfollowed since the Page was created. |
+
+</details>
+
+### Daily page views
+
+Daily page views metrics.
+
+Table: `daily_page_views`
+
+<details>
+<summary>Columns</summary>
+
+#### Dimensions
+
+| Column | Type | Description |
+|---|---|---|
+| `date` (key) | DATE | Date the metric value applies to. |
+
+#### Metrics
+
+| Column | Type | Description |
+|---|---|---|
+| `page_views_total` | INTEGER | The number of times the Page's profile was viewed by logged-in and logged-out people. |
+
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Notes
 

@@ -1,0 +1,148 @@
+---
+title: "Apsis One"
+description: "Connectez Apsis One à QUANTI: en suivant notre guide de configuration."
+sidebar:
+  label: "Apsis One"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+:::note
+Synchronisez vos données d'audience Apsis One (sections, segments et nombre quotidien de profils par segment) dans votre data warehouse.
+:::
+
+***
+
+<div class="q-reports not-content" role="navigation" aria-label="Pre-built reports">
+<p class="q-reports-title">Pre-built reports <span class="q-reports-count">3</span></p>
+<div class="q-reports-groups">
+<div class="q-reports-group"><p class="q-reports-name">Tables de dimensions</p><ul><li><a href="#sections">Sections</a> <code>sections</code></li><li><a href="#segments">Segments</a> <code>segments</code></li></ul></div>
+<div class="q-reports-group"><p class="q-reports-name">Tables de faits</p><ul><li><a href="#segment-trends">Segment Trends</a> <code>segment_trends</code></li></ul></div>
+</div>
+</div>
+
+## Prérequis
+
+* Un utilisateur Apsis One disposant des droits **Admin**.
+* Une clé API (Client ID et Client Secret).
+
+***
+
+## Authentification
+
+Le connecteur utilise les **identifiants client OAuth 2.0 (client credentials)**. Créez une clé API dans **Profile icon > Account settings > API Management**, puis saisissez son **Client ID** et son **Client Secret**. Le secret n'est affiché qu'une seule fois, à la création.
+
+***
+
+## Instructions de configuration
+
+<Steps>
+
+1. **Saisissez votre clé API**
+
+   Saisissez votre **Client ID** et votre **Client Secret**, puis sélectionnez votre **Region** : Europe (`api.apsis.one`) ou Asie-Pacifique (`api-apac.apsis.one`).
+
+2. **Choisissez vos rapports**
+
+   Sélectionnez les rapports à synchroniser.
+
+</Steps>
+
+***
+
+## Modèle de données
+
+<pre class="mermaid not-content">{"erDiagram\n    sections {\n        STRING discriminator PK\n        STRING name\n    }\n    segments {\n        STRING discriminator PK\n        STRING name\n    }\n    segment_trends {\n        STRING section_discriminator PK\n        STRING segment_discriminator PK\n        INTEGER known_profiles\n        INTEGER unknown_profiles\n    }\n    sections ||--o{ segment_trends : \"section\"\n    segments ||--o{ segment_trends : \"segment\""}</pre>
+
+***
+
+
+## Pre-built reports
+
+Ce connecteur propose 3 pre-built reports. Chaque rapport est une table de votre data warehouse, avec les colonnes listées ci-dessous. Les colonnes marquées (clé) identifient une ligne.
+
+## Tables de dimensions
+
+### Sections
+
+Liste des sections d'audience Apsis One (groupes d'abonnement / espaces de travail).
+
+Table: `sections`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `discriminator` (clé) | STRING | Identifiant unique de la section (slug) |
+| `name` | STRING | Nom d'affichage de la rubrique |
+| `description` | STRING | Description de la rubrique |
+| `id` | STRING | Identifiant numérique de la rubrique |
+
+</details>
+
+### Segments
+
+Liste des segments d'audience Apsis One (sous-ensembles d'audience dynamiques).
+
+Table: `segments`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `discriminator` (clé) | STRING | Identifiant unique du segment (slug) |
+| `name` | STRING | Nom d'affichage du segment |
+| `description` | STRING | Description du segment |
+
+</details>
+
+## Tables de faits
+
+### Segment Trends
+
+Instantané quotidien du nombre de profils correspondants par section et segment.
+
+Table: `segment_trends`
+
+<details open>
+<summary>Colonnes</summary>
+
+#### Dimensions
+
+| Colonne | Type | Description |
+|---|---|---|
+| `section_discriminator` (clé) | STRING | Identifiant de la rubrique dans laquelle la tendance du segment a été mesurée |
+| `segment_discriminator` (clé) | STRING | Identifiant du segment |
+| `segment_name` | STRING | Nom d'affichage du segment |
+
+#### Métriques
+
+| Colonne | Type | Description |
+|---|---|---|
+| `known_profiles` | INTEGER | Nombre de profils identifiés correspondant au segment dans cette rubrique |
+| `unknown_profiles` | INTEGER | Nombre de profils anonymes correspondant au segment dans cette section |
+
+</details>
+
+
+
+## Planification
+
+| Paramètre | Par défaut | Options |
+|---|---|---|
+| **Fréquence** | Quotidienne | Quotidienne, hebdomadaire |
+| **Heure de synchronisation** | 3 h 00 | - |
+| **Fenêtre de rattrapage** | 5 jours | 1, 3, 5 jours |
+| **Chargement de l'historique** | Jusqu'à 1 an | 3 mois, 6 mois, 12 mois ou dates personnalisées |
+
+***
+
+## Notes
+
+* Les rapports quotidiens n'ont pas de colonne de date qui leur soit propre : le jour du rapport est stocké dans la colonne `_quanti_date`, que QUANTI: ajoute.

@@ -38,7 +38,7 @@ Context: Many advertising platforms (Google Ads, Meta, etc.) recalculate metrics
 A) YES - Metrics may be updated for past dates
 
 * Examples: Google Ads conversions (7-day attribution), GA4 metrics (processing delays)
-* → Go to [REPLACE Mode](insertion-method-selection-guide.md#answer-replace-mode-for-facts)
+* → Go to [REPLACE Mode](replace-mode-delete-and-insert.md)
 
 B) NO - Metrics are final once created
 

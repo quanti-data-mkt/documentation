@@ -65,22 +65,30 @@ erDiagram
 
 ***
 
-## Available Reports
+<!-- Pre-built reports: written by scripts/build_report_sections.py from the connector definitions. Edit the connector, then run the script. -->
+## Pre-built reports
+
+This connector comes with one pre-built report: a table in your data warehouse, with the columns listed below. Columns marked (key) identify a row.
 
 ### Network Analytics
 
-Daily performance by advertiser, line item and campaign: impressions, clicks, cost, revenue and conversions.
+Daily advertising performance report at campaign level: impressions, clicks, cost, revenue, and conversions grouped by advertiser, line item, and campaign.
+
+Table: `network_analytics`
+
+<details>
+<summary>Columns</summary>
 
 #### Dimensions
 
 | Column | Type | Description |
 |---|---|---|
-| `day` | DATE | Report date (YYYY-MM-DD) (primary key) |
-| `advertiser_id` | INTEGER | Advertiser ID (primary key) |
+| `day` (key) | DATE | Report date (YYYY-MM-DD) |
+| `advertiser_id` (key) | INTEGER | Advertiser ID |
 | `advertiser_name` | STRING | Advertiser name |
-| `line_item_id` | INTEGER | Line item ID (primary key) |
+| `line_item_id` (key) | INTEGER | Line item ID |
 | `line_item_name` | STRING | Line item name |
-| `campaign_id` | INTEGER | Campaign ID (primary key) |
+| `campaign_id` (key) | INTEGER | Campaign ID |
 | `campaign_name` | STRING | Campaign name |
 
 #### Metrics
@@ -98,7 +106,9 @@ Daily performance by advertiser, line item and campaign: impressions, clicks, co
 | `convs_rate` | FLOAT | Conversion rate (total_convs / clicks) |
 | `cpm` | FLOAT | Cost per thousand impressions (cost / imps * 1000) |
 
-***
+</details>
+
+<!-- End of the pre-built reports -->
 
 ## Scheduling
 
