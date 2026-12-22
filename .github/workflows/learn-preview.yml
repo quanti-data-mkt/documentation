@@ -73,6 +73,6 @@ jobs:
 
       - name: Check the site answers
         run: |
-          code=$(curl -s -o /dev/null -w '%{http_code}' https://preprod.quanti.io/learn/)
-          echo "preprod.quanti.io/learn/ -> $code"
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://www.quanti.io/learn/)
+          echo "www.quanti.io/learn/ -> $code"
           test "$code" = 200
