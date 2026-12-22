@@ -10,7 +10,7 @@ description: 'Connectez Google Ads Transparency à QUANTI: en suivant notre guid
 
 ## Vue d'ensemble
 
-Le connecteur Google Ads Transparency vous donne les annonces diffusées via Google dans l'Espace économique européen (EEE) et en Turquie, telles que Google les publie dans le [Google Ads Transparency Center](https://adstransparency.google.com/) : annonceur, format d'annonce, pays de diffusion, première et dernière dates de diffusion, fourchettes d'impressions et critères de sélection de l'audience. Utilisez-le pour voir quels concurrents font de la publicité sur Google, où, depuis quand et avec quel ciblage.
+Le connecteur Google Ads Transparency vous donne les annonces diffusées via Google dans l'Espace économique européen (EEE), en Turquie et au Brésil, telles que Google les publie dans le [Google Ads Transparency Center](https://adstransparency.google.com/) : annonceur, format d'annonce, pays de diffusion, première et dernière dates de diffusion, fourchettes d'impressions et critères de sélection de l'audience. Utilisez-le pour voir quels concurrents font de la publicité sur Google, où, depuis quand et avec quel ciblage.
 
 {% hint style="info" %}
 Google Ads Transparency est un connecteur **Market Insights** : QUANTI: charge le jeu de données public de Google une fois par jour pour tous les clients, et votre projet le lit à travers des vues limitées aux annonceurs que vous suivez. Rien ne s'exécute dans votre projet et aucune donnée n'y est copiée.
@@ -79,7 +79,7 @@ Ce connecteur propose un pre-built report : une table de votre data warehouse, a
 
 ### Creative Stats
 
-Instantané des annonces diffusées via Google dans l'Espace économique européen et en Turquie (jeu de données public du Google Ads Transparency Center), réécrit chaque jour par Google. Une ligne par annonce. Suivre les annonces Google des concurrents : quels formats ils diffusent, dans quels pays, depuis quand et avec quels critères d'audience.
+Instantané des annonces diffusées via Google dans l'Espace économique européen, en Turquie et au Brésil (jeu de données public du Google Ads Transparency Center), réécrit chaque jour par Google. Une ligne par annonce. Suivre les annonces Google des concurrents : quels formats ils diffusent, dans quels pays, depuis quand et avec quels critères d'audience.
 
 Table: `creative_stats`
 
@@ -93,12 +93,12 @@ Table: `creative_stats`
 | `advertiser_id` (clé) | STRING | Identifiant unique de l'annonceur. Colonne de clustering de la table. |
 | `creative_id` (clé) | STRING | Identifiant unique de l'annonce. |
 | `creative_page_url` | STRING | Lien vers la page de l'annonce dans le Centre de transparence des annonces Google Ads. |
-| `ad_format_type` | STRING | Format de l'annonce (texte, image, vidéo). |
+| `ad_format_type` | STRING | Format de l'annonce : TEXT, IMAGE ou VIDEO. |
 | `advertiser_disclosed_name` | STRING | Nom de l'annonceur utilisé pour les mentions de transparence. |
 | `advertiser_legal_name` | STRING | Raison sociale de l'annonceur. |
-| `advertiser_location` | STRING | Pays de l'annonceur (code ISO 3166-2, par ex. FR). |
+| `advertiser_location` | STRING | Pays de l'annonceur (code ISO 3166-1 alpha-2, par ex. FR). |
 | `advertiser_verification_status` | STRING | Indique si l'annonceur a validé son identité auprès de Google. |
-| `region_stats` | JSON | Record répété dans le data warehouse (à lire avec UNNEST) : une entrée par région de diffusion avec region_code, first_shown, last_shown, les bornes inférieure/supérieure de times_shown et leur plage de dates, et surface_serving_stats. |
+| `region_stats` | JSON | Enregistrement répété dans l'entrepôt (à lire avec UNNEST) : une entrée par région de diffusion, avec region_code, first_shown, last_shown, les bornes basse et haute de times_shown et leur période, et surface_serving_stats. Régions couvertes : Espace économique européen, Turquie et Brésil. Les impressions sont comptées depuis le 1er mars 2023 : une annonce diffusée avant cette date indique le 1er mars 2023 comme first_shown. times_shown vaut NULL quand l'annonce n'a eu aucune impression sur la période. |
 | `audience_selection_approach_info` | JSON | Record dans le data warehouse : comment demographic_info, geo_location, contextual_signals, customer_lists et topics_of_interest ont servi à sélectionner l'audience (CRITERIA_INCLUDED, CRITERIA_EXCLUDED, CRITERIA_INCLUDED_AND_EXCLUDED, CRITERIA_UNUSED). |
 | `topic` | STRING | Thème de l'annonce. |
 | `is_funded_by_google_ad_grants` | BOOLEAN | True si l'annonce est financée par un don en nature Google Ad Grants. |
@@ -110,7 +110,7 @@ Table: `creative_stats`
 
 ## Notes
 
-* **Couverture** : toutes les annonces (pas seulement les annonces politiques) diffusées dans l'EEE et en Turquie depuis mars 2023. Un annonceur qui ne fait pas de publicité en Europe n'apparaît pas.
+* **Couverture** : toutes les annonces (pas seulement les annonces politiques) diffusées dans l'EEE, en Turquie et au Brésil depuis le 1er mars 2023. Un annonceur qui ne fait pas de publicité dans ces régions n'apparaît pas.
 * **Rafraîchissement** : QUANTI: recharge l'intégralité du jeu de données une fois par jour. Les dates de diffusion (`first_shown`, `last_shown`) vont jusqu'à la veille.
 * **Les impressions sont publiées tardivement** : Google publie les fourchettes d'impressions environ 90 jours après la diffusion (`times_shown_availability_date`). Utilisez les dates de diffusion pour l'activité récente, et les impressions pour les périodes plus anciennes.
 * **Pas d'historique** : la table est remplacée à chaque chargement et reflète l'état actuel côté Google.

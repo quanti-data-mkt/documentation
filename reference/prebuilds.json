@@ -1,5 +1,5 @@
 {
- "_source": "connectors repository, origin/main at b625b92",
+ "_source": "connectors repository, 2d98fb771cde7e0443ead5947470455ef5acd7b7 at 2d98fb7",
  "connectors": {
   "activecampaign": [
    {
@@ -3450,7 +3450,7 @@
      {
       "name": "campaign_budget_type",
       "type": "STRING",
-      "description": "One of daily or lifetime.",
+      "description": "Budget type: daily or lifetime.",
       "metric": false,
       "key": false
      },
@@ -3478,7 +3478,7 @@
      {
       "name": "date",
       "type": "DATE",
-      "description": "Date when the ad activity ocurred in the format YYYY-MM-DD.",
+      "description": "Date when the ad activity occurred in the format YYYY-MM-DD.",
       "metric": false,
       "key": true
      },
@@ -3513,7 +3513,7 @@
      {
       "name": "add_to_cart_rate",
       "type": "FLOAT",
-      "description": "Calculated by divididing addToCart by impressions.",
+      "description": "Calculated by dividing addToCart by impressions.",
       "metric": true,
       "key": false
      },
@@ -3604,7 +3604,7 @@
      {
       "name": "new_to_brand_detail_page_view_rate",
       "type": "FLOAT",
-      "description": "Calculated by dividing newToBrandDetailPageViews / impressions.",
+      "description": "Calculated by dividing newToBrandDetailPageViews by impressions.",
       "metric": true,
       "key": false
      },
@@ -3908,7 +3908,7 @@
      {
       "name": "campaign_budget_type",
       "type": "STRING",
-      "description": "One of daily or lifetime.",
+      "description": "Budget type: daily or lifetime.",
       "metric": false,
       "key": false
      },
@@ -3936,7 +3936,7 @@
      {
       "name": "date",
       "type": "DATE",
-      "description": "Date when the ad activity ocurred in the format YYYY-MM-DD.",
+      "description": "Date when the ad activity occurred in the format YYYY-MM-DD.",
       "metric": false,
       "key": true
      },
@@ -3971,7 +3971,7 @@
      {
       "name": "add_to_cart_rate",
       "type": "FLOAT",
-      "description": "Calculated by divididing addToCart by impressions.",
+      "description": "Calculated by dividing addToCart by impressions.",
       "metric": true,
       "key": false
      },
@@ -4062,7 +4062,7 @@
      {
       "name": "new_to_brand_detail_page_view_rate",
       "type": "FLOAT",
-      "description": "Calculated by dividing newToBrandDetailPageViews / impressions.",
+      "description": "Calculated by dividing newToBrandDetailPageViews by impressions.",
       "metric": true,
       "key": false
      },
@@ -4544,7 +4544,7 @@
      {
       "name": "add_to_cart_rate",
       "type": "FLOAT",
-      "description": "Calculated by divididing addToCart by impressions.",
+      "description": "Calculated by dividing addToCart by impressions.",
       "metric": true,
       "key": false
      },
@@ -4621,7 +4621,7 @@
      {
       "name": "campaign_budget_type",
       "type": "STRING",
-      "description": "One of daily or lifetime.",
+      "description": "Budget type: daily or lifetime.",
       "metric": false,
       "key": false
      },
@@ -4670,7 +4670,7 @@
      {
       "name": "date",
       "type": "DATE",
-      "description": "Date when the ad activity ocurred in the format YYYY-MM-DD.",
+      "description": "Date when the ad activity occurred in the format YYYY-MM-DD.",
       "metric": false,
       "key": true
      },
@@ -4719,7 +4719,7 @@
      {
       "name": "new_to_brand_detail_page_view_rate",
       "type": "FLOAT",
-      "description": "Calculated by dividing newToBrandDetailPageViews / impressions.",
+      "description": "Calculated by dividing newToBrandDetailPageViews by impressions.",
       "metric": true,
       "key": false
      },
@@ -4981,7 +4981,7 @@
      {
       "name": "campaign_budget_type",
       "type": "STRING",
-      "description": "One of daily or lifetime.",
+      "description": "Budget type: daily or lifetime.",
       "metric": false,
       "key": false
      },
@@ -5016,7 +5016,7 @@
      {
       "name": "date",
       "type": "DATE",
-      "description": "Date when the ad activity ocurred in the format YYYY-MM-DD.",
+      "description": "Date when the ad activity occurred in the format YYYY-MM-DD.",
       "metric": false,
       "key": true
      },
@@ -5051,7 +5051,7 @@
      {
       "name": "add_to_cart_rate",
       "type": "FLOAT",
-      "description": "Calculated by divididing addToCart by impressions.",
+      "description": "Calculated by dividing addToCart by impressions.",
       "metric": true,
       "key": false
      },
@@ -5163,7 +5163,7 @@
      {
       "name": "new_to_brand_detail_page_view_rate",
       "type": "FLOAT",
-      "description": "Calculated by dividing newToBrandDetailPageViews / impressions.",
+      "description": "Calculated by dividing newToBrandDetailPageViews by impressions.",
       "metric": true,
       "key": false
      },
@@ -5610,7 +5610,7 @@
      {
       "name": "date",
       "type": "DATE",
-      "description": "Date when the ad activity ocurred in the format YYYY-MM-DD.",
+      "description": "Date when the ad activity occurred in the format YYYY-MM-DD.",
       "metric": false,
       "key": true
      },
@@ -5732,7 +5732,7 @@
      {
       "name": "match_type",
       "type": "STRING",
-      "description": "Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. >[NOTE] The Amazon Ads Console uses \"-\" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports.",
+      "description": "Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. The Amazon Ads Console uses \"-\" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports.",
       "metric": false,
       "key": false
      },
@@ -5826,7 +5826,7 @@
      {
       "name": "date",
       "type": "DATE",
-      "description": "Date when the ad activity ocurred in the format YYYY-MM-DD.",
+      "description": "Date when the ad activity occurred in the format YYYY-MM-DD.",
       "metric": false,
       "key": true
      },
@@ -5959,7 +5959,7 @@
      {
       "name": "units_sold14d",
       "type": "INTEGER",
-      "description": "Number of attributed units sold within 14 days of an click or view. Only valid for Sponsored Brands version 3 campaigns, not Sponsored Brands video or multi-ad group (version 4) campaigns. Includes sales attributed to both clicks and views for `vCPM` campaigns, but only sales attributed to clicks for `CPC` campaigns.",
+      "description": "Number of attributed units sold within 14 days of a click or view. Only valid for Sponsored Brands version 3 campaigns, not Sponsored Brands video or multi-ad group (version 4) campaigns. Includes sales attributed to both clicks and views for `vCPM` campaigns, but only sales attributed to clicks for `CPC` campaigns.",
       "metric": true,
       "key": false
      },
@@ -6039,7 +6039,7 @@
      {
       "name": "campaign_budget_type",
       "type": "STRING",
-      "description": "One of daily or lifetime.",
+      "description": "Budget type: daily or lifetime.",
       "metric": false,
       "key": false
      },
@@ -6067,7 +6067,7 @@
      {
       "name": "date",
       "type": "DATE",
-      "description": "Date when the ad activity ocurred in the format YYYY-MM-DD.",
+      "description": "Date when the ad activity occurred in the format YYYY-MM-DD.",
       "metric": false,
       "key": true
      },
@@ -6102,7 +6102,7 @@
      {
       "name": "match_type",
       "type": "STRING",
-      "description": "Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. >[NOTE] The Amazon Ads Console uses \"-\" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports.",
+      "description": "Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. The Amazon Ads Console uses \"-\" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports.",
       "metric": false,
       "key": false
      },
@@ -6364,7 +6364,7 @@
      {
       "name": "campaign_budget_type",
       "type": "STRING",
-      "description": "One of daily or lifetime.",
+      "description": "Budget type: daily or lifetime.",
       "metric": false,
       "key": false
      },
@@ -6392,7 +6392,7 @@
      {
       "name": "date",
       "type": "DATE",
-      "description": "Date when the ad activity ocurred in the format YYYY-MM-DD.",
+      "description": "Date when the ad activity occurred in the format YYYY-MM-DD.",
       "metric": false,
       "key": true
      },
@@ -6427,7 +6427,7 @@
      {
       "name": "match_type",
       "type": "STRING",
-      "description": "Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. >[NOTE] The Amazon Ads Console uses \"-\" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports.",
+      "description": "Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. The Amazon Ads Console uses \"-\" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports.",
       "metric": false,
       "key": false
      },
@@ -6476,7 +6476,7 @@
      {
       "name": "add_to_cart_rate",
       "type": "FLOAT",
-      "description": "Calculated by divididing addToCart by impressions.",
+      "description": "Calculated by dividing addToCart by impressions.",
       "metric": true,
       "key": false
      },
@@ -6553,7 +6553,7 @@
      {
       "name": "new_to_brand_detail_page_view_rate",
       "type": "FLOAT",
-      "description": "Calculated by dividing newToBrandDetailPageViews / impressions.",
+      "description": "Calculated by dividing newToBrandDetailPageViews by impressions.",
       "metric": true,
       "key": false
      },
@@ -6979,7 +6979,7 @@
      {
       "name": "add_to_cart_rate",
       "type": "FLOAT",
-      "description": "Calculated by divididing addToCart by impressions.",
+      "description": "Calculated by dividing addToCart by impressions.",
       "metric": true,
       "key": false
      },
@@ -7489,7 +7489,7 @@
      {
       "name": "add_to_cart_rate",
       "type": "FLOAT",
-      "description": "Calculated by divididing addToCart by impressions.",
+      "description": "Calculated by dividing addToCart by impressions.",
       "metric": true,
       "key": false
      },
@@ -7814,7 +7814,7 @@
      {
       "name": "add_to_cart_rate",
       "type": "FLOAT",
-      "description": "Calculated by divididing addToCart by impressions.",
+      "description": "Calculated by dividing addToCart by impressions.",
       "metric": true,
       "key": false
      },
@@ -7954,7 +7954,7 @@
      {
       "name": "date",
       "type": "DATE",
-      "description": "Date when the ad activity ocurred in the format YYYY-MM-DD.",
+      "description": "Date when the ad activity occurred in the format YYYY-MM-DD.",
       "metric": false,
       "key": true
      },
@@ -8557,7 +8557,7 @@
      {
       "name": "add_to_cart_rate",
       "type": "FLOAT",
-      "description": "Calculated by divididing addToCart by impressions.",
+      "description": "Calculated by dividing addToCart by impressions.",
       "metric": true,
       "key": false
      },
@@ -9074,7 +9074,7 @@
      {
       "name": "purchases_same_sku14d",
       "type": "INTEGER",
-      "description": "Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as puchasesPromoted.",
+      "description": "Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as purchasesPromoted.",
       "metric": true,
       "key": false
      },
@@ -9249,7 +9249,7 @@
      {
       "name": "campaign_budget_type",
       "type": "STRING",
-      "description": "One of daily or lifetime.",
+      "description": "Budget type: daily or lifetime.",
       "metric": false,
       "key": false
      },
@@ -9294,7 +9294,7 @@
      {
       "name": "date",
       "type": "DATE",
-      "description": "Date when the ad activity ocurred in the format YYYY-MM-DD.",
+      "description": "Date when the ad activity occurred in the format YYYY-MM-DD.",
       "metric": false,
       "key": true
      },
@@ -9413,7 +9413,7 @@
      {
       "name": "campaign_budget_type",
       "type": "STRING",
-      "description": "One of daily or lifetime.",
+      "description": "Budget type: daily or lifetime.",
       "metric": false,
       "key": false
      },
@@ -9483,7 +9483,7 @@
      {
       "name": "purchases_same_sku14d",
       "type": "INTEGER",
-      "description": "Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as puchasesPromoted.",
+      "description": "Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as purchasesPromoted.",
       "metric": true,
       "key": false
      },
@@ -9930,7 +9930,7 @@
      {
       "name": "purchases_same_sku14d",
       "type": "INTEGER",
-      "description": "Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as puchasesPromoted.",
+      "description": "Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as purchasesPromoted.",
       "metric": true,
       "key": false
      },
@@ -10070,7 +10070,7 @@
      {
       "name": "date",
       "type": "DATE",
-      "description": "Date when the ad activity ocurred in the format YYYY-MM-DD.",
+      "description": "Date when the ad activity occurred in the format YYYY-MM-DD.",
       "metric": false,
       "key": true
      },
@@ -10133,7 +10133,7 @@
      {
       "name": "campaign_budget_type",
       "type": "STRING",
-      "description": "One of daily or lifetime.",
+      "description": "Budget type: daily or lifetime.",
       "metric": false,
       "key": false
      },
@@ -10360,7 +10360,7 @@
      {
       "name": "purchases_same_sku14d",
       "type": "INTEGER",
-      "description": "Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as puchasesPromoted.",
+      "description": "Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as purchasesPromoted.",
       "metric": true,
       "key": false
      },
@@ -10604,7 +10604,7 @@
      {
       "name": "match_type",
       "type": "STRING",
-      "description": "Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. >[NOTE] The Amazon Ads Console uses \"-\" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports.",
+      "description": "Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. The Amazon Ads Console uses \"-\" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports.",
       "metric": false,
       "key": false
      },
@@ -10942,7 +10942,7 @@
      {
       "name": "campaign_budget_type",
       "type": "STRING",
-      "description": "One of daily or lifetime.",
+      "description": "Budget type: daily or lifetime.",
       "metric": false,
       "key": false
      },
@@ -10963,7 +10963,7 @@
      {
       "name": "match_type",
       "type": "STRING",
-      "description": "Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. >[NOTE] The Amazon Ads Console uses \"-\" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports.",
+      "description": "Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. The Amazon Ads Console uses \"-\" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports.",
       "metric": false,
       "key": false
      },
@@ -11026,7 +11026,7 @@
      {
       "name": "purchases_same_sku14d",
       "type": "INTEGER",
-      "description": "Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as puchasesPromoted.",
+      "description": "Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as purchasesPromoted.",
       "metric": true,
       "key": false
      },
@@ -11431,7 +11431,7 @@
      {
       "name": "campaign_budget_type",
       "type": "STRING",
-      "description": "One of daily or lifetime.",
+      "description": "Budget type: daily or lifetime.",
       "metric": false,
       "key": false
      },
@@ -11501,7 +11501,7 @@
      {
       "name": "purchases_same_sku14d",
       "type": "INTEGER",
-      "description": "Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as puchasesPromoted.",
+      "description": "Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as purchasesPromoted.",
       "metric": true,
       "key": false
      },
@@ -11937,7 +11937,7 @@
      {
       "name": "date",
       "type": "DATE",
-      "description": "Date when the ad activity ocurred in the format YYYY-MM-DD.",
+      "description": "Date when the ad activity occurred in the format YYYY-MM-DD.",
       "metric": false,
       "key": true
      },
@@ -12028,7 +12028,7 @@
      {
       "name": "new_to_brand_purchases_views",
       "type": "INTEGER",
-      "description": "The number of new to branch purchases attributed to an ad view.",
+      "description": "The number of new-to-brand purchases attributed to an ad view.",
       "metric": true,
       "key": false
      },
@@ -12384,7 +12384,7 @@
      {
       "name": "date",
       "type": "DATE",
-      "description": "Date when the ad activity ocurred in the format YYYY-MM-DD.",
+      "description": "Date when the ad activity occurred in the format YYYY-MM-DD.",
       "metric": false,
       "key": true
      },
@@ -12475,7 +12475,7 @@
      {
       "name": "new_to_brand_purchases_views",
       "type": "INTEGER",
-      "description": "The number of new to branch purchases attributed to an ad view.",
+      "description": "The number of new-to-brand purchases attributed to an ad view.",
       "metric": true,
       "key": false
      },
@@ -12643,7 +12643,7 @@
      {
       "name": "campaign_budget_type",
       "type": "STRING",
-      "description": "One of daily or lifetime.",
+      "description": "Budget type: daily or lifetime.",
       "metric": false,
       "key": false
      },
@@ -12831,7 +12831,7 @@
      {
       "name": "date",
       "type": "DATE",
-      "description": "Date when the ad activity ocurred in the format YYYY-MM-DD.",
+      "description": "Date when the ad activity occurred in the format YYYY-MM-DD.",
       "metric": false,
       "key": true
      },
@@ -12894,7 +12894,7 @@
      {
       "name": "match_type",
       "type": "STRING",
-      "description": "Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. >[NOTE] The Amazon Ads Console uses \"-\" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports.",
+      "description": "Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. The Amazon Ads Console uses \"-\" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports.",
       "metric": false,
       "key": false
      },
@@ -12936,7 +12936,7 @@
      {
       "name": "new_to_brand_purchases_views",
       "type": "INTEGER",
-      "description": "The number of new to branch purchases attributed to an ad view.",
+      "description": "The number of new-to-brand purchases attributed to an ad view.",
       "metric": true,
       "key": false
      },
@@ -15344,7 +15344,7 @@
      {
       "name": "browser_page_views_b2b",
       "type": "INTEGER",
-      "description": "Browser page views are the number of times an Amazon Business customer visited your Amazon.com browser pages for the selected time period.",
+      "description": "Browser B2B page views are the number of times an Amazon Business customer visited your Amazon.com browser pages for the selected time period.",
       "metric": true,
       "key": false
      },
@@ -15379,14 +15379,14 @@
      {
       "name": "browser_page_views_percentage",
       "type": "FLOAT",
-      "description": "The percentage of browser views that a particular SKU/ASIN receives relative to the total number of mobile page views for all products.",
+      "description": "The percentage of browser views that a particular SKU/ASIN receives relative to the total number of browser page views for all products.",
       "metric": false,
       "key": false
      },
      {
       "name": "browser_page_views_percentage_b2b",
       "type": "FLOAT",
-      "description": "The percentage of browser views by Amazon Business customers that a particular SKU/ASIN receives relative to the total number of mobile page views by Amazon Business customers for all products.",
+      "description": "The percentage of browser views by Amazon Business customers that a particular SKU/ASIN receives relative to the total number of browser page views by Amazon Business customers for all products.",
       "metric": false,
       "key": false
      },
@@ -15599,7 +15599,7 @@
      {
       "name": "refund_rate",
       "type": "FLOAT",
-      "description": "The percentage conversion metric indicating how many orders were refunded by the seller, calculated by dividing unitsOrdered by unitsRefunded in the selected time period.",
+      "description": "The percentage conversion metric indicating how many orders were refunded by the seller, calculated by dividing unitsRefunded by unitsOrdered in the selected time period.",
       "metric": false,
       "key": false
      },
@@ -21702,7 +21702,7 @@
      {
       "name": "creator_id",
       "type": "STRING",
-      "description": "ID of the creator (duplicate of created_by)",
+      "description": "ID of the creator (read from creator._id). Currently empty: the Axeptio API does not return it. Use created_by instead.",
       "metric": false,
       "key": false
      },
@@ -21852,7 +21852,7 @@
      {
       "name": "creator_id",
       "type": "STRING",
-      "description": "ID of the creator (duplicate of created_by)",
+      "description": "ID of the creator (read from creator._id). Currently empty: the Axeptio API does not return it. Use created_by instead.",
       "metric": false,
       "key": false
      },
@@ -33777,7 +33777,7 @@
      {
       "name": "cost_per_order_all_pc_30d_pv_24h",
       "type": "FLOAT",
-      "description": "Cost per order combining 30-day and 24-hour views",
+      "description": "Cost per order combining 30-day post-click and 24-hour post-view",
       "metric": true,
       "key": false
      },
@@ -33805,7 +33805,7 @@
      {
       "name": "e_cos_all_pc_30d_pv_24h",
       "type": "FLOAT",
-      "description": "Effective cost of sales combining 30-day and 24-hour views",
+      "description": "Effective cost of sales combining 30-day post-click and 24-hour post-view",
       "metric": true,
       "key": false
      },
@@ -33854,7 +33854,7 @@
      {
       "name": "revenue_generated_all_pc_30d_pv_24h",
       "type": "FLOAT",
-      "description": "Revenue combining 30-day and 24-hour views",
+      "description": "Revenue combining 30-day post-click and 24-hour post-view",
       "metric": true,
       "key": false
      },
@@ -34086,7 +34086,7 @@
      {
       "name": "inp_needs_improvement",
       "type": "FLOAT",
-      "description": "Share of page loads with a Interaction to Next Paint needing improvement (from 200 ms to 500 ms), between 0 and 1.",
+      "description": "Share of page loads with an Interaction to Next Paint needing improvement (from 200 ms to 500 ms), between 0 and 1.",
       "metric": true,
       "key": false
      },
@@ -34257,7 +34257,7 @@
      {
       "name": "inp_needs_improvement",
       "type": "FLOAT",
-      "description": "Share of page loads with a Interaction to Next Paint needing improvement (from 200 ms to 500 ms), between 0 and 1.",
+      "description": "Share of page loads with an Interaction to Next Paint needing improvement (from 200 ms to 500 ms), between 0 and 1.",
       "metric": true,
       "key": false
      },
@@ -34496,7 +34496,7 @@
      {
       "name": "pct_artisans",
       "type": "FLOAT",
-      "description": "Percentage of craftsmen, shopkeepers and business owners (PCS 2 - Artisans, commercants, chefs d'entreprise)",
+      "description": "Percentage of craftsmen, shopkeepers and business owners (PCS 2 - Artisans, commerçants, chefs d'entreprise)",
       "metric": true,
       "key": false
      },
@@ -46515,7 +46515,7 @@
    {
     "id": "creative_stats",
     "name": "Creative Stats",
-    "description": "Snapshot of the ads served through Google in the European Economic Area and Turkey (Google Ads Transparency Center public dataset), rewritten every day by Google. One row per ad.",
+    "description": "Snapshot of the ads served through Google in the European Economic Area, Türkiye and Brazil (Google Ads Transparency Center public dataset), rewritten every day by Google. One row per ad.",
     "purpose": "Track competitors' Google ads: which formats they run, in which countries, since when and with which audience criteria.",
     "table": "creative_stats",
     "dimension": true,
@@ -46544,7 +46544,7 @@
      {
       "name": "ad_format_type",
       "type": "STRING",
-      "description": "Ad format (text, image, video).",
+      "description": "Ad format: TEXT, IMAGE or VIDEO.",
       "metric": false,
       "key": false
      },
@@ -46565,7 +46565,7 @@
      {
       "name": "advertiser_location",
       "type": "STRING",
-      "description": "Advertiser country (ISO 3166-2 code, e.g. FR).",
+      "description": "Advertiser country (ISO 3166-1 alpha-2 code, e.g. FR).",
       "metric": false,
       "key": false
      },
@@ -46579,7 +46579,7 @@
      {
       "name": "region_stats",
       "type": "JSON",
-      "description": "Repeated record in the warehouse (read it with UNNEST): one entry per serving region with region_code, first_shown, last_shown, times_shown lower/upper bounds and their date range, and surface_serving_stats.",
+      "description": "Repeated record in the warehouse (read it with UNNEST): one entry per serving region with region_code, first_shown, last_shown, times_shown lower/upper bounds and their date range, and surface_serving_stats. Regions covered: European Economic Area, Türkiye and Brazil. Impressions are counted since March 1, 2023: an ad first shown earlier reports March 1, 2023 as first_shown. times_shown is NULL when the ad had no impression in the reporting period.",
       "metric": false,
       "key": false
      },
@@ -51395,49 +51395,49 @@
       "type": "STRING",
       "description": "Product type level 1 (merchant-defined)",
       "metric": false,
-      "key": false
+      "key": true
      },
      {
       "name": "product_type_l2",
       "type": "STRING",
       "description": "Product type level 2 (merchant-defined)",
       "metric": false,
-      "key": false
+      "key": true
      },
      {
       "name": "product_custom_attribute0",
       "type": "STRING",
       "description": "Custom attribute 0 of the product (Merchant Center custom_label_0)",
       "metric": false,
-      "key": false
+      "key": true
      },
      {
       "name": "product_custom_attribute1",
       "type": "STRING",
       "description": "Custom attribute 1 of the product (Merchant Center custom_label_1)",
       "metric": false,
-      "key": false
+      "key": true
      },
      {
       "name": "product_custom_attribute2",
       "type": "STRING",
       "description": "Custom attribute 2 of the product (Merchant Center custom_label_2)",
       "metric": false,
-      "key": false
+      "key": true
      },
      {
       "name": "product_custom_attribute3",
       "type": "STRING",
       "description": "Custom attribute 3 of the product (Merchant Center custom_label_3)",
       "metric": false,
-      "key": false
+      "key": true
      },
      {
       "name": "product_custom_attribute4",
       "type": "STRING",
       "description": "Custom attribute 4 of the product (Merchant Center custom_label_4)",
       "metric": false,
-      "key": false
+      "key": true
      },
      {
       "name": "product_channel",
@@ -60118,7 +60118,7 @@
      {
       "name": "marketplace_country",
       "type": "STRING",
-      "description": "ISO 3166-2 country code of the marketplace",
+      "description": "ISO 3166-1 alpha-2 country code of the marketplace",
       "metric": false,
       "key": false
      },
@@ -60212,7 +60212,7 @@
      {
       "name": "marketplace_country_iso2",
       "type": "STRING",
-      "description": "ISO 3166-2 country code of the marketplace",
+      "description": "ISO 3166-1 alpha-2 country code of the marketplace",
       "metric": false,
       "key": false
      },
@@ -68130,6 +68130,642 @@
     ]
    }
   ],
+  "mailersend": [
+   {
+    "id": "analytics_by_date",
+    "name": "Analytics by Date",
+    "description": "Daily email delivery statistics: sent, delivered, opened, clicked, bounced, unsubscribed.",
+    "purpose": "",
+    "table": "analytics_by_date",
+    "dimension": false,
+    "columns": [
+     {
+      "name": "date",
+      "type": "INTEGER",
+      "description": "Period date (Unix timestamp)",
+      "metric": false,
+      "key": true
+     },
+     {
+      "name": "queued",
+      "type": "INTEGER",
+      "description": "Number of emails queued",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "sent",
+      "type": "INTEGER",
+      "description": "Number of emails sent",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "delivered",
+      "type": "INTEGER",
+      "description": "Number of emails delivered",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "opened",
+      "type": "INTEGER",
+      "description": "Total number of opens",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "opened_unique",
+      "type": "INTEGER",
+      "description": "Unique number of opens",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "clicked",
+      "type": "INTEGER",
+      "description": "Total number of clicks",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "clicked_unique",
+      "type": "INTEGER",
+      "description": "Unique number of clicks",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "soft_bounced",
+      "type": "INTEGER",
+      "description": "Number of soft bounces",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "hard_bounced",
+      "type": "INTEGER",
+      "description": "Number of hard bounces",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "unsubscribed",
+      "type": "INTEGER",
+      "description": "Number of unsubscribes",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "spam_complaints",
+      "type": "INTEGER",
+      "description": "Number of spam complaints",
+      "metric": true,
+      "key": false
+     }
+    ]
+   },
+   {
+    "id": "domains",
+    "name": "Domains",
+    "description": "List of sending domains with DNS verification status and aggregate delivery stats.",
+    "purpose": "",
+    "table": "domains",
+    "dimension": true,
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "description": "Domain ID",
+      "metric": false,
+      "key": true
+     },
+     {
+      "name": "name",
+      "type": "STRING",
+      "description": "Domain name",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "dkim",
+      "type": "BOOLEAN",
+      "description": "DKIM verification status",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "spf",
+      "type": "BOOLEAN",
+      "description": "SPF verification status",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "tracking",
+      "type": "BOOLEAN",
+      "description": "Whether email tracking is enabled",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "is_verified",
+      "type": "BOOLEAN",
+      "description": "Whether the domain is fully verified",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "is_dns_active",
+      "type": "BOOLEAN",
+      "description": "Whether DNS records are active",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "is_sending_paused",
+      "type": "BOOLEAN",
+      "description": "Whether sending is paused for this domain",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMP",
+      "description": "Domain creation timestamp",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMP",
+      "description": "Domain last update timestamp",
+      "metric": false,
+      "key": false
+     }
+    ]
+   },
+   {
+    "id": "emails",
+    "name": "Emails",
+    "description": "List of transactional emails with status, recipient, subject and interaction data.",
+    "purpose": "",
+    "table": "emails",
+    "dimension": false,
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "description": "Email ID",
+      "metric": false,
+      "key": true
+     },
+     {
+      "name": "from_email",
+      "type": "STRING",
+      "description": "Sender email address",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "to_email",
+      "type": "STRING",
+      "description": "Recipient email address",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "subject",
+      "type": "STRING",
+      "description": "Email subject line",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "status",
+      "type": "STRING",
+      "description": "Delivery status (queued, sent, rejected, delivered)",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "domain_id",
+      "type": "STRING",
+      "description": "ID of the sending domain",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "message_id",
+      "type": "STRING",
+      "description": "SMTP message ID",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "template_id",
+      "type": "STRING",
+      "description": "Template ID used to send this email",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "suppression_reason",
+      "type": "STRING",
+      "description": "Reason for suppression if the email was suppressed",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMP",
+      "description": "Timestamp when the email was created",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMP",
+      "description": "Timestamp when the email record was last updated",
+      "metric": false,
+      "key": false
+     }
+    ]
+   },
+   {
+    "id": "suppressions_hard_bounces",
+    "name": "Hard Bounces",
+    "description": "Snapshot of all hard-bounced email addresses with bounce reason.",
+    "purpose": "",
+    "table": "suppressions_hard_bounces",
+    "dimension": false,
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "description": "Hard bounce record ID",
+      "metric": false,
+      "key": true
+     },
+     {
+      "name": "reason",
+      "type": "STRING",
+      "description": "Reason for the hard bounce",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMP",
+      "description": "Timestamp when the hard bounce was recorded",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "recipient_email",
+      "type": "STRING",
+      "description": "Email address of the bounced recipient",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "recipient_id",
+      "type": "STRING",
+      "description": "ID of the bounced recipient",
+      "metric": false,
+      "key": false
+     }
+    ]
+   },
+   {
+    "id": "suppressions_unsubscribes",
+    "name": "Unsubscribes",
+    "description": "Snapshot of all unsubscribed email addresses with unsubscribe reason.",
+    "purpose": "",
+    "table": "suppressions_unsubscribes",
+    "dimension": false,
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "description": "Unsubscribe record ID",
+      "metric": false,
+      "key": true
+     },
+     {
+      "name": "reason",
+      "type": "STRING",
+      "description": "Internal reason code for the unsubscribe",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "readable_reason",
+      "type": "STRING",
+      "description": "Human-readable reason for the unsubscribe",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMP",
+      "description": "Timestamp when the unsubscribe was recorded",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "recipient_email",
+      "type": "STRING",
+      "description": "Email address of the unsubscribed recipient",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "recipient_id",
+      "type": "STRING",
+      "description": "ID of the unsubscribed recipient",
+      "metric": false,
+      "key": false
+     }
+    ]
+   }
+  ],
+  "mailgun": [
+   {
+    "id": "domain_stats",
+    "name": "Domain Stats",
+    "description": "Daily email delivery stats for the domain",
+    "purpose": "",
+    "table": "domain_stats",
+    "dimension": false,
+    "columns": [
+     {
+      "name": "accepted_total",
+      "type": "INTEGER",
+      "description": "Total accepted messages (incoming + outgoing)",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "accepted_incoming",
+      "type": "INTEGER",
+      "description": "Accepted incoming messages",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "accepted_outgoing",
+      "type": "INTEGER",
+      "description": "Accepted outgoing messages",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "delivered_total",
+      "type": "INTEGER",
+      "description": "Total delivered messages",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "delivered_smtp",
+      "type": "INTEGER",
+      "description": "Delivered via SMTP",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "delivered_http",
+      "type": "INTEGER",
+      "description": "Delivered via HTTP",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "opened_total",
+      "type": "INTEGER",
+      "description": "Total opened messages",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "opened_unique",
+      "type": "INTEGER",
+      "description": "Unique recipients who opened",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "clicked_total",
+      "type": "INTEGER",
+      "description": "Total clicked messages",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "clicked_unique",
+      "type": "INTEGER",
+      "description": "Unique recipients who clicked",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "unsubscribed_total",
+      "type": "INTEGER",
+      "description": "Total unsubscribes",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "complained_total",
+      "type": "INTEGER",
+      "description": "Total spam complaints",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "failed_permanent_total",
+      "type": "INTEGER",
+      "description": "Total permanent failures (hard bounces + suppressed)",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "failed_permanent_bounce",
+      "type": "INTEGER",
+      "description": "Hard bounces",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "failed_permanent_suppress_bounce",
+      "type": "INTEGER",
+      "description": "Suppressed due to prior bounce",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "failed_permanent_suppress_unsubscribe",
+      "type": "INTEGER",
+      "description": "Suppressed due to prior unsubscribe",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "failed_temporary_total",
+      "type": "INTEGER",
+      "description": "Total temporary failures",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "stored_total",
+      "type": "INTEGER",
+      "description": "Total stored messages",
+      "metric": true,
+      "key": false
+     }
+    ]
+   }
+  ],
+  "mailjet": [
+   {
+    "id": "global_stats",
+    "name": "Global Stats",
+    "description": "Daily email delivery stats for the account (sent, delivered, opened, clicked, bounced, unsubscribed, spam)",
+    "purpose": "",
+    "table": "global_stats",
+    "dimension": false,
+    "columns": [
+     {
+      "name": "message_sent_count",
+      "type": "INTEGER",
+      "description": "Total messages sent",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "message_queued_count",
+      "type": "INTEGER",
+      "description": "Total messages queued (accepted for sending)",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "message_blocked_count",
+      "type": "INTEGER",
+      "description": "Total messages blocked before sending",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "message_opened_count",
+      "type": "INTEGER",
+      "description": "Total messages that resulted in an open event",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "message_clicked_count",
+      "type": "INTEGER",
+      "description": "Total messages that resulted in a click event",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "message_unsubscribed_count",
+      "type": "INTEGER",
+      "description": "Total messages that resulted in an unsubscribe",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "message_spam_count",
+      "type": "INTEGER",
+      "description": "Total messages that resulted in a spam report",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "message_hard_bounced_count",
+      "type": "INTEGER",
+      "description": "Total hard bounces",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "message_soft_bounced_count",
+      "type": "INTEGER",
+      "description": "Total soft bounces",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "message_deferred_count",
+      "type": "INTEGER",
+      "description": "Total messages deferred (temporary failure, retried)",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "event_opened_count",
+      "type": "INTEGER",
+      "description": "Unique open events (recipient count)",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "event_clicked_count",
+      "type": "INTEGER",
+      "description": "Unique click events (recipient count)",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "event_unsubscribed_count",
+      "type": "INTEGER",
+      "description": "Unique unsubscribe events",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "event_spam_count",
+      "type": "INTEGER",
+      "description": "Unique spam complaint events",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "event_open_delay",
+      "type": "FLOAT",
+      "description": "Average delay (seconds) between send and open",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "event_click_delay",
+      "type": "FLOAT",
+      "description": "Average delay (seconds) between send and click",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "timeslice",
+      "type": "STRING",
+      "description": "Timeslice identifier (YYYYMMDDHH format, day resolution)",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "api_key_id",
+      "type": "INTEGER",
+      "description": "Mailjet API Key ID",
+      "metric": false,
+      "key": false
+     }
+    ]
+   }
+  ],
   "matomo": [
    {
     "id": "acquisition_campaign",
@@ -68907,6 +69543,557 @@
       "type": "STRING",
       "description": "Matomo website name",
       "metric": false,
+      "key": false
+     }
+    ]
+   }
+  ],
+  "maxio": [
+   {
+    "id": "customers",
+    "name": "Customers",
+    "description": "Full list of Maxio customers with their billing and account attributes.",
+    "purpose": "",
+    "table": "customers",
+    "dimension": true,
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "description": "Unique identifier of the customer",
+      "metric": false,
+      "key": true
+     },
+     {
+      "name": "first_name",
+      "type": "STRING",
+      "description": "First name of the customer",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "last_name",
+      "type": "STRING",
+      "description": "Last name of the customer",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "email",
+      "type": "STRING",
+      "description": "Email address of the customer",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "organization",
+      "type": "STRING",
+      "description": "Company or organization name of the customer",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "reference",
+      "type": "STRING",
+      "description": "External reference identifier (your internal customer ID)",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "phone",
+      "type": "STRING",
+      "description": "Phone number of the customer",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "address",
+      "type": "STRING",
+      "description": "Street address line 1",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "address_2",
+      "type": "STRING",
+      "description": "Street address line 2",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "city",
+      "type": "STRING",
+      "description": "City of the customer",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "state",
+      "type": "STRING",
+      "description": "State or province of the customer",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "zip",
+      "type": "STRING",
+      "description": "Postal code of the customer",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "country",
+      "type": "STRING",
+      "description": "ISO 3166-1 alpha-2 country code",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "verified",
+      "type": "BOOLEAN",
+      "description": "Whether the customer email has been verified",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "created_at",
+      "type": "STRING",
+      "description": "ISO 8601 timestamp of customer creation",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "updated_at",
+      "type": "STRING",
+      "description": "ISO 8601 timestamp of the last customer update",
+      "metric": false,
+      "key": false
+     }
+    ]
+   },
+   {
+    "id": "invoices",
+    "name": "Invoices",
+    "description": "Daily Maxio invoices with amounts, status and payment details.",
+    "purpose": "",
+    "table": "invoices",
+    "dimension": false,
+    "columns": [
+     {
+      "name": "uid",
+      "type": "STRING",
+      "description": "Unique identifier of the invoice",
+      "metric": false,
+      "key": true
+     },
+     {
+      "name": "number",
+      "type": "STRING",
+      "description": "Human-readable invoice number",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "sequence_number",
+      "type": "INTEGER",
+      "description": "Sequential invoice number within the site",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "subscription_id",
+      "type": "STRING",
+      "description": "Identifier of the subscription this invoice belongs to",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "customer_id",
+      "type": "STRING",
+      "description": "Identifier of the customer this invoice belongs to",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "status",
+      "type": "STRING",
+      "description": "Invoice status (open, paid, voided, canceled)",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "collection_method",
+      "type": "STRING",
+      "description": "Payment collection method (automatic or invoice)",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "currency",
+      "type": "STRING",
+      "description": "ISO 4217 currency code for this invoice",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "total_amount",
+      "type": "STRING",
+      "description": "Total invoice amount as a decimal string",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "paid_amount",
+      "type": "STRING",
+      "description": "Amount already paid as a decimal string",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "due_amount",
+      "type": "STRING",
+      "description": "Outstanding balance as a decimal string",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "issue_date",
+      "type": "STRING",
+      "description": "Date the invoice was issued (YYYY-MM-DD)",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "due_date",
+      "type": "STRING",
+      "description": "Date payment is due (YYYY-MM-DD)",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "paid_date",
+      "type": "STRING",
+      "description": "Date the invoice was paid (YYYY-MM-DD)",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "created_at",
+      "type": "STRING",
+      "description": "ISO 8601 timestamp of invoice creation",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "updated_at",
+      "type": "STRING",
+      "description": "ISO 8601 timestamp of the last invoice update",
+      "metric": false,
+      "key": false
+     }
+    ]
+   },
+   {
+    "id": "subscriptions",
+    "name": "Subscriptions",
+    "description": "Full list of Maxio subscriptions with status, billing cycle and revenue metrics.",
+    "purpose": "",
+    "table": "subscriptions",
+    "dimension": true,
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "description": "Unique identifier of the subscription",
+      "metric": false,
+      "key": true
+     },
+     {
+      "name": "customer_id",
+      "type": "STRING",
+      "description": "Identifier of the customer owning this subscription",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "product_id",
+      "type": "STRING",
+      "description": "Identifier of the product this subscription is for",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "state",
+      "type": "STRING",
+      "description": "Subscription state (active, canceled, trialing, past_due, etc.)",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "balance_in_cents",
+      "type": "INTEGER",
+      "description": "Current account balance in cents",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "total_revenue_in_cents",
+      "type": "INTEGER",
+      "description": "Total revenue collected from this subscription in cents",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "product_price_in_cents",
+      "type": "INTEGER",
+      "description": "Price of the product in cents",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "payment_collection_method",
+      "type": "STRING",
+      "description": "Payment collection method (automatic or invoice)",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "cancel_at_end_of_period",
+      "type": "BOOLEAN",
+      "description": "Whether the subscription cancels at the end of the current period",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "previous_state",
+      "type": "STRING",
+      "description": "Previous subscription state before the last transition",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "current_period_started_at",
+      "type": "STRING",
+      "description": "ISO 8601 timestamp of the start of the current billing period",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "current_period_ends_at",
+      "type": "STRING",
+      "description": "ISO 8601 timestamp of the end of the current billing period",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "next_assessment_at",
+      "type": "STRING",
+      "description": "ISO 8601 timestamp of the next scheduled assessment",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "activated_at",
+      "type": "STRING",
+      "description": "ISO 8601 timestamp when the subscription was activated",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "canceled_at",
+      "type": "STRING",
+      "description": "ISO 8601 timestamp when the subscription was canceled",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "created_at",
+      "type": "STRING",
+      "description": "ISO 8601 timestamp of subscription creation",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "updated_at",
+      "type": "STRING",
+      "description": "ISO 8601 timestamp of the last subscription update",
+      "metric": false,
+      "key": false
+     }
+    ]
+   },
+   {
+    "id": "transactions",
+    "name": "Transactions",
+    "description": "Daily Maxio transactions (charges, payments, refunds) for a site.",
+    "purpose": "",
+    "table": "transactions",
+    "dimension": false,
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "description": "Unique identifier of the transaction",
+      "metric": false,
+      "key": true
+     },
+     {
+      "name": "subscription_id",
+      "type": "STRING",
+      "description": "Identifier of the subscription this transaction belongs to",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "type",
+      "type": "STRING",
+      "description": "Transaction type (Charge, Refund, Payment, Credit, etc.)",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "kind",
+      "type": "STRING",
+      "description": "Transaction kind (baseline, component, coupon, etc.)",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "transaction_type",
+      "type": "STRING",
+      "description": "Detailed transaction type classification",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "success",
+      "type": "BOOLEAN",
+      "description": "Whether the transaction succeeded",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "amount_in_cents",
+      "type": "INTEGER",
+      "description": "Transaction amount in cents",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "memo",
+      "type": "STRING",
+      "description": "Description or note for the transaction",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "payment_id",
+      "type": "STRING",
+      "description": "Identifier of the associated payment",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "product_id",
+      "type": "STRING",
+      "description": "Identifier of the product associated with the transaction",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "component_id",
+      "type": "STRING",
+      "description": "Identifier of the component associated with the transaction",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "gateway_transaction_id",
+      "type": "STRING",
+      "description": "Payment gateway transaction identifier",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "created_at",
+      "type": "STRING",
+      "description": "ISO 8601 timestamp when the transaction was created",
+      "metric": false,
+      "key": false
+     }
+    ]
+   }
+  ],
+  "mediago": [
+   {
+    "id": "campaign_daily",
+    "name": "Campaign Daily",
+    "description": "Daily performance report aggregated by campaign",
+    "purpose": "",
+    "table": "campaign_daily",
+    "dimension": false,
+    "columns": [
+     {
+      "name": "date",
+      "type": "DATE",
+      "description": "Report date (yyyy-MM-dd)",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "id",
+      "type": "STRING",
+      "description": "Unique campaign identifier",
+      "metric": false,
+      "key": true
+     },
+     {
+      "name": "name",
+      "type": "STRING",
+      "description": "Campaign name",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "status",
+      "type": "INTEGER",
+      "description": "Campaign status code",
+      "metric": false,
+      "key": false
+     },
+     {
+      "name": "spend",
+      "type": "FLOAT",
+      "description": "Total ad spend in account currency",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "impression",
+      "type": "INTEGER",
+      "description": "Total number of ad impressions",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "click",
+      "type": "INTEGER",
+      "description": "Total number of clicks",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "cpc",
+      "type": "FLOAT",
+      "description": "Cost per click",
+      "metric": true,
+      "key": false
+     },
+     {
+      "name": "conversion",
+      "type": "INTEGER",
+      "description": "Total number of conversions",
+      "metric": true,
       "key": false
      }
     ]
@@ -87026,7 +88213,7 @@
      {
       "name": "repin_2",
       "type": "FLOAT",
-      "description": "Number of times people saved saved instances of the ad to a board (earned (downstream) event on saved instances of the ad; advertisers are not billed for earned activity).",
+      "description": "Number of times people saved instances of the ad to a board (earned (downstream) event on saved instances of the ad; advertisers are not billed for earned activity).",
       "metric": true,
       "key": false
      },
@@ -88308,7 +89495,7 @@
      {
       "name": "repin_2",
       "type": "INTEGER",
-      "description": "Number of times people saved saved instances of the ad to a board (earned (downstream) event on saved instances of the ad; advertisers are not billed for earned activity).",
+      "description": "Number of times people saved instances of the ad to a board (earned (downstream) event on saved instances of the ad; advertisers are not billed for earned activity).",
       "metric": true,
       "key": false
      },
@@ -92339,7 +93526,7 @@
      {
       "name": "active",
       "type": "INTEGER",
-      "description": "Devise active (1/0)",
+      "description": "Whether the currency is active (1/0)",
       "metric": false,
       "key": false
      },
@@ -108087,7 +109274,7 @@
      {
       "name": "next_day_retention",
       "type": "FLOAT",
-      "description": "Day 2 retention ratio (conversion_bid_price / deep_cpa_bid), Pangle placement only.",
+      "description": "Target next-day (Day 2) retention ratio, between 0 and 1, computed from the bids as conversion_bid_price / deep_cpa_bid. Only set for the Pangle placement.",
       "metric": false,
       "key": false
      },
@@ -113652,7 +114839,7 @@
     "id": "channel_annotations_a1",
     "name": "Channel Video - Annotations (channel_annotations_a1)",
     "description": "YouTube Analytics reporting table - Channel Video - Annotations.",
-    "purpose": "Rapport YouTube Analytics : Channel Video - Annotations.",
+    "purpose": "YouTube Analytics report: Channel Video - Annotations.",
     "table": "channel_annotations_a1",
     "dimension": false,
     "columns": [
@@ -113767,7 +114954,7 @@
     "id": "channel_basic_a3",
     "name": "Channel Video - User Activity (channel_basic_a3)",
     "description": "YouTube Analytics reporting table - Channel Video - User Activity.",
-    "purpose": "Rapport YouTube Analytics : Channel Video - User Activity.",
+    "purpose": "YouTube Analytics report: Channel Video - User Activity.",
     "table": "channel_basic_a3",
     "dimension": false,
     "columns": [
@@ -113910,7 +115097,7 @@
     "id": "channel_cards_a1",
     "name": "Channel Video - Cards (channel_cards_a1)",
     "description": "YouTube Analytics reporting table - Channel Video - Cards.",
-    "purpose": "Rapport YouTube Analytics : Channel Video - Cards.",
+    "purpose": "YouTube Analytics report: Channel Video - Cards.",
     "table": "channel_cards_a1",
     "dimension": false,
     "columns": [
@@ -114018,7 +115205,7 @@
     "id": "channel_combined_a3",
     "name": "Channel Video - Combined (channel_combined_a3)",
     "description": "YouTube Analytics reporting table - Channel Video - Combined.",
-    "purpose": "Rapport YouTube Analytics : Channel Video - Combined.",
+    "purpose": "YouTube Analytics report: Channel Video - Combined.",
     "table": "channel_combined_a3",
     "dimension": false,
     "columns": [
@@ -114147,7 +115334,7 @@
     "id": "channel_demographics_a1",
     "name": "Channel Video - Viewer Demographics (channel_demographics_a1)",
     "description": "YouTube Analytics reporting table - Channel Video - Viewer Demographics.",
-    "purpose": "Rapport YouTube Analytics : Channel Video - Viewer Demographics.",
+    "purpose": "YouTube Analytics report: Channel Video - Viewer Demographics.",
     "table": "channel_demographics_a1",
     "dimension": false,
     "columns": [
@@ -114220,7 +115407,7 @@
     "id": "channel_device_os_a3",
     "name": "Channel Video - Device Type and OS (channel_device_os_a3)",
     "description": "YouTube Analytics reporting table - Channel Video - Device Type and OS.",
-    "purpose": "Rapport YouTube Analytics : Channel Video - Device Type and OS.",
+    "purpose": "YouTube Analytics report: Channel Video - Device Type and OS.",
     "table": "channel_device_os_a3",
     "dimension": false,
     "columns": [
@@ -114335,7 +115522,7 @@
     "id": "channel_end_screens_a1",
     "name": "Channel Video - End Screens (channel_end_screens_a1)",
     "description": "YouTube Analytics reporting table - Channel Video - End Screens.",
-    "purpose": "Rapport YouTube Analytics : Channel Video - End Screens.",
+    "purpose": "YouTube Analytics report: Channel Video - End Screens.",
     "table": "channel_end_screens_a1",
     "dimension": false,
     "columns": [
@@ -114422,7 +115609,7 @@
     "id": "channel_playback_location_a3",
     "name": "Channel Video - Playback Locations (channel_playback_location_a3)",
     "description": "YouTube Analytics reporting table - Channel Video - Playback Locations.",
-    "purpose": "Rapport YouTube Analytics : Channel Video - Playback Locations.",
+    "purpose": "YouTube Analytics report: Channel Video - Playback Locations.",
     "table": "channel_playback_location_a3",
     "dimension": false,
     "columns": [
@@ -114537,7 +115724,7 @@
     "id": "channel_province_a3",
     "name": "Channel Video - User Activity by Province (channel_province_a3)",
     "description": "YouTube Analytics reporting table - Channel Video - User Activity by Province.",
-    "purpose": "Rapport YouTube Analytics : Channel Video - User Activity by Province.",
+    "purpose": "YouTube Analytics report: Channel Video - User Activity by Province.",
     "table": "channel_province_a3",
     "dimension": false,
     "columns": [
@@ -114687,7 +115874,7 @@
     "id": "channel_reach_basic_a1",
     "name": "Channel Reach - Basic (channel_reach_basic_a1)",
     "description": "YouTube Analytics reporting table - Channel Reach - Basic.",
-    "purpose": "Rapport YouTube Analytics : Channel Reach - Basic.",
+    "purpose": "YouTube Analytics report: Channel Reach - Basic.",
     "table": "channel_reach_basic_a1",
     "dimension": false,
     "columns": [
@@ -114732,7 +115919,7 @@
     "id": "channel_reach_combined_a1",
     "name": "Channel Reach - Combined (channel_reach_combined_a1)",
     "description": "YouTube Analytics reporting table - Channel Reach - Combined.",
-    "purpose": "Rapport YouTube Analytics : Channel Reach - Combined.",
+    "purpose": "YouTube Analytics report: Channel Reach - Combined.",
     "table": "channel_reach_combined_a1",
     "dimension": false,
     "columns": [
@@ -114805,7 +115992,7 @@
     "id": "channel_sharing_service_a1",
     "name": "Channel Video - Content Sharing by Platform (channel_sharing_service_a1)",
     "description": "YouTube Analytics reporting table - Channel Video - Content Sharing by Platform.",
-    "purpose": "Rapport YouTube Analytics : Channel Video - Content Sharing by Platform.",
+    "purpose": "YouTube Analytics report: Channel Video - Content Sharing by Platform.",
     "table": "channel_sharing_service_a1",
     "dimension": false,
     "columns": [
@@ -114871,7 +116058,7 @@
     "id": "channel_subtitles_a3",
     "name": "Channel Video - Subtitles (channel_subtitles_a3)",
     "description": "YouTube Analytics reporting table - Channel Video - Subtitles.",
-    "purpose": "Rapport YouTube Analytics : Channel Video - Subtitles.",
+    "purpose": "YouTube Analytics report: Channel Video - Subtitles.",
     "table": "channel_subtitles_a3",
     "dimension": false,
     "columns": [
@@ -114986,7 +116173,7 @@
     "id": "channel_traffic_source_a3",
     "name": "Channel Video - Traffic Sources (channel_traffic_source_a3)",
     "description": "YouTube Analytics reporting table - Channel Video - Traffic Sources.",
-    "purpose": "Rapport YouTube Analytics : Channel Video - Traffic Sources.",
+    "purpose": "YouTube Analytics report: Channel Video - Traffic Sources.",
     "table": "channel_traffic_source_a3",
     "dimension": false,
     "columns": [
@@ -115447,7 +116634,7 @@
     "id": "content_owner_ad_rates_a1",
     "name": "Content Owner - Ad Rates (content_owner_ad_rates_a1)",
     "description": "YouTube Analytics reporting table - Content Owner - Ad Rates. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner - Ad Rates.",
+    "purpose": "YouTube Analytics report: Content Owner - Ad Rates.",
     "table": "content_owner_ad_rates_a1",
     "dimension": false,
     "columns": [
@@ -115691,7 +116878,7 @@
     "id": "content_owner_annotations_a1",
     "name": "Content Owner Video - Annotations (content_owner_annotations_a1)",
     "description": "YouTube Analytics reporting table - Content Owner Video - Annotations. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Video - Annotations.",
+    "purpose": "YouTube Analytics report: Content Owner Video - Annotations.",
     "table": "content_owner_annotations_a1",
     "dimension": false,
     "columns": [
@@ -116260,7 +117447,7 @@
     "id": "content_owner_asset_annotations_a1",
     "name": "Content Owner Asset - Annotations (content_owner_asset_annotations_a1)",
     "description": "YouTube Analytics reporting table - Content Owner Asset - Annotations. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Asset - Annotations.",
+    "purpose": "YouTube Analytics report: Content Owner Asset - Annotations.",
     "table": "content_owner_asset_annotations_a1",
     "dimension": false,
     "columns": [
@@ -116396,7 +117583,7 @@
     "id": "content_owner_asset_basic_a3",
     "name": "Content Owner Asset - User Activity (content_owner_asset_basic_a3)",
     "description": "YouTube Analytics reporting table - Content Owner Asset - User Activity. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Asset - User Activity.",
+    "purpose": "YouTube Analytics report: Content Owner Asset - User Activity.",
     "table": "content_owner_asset_basic_a3",
     "dimension": false,
     "columns": [
@@ -116574,7 +117761,7 @@
     "id": "content_owner_asset_cards_a1",
     "name": "Content Owner Asset - Cards (content_owner_asset_cards_a1)",
     "description": "YouTube Analytics reporting table - Content Owner Asset - Cards. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Asset - Cards.",
+    "purpose": "YouTube Analytics report: Content Owner Asset - Cards.",
     "table": "content_owner_asset_cards_a1",
     "dimension": false,
     "columns": [
@@ -116703,7 +117890,7 @@
     "id": "content_owner_asset_combined_a3",
     "name": "Content Owner Asset - Combined (content_owner_asset_combined_a3)",
     "description": "YouTube Analytics reporting table - Content Owner Asset - Combined. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Asset - Combined.",
+    "purpose": "YouTube Analytics report: Content Owner Asset - Combined.",
     "table": "content_owner_asset_combined_a3",
     "dimension": false,
     "columns": [
@@ -116909,7 +118096,7 @@
     "id": "content_owner_asset_demographics_a1",
     "name": "Content Owner Asset - Viewer Demographics (content_owner_asset_demographics_a1)",
     "description": "YouTube Analytics reporting table - Content Owner Asset - Viewer Demographics. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Asset - Viewer Demographics.",
+    "purpose": "YouTube Analytics report: Content Owner Asset - Viewer Demographics.",
     "table": "content_owner_asset_demographics_a1",
     "dimension": false,
     "columns": [
@@ -117003,7 +118190,7 @@
     "id": "content_owner_asset_device_os_a3",
     "name": "Content Owner Asset - Device Type and OS (content_owner_asset_device_os_a3)",
     "description": "YouTube Analytics reporting table - Content Owner Asset - Device Type and OS. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Asset - Device Type and OS.",
+    "purpose": "YouTube Analytics report: Content Owner Asset - Device Type and OS.",
     "table": "content_owner_asset_device_os_a3",
     "dimension": false,
     "columns": [
@@ -117195,7 +118382,7 @@
     "id": "content_owner_asset_end_screens_a1",
     "name": "Content Owner Asset - End Screens (content_owner_asset_end_screens_a1)",
     "description": "YouTube Analytics reporting table - Content Owner Asset - End Screens. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Asset - End Screens.",
+    "purpose": "YouTube Analytics report: Content Owner Asset - End Screens.",
     "table": "content_owner_asset_end_screens_a1",
     "dimension": false,
     "columns": [
@@ -117303,7 +118490,7 @@
     "id": "content_owner_asset_estimated_revenue_a1",
     "name": "Content Owner - Estimated Asset Revenue (content_owner_asset_estimated_revenue_a1)",
     "description": "YouTube Analytics reporting table - Content Owner - Estimated Asset Revenue. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner - Estimated Asset Revenue.",
+    "purpose": "YouTube Analytics report: Content Owner - Estimated Asset Revenue.",
     "table": "content_owner_asset_estimated_revenue_a1",
     "dimension": false,
     "columns": [
@@ -117404,7 +118591,7 @@
     "id": "content_owner_asset_playback_location_a3",
     "name": "Content Owner Asset - Video Playback Locations (content_owner_asset_playback_location_a3)",
     "description": "YouTube Analytics reporting table - Content Owner Asset - Video Playback Locations. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Asset - Video Playback Locations.",
+    "purpose": "YouTube Analytics report: Content Owner Asset - Video Playback Locations.",
     "table": "content_owner_asset_playback_location_a3",
     "dimension": false,
     "columns": [
@@ -117596,7 +118783,7 @@
     "id": "content_owner_asset_province_a3",
     "name": "Content Owner Asset - User Activity by Province (content_owner_asset_province_a3)",
     "description": "YouTube Analytics reporting table - Content Owner Asset - User Activity by Province. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Asset - User Activity by Province.",
+    "purpose": "YouTube Analytics report: Content Owner Asset - User Activity by Province.",
     "table": "content_owner_asset_province_a3",
     "dimension": false,
     "columns": [
@@ -117781,7 +118968,7 @@
     "id": "content_owner_asset_sharing_service_a1",
     "name": "Content Owner Asset - Content Sharing by Platform (content_owner_asset_sharing_service_a1)",
     "description": "YouTube Analytics reporting table - Content Owner Asset - Content Sharing by Platform. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Asset - Content Sharing by Platform.",
+    "purpose": "YouTube Analytics report: Content Owner Asset - Content Sharing by Platform.",
     "table": "content_owner_asset_sharing_service_a1",
     "dimension": false,
     "columns": [
@@ -117868,7 +119055,7 @@
     "id": "content_owner_asset_traffic_source_a3",
     "name": "Content Owner Asset - Traffic Sources (content_owner_asset_traffic_source_a3)",
     "description": "YouTube Analytics reporting table - Content Owner Asset - Traffic Sources. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Asset - Traffic Sources.",
+    "purpose": "YouTube Analytics report: Content Owner Asset - Traffic Sources.",
     "table": "content_owner_asset_traffic_source_a3",
     "dimension": false,
     "columns": [
@@ -118060,7 +119247,7 @@
     "id": "content_owner_basic_a4",
     "name": "Content Owner Video - User Activity (content_owner_basic_a4)",
     "description": "YouTube Analytics reporting table - Content Owner Video - User Activity. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Video - User Activity.",
+    "purpose": "YouTube Analytics report: Content Owner Video - User Activity.",
     "table": "content_owner_basic_a4",
     "dimension": false,
     "columns": [
@@ -118231,7 +119418,7 @@
     "id": "content_owner_cards_a1",
     "name": "Content Owner Video - Cards (content_owner_cards_a1)",
     "description": "YouTube Analytics reporting table - Content Owner Video - Cards. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Video - Cards.",
+    "purpose": "YouTube Analytics report: Content Owner Video - Cards.",
     "table": "content_owner_cards_a1",
     "dimension": false,
     "columns": [
@@ -118353,7 +119540,7 @@
     "id": "content_owner_combined_a3",
     "name": "Content Owner Video - Combined (content_owner_combined_a3)",
     "description": "YouTube Analytics reporting table - Content Owner Video - Combined. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Video - Combined.",
+    "purpose": "YouTube Analytics report: Content Owner Video - Combined.",
     "table": "content_owner_combined_a3",
     "dimension": false,
     "columns": [
@@ -118496,7 +119683,7 @@
     "id": "content_owner_demographics_a1",
     "name": "Content Owner Video - Viewer Demographics (content_owner_demographics_a1)",
     "description": "YouTube Analytics reporting table - Content Owner Video - Viewer Demographics. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Video - Viewer Demographics.",
+    "purpose": "YouTube Analytics report: Content Owner Video - Viewer Demographics.",
     "table": "content_owner_demographics_a1",
     "dimension": false,
     "columns": [
@@ -118583,7 +119770,7 @@
     "id": "content_owner_device_os_a3",
     "name": "Content Owner Video - Device Type and OS (content_owner_device_os_a3)",
     "description": "YouTube Analytics reporting table - Content Owner Video - Device Type and OS. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Video - Device Type and OS.",
+    "purpose": "YouTube Analytics report: Content Owner Video - Device Type and OS.",
     "table": "content_owner_device_os_a3",
     "dimension": false,
     "columns": [
@@ -118712,7 +119899,7 @@
     "id": "content_owner_end_screens_a1",
     "name": "Content Owner Video - End Screens (content_owner_end_screens_a1)",
     "description": "YouTube Analytics reporting table - Content Owner Video - End Screens. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Video - End Screens.",
+    "purpose": "YouTube Analytics report: Content Owner Video - End Screens.",
     "table": "content_owner_end_screens_a1",
     "dimension": false,
     "columns": [
@@ -118813,7 +120000,7 @@
     "id": "content_owner_estimated_revenue_a1",
     "name": "Content Owner - Estimated Video Revenue (content_owner_estimated_revenue_a1)",
     "description": "YouTube Analytics reporting table - Content Owner - Estimated Video Revenue. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner - Estimated Video Revenue.",
+    "purpose": "YouTube Analytics report: Content Owner - Estimated Video Revenue.",
     "table": "content_owner_estimated_revenue_a1",
     "dimension": false,
     "columns": [
@@ -119015,7 +120202,7 @@
     "id": "content_owner_playback_location_a3",
     "name": "Content Owner Video - Playback Locations (content_owner_playback_location_a3)",
     "description": "YouTube Analytics reporting table - Content Owner Video - Playback Locations. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Video - Playback Locations.",
+    "purpose": "YouTube Analytics report: Content Owner Video - Playback Locations.",
     "table": "content_owner_playback_location_a3",
     "dimension": false,
     "columns": [
@@ -119144,7 +120331,7 @@
     "id": "content_owner_playlist_basic_a2",
     "name": "Content Owner Playlist - User Activity (content_owner_playlist_basic_a2)",
     "description": "YouTube Analytics reporting table - Content Owner Playlist - User Activity. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Playlist - User Activity.",
+    "purpose": "YouTube Analytics report: Content Owner Playlist - User Activity.",
     "table": "content_owner_playlist_basic_a2",
     "dimension": false,
     "columns": [
@@ -119252,7 +120439,7 @@
     "id": "content_owner_playlist_combined_a2",
     "name": "Content Owner Playlist - Combined (content_owner_playlist_combined_a2)",
     "description": "YouTube Analytics reporting table - Content Owner Playlist - Combined. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Playlist - Combined.",
+    "purpose": "YouTube Analytics report: Content Owner Playlist - Combined.",
     "table": "content_owner_playlist_combined_a2",
     "dimension": false,
     "columns": [
@@ -119388,7 +120575,7 @@
     "id": "content_owner_playlist_device_os_a2",
     "name": "Content Owner Playlist - Device Type and OS (content_owner_playlist_device_os_a2)",
     "description": "YouTube Analytics reporting table - Content Owner Playlist - Device Type and OS. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Playlist - Device Type and OS.",
+    "purpose": "YouTube Analytics report: Content Owner Playlist - Device Type and OS.",
     "table": "content_owner_playlist_device_os_a2",
     "dimension": false,
     "columns": [
@@ -119510,7 +120697,7 @@
     "id": "content_owner_playlist_playback_location_a2",
     "name": "Content Owner Playlist - Playback Locations (content_owner_playlist_playback_location_a2)",
     "description": "YouTube Analytics reporting table - Content Owner Playlist - Playback Locations. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Playlist - Playback Locations.",
+    "purpose": "YouTube Analytics report: Content Owner Playlist - Playback Locations.",
     "table": "content_owner_playlist_playback_location_a2",
     "dimension": false,
     "columns": [
@@ -119632,7 +120819,7 @@
     "id": "content_owner_playlist_province_a2",
     "name": "Content Owner Playlist - User Activity by Province (content_owner_playlist_province_a2)",
     "description": "YouTube Analytics reporting table - Content Owner Playlist - User Activity by Province. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Playlist - User Activity by Province.",
+    "purpose": "YouTube Analytics report: Content Owner Playlist - User Activity by Province.",
     "table": "content_owner_playlist_province_a2",
     "dimension": false,
     "columns": [
@@ -119747,7 +120934,7 @@
     "id": "content_owner_playlist_traffic_source_a2",
     "name": "Content Owner Playlist - Traffic Sources (content_owner_playlist_traffic_source_a2)",
     "description": "YouTube Analytics reporting table - Content Owner Playlist - Traffic Sources. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Playlist - Traffic Sources.",
+    "purpose": "YouTube Analytics report: Content Owner Playlist - Traffic Sources.",
     "table": "content_owner_playlist_traffic_source_a2",
     "dimension": false,
     "columns": [
@@ -119869,7 +121056,7 @@
     "id": "content_owner_province_a3",
     "name": "Content Owner Video - User Activity by Province (content_owner_province_a3)",
     "description": "YouTube Analytics reporting table - Content Owner Video - User Activity by Province. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Video - User Activity by Province.",
+    "purpose": "YouTube Analytics report: Content Owner Video - User Activity by Province.",
     "table": "content_owner_province_a3",
     "dimension": false,
     "columns": [
@@ -120047,7 +121234,7 @@
     "id": "content_owner_reach_basic_a1",
     "name": "Content Owner Reach - Basic (content_owner_reach_basic_a1)",
     "description": "YouTube Analytics reporting table - Content Owner Reach - Basic. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Reach - Basic.",
+    "purpose": "YouTube Analytics report: Content Owner Reach - Basic.",
     "table": "content_owner_reach_basic_a1",
     "dimension": false,
     "columns": [
@@ -120092,7 +121279,7 @@
     "id": "content_owner_reach_combined_a1",
     "name": "Content Owner Reach - Combined (content_owner_reach_combined_a1)",
     "description": "YouTube Analytics reporting table - Content Owner Reach - Combined. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Reach - Combined.",
+    "purpose": "YouTube Analytics report: Content Owner Reach - Combined.",
     "table": "content_owner_reach_combined_a1",
     "dimension": false,
     "columns": [
@@ -120165,7 +121352,7 @@
     "id": "content_owner_sharing_service_a1",
     "name": "Content Owner Video - Content Sharing by Platform (content_owner_sharing_service_a1)",
     "description": "YouTube Analytics reporting table - Content Owner Video - Content Sharing by Platform. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Video - Content Sharing by Platform.",
+    "purpose": "YouTube Analytics report: Content Owner Video - Content Sharing by Platform.",
     "table": "content_owner_sharing_service_a1",
     "dimension": false,
     "columns": [
@@ -120245,7 +121432,7 @@
     "id": "content_owner_subtitles_a3",
     "name": "Content Owner Video - Subtitles (content_owner_subtitles_a3)",
     "description": "YouTube Analytics reporting table - Content Owner Video - Subtitles. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Video - Subtitles.",
+    "purpose": "YouTube Analytics report: Content Owner Video - Subtitles.",
     "table": "content_owner_subtitles_a3",
     "dimension": false,
     "columns": [
@@ -120374,7 +121561,7 @@
     "id": "content_owner_traffic_source_a3",
     "name": "Content Owner Video - Traffic Sources (content_owner_traffic_source_a3)",
     "description": "YouTube Analytics reporting table - Content Owner Video - Traffic Sources. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced.",
-    "purpose": "Rapport YouTube Analytics : Content Owner Video - Traffic Sources.",
+    "purpose": "YouTube Analytics report: Content Owner Video - Traffic Sources.",
     "table": "content_owner_traffic_source_a3",
     "dimension": false,
     "columns": [
@@ -120936,7 +122123,7 @@
     "id": "playlist_basic_a2",
     "name": "Channel Playlist - User Activity (playlist_basic_a2)",
     "description": "YouTube Analytics reporting table - Channel Playlist - User Activity.",
-    "purpose": "Rapport YouTube Analytics : Channel Playlist - User Activity.",
+    "purpose": "YouTube Analytics report: Channel Playlist - User Activity.",
     "table": "playlist_basic_a2",
     "dimension": false,
     "columns": [
@@ -121044,7 +122231,7 @@
     "id": "playlist_combined_a2",
     "name": "Channel Playlist - Combined (playlist_combined_a2)",
     "description": "YouTube Analytics reporting table - Channel Playlist - Combined.",
-    "purpose": "Rapport YouTube Analytics : Channel Playlist - Combined.",
+    "purpose": "YouTube Analytics report: Channel Playlist - Combined.",
     "table": "playlist_combined_a2",
     "dimension": false,
     "columns": [
@@ -121180,7 +122367,7 @@
     "id": "playlist_device_os_a2",
     "name": "Channel Playlist - Device Type and OS (playlist_device_os_a2)",
     "description": "YouTube Analytics reporting table - Channel Playlist - Device Type and OS.",
-    "purpose": "Rapport YouTube Analytics : Channel Playlist - Device Type and OS.",
+    "purpose": "YouTube Analytics report: Channel Playlist - Device Type and OS.",
     "table": "playlist_device_os_a2",
     "dimension": false,
     "columns": [
@@ -121302,7 +122489,7 @@
     "id": "playlist_playback_location_a2",
     "name": "Channel Playlist - Playback Locations (playlist_playback_location_a2)",
     "description": "YouTube Analytics reporting table - Channel Playlist - Playback Locations.",
-    "purpose": "Rapport YouTube Analytics : Channel Playlist - Playback Locations.",
+    "purpose": "YouTube Analytics report: Channel Playlist - Playback Locations.",
     "table": "playlist_playback_location_a2",
     "dimension": false,
     "columns": [
@@ -121424,7 +122611,7 @@
     "id": "playlist_province_a2",
     "name": "Channel Playlist - User Activity by Province (playlist_province_a2)",
     "description": "YouTube Analytics reporting table - Channel Playlist - User Activity by Province.",
-    "purpose": "Rapport YouTube Analytics : Channel Playlist - User Activity by Province.",
+    "purpose": "YouTube Analytics report: Channel Playlist - User Activity by Province.",
     "table": "playlist_province_a2",
     "dimension": false,
     "columns": [
@@ -121539,7 +122726,7 @@
     "id": "playlist_traffic_source_a2",
     "name": "Channel Playlist - Traffic Sources (playlist_traffic_source_a2)",
     "description": "YouTube Analytics reporting table - Channel Playlist - Traffic Sources.",
-    "purpose": "Rapport YouTube Analytics : Channel Playlist - Traffic Sources.",
+    "purpose": "YouTube Analytics report: Channel Playlist - Traffic Sources.",
     "table": "playlist_traffic_source_a2",
     "dimension": false,
     "columns": [

@@ -127,7 +127,7 @@ Table: `core_web_vitals`
 | `lcp_poor` | FLOAT | Share of page loads with a poor Largest Contentful Paint (above 4000 ms), between 0 and 1. |
 | `inp_p75` | FLOAT | Interaction to Next Paint at the 75th percentile (ms): 75% of page loads did at least this well. |
 | `inp_good` | FLOAT | Share of page loads with a good Interaction to Next Paint (below 200 ms), between 0 and 1. |
-| `inp_needs_improvement` | FLOAT | Share of page loads with a Interaction to Next Paint needing improvement (from 200 ms to 500 ms), between 0 and 1. |
+| `inp_needs_improvement` | FLOAT | Share of page loads with an Interaction to Next Paint needing improvement (from 200 ms to 500 ms), between 0 and 1. |
 | `inp_poor` | FLOAT | Share of page loads with a poor Interaction to Next Paint (above 500 ms), between 0 and 1. |
 | `cls_p75` | FLOAT | Cumulative Layout Shift at the 75th percentile (unitless score): 75% of page loads did at least this well. |
 | `cls_good` | FLOAT | Share of page loads with a good Cumulative Layout Shift (below 0.1), between 0 and 1. |
@@ -171,7 +171,7 @@ Table: `core_web_vitals_weekly`
 | `lcp_poor` | FLOAT | Share of page loads with a poor Largest Contentful Paint (above 4000 ms), between 0 and 1. |
 | `inp_p75` | FLOAT | Interaction to Next Paint at the 75th percentile (ms): 75% of page loads did at least this well. |
 | `inp_good` | FLOAT | Share of page loads with a good Interaction to Next Paint (below 200 ms), between 0 and 1. |
-| `inp_needs_improvement` | FLOAT | Share of page loads with a Interaction to Next Paint needing improvement (from 200 ms to 500 ms), between 0 and 1. |
+| `inp_needs_improvement` | FLOAT | Share of page loads with an Interaction to Next Paint needing improvement (from 200 ms to 500 ms), between 0 and 1. |
 | `inp_poor` | FLOAT | Share of page loads with a poor Interaction to Next Paint (above 500 ms), between 0 and 1. |
 | `cls_p75` | FLOAT | Cumulative Layout Shift at the 75th percentile (unitless score): 75% of page loads did at least this well. |
 | `cls_good` | FLOAT | Share of page loads with a good Cumulative Layout Shift (below 0.1), between 0 and 1. |

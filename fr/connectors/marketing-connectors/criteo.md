@@ -96,18 +96,18 @@ Table: `adset_stats_report`
 | `cpc` | FLOAT | Coût par clic |
 | `cost_of_advertiser_value_all` | FLOAT | Coût de la valeur annonceur pour toutes les métriques |
 | `cost_per_order_all_client_attribution` | FLOAT | Coût par commande pour toute l'attribution client |
-| `cost_per_order_all_pc_30d_pv_24h` | FLOAT | Coût par commande combinant les vues à 30 jours et à 24 heures |
+| `cost_per_order_all_pc_30d_pv_24h` | FLOAT | Coût par commande, en cumulant 30 jours après clic et 24 heures après vue |
 | `cost_per_order_all_pv_24h` | FLOAT | Coût par commande sur les dernières 24 heures |
 | `displays` | INTEGER | Nombre de fois où vos annonces ont été affichées à l'écran |
 | `e_cos_all_client_attribution` | FLOAT | Coût effectif des ventes pour toute l'attribution client |
-| `e_cos_all_pc_30d_pv_24h` | FLOAT | Coût effectif des ventes combinant les vues à 30 jours et à 24 heures |
+| `e_cos_all_pc_30d_pv_24h` | FLOAT | Coût effectif des ventes, en cumulant 30 jours après clic et 24 heures après vue |
 | `e_cos_all_pv_24h` | FLOAT | Coût effectif des ventes sur les dernières 24 heures |
 | `exposed_users` | FLOAT | Nombre d'utilisateurs exposés à une annonce |
 | `overall_competition_win` | FLOAT | Pourcentage d'enchères remportées face à la concurrence |
 | `reach` | FLOAT | Part des utilisateurs potentiels à qui une annonce a été diffusée |
 | `revenue_generated_all_client_attribution` | FLOAT | Chiffre d'affaires généré par toutes les sources d'attribution client |
 | `revenue_generated_all_pc_30d` | FLOAT | Chiffre d'affaires généré en post-clic sur 30 jours |
-| `revenue_generated_all_pc_30d_pv_24h` | FLOAT | Chiffre d'affaires combinant les vues sur 30 jours et sur 24 heures |
+| `revenue_generated_all_pc_30d_pv_24h` | FLOAT | Chiffre d'affaires, en cumulant 30 jours après clic et 24 heures après vue |
 | `revenue_generated_all_pv_24h` | FLOAT | Chiffre d'affaires généré au cours des dernières 24 heures |
 | `roas_all_client_attribution` | FLOAT | Retour sur dépenses publicitaires pour toute l'attribution client |
 | `sales_all_client_attribution` | FLOAT | Ventes attribuées à tous les canaux client, métriques modélisées comprises |

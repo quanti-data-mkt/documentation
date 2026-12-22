@@ -67,13 +67,13 @@ Choose the data insertion method that fits your use case:
 * **Table Type**: Select your table type:
   * **Fact table**: A table containing metrics and date-based data (e.g., events, transactions, orders)
   * **Dimension table**: A table composed exclusively of descriptive attributes (e.g., products, customers, categories)
-* **Sync Method**: Choose your insertion method — [Learn more](https://docs.quanti.io/key-concepts/data-insertion-strategies)
-  * [**INSERT**](https://docs.quanti.io/key-concepts/data-insertion-strategies/insert-mode): Add new rows without checking for duplicates (recommended for append-only time-series data)
-  * [**REPLACE**](https://docs.quanti.io/key-concepts/data-insertion-strategies/replace-mode-delete-and-insert): Delete rows within the table scope and reload fresh data
-  * [**UPSERT**](https://docs.quanti.io/key-concepts/data-insertion-strategies/upsert-mode-update-and-insert): Update existing rows or insert new ones based on a primary key — no rows deleted
+* **Sync Method**: Choose your insertion method — [Learn more](../../data-management/data-insertion-strategies/README.md)
+  * [**INSERT**](../../data-management/data-insertion-strategies/insert-mode.md): Add new rows without checking for duplicates (recommended for append-only time-series data)
+  * [**REPLACE**](../../data-management/data-insertion-strategies/replace-mode-delete-and-insert.md): Delete rows within the table scope and reload fresh data
+  * [**UPSERT**](../../data-management/data-insertion-strategies/upsert-mode-update-and-insert.md): Update existing rows or insert new ones based on a primary key — no rows deleted
 
 {% hint style="info" %}
-If you have difficulties determining the most accurate configuration for your case, [discover our guide](https://docs.quanti.io/key-concepts/data-insertion-strategies/insertion-method-selection-guide).
+If you have difficulties determining the most accurate configuration for your case, [discover our guide](../../data-management/data-insertion-strategies/insertion-method-selection-guide.md).
 {% endhint %}
 
 Click **Next**
@@ -178,6 +178,6 @@ GRANT SELECT ON TABLE your_table TO your_user;
 
 <summary>Need Help?</summary>
 
-Contact QUANTI: support at support@quanti.io or consult our documentation at https://docs.quanti.io
+Contact QUANTI: support at support@quanti.io or consult our documentation at https://www.quanti.io/learn
 
 </details>

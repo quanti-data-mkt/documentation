@@ -458,7 +458,7 @@ Table: `campaign_report`
 | `clickthrough_1_gross` | FLOAT |  |
 | `outbound_click_1` | FLOAT | Actions that lead people to a destination off Pinterest (first-order ad event). |
 | `clickthrough_2` | FLOAT | Earned Pin clicks: Pin clicks on ads saved to another person's board (earned (downstream) event on saved instances of the ad; advertisers are not billed for earned activity). |
-| `repin_2` | FLOAT | Number of times people saved saved instances of the ad to a board (earned (downstream) event on saved instances of the ad; advertisers are not billed for earned activity). |
+| `repin_2` | FLOAT | Number of times people saved instances of the ad to a board (earned (downstream) event on saved instances of the ad; advertisers are not billed for earned activity). |
 | `impression_2` | FLOAT | Number of times saved instances of the ad were on screen (earned (downstream) event on saved instances of the ad; advertisers are not billed for earned activity). |
 | `outbound_click_2` | FLOAT | Actions that lead people to a destination off Pinterest from saved instances of the ad (earned (downstream) event on saved instances of the ad; advertisers are not billed for earned activity). |
 | `total_clickthrough` | FLOAT |  |
@@ -605,7 +605,7 @@ Table: `pin_promotion_report`
 | `paid_impression` | INTEGER |  |
 | `pin_id` | INTEGER | ID of the Pin. |
 | `repin_1` | INTEGER | Number of times people saved the ad to a board (first-order ad event). |
-| `repin_2` | INTEGER | Number of times people saved saved instances of the ad to a board (earned (downstream) event on saved instances of the ad; advertisers are not billed for earned activity). |
+| `repin_2` | INTEGER | Number of times people saved instances of the ad to a board (earned (downstream) event on saved instances of the ad; advertisers are not billed for earned activity). |
 | `spend_in_micro_dollar` | INTEGER | Spend (micro-dollars: value in the advertiser profile's currency divided by 1,000,000). |
 | `total_checkout` | INTEGER | Total checkout conversions (all attribution types). |
 | `total_checkout_value_in_micro_dollar` | INTEGER | Total order value of checkout conversions, in micro currency (millionths of the advertiser's currency unit). |

@@ -235,7 +235,7 @@ Table: `vendor_solutions`
 | `created_by` | STRING | ID de l'utilisateur qui a créé l'écriture |
 | `creator_display_name` | STRING | Nom d'affichage du créateur |
 | `creator_email` | STRING | E-mail du créateur |
-| `creator_id` | STRING | ID du créateur (doublon de created_by) |
+| `creator_id` | STRING | Identifiant du créateur (lu dans creator._id). Vide pour l'instant : l'API Axeptio ne le renvoie pas. Utilisez plutôt created_by. |
 | `categories` | JSON | Noms des catégories (tableau JSON) |
 | `category_ids` | JSON | ID des catégories (tableau JSON) |
 | `company_id` (clé) | STRING | ID de l'entreprise derrière le fournisseur |
@@ -271,7 +271,7 @@ Table: `vendors`
 | `created_by` | STRING | ID de l'utilisateur qui a créé le fournisseur |
 | `creator_display_name` | STRING | Nom d'affichage du créateur |
 | `creator_email` | STRING | E-mail du créateur |
-| `creator_id` | STRING | ID du créateur (doublon de created_by) |
+| `creator_id` | STRING | Identifiant du créateur (lu dans creator._id). Vide pour l'instant : l'API Axeptio ne le renvoie pas. Utilisez plutôt created_by. |
 | `name` (clé) | STRING | Nom technique interne du fournisseur |
 | `title` (clé) | STRING | Titre d'affichage du fournisseur |
 | `domain` (clé) | STRING | Domaine associé aux cookies du fournisseur |
@@ -518,6 +518,6 @@ Les décomptes d'événements (pages vues, affichages de la bannière, interacti
 
 <summary>Besoin d'aide ?</summary>
 
-Contactez le support QUANTI: à l'adresse support@quanti.io ou consultez notre documentation sur [www.quanti.io/learn/fr](https://www.quanti.io/learn/fr)
+Contactez le support QUANTI: à l'adresse support@quanti.io ou consultez notre documentation sur https://www.quanti.io/learn/fr
 
 </details>

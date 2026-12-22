@@ -435,6 +435,6 @@ Meta matches events on user data. Map as many identifiers as you have — `email
 
 <summary>Need help?</summary>
 
-Contact QUANTI: support at support@quanti.io or consult our documentation at https://docs.quanti.io
+Contact QUANTI: support at support@quanti.io or consult our documentation at https://www.quanti.io/learn
 
 </details>

@@ -92,13 +92,13 @@ Choisissez la méthode d'insertion des données adaptée à votre cas d'usage :
 * **Table Type** : sélectionnez votre type de table :
   * **Fact table** : une table contenant des métriques et des données datées (par exemple ventes, événements, transactions)
   * **Dimension table** : une table composée exclusivement d'attributs descriptifs (par exemple produits, clients, catégories)
-* **Sync Method** : choisissez votre méthode d'insertion : [En savoir plus](https://docs.quanti.io/data-management/data-insertion-strategies).
-  * [**INSERT**](https://docs.quanti.io/data-management/data-insertion-strategies/insert-mode) : ajoute les nouvelles lignes sans vérifier les doublons (recommandé pour les séries temporelles)
-  * [**REPLACE**](https://docs.quanti.io/data-management/data-insertion-strategies/replace-mode-delete-and-insert) : supprime les lignes comprises dans le périmètre de la table et recharge les nouvelles lignes
-  * [**UPSERT**](https://docs.quanti.io/data-management/data-insertion-strategies/upsert-mode-update-and-insert) : met à jour les lignes existantes ou en insère de nouvelles d'après la clé primaire (nécessite un identifiant unique), sans supprimer aucune ligne
+* **Sync Method** : choisissez votre méthode d'insertion : [En savoir plus](../../data-management/data-insertion-strategies/README.md).
+  * [**INSERT**](../../data-management/data-insertion-strategies/insert-mode.md) : ajoute les nouvelles lignes sans vérifier les doublons (recommandé pour les séries temporelles)
+  * [**REPLACE**](../../data-management/data-insertion-strategies/replace-mode-delete-and-insert.md) : supprime les lignes comprises dans le périmètre de la table et recharge les nouvelles lignes
+  * [**UPSERT**](../../data-management/data-insertion-strategies/upsert-mode-update-and-insert.md) : met à jour les lignes existantes ou en insère de nouvelles d'après la clé primaire (nécessite un identifiant unique), sans supprimer aucune ligne
 
 {% hint style="info" %}
-Si vous avez du mal à déterminer la configuration la plus adaptée à votre cas, [découvrez notre guide](https://docs.quanti.io/data-management/data-insertion-strategies/insertion-method-selection-guide).
+Si vous avez du mal à déterminer la configuration la plus adaptée à votre cas, [découvrez notre guide](../../data-management/data-insertion-strategies/insertion-method-selection-guide.md).
 {% endhint %}
 
 Cliquez sur **Next**

@@ -75,7 +75,7 @@ Table: `csp_france_iris`
 |---|---|---|
 | `population_15plus` | FLOAT | Population totale âgée de 15 ans ou plus |
 | `pct_agriculteurs` | FLOAT | Pourcentage d'agriculteurs exploitants (PCS 1 - Agriculteurs exploitants) |
-| `pct_artisans` | FLOAT | Pourcentage d'artisans, commerçants et chefs d'entreprise (PCS 2 - Artisans, commercants, chefs d'entreprise) |
+| `pct_artisans` | FLOAT | Part des artisans, commerçants et chefs d'entreprise (PCS 2 - Artisans, commerçants, chefs d'entreprise) |
 | `pct_cadres` | FLOAT | Pourcentage de cadres et professions intellectuelles supérieures (PCS 3 - Cadres et professions intellectuelles superieures) |
 | `pct_prof_intermediaires` | FLOAT | Pourcentage de professions intermédiaires (PCS 4 - Professions intermediaires) |
 | `pct_employes` | FLOAT | Pourcentage d'employés (PCS 5 - Employes) |

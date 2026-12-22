@@ -94,7 +94,7 @@ Table: `adgroup_history`
 | `min_android_version` | STRING | Version Android minimale ciblée. |
 | `min_ios_version` | STRING | Version iOS minimale ciblée. |
 | `network_types` | STRING | Types de réseau (connexion) ciblés. |
-| `next_day_retention` | FLOAT | Ratio de rétention à J2 (conversion_bid_price / deep_cpa_bid), placement Pangle uniquement. |
+| `next_day_retention` | FLOAT | Taux de rétention visé au lendemain (jour 2), entre 0 et 1, calculé à partir des enchères : conversion_bid_price / deep_cpa_bid. Renseigné uniquement pour l'emplacement Pangle. |
 | `operating_systems` | STRING | Système d'exploitation de l'appareil ciblé : ANDROID ou IOS. |
 | `operation_status` | STRING | Statut de fonctionnement : ENABLE (activé), DISABLE (désactivé) ou FROZEN (terminé, ne peut pas être activé). |
 | `optimization_event` | STRING | Événement de conversion pour lequel le groupe d'annonces est optimisé. |

@@ -189,6 +189,6 @@ Vérifiez que votre compte partenaire a de l'activité dans la fenêtre de rattr
 
 <summary>Besoin d'aide ?</summary>
 
-Contactez le support QUANTI: à l'adresse support@quanti.io ou consultez notre documentation sur https://docs.quanti.io
+Contactez le support QUANTI: à l'adresse support@quanti.io ou consultez notre documentation sur https://www.quanti.io/learn/fr
 
 </details>

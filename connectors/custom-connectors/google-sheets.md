@@ -92,13 +92,13 @@ Choose the data insertion method that fits your use case:
 * **Table Type**: Select your table type:
   * **Fact table**: A table containing metrics and date-based data (e.g., sales, events, transactions)
   * **Dimension table**: A table composed exclusively of descriptive attributes (e.g., products, customers, categories)
-* **Sync Method**: Choose your insertion method: [Learn more](https://docs.quanti.io/data-management/data-insertion-strategies).
-  * [**INSERT**](https://docs.quanti.io/data-management/data-insertion-strategies/insert-mode): Add new rows without checking for duplicates (recommended for time-series data)
-  * [**REPLACE**](https://docs.quanti.io/data-management/data-insertion-strategies/replace-mode-delete-and-insert): Delete rows within the table scope and reload new rows
-  * [**UPSERT**](https://docs.quanti.io/data-management/data-insertion-strategies/upsert-mode-update-and-insert): Update existing rows or insert new ones based on primary key (requires unique identifier) - No rows deleted
+* **Sync Method**: Choose your insertion method: [Learn more](../../data-management/data-insertion-strategies/README.md).
+  * [**INSERT**](../../data-management/data-insertion-strategies/insert-mode.md): Add new rows without checking for duplicates (recommended for time-series data)
+  * [**REPLACE**](../../data-management/data-insertion-strategies/replace-mode-delete-and-insert.md): Delete rows within the table scope and reload new rows
+  * [**UPSERT**](../../data-management/data-insertion-strategies/upsert-mode-update-and-insert.md): Update existing rows or insert new ones based on primary key (requires unique identifier) - No rows deleted
 
 {% hint style="info" %}
-If you have difficulties determining the most accurate configuration for your case, [discover our guide](https://docs.quanti.io/data-management/data-insertion-strategies/insertion-method-selection-guide).
+If you have difficulties determining the most accurate configuration for your case, [discover our guide](../../data-management/data-insertion-strategies/insertion-method-selection-guide.md).
 {% endhint %}
 
 Click **Next**

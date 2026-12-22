@@ -230,7 +230,7 @@ Table: `vendor_solutions`
 | `created_by` | STRING | ID of the user who created the entry |
 | `creator_display_name` | STRING | Display name of the creator |
 | `creator_email` | STRING | Email of the creator |
-| `creator_id` | STRING | ID of the creator (duplicate of created_by) |
+| `creator_id` | STRING | ID of the creator (read from creator._id). Currently empty: the Axeptio API does not return it. Use created_by instead. |
 | `categories` | JSON | Category names (JSON array) |
 | `category_ids` | JSON | Category IDs (JSON array) |
 | `company_id` (key) | STRING | ID of the company behind the vendor |
@@ -266,7 +266,7 @@ Table: `vendors`
 | `created_by` | STRING | ID of the user who created the vendor |
 | `creator_display_name` | STRING | Display name of the creator |
 | `creator_email` | STRING | Email of the creator |
-| `creator_id` | STRING | ID of the creator (duplicate of created_by) |
+| `creator_id` | STRING | ID of the creator (read from creator._id). Currently empty: the Axeptio API does not return it. Use created_by instead. |
 | `name` (key) | STRING | Internal machine name of the vendor |
 | `title` (key) | STRING | Display title of the vendor |
 | `domain` (key) | STRING | Domain associated with the vendor cookies |
@@ -513,6 +513,6 @@ Event counts (pageviews, banner displays, interactions, consents, refusals) are 
 
 <summary>Need help?</summary>
 
-Contact QUANTI: support at support@quanti.io or consult our documentation at https://docs.quanti.io
+Contact QUANTI: support at support@quanti.io or consult our documentation at https://www.quanti.io/learn
 
 </details>

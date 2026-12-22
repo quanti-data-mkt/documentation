@@ -695,6 +695,6 @@ Vérifiez que la plage de dates de votre requête porte bien sur le champ `date`
 
 <summary>Besoin d'aide ?</summary>
 
-Contactez le support QUANTI: à l'adresse support@quanti.io ou consultez notre documentation sur https://docs.quanti.io
+Contactez le support QUANTI: à l'adresse support@quanti.io ou consultez notre documentation sur https://www.quanti.io/learn/fr
 
 </details>

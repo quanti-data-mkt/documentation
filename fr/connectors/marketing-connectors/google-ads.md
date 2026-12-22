@@ -1000,13 +1000,13 @@ Table: `shopping_performance_view_campaign`
 | `product_category_level1` | STRING | Catégorie du produit, niveau 1 (premier niveau) |
 | `product_category_level2` | STRING | Catégorie du produit, niveau 2 |
 | `product_category_level3` | STRING | Catégorie du produit, niveau 3 |
-| `product_type_l1` | STRING | Type de produit, niveau 1 (défini par le marchand) |
-| `product_type_l2` | STRING | Type de produit, niveau 2 (défini par le marchand) |
-| `product_custom_attribute0` | STRING | Attribut personnalisé 0 du produit (custom_label_0 de Merchant Center) |
-| `product_custom_attribute1` | STRING | Attribut personnalisé 1 du produit (custom_label_1 de Merchant Center) |
-| `product_custom_attribute2` | STRING | Attribut personnalisé 2 du produit (custom_label_2 de Merchant Center) |
-| `product_custom_attribute3` | STRING | Attribut personnalisé 3 du produit (custom_label_3 de Merchant Center) |
-| `product_custom_attribute4` | STRING | Attribut personnalisé 4 du produit (custom_label_4 de Merchant Center) |
+| `product_type_l1` (clé) | STRING | Type de produit, niveau 1 (défini par le marchand) |
+| `product_type_l2` (clé) | STRING | Type de produit, niveau 2 (défini par le marchand) |
+| `product_custom_attribute0` (clé) | STRING | Attribut personnalisé 0 du produit (custom_label_0 de Merchant Center) |
+| `product_custom_attribute1` (clé) | STRING | Attribut personnalisé 1 du produit (custom_label_1 de Merchant Center) |
+| `product_custom_attribute2` (clé) | STRING | Attribut personnalisé 2 du produit (custom_label_2 de Merchant Center) |
+| `product_custom_attribute3` (clé) | STRING | Attribut personnalisé 3 du produit (custom_label_3 de Merchant Center) |
+| `product_custom_attribute4` (clé) | STRING | Attribut personnalisé 4 du produit (custom_label_4 de Merchant Center) |
 | `product_channel` (clé) | STRING | Canal du produit (ONLINE, LOCAL) |
 | `product_condition` (clé) | STRING | État du produit (NEW, REFURBISHED, USED) |
 | `device` (clé) | STRING | Type d'appareil sur lequel l'annonce a été affichée |
@@ -1731,6 +1731,6 @@ Une fois tous les champs correctement mappés, cliquez sur **Save** pour créer 
 
 <summary>Besoin d'aide ?</summary>
 
-Contactez le support QUANTI: à l'adresse [support@quanti.io](mailto:support@quanti.io) ou consultez notre documentation complète sur [https://docs.quanti.io](https://docs.quanti.io/)
+Contactez le support QUANTI: à l'adresse [support@quanti.io](mailto:support@quanti.io) ou consultez notre documentation complète sur [www.quanti.io/learn/fr](https://www.quanti.io/learn/fr)
 
 </details>

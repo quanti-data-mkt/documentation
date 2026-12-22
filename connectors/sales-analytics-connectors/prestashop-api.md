@@ -200,7 +200,7 @@ Table: `currency`
 | `iso_code` | STRING | Code ISO 4217 (EUR, SEK, NOK…) |
 | `numeric_iso_code` | STRING | Numeric ISO code (752 = SEK…) |
 | `name` | STRING | Currency name (multilingual since PS 1.7.6, first language via flattenLanguageFields) |
-| `active` | INTEGER | Devise active (1/0) |
+| `active` | INTEGER | Whether the currency is active (1/0) |
 | `deleted` | INTEGER | Deleted currency (soft delete) — kept for historical orders |
 | `snapshot_date` (key) | DATE | Actual collection date (injected by the proc, never the requested run date) |
 

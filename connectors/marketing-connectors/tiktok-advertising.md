@@ -94,7 +94,7 @@ Table: `adgroup_history`
 | `min_android_version` | STRING | Minimum targeted Android version. |
 | `min_ios_version` | STRING | Minimum targeted iOS version. |
 | `network_types` | STRING | Targeted network (connection) types. |
-| `next_day_retention` | FLOAT | Day 2 retention ratio (conversion_bid_price / deep_cpa_bid), Pangle placement only. |
+| `next_day_retention` | FLOAT | Target next-day (Day 2) retention ratio, between 0 and 1, computed from the bids as conversion_bid_price / deep_cpa_bid. Only set for the Pangle placement. |
 | `operating_systems` | STRING | Targeted device operating system: ANDROID or IOS. |
 | `operation_status` | STRING | Operation status: ENABLE (ON), DISABLE (OFF) or FROZEN (terminated, cannot be enabled). |
 | `optimization_event` | STRING | Conversion event the ad group is optimized for. |
