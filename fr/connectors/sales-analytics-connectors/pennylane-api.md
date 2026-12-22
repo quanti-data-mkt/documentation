@@ -16,8 +16,8 @@ Le connecteur Pennylane API centralise vos données comptables et financières d
 
 Les données sont réparties en deux types :
 
-* **Tables de dimensions** (append-only) : données de référence récupérées en intégralité à chaque exécution : `companies`, `fiscal_years`, `customers`, `suppliers`, `bank_accounts`, `tags`
-* **Tables de transactions** (delete-insert sur `_quanti_date`) : données de faits récupérées jour par jour à l'aide d'une fenêtre de rattrapage (lookback window) : `bank_transactions`, `customer_invoices`, `supplier_invoices`, `general_ledger`, `analytical_ledger`
+* **Tables de dimensions** (append-only) : données de référence récupérées en intégralité à chaque exécution : `companies`, `fiscal_years`, `customers`, `suppliers`, `bank_accounts`, `quotes`, `tags` (`quotes` est remplacée en intégralité à chaque exécution, et non en append)
+* **Tables de transactions** (delete-insert sur `_quanti_date`) : données de faits récupérées jour par jour à l'aide d'une fenêtre de rattrapage (lookback window) : `bank_transactions`, `customer_invoices`, `customer_invoice_lines`, `supplier_invoices`, `general_ledger`, `analytical_ledger`
 
 {% hint style="warning" %}
 **La sémantique de `_quanti_date` diffère de celle du connecteur Pennylane (Redshift).** Sur ce connecteur, `_quanti_date` correspond à la **date comptable ou d'émission** (le champ de date utilisé comme filtre de l'API), et non à l'horodatage de création de l'enregistrement. Une migration depuis le connecteur Redshift peut produire des trous ou des chevauchements dans les données historiques des tables d'écritures et de factures.
@@ -77,6 +77,17 @@ erDiagram
         string tag_group
         float tag_weight
     }
+    quotes {
+        int id PK
+        string quote_number
+        date quote_date
+        date expiry_date
+        int customer_id FK
+        float amount
+        string status
+        timestamp created_at
+        timestamp updated_at
+    }
     bank_transactions {
         int id PK
         date execution_date
@@ -93,8 +104,21 @@ erDiagram
         date issue_date
         date deadline
         int customer_id FK
+        int quote_id FK
         float amount
         string status
+        timestamp created_at
+        timestamp updated_at
+    }
+    customer_invoice_lines {
+        int id PK
+        int invoice_id FK
+        date issue_date
+        int product_id
+        float quantity
+        float amount
+        date imputation_start_date
+        date imputation_end_date
         timestamp created_at
         timestamp updated_at
     }
@@ -135,7 +159,10 @@ erDiagram
     bank_accounts ||--o{ bank_transactions : "bank_account_id"
     customers ||--o{ bank_transactions : "customer_id"
     suppliers ||--o{ bank_transactions : "supplier_id"
+    customers ||--o{ quotes : "customer_id"
     customers ||--o{ customer_invoices : "customer_id"
+    quotes ||--o{ customer_invoices : "quote_id"
+    customer_invoices ||--o{ customer_invoice_lines : "invoice_id"
     suppliers ||--o{ supplier_invoices : "supplier_id"
     analytical_ledger ||--o{ tags : "analytical_ledger_id"
     fiscal_years ||--o{ analytical_ledger : "fiscal dates"
@@ -160,7 +187,7 @@ Aucun jeton d'API ni aucune génération manuelle d'identifiants n'est nécessai
 
 Cliquez sur **Continue with Pennylane**. Vous serez redirigé vers Pennylane pour autoriser QUANTI: à accéder à vos données comptables en lecture seule.
 
-QUANTI: demande les scopes suivants : `fiscal_years`, `customers`, `suppliers`, `bank_accounts`, `transactions`, `customer_invoices`, `supplier_invoices`, `ledger_entries`, `journals`, `categories`, tous en lecture seule.
+QUANTI: demande les scopes suivants : `fiscal_years`, `customers`, `suppliers`, `bank_accounts`, `transactions`, `customer_invoices`, `supplier_invoices`, `ledger_entries`, `journals`, `categories`, `quotes`, tous en lecture seule.
 
 {% hint style="info" %}
 **Rotation du refresh token** : Pennylane invalide le refresh token à chaque utilisation et en émet un nouveau. QUANTI: enregistre automatiquement le nouveau jeton après chaque renouvellement : aucune nouvelle autorisation manuelle n'est nécessaire tant que des exécutions ont lieu au moins une fois tous les 90 jours.
@@ -622,7 +649,7 @@ QUANTI: propose deux connecteurs Pennylane. Choisissez selon votre configuration
 | | **Pennylane API** (ce connecteur) | **Pennylane** (Redshift) |
 |---|---|---|
 | Authentification | OAuth2 | Identifiants Redshift Data Sharing |
-| Tables | 11 | 13 |
+| Tables | 13 | 13 |
 | Tables manquantes | `company_users`, `tax_declarations` | - |
 | `_quanti_date` sur les écritures/factures | Date comptable / d'émission | Date de création de l'enregistrement |
 | Nombre de champs | Moins élevé (la surface de l'API est limitée) | Plus élevé (schéma Redshift complet) |
@@ -642,7 +669,7 @@ QUANTI: propose deux connecteurs Pennylane. Choisissez selon votre configuration
 {% hint style="info" %}
 Une fenêtre de rattrapage de 30 jours est recommandée pour capturer les factures et les écritures comptables saisies ou modifiées après leur date comptable (par exemple une facture de janvier saisie en février).
 
-Les tables de dimensions (`companies`, `fiscal_years`, `customers`, `suppliers`, `bank_accounts`) sont toujours récupérées en intégralité, quelle que soit la fenêtre de rattrapage.
+Les tables de dimensions (`companies`, `fiscal_years`, `customers`, `suppliers`, `bank_accounts`, `quotes`) sont toujours récupérées en intégralité, quelle que soit la fenêtre de rattrapage.
 {% endhint %}
 
 ***
