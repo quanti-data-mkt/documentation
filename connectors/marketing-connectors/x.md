@@ -607,6 +607,6 @@ X applies late attribution corrections within a 30-day window. Use a lookback of
 
 <summary>Need help?</summary>
 
-Contact QUANTI: support at support@quanti.io or consult our documentation at https://docs.quanti.io
+Contact QUANTI: support at support@quanti.io or consult our documentation at https://www.quanti.io/learn
 
 </details>

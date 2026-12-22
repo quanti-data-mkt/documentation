@@ -289,6 +289,6 @@ Table: `daily_page_views`
 
 <summary>Need Help?</summary>
 
-Contact QUANTI support at support@quanti.io or consult our comprehensive documentation at https://docs.quanti.io
+Contact QUANTI support at support@quanti.io or consult our comprehensive documentation at https://www.quanti.io/learn
 
 </details>

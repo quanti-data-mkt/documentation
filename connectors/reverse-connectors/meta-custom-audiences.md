@@ -138,7 +138,7 @@ Meta only counts users it was able to match against its own graph. The match rat
 
 <summary>Need help?</summary>
 
-Contact QUANTI: support at support@quanti.io or consult our documentation at https://docs.quanti.io
+Contact QUANTI: support at support@quanti.io or consult our documentation at https://www.quanti.io/learn
 
 </details>
 

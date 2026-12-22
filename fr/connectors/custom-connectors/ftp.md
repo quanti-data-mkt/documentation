@@ -57,16 +57,16 @@ Sélectionnez votre type de table :
 {% step %}
 ### Méthode de synchronisation
 
-Choisissez votre méthode d'insertion : [En savoir plus](https://docs.quanti.io/data-management/data-insertion-strategies).
+Choisissez votre méthode d'insertion : [En savoir plus](../../data-management/data-insertion-strategies/README.md).
 
-* [**INSERT**](https://docs.quanti.io/data-management/data-insertion-strategies/insert-mode) : ajoute de nouvelles lignes sans vérifier les doublons (recommandé pour les séries temporelles)
-* [**REPLACE**](https://docs.quanti.io/data-management/data-insertion-strategies/replace-mode-delete-and-insert) : supprime les lignes dans le périmètre de la table et recharge les nouvelles lignes
-* [**UPSERT**](https://docs.quanti.io/data-management/data-insertion-strategies/upsert-mode-update-and-insert) : met à jour les lignes existantes ou en insère de nouvelles selon la clé primaire (nécessite un identifiant unique). Aucune ligne n'est supprimée
+* [**INSERT**](../../data-management/data-insertion-strategies/insert-mode.md) : ajoute de nouvelles lignes sans vérifier les doublons (recommandé pour les séries temporelles)
+* [**REPLACE**](../../data-management/data-insertion-strategies/replace-mode-delete-and-insert.md) : supprime les lignes dans le périmètre de la table et recharge les nouvelles lignes
+* [**UPSERT**](../../data-management/data-insertion-strategies/upsert-mode-update-and-insert.md) : met à jour les lignes existantes ou en insère de nouvelles selon la clé primaire (nécessite un identifiant unique). Aucune ligne n'est supprimée
 {% endstep %}
 {% endstepper %}
 
 {% hint style="info" %}
-Si vous avez du mal à déterminer la configuration la plus adaptée à votre cas, [découvrez notre guide](https://docs.quanti.io/data-management/data-insertion-strategies/insertion-method-selection-guide).
+Si vous avez du mal à déterminer la configuration la plus adaptée à votre cas, [découvrez notre guide](../../data-management/data-insertion-strategies/insertion-method-selection-guide.md).
 {% endhint %}
 
 Cliquez sur **Next**
@@ -169,6 +169,6 @@ Cliquez sur **Next**
 
 <summary>Besoin d'aide ?</summary>
 
-Contactez le support de QUANTI: à l'adresse support@quanti.io ou consultez notre documentation complète sur https://docs.quanti.io
+Contactez le support de QUANTI: à l'adresse support@quanti.io ou consultez notre documentation complète sur https://www.quanti.io/learn/fr
 
 </details>

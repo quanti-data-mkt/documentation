@@ -458,7 +458,7 @@ Table: `campaign_report`
 | `clickthrough_1_gross` | FLOAT |  |
 | `outbound_click_1` | FLOAT | Actions qui mènent les utilisateurs vers une destination hors de Pinterest (événement publicitaire de premier ordre). |
 | `clickthrough_2` | FLOAT | Clics sur l'épingle gagnés : clics sur l'épingle des annonces enregistrées dans le tableau d'une autre personne (événement gagné (en aval) sur les instances enregistrées de l'annonce ; l'activité gagnée n'est pas facturée aux annonceurs). |
-| `repin_2` | FLOAT | Nombre de fois où des personnes ont enregistré sur un tableau des instances enregistrées de l'annonce (événement acquis, en aval, sur les instances enregistrées de l'annonce ; l'activité acquise n'est pas facturée aux annonceurs). |
+| `repin_2` | FLOAT | Nombre de fois où des utilisateurs ont enregistré des instances de l'annonce sur un tableau (événement gagné (en aval) sur les instances enregistrées de l'annonce ; l'activité gagnée n'est pas facturée aux annonceurs). |
 | `impression_2` | FLOAT | Nombre de fois où des instances enregistrées de l'annonce ont été à l'écran (événement acquis, en aval, sur les instances enregistrées de l'annonce ; l'activité acquise n'est pas facturée aux annonceurs). |
 | `outbound_click_2` | FLOAT | Actions qui mènent les utilisateurs vers une destination hors de Pinterest depuis les instances enregistrées de l'annonce (événement gagné (en aval) sur les instances enregistrées de l'annonce ; l'activité gagnée n'est pas facturée aux annonceurs). |
 | `total_clickthrough` | FLOAT |  |
@@ -605,7 +605,7 @@ Table: `pin_promotion_report`
 | `paid_impression` | INTEGER |  |
 | `pin_id` | INTEGER | ID de l'épingle. |
 | `repin_1` | INTEGER | Nombre de fois où des personnes ont enregistré l'annonce sur un tableau (événement direct de l'annonce). |
-| `repin_2` | INTEGER | Nombre de fois où des personnes ont enregistré sur un tableau des instances enregistrées de l'annonce (événement acquis, en aval, sur les instances enregistrées de l'annonce ; l'activité acquise n'est pas facturée aux annonceurs). |
+| `repin_2` | INTEGER | Nombre de fois où des utilisateurs ont enregistré des instances de l'annonce sur un tableau (événement gagné (en aval) sur les instances enregistrées de l'annonce ; l'activité gagnée n'est pas facturée aux annonceurs). |
 | `spend_in_micro_dollar` | INTEGER | Dépenses (micro-dollars : valeur dans la devise du profil annonceur divisée par 1 000 000). |
 | `total_checkout` | INTEGER | Total des conversions checkout (tous types d'attribution). |
 | `total_checkout_value_in_micro_dollar` | INTEGER | Valeur totale des commandes des conversions checkout, en micro-unités (millionièmes de l'unité monétaire de l'annonceur). |

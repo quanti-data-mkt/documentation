@@ -204,6 +204,6 @@ Verify that the `key` values in your QUANTI: mapping exactly match the dimension
 
 <summary>Need help?</summary>
 
-Contact QUANTI: support at support@quanti.io or consult our documentation at https://docs.quanti.io
+Contact QUANTI: support at support@quanti.io or consult our documentation at https://www.quanti.io/learn
 
 </details>

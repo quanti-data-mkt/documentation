@@ -78,7 +78,7 @@ This connector comes with one pre-built report: a table in your data warehouse, 
 
 ### Creative Stats
 
-Snapshot of the ads served through Google in the European Economic Area and Turkey (Google Ads Transparency Center public dataset), rewritten every day by Google. One row per ad. Track competitors' Google ads: which formats they run, in which countries, since when and with which audience criteria.
+Snapshot of the ads served through Google in the European Economic Area, Türkiye and Brazil (Google Ads Transparency Center public dataset), rewritten every day by Google. One row per ad. Track competitors' Google ads: which formats they run, in which countries, since when and with which audience criteria.
 
 Table: `creative_stats`
 
@@ -92,12 +92,12 @@ Table: `creative_stats`
 | `advertiser_id` (key) | STRING | Unique identifier of the advertiser. Clustering column of the table. |
 | `creative_id` (key) | STRING | Unique identifier of the ad. |
 | `creative_page_url` | STRING | Link to the ad page in the Google Ads Transparency Center. |
-| `ad_format_type` | STRING | Ad format (text, image, video). |
+| `ad_format_type` | STRING | Ad format: TEXT, IMAGE or VIDEO. |
 | `advertiser_disclosed_name` | STRING | Advertiser name used for transparency disclosures. |
 | `advertiser_legal_name` | STRING | Legal name of the advertiser. |
-| `advertiser_location` | STRING | Advertiser country (ISO 3166-2 code, e.g. FR). |
+| `advertiser_location` | STRING | Advertiser country (ISO 3166-1 alpha-2 code, e.g. FR). |
 | `advertiser_verification_status` | STRING | Whether the advertiser has verified its identity with Google. |
-| `region_stats` | JSON | Repeated record in the warehouse (read it with UNNEST): one entry per serving region with region_code, first_shown, last_shown, times_shown lower/upper bounds and their date range, and surface_serving_stats. |
+| `region_stats` | JSON | Repeated record in the warehouse (read it with UNNEST): one entry per serving region with region_code, first_shown, last_shown, times_shown lower/upper bounds and their date range, and surface_serving_stats. Regions covered: European Economic Area, Türkiye and Brazil. Impressions are counted since March 1, 2023: an ad first shown earlier reports March 1, 2023 as first_shown. times_shown is NULL when the ad had no impression in the reporting period. |
 | `audience_selection_approach_info` | JSON | Record in the warehouse: how demographic_info, geo_location, contextual_signals, customer_lists and topics_of_interest were used to select the audience (CRITERIA_INCLUDED, CRITERIA_EXCLUDED, CRITERIA_INCLUDED_AND_EXCLUDED, CRITERIA_UNUSED). |
 | `topic` | STRING | Topic of the ad. |
 | `is_funded_by_google_ad_grants` | BOOLEAN | True if the ad is funded by a Google Ad Grants in-kind donation. |

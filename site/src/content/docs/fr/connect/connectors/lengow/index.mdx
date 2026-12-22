@@ -85,7 +85,7 @@ Table: `marketplace`
 | `account_id` (clé) | INTEGER | ID du compte Lengow |
 | `marketplace_code` (clé) | STRING | Identifiant unique de la marketplace, utilisé comme clé dans tous les endpoints Lengow |
 | `marketplace_name` | STRING | Nom d'affichage lisible de la marketplace |
-| `marketplace_country` | STRING | Code pays ISO 3166-2 de la marketplace |
+| `marketplace_country` | STRING | Code pays ISO 3166-1 alpha-2 de la place de marché |
 | `marketplace_currency` | STRING | Code devise ISO 4217 par défaut de la marketplace |
 | `allowed_actions` | STRING | Tableau JSON des actions autorisées sur la commande, avec leurs paramètres obligatoires et facultatifs |
 | `allowed_carriers` | STRING | Tableau JSON des codes et libellés de transporteurs acceptés par la marketplace pour les actions d'expédition |
@@ -148,7 +148,7 @@ Table: `order`
 | `marketplace_order_date` | TIMESTAMP | Date de création de la commande sur la marketplace (UTC) |
 | `lengow_status` | STRING | Statut de commande Lengow normalisé (waiting_shipment, shipped, closed, canceled, refunded, etc.) |
 | `marketplace_status` | STRING | Statut brut tel que renvoyé par la marketplace |
-| `marketplace_country_iso2` | STRING | Code pays ISO 3166-2 de la marketplace |
+| `marketplace_country_iso2` | STRING | Code pays ISO 3166-1 alpha-2 de la place de marché |
 | `currency` | STRING | Code devise ISO 4217 du compte |
 | `original_currency` | STRING | Code devise ISO 4217 de la marketplace |
 | `merchant_order_id` | STRING | Identifiant de commande interne du marchand |

@@ -699,7 +699,7 @@ Table: `sb_keyword_history`
 | `campaign_id` | STRING | The ID associated with a campaign. |
 | `keyword_text` | STRING | Text of the keyword. |
 | `native_language_keyword` | STRING | The unlocalized keyword text in the preferred locale of the advertiser. |
-| `match_type` | STRING | Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. >[NOTE] The Amazon Ads Console uses "-" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports. |
+| `match_type` | STRING | Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. The Amazon Ads Console uses "-" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports. |
 | `state` | STRING |  |
 
 #### Metrics
@@ -922,7 +922,7 @@ Table: `sp_keyword_history`
 | `ad_group_id` | STRING | Unique numerical ID of the ad group. |
 | `campaign_id` | STRING | The ID associated with a campaign. |
 | `keyword_text` | STRING | Text of the keyword. |
-| `match_type` | STRING | Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. >[NOTE] The Amazon Ads Console uses "-" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports. |
+| `match_type` | STRING | Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. The Amazon Ads Console uses "-" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports. |
 | `state` | STRING |  |
 | `native_language_keyword` | STRING | The unlocalized keyword text in the preferred locale of the advertiser. |
 | `native_language_locale` | STRING | The locale preference of the advertiser, for example zh_CN for Simplified Chinese. |
@@ -1138,11 +1138,11 @@ Table: `sb_adgroup_report`
 | `ad_status` | STRING | Status of the ad group. |
 | `campaign_budget_amount` | FLOAT | Total budget allocated to the campaign. |
 | `campaign_budget_currency_code` | STRING | The currency code associated with the campaign. |
-| `campaign_budget_type` | STRING | One of daily or lifetime. |
+| `campaign_budget_type` | STRING | Budget type: daily or lifetime. |
 | `campaign_name` | STRING | The name associated with a campaign. |
 | `campaign_status` | STRING | The status of a campaign. |
 | `cost_type` | STRING | Determines how the campaign will bid and charge. One of `vCPM` (cost per thousand viewable impressions) or `CPC` (cost per click). |
-| `date` (key) | DATE | Date when the ad activity ocurred in the format YYYY-MM-DD. |
+| `date` (key) | DATE | Date when the ad activity occurred in the format YYYY-MM-DD. |
 | `end_date` | DATE | Day of the row, same value as date: each report row covers a single day (YYYY-MM-DD). |
 | `start_date` | DATE | Day of the row, same value as date: each report row covers a single day (YYYY-MM-DD). |
 
@@ -1152,7 +1152,7 @@ Table: `sb_adgroup_report`
 |---|---|---|
 | `add_to_cart` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad view or click. |
 | `add_to_cart_clicks` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad click. |
-| `add_to_cart_rate` | FLOAT | Calculated by divididing addToCart by impressions. |
+| `add_to_cart_rate` | FLOAT | Calculated by dividing addToCart by impressions. |
 | `add_to_list` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad view or click. Use Total ATL to see all conversions for products from the brand. |
 | `add_to_list_from_clicks` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad click. |
 | `branded_searches` | INTEGER | The number of searches that included the name of your brand occurring within 14 days of an ad click or view. |
@@ -1165,7 +1165,7 @@ Table: `sb_adgroup_report`
 | `impressions` | INTEGER | Total number of ad impressions. |
 | `kindle_edition_normalized_pages_read14d` | INTEGER | Number of attributed Kindle edition normalized pages read within 14 days of ad click. |
 | `kindle_edition_normalized_pages_royalties14d` | FLOAT | The estimated royalties of attributed estimated Kindle edition normalized pages within 14 days of ad click. |
-| `new_to_brand_detail_page_view_rate` | FLOAT | Calculated by dividing newToBrandDetailPageViews / impressions. |
+| `new_to_brand_detail_page_view_rate` | FLOAT | Calculated by dividing newToBrandDetailPageViews by impressions. |
 | `new_to_brand_detail_page_views` | INTEGER | The number of new detail page views from shoppers who have not previously viewed a detail page with an `ASIN` of the same brand in past 365 days and who either clicked or viewed an ad. |
 | `new_to_brand_detail_page_views_clicks` | INTEGER | The number of new detail page views from shoppers who have not previously viewed a detail page with an `ASIN` of the same brand in past 365 days and who clicked an ad. |
 | `new_to_brand_ecp_detail_page_view` | FLOAT | Effective cost per new-to-brand detail page view, calculated by cost divided by new-to-brand detail page view. |
@@ -1223,11 +1223,11 @@ Table: `sb_ad_report`
 | `ad_group_name` | STRING | The name of the ad group as entered by the advertiser. |
 | `campaign_budget_amount` | FLOAT | Total budget allocated to the campaign. |
 | `campaign_budget_currency_code` | STRING | The currency code associated with the campaign. |
-| `campaign_budget_type` | STRING | One of daily or lifetime. |
+| `campaign_budget_type` | STRING | Budget type: daily or lifetime. |
 | `campaign_name` | STRING | The name associated with a campaign. |
 | `campaign_status` | STRING | The status of a campaign. |
 | `cost_type` | STRING | Determines how the campaign will bid and charge. One of `vCPM` (cost per thousand viewable impressions) or `CPC` (cost per click). |
-| `date` (key) | DATE | Date when the ad activity ocurred in the format YYYY-MM-DD. |
+| `date` (key) | DATE | Date when the ad activity occurred in the format YYYY-MM-DD. |
 | `end_date` | DATE | Day of the row, same value as date: each report row covers a single day (YYYY-MM-DD). |
 | `start_date` | DATE | Day of the row, same value as date: each report row covers a single day (YYYY-MM-DD). |
 
@@ -1237,7 +1237,7 @@ Table: `sb_ad_report`
 |---|---|---|
 | `add_to_cart` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad view or click. |
 | `add_to_cart_clicks` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad click. |
-| `add_to_cart_rate` | FLOAT | Calculated by divididing addToCart by impressions. |
+| `add_to_cart_rate` | FLOAT | Calculated by dividing addToCart by impressions. |
 | `add_to_list` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad view or click. Use Total ATL to see all conversions for products from the brand. |
 | `add_to_list_from_clicks` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad click. |
 | `branded_searches` | INTEGER | The number of searches that included the name of your brand occurring within 14 days of an ad click or view. |
@@ -1250,7 +1250,7 @@ Table: `sb_ad_report`
 | `impressions` | INTEGER | Total number of ad impressions. |
 | `kindle_edition_normalized_pages_read14d` | INTEGER | Number of attributed Kindle edition normalized pages read within 14 days of ad click. |
 | `kindle_edition_normalized_pages_royalties14d` | FLOAT | The estimated royalties of attributed estimated Kindle edition normalized pages within 14 days of ad click. |
-| `new_to_brand_detail_page_view_rate` | FLOAT | Calculated by dividing newToBrandDetailPageViews / impressions. |
+| `new_to_brand_detail_page_view_rate` | FLOAT | Calculated by dividing newToBrandDetailPageViews by impressions. |
 | `new_to_brand_detail_page_views` | INTEGER | The number of new detail page views from shoppers who have not previously viewed a detail page with an `ASIN` of the same brand in past 365 days and who either clicked or viewed an ad. |
 | `new_to_brand_detail_page_views_clicks` | INTEGER | The number of new detail page views from shoppers who have not previously viewed a detail page with an `ASIN` of the same brand in past 365 days and who clicked an ad. |
 | `new_to_brand_ecp_detail_page_view` | FLOAT | Effective cost per new-to-brand detail page view, calculated by cost divided by new-to-brand detail page view. |
@@ -1303,12 +1303,12 @@ Table: `sb_campaign_placement_report`
 | Column | Type | Description |
 |---|---|---|
 | `campaign_budget_currency_code` | STRING | The currency code associated with the campaign. |
-| `campaign_budget_type` | STRING | One of daily or lifetime. |
+| `campaign_budget_type` | STRING | Budget type: daily or lifetime. |
 | `campaign_id` (key) | STRING | The ID associated with a campaign. |
 | `campaign_name` | STRING | The name associated with a campaign. |
 | `campaign_status` | STRING | The status of a campaign. |
 | `cost_type` | STRING | Determines how the campaign will bid and charge. One of `vCPM` (cost per thousand viewable impressions) or `CPC` (cost per click). |
-| `date` (key) | DATE | Date when the ad activity ocurred in the format YYYY-MM-DD. |
+| `date` (key) | DATE | Date when the ad activity occurred in the format YYYY-MM-DD. |
 | `placement_classification` (key) | STRING | The page location where an ad appeared. |
 
 #### Metrics
@@ -1317,7 +1317,7 @@ Table: `sb_campaign_placement_report`
 |---|---|---|
 | `add_to_cart` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad view or click. |
 | `add_to_cart_clicks` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad click. |
-| `add_to_cart_rate` | FLOAT | Calculated by divididing addToCart by impressions. |
+| `add_to_cart_rate` | FLOAT | Calculated by dividing addToCart by impressions. |
 | `add_to_list` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad view or click. Use Total ATL to see all conversions for products from the brand. |
 | `add_to_list_from_clicks` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad click. |
 | `qualified_borrows` | INTEGER | Number of Kindle Unlimited users who have downloaded the book due to ad exposure, during the attribution window, and have read a percent of the book within the window, triggering a royalty payment. Relevant to book advertisers only. |
@@ -1335,7 +1335,7 @@ Table: `sb_campaign_placement_report`
 | `impressions` | INTEGER | Total number of ad impressions. |
 | `kindle_edition_normalized_pages_read14d` | INTEGER | Number of attributed Kindle edition normalized pages read within 14 days of ad click. |
 | `kindle_edition_normalized_pages_royalties14d` | FLOAT | The estimated royalties of attributed estimated Kindle edition normalized pages within 14 days of ad click. |
-| `new_to_brand_detail_page_view_rate` | FLOAT | Calculated by dividing newToBrandDetailPageViews / impressions. |
+| `new_to_brand_detail_page_view_rate` | FLOAT | Calculated by dividing newToBrandDetailPageViews by impressions. |
 | `new_to_brand_detail_page_views` | INTEGER | The number of new detail page views from shoppers who have not previously viewed a detail page with an `ASIN` of the same brand in past 365 days and who either clicked or viewed an ad. |
 | `new_to_brand_detail_page_views_clicks` | INTEGER | The number of new detail page views from shoppers who have not previously viewed a detail page with an `ASIN` of the same brand in past 365 days and who clicked an ad. |
 | `new_to_brand_ecp_detail_page_view` | FLOAT | Effective cost per new-to-brand detail page view, calculated by cost divided by new-to-brand detail page view. |
@@ -1386,12 +1386,12 @@ Table: `sb_campaign_report`
 | `campaign_id` (key) | STRING | The ID associated with a campaign. |
 | `campaign_budget_amount` | FLOAT | Total budget allocated to the campaign. |
 | `campaign_budget_currency_code` | STRING | The currency code associated with the campaign. |
-| `campaign_budget_type` | STRING | One of daily or lifetime. |
+| `campaign_budget_type` | STRING | Budget type: daily or lifetime. |
 | `campaign_name` | STRING | The name associated with a campaign. |
 | `campaign_rule_based_budget_amount` | FLOAT | The value of the rule-based budget for a campaign. |
 | `campaign_status` | STRING | The status of a campaign. |
 | `cost_type` | STRING | Determines how the campaign will bid and charge. One of `vCPM` (cost per thousand viewable impressions) or `CPC` (cost per click). |
-| `date` (key) | DATE | Date when the ad activity ocurred in the format YYYY-MM-DD. |
+| `date` (key) | DATE | Date when the ad activity occurred in the format YYYY-MM-DD. |
 | `end_date` | DATE | Day of the row, same value as date: each report row covers a single day (YYYY-MM-DD). |
 | `start_date` | DATE | Day of the row, same value as date: each report row covers a single day (YYYY-MM-DD). |
 
@@ -1401,7 +1401,7 @@ Table: `sb_campaign_report`
 |---|---|---|
 | `add_to_cart` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad view or click. |
 | `add_to_cart_clicks` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad click. |
-| `add_to_cart_rate` | FLOAT | Calculated by divididing addToCart by impressions. |
+| `add_to_cart_rate` | FLOAT | Calculated by dividing addToCart by impressions. |
 | `add_to_list` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad view or click. Use Total ATL to see all conversions for products from the brand. |
 | `add_to_list_from_clicks` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad click. |
 | `brand_store_page_view` | INTEGER | The number of Brand Store pages that were viewed and attributed to your ads. |
@@ -1417,7 +1417,7 @@ Table: `sb_campaign_report`
 | `kindle_edition_normalized_pages_royalties14d` | FLOAT | The estimated royalties of attributed estimated Kindle edition normalized pages within 14 days of ad click. |
 | `long_term_roas` | FLOAT |  |
 | `long_term_sales` | FLOAT |  |
-| `new_to_brand_detail_page_view_rate` | FLOAT | Calculated by dividing newToBrandDetailPageViews / impressions. |
+| `new_to_brand_detail_page_view_rate` | FLOAT | Calculated by dividing newToBrandDetailPageViews by impressions. |
 | `new_to_brand_detail_page_views` | INTEGER | The number of new detail page views from shoppers who have not previously viewed a detail page with an `ASIN` of the same brand in past 365 days and who either clicked or viewed an ad. |
 | `new_to_brand_detail_page_views_clicks` | INTEGER | The number of new detail page views from shoppers who have not previously viewed a detail page with an `ASIN` of the same brand in past 365 days and who clicked an ad. |
 | `new_to_brand_ecp_detail_page_view` | FLOAT | Effective cost per new-to-brand detail page view, calculated by cost divided by new-to-brand detail page view. |
@@ -1473,7 +1473,7 @@ Table: `sb_gross_and_invalids_report`
 | `campaign_id` (key) | STRING | The ID associated with a campaign. |
 | `campaign_name` | STRING | The name associated with a campaign. |
 | `campaign_status` | STRING | The status of a campaign. |
-| `date` (key) | DATE | Date when the ad activity ocurred in the format YYYY-MM-DD. |
+| `date` (key) | DATE | Date when the ad activity occurred in the format YYYY-MM-DD. |
 | `start_date` | DATE | Day of the row, same value as date: each report row covers a single day (YYYY-MM-DD). |
 | `end_date` | DATE | Day of the row, same value as date: each report row covers a single day (YYYY-MM-DD). |
 
@@ -1514,7 +1514,7 @@ Table: `sb_purchased_product_report`
 | `campaign_budget_currency_code` | STRING | The currency code associated with the campaign. |
 | `campaign_name` | STRING | The name associated with a campaign. |
 | `campaign_price_type_code` | STRING | The code of the campaign cost type. |
-| `date` (key) | DATE | Date when the ad activity ocurred in the format YYYY-MM-DD. |
+| `date` (key) | DATE | Date when the ad activity occurred in the format YYYY-MM-DD. |
 | `end_date` | DATE | Day of the row, same value as date: each report row covers a single day (YYYY-MM-DD). |
 | `product_category` | STRING | The category the product is associated with on Amazon. |
 | `product_name` | STRING | The name of the product. |
@@ -1538,7 +1538,7 @@ Table: `sb_purchased_product_report`
 | `orders_clicks14d` | INTEGER | Number of orders within the last 14 days attributed to ad clicks. |
 | `sales14d` | FLOAT | Total value of sales occurring within 14 days of an ad click. Includes sales attributed to both clicks and views for `vCPM` campaigns, but only sales attributed to clicks for `CPC` campaigns. |
 | `sales_clicks14d` | FLOAT | Total value of sales occurring within 14 days of an ad click. |
-| `units_sold14d` | INTEGER | Number of attributed units sold within 14 days of an click or view. Only valid for Sponsored Brands version 3 campaigns, not Sponsored Brands video or multi-ad group (version 4) campaigns. Includes sales attributed to both clicks and views for `vCPM` campaigns, but only sales attributed to clicks for `CPC` campaigns. |
+| `units_sold14d` | INTEGER | Number of attributed units sold within 14 days of a click or view. Only valid for Sponsored Brands version 3 campaigns, not Sponsored Brands video or multi-ad group (version 4) campaigns. Includes sales attributed to both clicks and views for `vCPM` campaigns, but only sales attributed to clicks for `CPC` campaigns. |
 | `units_sold_clicks14d` | INTEGER | Total number of units sold within 14 days of an ad click. |
 
 </details>
@@ -1564,16 +1564,16 @@ Table: `sb_search_term_report`
 | `ad_keyword_status` | STRING | Current status of a keyword. |
 | `campaign_budget_amount` | FLOAT | Total budget allocated to the campaign. |
 | `campaign_budget_currency_code` | STRING | The currency code associated with the campaign. |
-| `campaign_budget_type` | STRING | One of daily or lifetime. |
+| `campaign_budget_type` | STRING | Budget type: daily or lifetime. |
 | `campaign_name` | STRING | The name associated with a campaign. |
 | `campaign_status` | STRING | The status of a campaign. |
 | `cost_type` | STRING | Determines how the campaign will bid and charge. One of `vCPM` (cost per thousand viewable impressions) or `CPC` (cost per click). |
-| `date` (key) | DATE | Date when the ad activity ocurred in the format YYYY-MM-DD. |
+| `date` (key) | DATE | Date when the ad activity occurred in the format YYYY-MM-DD. |
 | `end_date` | DATE | Day of the row, same value as date: each report row covers a single day (YYYY-MM-DD). |
 | `keyword_bid` | FLOAT | Bid associated with a keyword or targeting expression. |
 | `keyword_text` | STRING | Text of the keyword. |
 | `keyword_type` | STRING | Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, keywordType can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. |
-| `match_type` | STRING | Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. >[NOTE] The Amazon Ads Console uses "-" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports. |
+| `match_type` | STRING | Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. The Amazon Ads Console uses "-" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports. |
 | `start_date` | DATE | Day of the row, same value as date: each report row covers a single day (YYYY-MM-DD). |
 
 #### Metrics
@@ -1630,16 +1630,16 @@ Table: `sb_targeting_report`
 | `ad_keyword_status` | STRING | Current status of a keyword. |
 | `campaign_budget_amount` | FLOAT | Total budget allocated to the campaign. |
 | `campaign_budget_currency_code` | STRING | The currency code associated with the campaign. |
-| `campaign_budget_type` | STRING | One of daily or lifetime. |
+| `campaign_budget_type` | STRING | Budget type: daily or lifetime. |
 | `campaign_name` | STRING | The name associated with a campaign. |
 | `campaign_status` | STRING | The status of a campaign. |
 | `cost_type` | STRING | Determines how the campaign will bid and charge. One of `vCPM` (cost per thousand viewable impressions) or `CPC` (cost per click). |
-| `date` (key) | DATE | Date when the ad activity ocurred in the format YYYY-MM-DD. |
+| `date` (key) | DATE | Date when the ad activity occurred in the format YYYY-MM-DD. |
 | `end_date` | DATE | Day of the row, same value as date: each report row covers a single day (YYYY-MM-DD). |
 | `keyword_bid` | FLOAT | Bid associated with a keyword or targeting expression. |
 | `keyword_text` | STRING | Text of the keyword. |
 | `keyword_type` | STRING | Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, keywordType can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. |
-| `match_type` | STRING | Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. >[NOTE] The Amazon Ads Console uses "-" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports. |
+| `match_type` | STRING | Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. The Amazon Ads Console uses "-" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports. |
 | `start_date` | DATE | Day of the row, same value as date: each report row covers a single day (YYYY-MM-DD). |
 | `targeting_expression` | STRING | A string representation of the expression object used in the targeting clause. |
 | `targeting_text` | STRING | The text used in the targeting expression. |
@@ -1651,7 +1651,7 @@ Table: `sb_targeting_report`
 |---|---|---|
 | `add_to_cart` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad view or click. |
 | `add_to_cart_clicks` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad click. |
-| `add_to_cart_rate` | FLOAT | Calculated by divididing addToCart by impressions. |
+| `add_to_cart_rate` | FLOAT | Calculated by dividing addToCart by impressions. |
 | `add_to_list` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad view or click. Use Total ATL to see all conversions for products from the brand. |
 | `add_to_list_from_clicks` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad click. |
 | `branded_searches` | INTEGER | The number of searches that included the name of your brand occurring within 14 days of an ad click or view. |
@@ -1662,7 +1662,7 @@ Table: `sb_targeting_report`
 | `detail_page_views_clicks` | INTEGER | Number of detail page views occurring within 14 days of an ad click. |
 | `e_cp_add_to_cart` | FLOAT | Effect cost per add to cart, calculated by cost divided by add-to-cart. |
 | `impressions` | INTEGER | Total number of ad impressions. |
-| `new_to_brand_detail_page_view_rate` | FLOAT | Calculated by dividing newToBrandDetailPageViews / impressions. |
+| `new_to_brand_detail_page_view_rate` | FLOAT | Calculated by dividing newToBrandDetailPageViews by impressions. |
 | `new_to_brand_detail_page_views` | INTEGER | The number of new detail page views from shoppers who have not previously viewed a detail page with an `ASIN` of the same brand in past 365 days and who either clicked or viewed an ad. |
 | `new_to_brand_detail_page_views_clicks` | INTEGER | The number of new detail page views from shoppers who have not previously viewed a detail page with an `ASIN` of the same brand in past 365 days and who clicked an ad. |
 | `new_to_brand_ecp_detail_page_view` | FLOAT | Effective cost per new-to-brand detail page view, calculated by cost divided by new-to-brand detail page view. |
@@ -1733,7 +1733,7 @@ Table: `sd_advertised_product_report`
 | `purchases` | INTEGER | Total attributed purchases (view-through included) |
 | `add_to_cart` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad view or click. |
 | `add_to_cart_clicks` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad click. |
-| `add_to_cart_rate` | FLOAT | Calculated by divididing addToCart by impressions. |
+| `add_to_cart_rate` | FLOAT | Calculated by dividing addToCart by impressions. |
 | `add_to_cart_views` | INTEGER | Number of times shoppers added products from the brand to their cart, attributed to an ad view. |
 | `add_to_list` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad view or click. Use Total ATL to see all conversions for products from the brand. |
 | `add_to_list_from_clicks` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad click. |
@@ -1810,7 +1810,7 @@ Table: `sd_campaign_report`
 | `purchases_promoted_clicks` | INTEGER | Purchases of promoted products attributed to clicks |
 | `add_to_cart` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad view or click. |
 | `add_to_cart_clicks` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad click. |
-| `add_to_cart_rate` | FLOAT | Calculated by divididing addToCart by impressions. |
+| `add_to_cart_rate` | FLOAT | Calculated by dividing addToCart by impressions. |
 | `add_to_cart_views` | INTEGER | Number of times shoppers added products from the brand to their cart, attributed to an ad view. |
 | `add_to_list` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad view or click. Use Total ATL to see all conversions for products from the brand. |
 | `add_to_list_from_clicks` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad click. |
@@ -1871,7 +1871,7 @@ Table: `sd_campaign_target_report`
 | `campaign_budget_currency_code` | STRING | The currency code associated with the campaign. |
 | `campaign_id` (key) | STRING | The ID associated with a campaign. |
 | `campaign_name` | STRING | The name associated with a campaign. |
-| `date` (key) | DATE | Date when the ad activity ocurred in the format YYYY-MM-DD. |
+| `date` (key) | DATE | Date when the ad activity occurred in the format YYYY-MM-DD. |
 | `matched_target_asin` (key) | STRING | The `ASIN` associated with the product page where a Sponsored Display ad appeared. |
 
 #### Metrics
@@ -1880,7 +1880,7 @@ Table: `sd_campaign_target_report`
 |---|---|---|
 | `add_to_cart` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad view or click. |
 | `add_to_cart_clicks` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad click. |
-| `add_to_cart_rate` | FLOAT | Calculated by divididing addToCart by impressions. |
+| `add_to_cart_rate` | FLOAT | Calculated by dividing addToCart by impressions. |
 | `add_to_cart_views` | INTEGER | Number of times shoppers added products from the brand to their cart, attributed to an ad view. |
 | `add_to_list` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad view or click. Use Total ATL to see all conversions for products from the brand. |
 | `add_to_list_from_clicks` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad click. |
@@ -2020,7 +2020,7 @@ Table: `sd_targeting_report`
 | `purchases` | INTEGER | Total attributed purchases (view-through included) |
 | `add_to_cart` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad view or click. |
 | `add_to_cart_clicks` | INTEGER | Number of times shoppers added products from a brand to their cart, attributed to an ad click. |
-| `add_to_cart_rate` | FLOAT | Calculated by divididing addToCart by impressions. |
+| `add_to_cart_rate` | FLOAT | Calculated by dividing addToCart by impressions. |
 | `add_to_cart_views` | INTEGER | Number of times shoppers added products from the brand to their cart, attributed to an ad view. |
 | `add_to_list` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad view or click. Use Total ATL to see all conversions for products from the brand. |
 | `add_to_list_from_clicks` | INTEGER | Number of times shoppers added a promoted product to a wish list, gift list, or registry, attributed to an ad click. |
@@ -2088,7 +2088,7 @@ Table: `sp_adgroup_report`
 | `campaign_name` | STRING | The name associated with a campaign. |
 | `campaign_status` | STRING | The status of a campaign. |
 | `campaign_budget_amount` | FLOAT | Total budget allocated to the campaign. |
-| `campaign_budget_type` | STRING | One of daily or lifetime. |
+| `campaign_budget_type` | STRING | Budget type: daily or lifetime. |
 | `campaign_rule_based_budget_amount` | FLOAT | The value of the rule-based budget for a campaign. |
 | `campaign_applicable_budget_rule_id` | STRING | The ID associated to the active budget rule for a campaign. |
 | `campaign_applicable_budget_rule_name` | STRING | The name associated to the active budget rule for a campaign. |
@@ -2111,7 +2111,7 @@ Table: `sp_adgroup_report`
 | `purchases30d` | INTEGER | Number of attributed conversion events occurring within 30 days of an ad click. |
 | `purchases_same_sku1d` | INTEGER | Number of attributed conversion events occurring within 1 day of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
 | `purchases_same_sku7d` | INTEGER | Number of attributed conversion events occurring within 7 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
-| `purchases_same_sku14d` | INTEGER | Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as puchasesPromoted. |
+| `purchases_same_sku14d` | INTEGER | Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as purchasesPromoted. |
 | `purchases_same_sku30d` | INTEGER | Number of attributed conversion events occurring within 30 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
 | `units_sold_clicks1d` | INTEGER | Total number of units ordered within 1 day of an ad click. |
 | `units_sold_clicks7d` | INTEGER | Total number of units ordered within 7 days of an ad click. |
@@ -2148,7 +2148,7 @@ Table: `sp_advertised_product_report`
 
 | Column | Type | Description |
 |---|---|---|
-| `date` (key) | DATE | Date when the ad activity ocurred in the format YYYY-MM-DD. |
+| `date` (key) | DATE | Date when the ad activity occurred in the format YYYY-MM-DD. |
 | `campaign_name` | STRING | The name associated with a campaign. |
 | `campaign_id` (key) | STRING | The ID associated with a campaign. |
 | `ad_group_name` | STRING | The name of the ad group as entered by the advertiser. |
@@ -2156,7 +2156,7 @@ Table: `sp_advertised_product_report`
 | `ad_id` | STRING | Unique numerical ID of the ad. |
 | `portfolio_id` | STRING | The portfolio the campaign is associated with. |
 | `campaign_budget_currency_code` | STRING | The currency code associated with the campaign. |
-| `campaign_budget_type` | STRING | One of daily or lifetime. |
+| `campaign_budget_type` | STRING | Budget type: daily or lifetime. |
 | `campaign_status` | STRING | The status of a campaign. |
 | `advertised_asin` (key) | STRING | The `ASIN` or retailer offer ID associated to an advertised product. This value may differ in format and length from a standard 10-character `ASIN`. |
 | `advertised_sku` | STRING | The `SKU` being advertised. Not available for vendors. |
@@ -2180,7 +2180,7 @@ Table: `sp_advertised_product_report`
 | `purchases30d` | INTEGER | Number of attributed conversion events occurring within 30 days of an ad click. |
 | `purchases_same_sku1d` | INTEGER | Number of attributed conversion events occurring within 1 day of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
 | `purchases_same_sku7d` | INTEGER | Number of attributed conversion events occurring within 7 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
-| `purchases_same_sku14d` | INTEGER | Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as puchasesPromoted. |
+| `purchases_same_sku14d` | INTEGER | Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as purchasesPromoted. |
 | `purchases_same_sku30d` | INTEGER | Number of attributed conversion events occurring within 30 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
 | `units_sold_clicks1d` | INTEGER | Total number of units ordered within 1 day of an ad click. |
 | `units_sold_clicks7d` | INTEGER | Total number of units ordered within 7 days of an ad click. |
@@ -2222,13 +2222,13 @@ Table: `sp_campaign_placement_report`
 
 | Column | Type | Description |
 |---|---|---|
-| `date` (key) | DATE | Date when the ad activity ocurred in the format YYYY-MM-DD. |
+| `date` (key) | DATE | Date when the ad activity occurred in the format YYYY-MM-DD. |
 | `campaign_bidding_strategy` | STRING | The bidding strategy associated with a campaign. |
 | `placement_classification` (key) | STRING | The page location where an ad appeared. |
 | `campaign_name` | STRING | The name associated with a campaign. |
 | `campaign_id` (key) | STRING | The ID associated with a campaign. |
 | `campaign_status` | STRING | The status of a campaign. |
-| `campaign_budget_type` | STRING | One of daily or lifetime. |
+| `campaign_budget_type` | STRING | Budget type: daily or lifetime. |
 | `campaign_applicable_budget_rule_id` | STRING | The ID associated to the active budget rule for a campaign. |
 | `campaign_applicable_budget_rule_name` | STRING | The name associated to the active budget rule for a campaign. |
 | `campaign_budget_currency_code` | STRING | The currency code associated with the campaign. |
@@ -2249,7 +2249,7 @@ Table: `sp_campaign_placement_report`
 | `purchases30d` | INTEGER | Number of attributed conversion events occurring within 30 days of an ad click. |
 | `purchases_same_sku1d` | INTEGER | Number of attributed conversion events occurring within 1 day of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
 | `purchases_same_sku7d` | INTEGER | Number of attributed conversion events occurring within 7 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
-| `purchases_same_sku14d` | INTEGER | Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as puchasesPromoted. |
+| `purchases_same_sku14d` | INTEGER | Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as purchasesPromoted. |
 | `purchases_same_sku30d` | INTEGER | Number of attributed conversion events occurring within 30 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
 | `units_sold_clicks1d` | INTEGER | Total number of units ordered within 1 day of an ad click. |
 | `units_sold_clicks7d` | INTEGER | Total number of units ordered within 7 days of an ad click. |
@@ -2323,7 +2323,7 @@ Table: `sp_campaign_report`
 | `purchases30d` | INTEGER | Number of attributed conversion events occurring within 30 days of an ad click. |
 | `purchases_same_sku1d` | INTEGER | Number of attributed conversion events occurring within 1 day of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
 | `purchases_same_sku7d` | INTEGER | Number of attributed conversion events occurring within 7 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
-| `purchases_same_sku14d` | INTEGER | Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as puchasesPromoted. |
+| `purchases_same_sku14d` | INTEGER | Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as purchasesPromoted. |
 | `purchases_same_sku30d` | INTEGER | Number of attributed conversion events occurring within 30 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
 | `units_sold_clicks1d` | INTEGER | Total number of units ordered within 1 day of an ad click. |
 | `units_sold_clicks14d` | INTEGER | Total number of units sold within 14 days of an ad click. |
@@ -2422,10 +2422,10 @@ Table: `sp_search_term_report`
 | `campaign_name` | STRING | The name associated with a campaign. |
 | `campaign_status` | STRING | The status of a campaign. |
 | `campaign_budget_amount` | FLOAT | Total budget allocated to the campaign. |
-| `campaign_budget_type` | STRING | One of daily or lifetime. |
+| `campaign_budget_type` | STRING | Budget type: daily or lifetime. |
 | `campaign_budget_currency_code` | STRING | The currency code associated with the campaign. |
 | `ad_group_name` | STRING | The name of the ad group as entered by the advertiser. |
-| `match_type` | STRING | Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. >[NOTE] The Amazon Ads Console uses "-" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports. |
+| `match_type` | STRING | Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. The Amazon Ads Console uses "-" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports. |
 | `keyword` | STRING | Text of the keyword or a representation of the targeting expression (for Sponsored Products). For Sponsored Products targeting reports, the same value is returned in the targeting metric. |
 
 #### Metrics
@@ -2444,7 +2444,7 @@ Table: `sp_search_term_report`
 | `purchases30d` | INTEGER | Number of attributed conversion events occurring within 30 days of an ad click. |
 | `purchases_same_sku1d` | INTEGER | Number of attributed conversion events occurring within 1 day of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
 | `purchases_same_sku7d` | INTEGER | Number of attributed conversion events occurring within 7 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
-| `purchases_same_sku14d` | INTEGER | Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as puchasesPromoted. |
+| `purchases_same_sku14d` | INTEGER | Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as purchasesPromoted. |
 | `purchases_same_sku30d` | INTEGER | Number of attributed conversion events occurring within 30 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
 | `units_sold_clicks1d` | INTEGER | Total number of units ordered within 1 day of an ad click. |
 | `units_sold_clicks14d` | INTEGER | Total number of units sold within 14 days of an ad click. |
@@ -2497,7 +2497,7 @@ Table: `sp_targeting_report`
 | `campaign_name` | STRING | The name associated with a campaign. |
 | `campaign_status` | STRING | The status of a campaign. |
 | `campaign_budget_amount` | FLOAT | Total budget allocated to the campaign. |
-| `campaign_budget_type` | STRING | One of daily or lifetime. |
+| `campaign_budget_type` | STRING | Budget type: daily or lifetime. |
 | `campaign_budget_currency_code` | STRING | The currency code associated with the campaign. |
 | `ad_group_name` | STRING | The name of the ad group as entered by the advertiser. |
 
@@ -2517,7 +2517,7 @@ Table: `sp_targeting_report`
 | `purchases30d` | INTEGER | Number of attributed conversion events occurring within 30 days of an ad click. |
 | `purchases_same_sku1d` | INTEGER | Number of attributed conversion events occurring within 1 day of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
 | `purchases_same_sku7d` | INTEGER | Number of attributed conversion events occurring within 7 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
-| `purchases_same_sku14d` | INTEGER | Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as puchasesPromoted. |
+| `purchases_same_sku14d` | INTEGER | Number of attributed conversion events occurring within 14 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. Same as purchasesPromoted. |
 | `purchases_same_sku30d` | INTEGER | Number of attributed conversion events occurring within 30 days of ad click where the purchased `SKU` was the same as the `SKU` advertised. |
 | `units_sold_clicks1d` | INTEGER | Total number of units ordered within 1 day of an ad click. |
 | `units_sold_clicks14d` | INTEGER | Total number of units sold within 14 days of an ad click. |
@@ -2560,7 +2560,7 @@ Table: `st_adgroup_report`
 
 | Column | Type | Description |
 |---|---|---|
-| `date` (key) | DATE | Date when the ad activity ocurred in the format YYYY-MM-DD. |
+| `date` (key) | DATE | Date when the ad activity occurred in the format YYYY-MM-DD. |
 | `portfolio_id` | STRING | The portfolio the campaign is associated with. |
 | `ad_group_name` | STRING | The name of the ad group as entered by the advertiser. |
 | `ad_group_id` (key) | STRING | Unique numerical ID of the ad group. |
@@ -2592,7 +2592,7 @@ Table: `st_adgroup_report`
 | `new_to_brand_detail_page_view_views` | INTEGER | Number of new-to-brand detail page views for all products from the brand, attributed to an ad view |
 | `new_to_brand_purchases` | INTEGER | The number of first-time orders for brand products over a one-year lookback window resulting from an ad click or view. Not available for book vendors. |
 | `new_to_brand_purchases_clicks` | INTEGER | The number of first-time orders for brand products over a one-year lookback window resulting from an ad click. Not available for book vendors. |
-| `new_to_brand_purchases_views` | INTEGER | The number of new to branch purchases attributed to an ad view. |
+| `new_to_brand_purchases_views` | INTEGER | The number of new-to-brand purchases attributed to an ad view. |
 | `new_to_brand_sales` | FLOAT | Total value of new-to-brand sales occurring within 14 days of an ad click or view. Not available for book vendors. |
 | `new_to_brand_sales_clicks` | FLOAT | Total value of new-to-brand sales occurring within 14 days of an ad click. Not available for book vendors. |
 | `new_to_brand_sales_views` | FLOAT | Total value of sales by new to brand customers occurring within 14 days of an ad view. |
@@ -2627,13 +2627,13 @@ Table: `st_campaign_report`
 
 | Column | Type | Description |
 |---|---|---|
-| `date` (key) | DATE | Date when the ad activity ocurred in the format YYYY-MM-DD. |
+| `date` (key) | DATE | Date when the ad activity occurred in the format YYYY-MM-DD. |
 | `portfolio_id` | STRING | The portfolio the campaign is associated with. |
 | `campaign_name` | STRING | The name associated with a campaign. |
 | `campaign_id` (key) | STRING | The ID associated with a campaign. |
 | `campaign_status` | STRING | The status of a campaign. |
 | `campaign_budget_amount` | FLOAT | Total budget allocated to the campaign. |
-| `campaign_budget_type` | STRING | One of daily or lifetime. |
+| `campaign_budget_type` | STRING | Budget type: daily or lifetime. |
 | `campaign_budget_currency_code` | STRING | The currency code associated with the campaign. |
 
 #### Metrics
@@ -2662,7 +2662,7 @@ Table: `st_campaign_report`
 | `new_to_brand_detail_page_view_views` | INTEGER | Number of new-to-brand detail page views for all products from the brand, attributed to an ad view |
 | `new_to_brand_purchases` | INTEGER | The number of first-time orders for brand products over a one-year lookback window resulting from an ad click or view. Not available for book vendors. |
 | `new_to_brand_purchases_clicks` | INTEGER | The number of first-time orders for brand products over a one-year lookback window resulting from an ad click. Not available for book vendors. |
-| `new_to_brand_purchases_views` | INTEGER | The number of new to branch purchases attributed to an ad view. |
+| `new_to_brand_purchases_views` | INTEGER | The number of new-to-brand purchases attributed to an ad view. |
 | `new_to_brand_sales` | FLOAT | Total value of new-to-brand sales occurring within 14 days of an ad click or view. Not available for book vendors. |
 | `new_to_brand_sales_clicks` | FLOAT | Total value of new-to-brand sales occurring within 14 days of an ad click. Not available for book vendors. |
 | `new_to_brand_sales_views` | FLOAT | Total value of sales by new to brand customers occurring within 14 days of an ad view. |
@@ -2699,11 +2699,11 @@ Table: `st_targeting_report`
 
 | Column | Type | Description |
 |---|---|---|
-| `date` (key) | DATE | Date when the ad activity ocurred in the format YYYY-MM-DD. |
+| `date` (key) | DATE | Date when the ad activity occurred in the format YYYY-MM-DD. |
 | `keyword` | STRING | Text of the keyword or a representation of the targeting expression (for Sponsored Products). For Sponsored Products targeting reports, the same value is returned in the targeting metric. |
 | `keyword_id` (key) | STRING | ID associated with a keyword or targeting expression. |
 | `keyword_type` | STRING | Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, keywordType can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. |
-| `match_type` | STRING | Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. >[NOTE] The Amazon Ads Console uses "-" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports. |
+| `match_type` | STRING | Type of matching for the keyword used in bid. For keywords, one of: BROAD, PHRASE, or EXACT. For Sponsored Products reports, `keywordType` can also contain the type of targeting expressions, one of: TARGETING_EXPRESSION or TARGETING_EXPRESSION_PREDEFINED. The Amazon Ads Console uses "-" in place of `TARGETING_EXPRESSION` or `TARGETING_EXPRESSION_PREDEFINED` in generated reports. |
 | `portfolio_id` | STRING | The portfolio the campaign is associated with. |
 | `targeting_text` (key) | STRING | The text used in the targeting expression. |
 | `ad_keyword_status` | STRING | Current status of a keyword. |
@@ -2732,7 +2732,7 @@ Table: `st_targeting_report`
 | `new_to_brand_detail_page_view_views` | INTEGER | Number of new-to-brand detail page views for all products from the brand, attributed to an ad view |
 | `new_to_brand_purchases` | INTEGER | The number of first-time orders for brand products over a one-year lookback window resulting from an ad click or view. Not available for book vendors. |
 | `new_to_brand_purchases_clicks` | INTEGER | The number of first-time orders for brand products over a one-year lookback window resulting from an ad click. Not available for book vendors. |
-| `new_to_brand_purchases_views` | INTEGER | The number of new to branch purchases attributed to an ad view. |
+| `new_to_brand_purchases_views` | INTEGER | The number of new-to-brand purchases attributed to an ad view. |
 | `new_to_brand_sales` | FLOAT | Total value of new-to-brand sales occurring within 14 days of an ad click or view. Not available for book vendors. |
 | `new_to_brand_sales_clicks` | FLOAT | Total value of new-to-brand sales occurring within 14 days of an ad click. Not available for book vendors. |
 | `new_to_brand_sales_views` | FLOAT | Total value of sales by new to brand customers occurring within 14 days of an ad view. |

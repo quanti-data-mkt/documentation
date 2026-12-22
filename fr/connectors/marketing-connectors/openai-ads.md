@@ -968,6 +968,6 @@ Les tables `*_stats_by_product` et `product_feeds` ne contiennent des données q
 
 <summary>Besoin d'aide ?</summary>
 
-Contactez le support de QUANTI: à l'adresse support@quanti.io ou consultez notre documentation sur https://docs.quanti.io
+Contactez le support de QUANTI: à l'adresse support@quanti.io ou consultez notre documentation sur https://www.quanti.io/learn/fr
 
 </details>

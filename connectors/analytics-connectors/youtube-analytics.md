@@ -720,7 +720,7 @@ Table: `audience_retention`
 
 ### Channel Playlist - Combined (playlist_combined_a2)
 
-YouTube Analytics reporting table - Channel Playlist - Combined. Rapport YouTube Analytics : Channel Playlist - Combined.
+YouTube Analytics reporting table - Channel Playlist - Combined. YouTube Analytics report: Channel Playlist - Combined.
 
 Table: `playlist_combined_a2`
 
@@ -759,7 +759,7 @@ Table: `playlist_combined_a2`
 
 ### Channel Playlist - Device Type and OS (playlist_device_os_a2)
 
-YouTube Analytics reporting table - Channel Playlist - Device Type and OS. Rapport YouTube Analytics : Channel Playlist - Device Type and OS.
+YouTube Analytics reporting table - Channel Playlist - Device Type and OS. YouTube Analytics report: Channel Playlist - Device Type and OS.
 
 Table: `playlist_device_os_a2`
 
@@ -796,7 +796,7 @@ Table: `playlist_device_os_a2`
 
 ### Channel Playlist - Playback Locations (playlist_playback_location_a2)
 
-YouTube Analytics reporting table - Channel Playlist - Playback Locations. Rapport YouTube Analytics : Channel Playlist - Playback Locations.
+YouTube Analytics reporting table - Channel Playlist - Playback Locations. YouTube Analytics report: Channel Playlist - Playback Locations.
 
 Table: `playlist_playback_location_a2`
 
@@ -833,7 +833,7 @@ Table: `playlist_playback_location_a2`
 
 ### Channel Playlist - Traffic Sources (playlist_traffic_source_a2)
 
-YouTube Analytics reporting table - Channel Playlist - Traffic Sources. Rapport YouTube Analytics : Channel Playlist - Traffic Sources.
+YouTube Analytics reporting table - Channel Playlist - Traffic Sources. YouTube Analytics report: Channel Playlist - Traffic Sources.
 
 Table: `playlist_traffic_source_a2`
 
@@ -870,7 +870,7 @@ Table: `playlist_traffic_source_a2`
 
 ### Channel Playlist - User Activity (playlist_basic_a2)
 
-YouTube Analytics reporting table - Channel Playlist - User Activity. Rapport YouTube Analytics : Channel Playlist - User Activity.
+YouTube Analytics reporting table - Channel Playlist - User Activity. YouTube Analytics report: Channel Playlist - User Activity.
 
 Table: `playlist_basic_a2`
 
@@ -905,7 +905,7 @@ Table: `playlist_basic_a2`
 
 ### Channel Playlist - User Activity by Province (playlist_province_a2)
 
-YouTube Analytics reporting table - Channel Playlist - User Activity by Province. Rapport YouTube Analytics : Channel Playlist - User Activity by Province.
+YouTube Analytics reporting table - Channel Playlist - User Activity by Province. YouTube Analytics report: Channel Playlist - User Activity by Province.
 
 Table: `playlist_province_a2`
 
@@ -941,7 +941,7 @@ Table: `playlist_province_a2`
 
 ### Channel Reach - Basic (channel_reach_basic_a1)
 
-YouTube Analytics reporting table - Channel Reach - Basic. Rapport YouTube Analytics : Channel Reach - Basic.
+YouTube Analytics reporting table - Channel Reach - Basic. YouTube Analytics report: Channel Reach - Basic.
 
 Table: `channel_reach_basic_a1`
 
@@ -967,7 +967,7 @@ Table: `channel_reach_basic_a1`
 
 ### Channel Reach - Combined (channel_reach_combined_a1)
 
-YouTube Analytics reporting table - Channel Reach - Combined. Rapport YouTube Analytics : Channel Reach - Combined.
+YouTube Analytics reporting table - Channel Reach - Combined. YouTube Analytics report: Channel Reach - Combined.
 
 Table: `channel_reach_combined_a1`
 
@@ -997,7 +997,7 @@ Table: `channel_reach_combined_a1`
 
 ### Channel Video - Annotations (channel_annotations_a1)
 
-YouTube Analytics reporting table - Channel Video - Annotations. Rapport YouTube Analytics : Channel Video - Annotations.
+YouTube Analytics reporting table - Channel Video - Annotations. YouTube Analytics report: Channel Video - Annotations.
 
 Table: `channel_annotations_a1`
 
@@ -1033,7 +1033,7 @@ Table: `channel_annotations_a1`
 
 ### Channel Video - Cards (channel_cards_a1)
 
-YouTube Analytics reporting table - Channel Video - Cards. Rapport YouTube Analytics : Channel Video - Cards.
+YouTube Analytics reporting table - Channel Video - Cards. YouTube Analytics report: Channel Video - Cards.
 
 Table: `channel_cards_a1`
 
@@ -1068,7 +1068,7 @@ Table: `channel_cards_a1`
 
 ### Channel Video - Combined (channel_combined_a3)
 
-YouTube Analytics reporting table - Channel Video - Combined. Rapport YouTube Analytics : Channel Video - Combined.
+YouTube Analytics reporting table - Channel Video - Combined. YouTube Analytics report: Channel Video - Combined.
 
 Table: `channel_combined_a3`
 
@@ -1106,7 +1106,7 @@ Table: `channel_combined_a3`
 
 ### Channel Video - Content Sharing by Platform (channel_sharing_service_a1)
 
-YouTube Analytics reporting table - Channel Video - Content Sharing by Platform. Rapport YouTube Analytics : Channel Video - Content Sharing by Platform.
+YouTube Analytics reporting table - Channel Video - Content Sharing by Platform. YouTube Analytics report: Channel Video - Content Sharing by Platform.
 
 Table: `channel_sharing_service_a1`
 
@@ -1135,7 +1135,7 @@ Table: `channel_sharing_service_a1`
 
 ### Channel Video - Device Type and OS (channel_device_os_a3)
 
-YouTube Analytics reporting table - Channel Video - Device Type and OS. Rapport YouTube Analytics : Channel Video - Device Type and OS.
+YouTube Analytics reporting table - Channel Video - Device Type and OS. YouTube Analytics report: Channel Video - Device Type and OS.
 
 Table: `channel_device_os_a3`
 
@@ -1171,7 +1171,7 @@ Table: `channel_device_os_a3`
 
 ### Channel Video - End Screens (channel_end_screens_a1)
 
-YouTube Analytics reporting table - Channel Video - End Screens. Rapport YouTube Analytics : Channel Video - End Screens.
+YouTube Analytics reporting table - Channel Video - End Screens. YouTube Analytics report: Channel Video - End Screens.
 
 Table: `channel_end_screens_a1`
 
@@ -1203,7 +1203,7 @@ Table: `channel_end_screens_a1`
 
 ### Channel Video - Playback Locations (channel_playback_location_a3)
 
-YouTube Analytics reporting table - Channel Video - Playback Locations. Rapport YouTube Analytics : Channel Video - Playback Locations.
+YouTube Analytics reporting table - Channel Video - Playback Locations. YouTube Analytics report: Channel Video - Playback Locations.
 
 Table: `channel_playback_location_a3`
 
@@ -1239,7 +1239,7 @@ Table: `channel_playback_location_a3`
 
 ### Channel Video - Subtitles (channel_subtitles_a3)
 
-YouTube Analytics reporting table - Channel Video - Subtitles. Rapport YouTube Analytics : Channel Video - Subtitles.
+YouTube Analytics reporting table - Channel Video - Subtitles. YouTube Analytics report: Channel Video - Subtitles.
 
 Table: `channel_subtitles_a3`
 
@@ -1275,7 +1275,7 @@ Table: `channel_subtitles_a3`
 
 ### Channel Video - Traffic Sources (channel_traffic_source_a3)
 
-YouTube Analytics reporting table - Channel Video - Traffic Sources. Rapport YouTube Analytics : Channel Video - Traffic Sources.
+YouTube Analytics reporting table - Channel Video - Traffic Sources. YouTube Analytics report: Channel Video - Traffic Sources.
 
 Table: `channel_traffic_source_a3`
 
@@ -1311,7 +1311,7 @@ Table: `channel_traffic_source_a3`
 
 ### Channel Video - User Activity (channel_basic_a3)
 
-YouTube Analytics reporting table - Channel Video - User Activity. Rapport YouTube Analytics : Channel Video - User Activity.
+YouTube Analytics reporting table - Channel Video - User Activity. YouTube Analytics report: Channel Video - User Activity.
 
 Table: `channel_basic_a3`
 
@@ -1351,7 +1351,7 @@ Table: `channel_basic_a3`
 
 ### Channel Video - User Activity by Province (channel_province_a3)
 
-YouTube Analytics reporting table - Channel Video - User Activity by Province. Rapport YouTube Analytics : Channel Video - User Activity by Province.
+YouTube Analytics reporting table - Channel Video - User Activity by Province. YouTube Analytics report: Channel Video - User Activity by Province.
 
 Table: `channel_province_a3`
 
@@ -1392,7 +1392,7 @@ Table: `channel_province_a3`
 
 ### Channel Video - Viewer Demographics (channel_demographics_a1)
 
-YouTube Analytics reporting table - Channel Video - Viewer Demographics. Rapport YouTube Analytics : Channel Video - Viewer Demographics.
+YouTube Analytics reporting table - Channel Video - Viewer Demographics. YouTube Analytics report: Channel Video - Viewer Demographics.
 
 Table: `channel_demographics_a1`
 
@@ -1422,7 +1422,7 @@ Table: `channel_demographics_a1`
 
 ### Content Owner - Ad Rates (content_owner_ad_rates_a1)
 
-YouTube Analytics reporting table - Content Owner - Ad Rates. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner - Ad Rates.
+YouTube Analytics reporting table - Content Owner - Ad Rates. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner - Ad Rates.
 
 Table: `content_owner_ad_rates_a1`
 
@@ -1553,7 +1553,7 @@ Table: `content_owner_ad_revenue_raw_a1`
 
 ### Content Owner - Estimated Asset Revenue (content_owner_asset_estimated_revenue_a1)
 
-YouTube Analytics reporting table - Content Owner - Estimated Asset Revenue. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner - Estimated Asset Revenue.
+YouTube Analytics reporting table - Content Owner - Estimated Asset Revenue. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner - Estimated Asset Revenue.
 
 Table: `content_owner_asset_estimated_revenue_a1`
 
@@ -1587,7 +1587,7 @@ Table: `content_owner_asset_estimated_revenue_a1`
 
 ### Content Owner - Estimated Video Revenue (content_owner_estimated_revenue_a1)
 
-YouTube Analytics reporting table - Content Owner - Estimated Video Revenue. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner - Estimated Video Revenue.
+YouTube Analytics reporting table - Content Owner - Estimated Video Revenue. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner - Estimated Video Revenue.
 
 Table: `content_owner_estimated_revenue_a1`
 
@@ -1655,7 +1655,7 @@ Table: `content_owner_non_music_asset_red_revenue_raw_a1`
 
 ### Content Owner Asset - Annotations (content_owner_asset_annotations_a1)
 
-YouTube Analytics reporting table - Content Owner Asset - Annotations. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Asset - Annotations.
+YouTube Analytics reporting table - Content Owner Asset - Annotations. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Asset - Annotations.
 
 Table: `content_owner_asset_annotations_a1`
 
@@ -1694,7 +1694,7 @@ Table: `content_owner_asset_annotations_a1`
 
 ### Content Owner Asset - Cards (content_owner_asset_cards_a1)
 
-YouTube Analytics reporting table - Content Owner Asset - Cards. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Asset - Cards.
+YouTube Analytics reporting table - Content Owner Asset - Cards. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Asset - Cards.
 
 Table: `content_owner_asset_cards_a1`
 
@@ -1732,7 +1732,7 @@ Table: `content_owner_asset_cards_a1`
 
 ### Content Owner Asset - Combined (content_owner_asset_combined_a3)
 
-YouTube Analytics reporting table - Content Owner Asset - Combined. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Asset - Combined.
+YouTube Analytics reporting table - Content Owner Asset - Combined. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Asset - Combined.
 
 Table: `content_owner_asset_combined_a3`
 
@@ -1781,7 +1781,7 @@ Table: `content_owner_asset_combined_a3`
 
 ### Content Owner Asset - Content Sharing by Platform (content_owner_asset_sharing_service_a1)
 
-YouTube Analytics reporting table - Content Owner Asset - Content Sharing by Platform. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Asset - Content Sharing by Platform.
+YouTube Analytics reporting table - Content Owner Asset - Content Sharing by Platform. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Asset - Content Sharing by Platform.
 
 Table: `content_owner_asset_sharing_service_a1`
 
@@ -1813,7 +1813,7 @@ Table: `content_owner_asset_sharing_service_a1`
 
 ### Content Owner Asset - Device Type and OS (content_owner_asset_device_os_a3)
 
-YouTube Analytics reporting table - Content Owner Asset - Device Type and OS. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Asset - Device Type and OS.
+YouTube Analytics reporting table - Content Owner Asset - Device Type and OS. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Asset - Device Type and OS.
 
 Table: `content_owner_asset_device_os_a3`
 
@@ -1860,7 +1860,7 @@ Table: `content_owner_asset_device_os_a3`
 
 ### Content Owner Asset - End Screens (content_owner_asset_end_screens_a1)
 
-YouTube Analytics reporting table - Content Owner Asset - End Screens. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Asset - End Screens.
+YouTube Analytics reporting table - Content Owner Asset - End Screens. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Asset - End Screens.
 
 Table: `content_owner_asset_end_screens_a1`
 
@@ -1895,7 +1895,7 @@ Table: `content_owner_asset_end_screens_a1`
 
 ### Content Owner Asset - Traffic Sources (content_owner_asset_traffic_source_a3)
 
-YouTube Analytics reporting table - Content Owner Asset - Traffic Sources. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Asset - Traffic Sources.
+YouTube Analytics reporting table - Content Owner Asset - Traffic Sources. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Asset - Traffic Sources.
 
 Table: `content_owner_asset_traffic_source_a3`
 
@@ -1942,7 +1942,7 @@ Table: `content_owner_asset_traffic_source_a3`
 
 ### Content Owner Asset - User Activity (content_owner_asset_basic_a3)
 
-YouTube Analytics reporting table - Content Owner Asset - User Activity. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Asset - User Activity.
+YouTube Analytics reporting table - Content Owner Asset - User Activity. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Asset - User Activity.
 
 Table: `content_owner_asset_basic_a3`
 
@@ -1987,7 +1987,7 @@ Table: `content_owner_asset_basic_a3`
 
 ### Content Owner Asset - User Activity by Province (content_owner_asset_province_a3)
 
-YouTube Analytics reporting table - Content Owner Asset - User Activity by Province. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Asset - User Activity by Province.
+YouTube Analytics reporting table - Content Owner Asset - User Activity by Province. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Asset - User Activity by Province.
 
 Table: `content_owner_asset_province_a3`
 
@@ -2033,7 +2033,7 @@ Table: `content_owner_asset_province_a3`
 
 ### Content Owner Asset - Video Playback Locations (content_owner_asset_playback_location_a3)
 
-YouTube Analytics reporting table - Content Owner Asset - Video Playback Locations. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Asset - Video Playback Locations.
+YouTube Analytics reporting table - Content Owner Asset - Video Playback Locations. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Asset - Video Playback Locations.
 
 Table: `content_owner_asset_playback_location_a3`
 
@@ -2080,7 +2080,7 @@ Table: `content_owner_asset_playback_location_a3`
 
 ### Content Owner Asset - Viewer Demographics (content_owner_asset_demographics_a1)
 
-YouTube Analytics reporting table - Content Owner Asset - Viewer Demographics. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Asset - Viewer Demographics.
+YouTube Analytics reporting table - Content Owner Asset - Viewer Demographics. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Asset - Viewer Demographics.
 
 Table: `content_owner_asset_demographics_a1`
 
@@ -2113,7 +2113,7 @@ Table: `content_owner_asset_demographics_a1`
 
 ### Content Owner Playlist - Combined (content_owner_playlist_combined_a2)
 
-YouTube Analytics reporting table - Content Owner Playlist - Combined. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Playlist - Combined.
+YouTube Analytics reporting table - Content Owner Playlist - Combined. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Playlist - Combined.
 
 Table: `content_owner_playlist_combined_a2`
 
@@ -2152,7 +2152,7 @@ Table: `content_owner_playlist_combined_a2`
 
 ### Content Owner Playlist - Device Type and OS (content_owner_playlist_device_os_a2)
 
-YouTube Analytics reporting table - Content Owner Playlist - Device Type and OS. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Playlist - Device Type and OS.
+YouTube Analytics reporting table - Content Owner Playlist - Device Type and OS. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Playlist - Device Type and OS.
 
 Table: `content_owner_playlist_device_os_a2`
 
@@ -2189,7 +2189,7 @@ Table: `content_owner_playlist_device_os_a2`
 
 ### Content Owner Playlist - Playback Locations (content_owner_playlist_playback_location_a2)
 
-YouTube Analytics reporting table - Content Owner Playlist - Playback Locations. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Playlist - Playback Locations.
+YouTube Analytics reporting table - Content Owner Playlist - Playback Locations. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Playlist - Playback Locations.
 
 Table: `content_owner_playlist_playback_location_a2`
 
@@ -2226,7 +2226,7 @@ Table: `content_owner_playlist_playback_location_a2`
 
 ### Content Owner Playlist - Traffic Sources (content_owner_playlist_traffic_source_a2)
 
-YouTube Analytics reporting table - Content Owner Playlist - Traffic Sources. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Playlist - Traffic Sources.
+YouTube Analytics reporting table - Content Owner Playlist - Traffic Sources. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Playlist - Traffic Sources.
 
 Table: `content_owner_playlist_traffic_source_a2`
 
@@ -2263,7 +2263,7 @@ Table: `content_owner_playlist_traffic_source_a2`
 
 ### Content Owner Playlist - User Activity (content_owner_playlist_basic_a2)
 
-YouTube Analytics reporting table - Content Owner Playlist - User Activity. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Playlist - User Activity.
+YouTube Analytics reporting table - Content Owner Playlist - User Activity. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Playlist - User Activity.
 
 Table: `content_owner_playlist_basic_a2`
 
@@ -2298,7 +2298,7 @@ Table: `content_owner_playlist_basic_a2`
 
 ### Content Owner Playlist - User Activity by Province (content_owner_playlist_province_a2)
 
-YouTube Analytics reporting table - Content Owner Playlist - User Activity by Province. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Playlist - User Activity by Province.
+YouTube Analytics reporting table - Content Owner Playlist - User Activity by Province. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Playlist - User Activity by Province.
 
 Table: `content_owner_playlist_province_a2`
 
@@ -2334,7 +2334,7 @@ Table: `content_owner_playlist_province_a2`
 
 ### Content Owner Reach - Basic (content_owner_reach_basic_a1)
 
-YouTube Analytics reporting table - Content Owner Reach - Basic. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Reach - Basic.
+YouTube Analytics reporting table - Content Owner Reach - Basic. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Reach - Basic.
 
 Table: `content_owner_reach_basic_a1`
 
@@ -2360,7 +2360,7 @@ Table: `content_owner_reach_basic_a1`
 
 ### Content Owner Reach - Combined (content_owner_reach_combined_a1)
 
-YouTube Analytics reporting table - Content Owner Reach - Combined. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Reach - Combined.
+YouTube Analytics reporting table - Content Owner Reach - Combined. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Reach - Combined.
 
 Table: `content_owner_reach_combined_a1`
 
@@ -2390,7 +2390,7 @@ Table: `content_owner_reach_combined_a1`
 
 ### Content Owner Video - Annotations (content_owner_annotations_a1)
 
-YouTube Analytics reporting table - Content Owner Video - Annotations. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Video - Annotations.
+YouTube Analytics reporting table - Content Owner Video - Annotations. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Video - Annotations.
 
 Table: `content_owner_annotations_a1`
 
@@ -2428,7 +2428,7 @@ Table: `content_owner_annotations_a1`
 
 ### Content Owner Video - Cards (content_owner_cards_a1)
 
-YouTube Analytics reporting table - Content Owner Video - Cards. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Video - Cards.
+YouTube Analytics reporting table - Content Owner Video - Cards. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Video - Cards.
 
 Table: `content_owner_cards_a1`
 
@@ -2465,7 +2465,7 @@ Table: `content_owner_cards_a1`
 
 ### Content Owner Video - Combined (content_owner_combined_a3)
 
-YouTube Analytics reporting table - Content Owner Video - Combined. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Video - Combined.
+YouTube Analytics reporting table - Content Owner Video - Combined. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Video - Combined.
 
 Table: `content_owner_combined_a3`
 
@@ -2505,7 +2505,7 @@ Table: `content_owner_combined_a3`
 
 ### Content Owner Video - Content Sharing by Platform (content_owner_sharing_service_a1)
 
-YouTube Analytics reporting table - Content Owner Video - Content Sharing by Platform. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Video - Content Sharing by Platform.
+YouTube Analytics reporting table - Content Owner Video - Content Sharing by Platform. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Video - Content Sharing by Platform.
 
 Table: `content_owner_sharing_service_a1`
 
@@ -2536,7 +2536,7 @@ Table: `content_owner_sharing_service_a1`
 
 ### Content Owner Video - Device Type and OS (content_owner_device_os_a3)
 
-YouTube Analytics reporting table - Content Owner Video - Device Type and OS. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Video - Device Type and OS.
+YouTube Analytics reporting table - Content Owner Video - Device Type and OS. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Video - Device Type and OS.
 
 Table: `content_owner_device_os_a3`
 
@@ -2574,7 +2574,7 @@ Table: `content_owner_device_os_a3`
 
 ### Content Owner Video - End Screens (content_owner_end_screens_a1)
 
-YouTube Analytics reporting table - Content Owner Video - End Screens. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Video - End Screens.
+YouTube Analytics reporting table - Content Owner Video - End Screens. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Video - End Screens.
 
 Table: `content_owner_end_screens_a1`
 
@@ -2608,7 +2608,7 @@ Table: `content_owner_end_screens_a1`
 
 ### Content Owner Video - Playback Locations (content_owner_playback_location_a3)
 
-YouTube Analytics reporting table - Content Owner Video - Playback Locations. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Video - Playback Locations.
+YouTube Analytics reporting table - Content Owner Video - Playback Locations. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Video - Playback Locations.
 
 Table: `content_owner_playback_location_a3`
 
@@ -2646,7 +2646,7 @@ Table: `content_owner_playback_location_a3`
 
 ### Content Owner Video - Subtitles (content_owner_subtitles_a3)
 
-YouTube Analytics reporting table - Content Owner Video - Subtitles. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Video - Subtitles.
+YouTube Analytics reporting table - Content Owner Video - Subtitles. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Video - Subtitles.
 
 Table: `content_owner_subtitles_a3`
 
@@ -2684,7 +2684,7 @@ Table: `content_owner_subtitles_a3`
 
 ### Content Owner Video - Traffic Sources (content_owner_traffic_source_a3)
 
-YouTube Analytics reporting table - Content Owner Video - Traffic Sources. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Video - Traffic Sources.
+YouTube Analytics reporting table - Content Owner Video - Traffic Sources. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Video - Traffic Sources.
 
 Table: `content_owner_traffic_source_a3`
 
@@ -2722,7 +2722,7 @@ Table: `content_owner_traffic_source_a3`
 
 ### Content Owner Video - User Activity (content_owner_basic_a4)
 
-YouTube Analytics reporting table - Content Owner Video - User Activity. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Video - User Activity.
+YouTube Analytics reporting table - Content Owner Video - User Activity. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Video - User Activity.
 
 Table: `content_owner_basic_a4`
 
@@ -2766,7 +2766,7 @@ Table: `content_owner_basic_a4`
 
 ### Content Owner Video - User Activity by Province (content_owner_province_a3)
 
-YouTube Analytics reporting table - Content Owner Video - User Activity by Province. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Video - User Activity by Province.
+YouTube Analytics reporting table - Content Owner Video - User Activity by Province. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Video - User Activity by Province.
 
 Table: `content_owner_province_a3`
 
@@ -2811,7 +2811,7 @@ Table: `content_owner_province_a3`
 
 ### Content Owner Video - Viewer Demographics (content_owner_demographics_a1)
 
-YouTube Analytics reporting table - Content Owner Video - Viewer Demographics. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. Rapport YouTube Analytics : Content Owner Video - Viewer Demographics.
+YouTube Analytics reporting table - Content Owner Video - Viewer Demographics. Requires a Content Owner (set content_owner_id); in Channel mode (content_owner_id empty), this table is not synced. YouTube Analytics report: Content Owner Video - Viewer Demographics.
 
 Table: `content_owner_demographics_a1`
 
@@ -3457,6 +3457,6 @@ YouTube Reporting API data is typically available with a 2–3 day delay. The lo
 
 <summary>Need help?</summary>
 
-For additional assistance, please consult our comprehensive documentation at [https://docs.quanti.io](https://docs.quanti.io/)
+For additional assistance, please consult our comprehensive documentation at [www.quanti.io/learn](https://www.quanti.io/learn)
 
 </details>

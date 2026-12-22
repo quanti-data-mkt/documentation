@@ -607,6 +607,6 @@ X applique des corrections d'attribution tardives sur une fenêtre de 30 jours. 
 
 <summary>Besoin d'aide ?</summary>
 
-Contactez le support QUANTI: à l'adresse support@quanti.io ou consultez notre documentation sur https://docs.quanti.io
+Contactez le support QUANTI: à l'adresse support@quanti.io ou consultez notre documentation sur https://www.quanti.io/learn/fr
 
 </details>

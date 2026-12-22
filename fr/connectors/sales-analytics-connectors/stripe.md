@@ -758,7 +758,7 @@ Table: `usage_record_summaries`
 
 <summary>Besoin d'aide ?</summary>
 
-Contactez le support de QUANTI: à l'adresse [support@quanti.io](mailto:support@quanti.io) ou consultez notre documentation complète sur [https://docs.quanti.io](https://docs.quanti.io/)
+Contactez le support de QUANTI: à l'adresse [support@quanti.io](mailto:support@quanti.io) ou consultez notre documentation complète sur [www.quanti.io/learn/fr](https://www.quanti.io/learn/fr)
 
 Pour les questions propres à l'API de Stripe, reportez-vous à la [documentation officielle de Stripe](https://stripe.com/docs/api)
 

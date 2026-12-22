@@ -96,18 +96,18 @@ Table: `adset_stats_report`
 | `cpc` | FLOAT | Cost per click |
 | `cost_of_advertiser_value_all` | FLOAT | Cost of advertiser value for all metrics |
 | `cost_per_order_all_client_attribution` | FLOAT | Cost per order for all client attribution |
-| `cost_per_order_all_pc_30d_pv_24h` | FLOAT | Cost per order combining 30-day and 24-hour views |
+| `cost_per_order_all_pc_30d_pv_24h` | FLOAT | Cost per order combining 30-day post-click and 24-hour post-view |
 | `cost_per_order_all_pv_24h` | FLOAT | Cost per order for the past 24 hours |
 | `displays` | INTEGER | The number of times your ads have been shown on a screen |
 | `e_cos_all_client_attribution` | FLOAT | Effective cost of sales for all client attribution |
-| `e_cos_all_pc_30d_pv_24h` | FLOAT | Effective cost of sales combining 30-day and 24-hour views |
+| `e_cos_all_pc_30d_pv_24h` | FLOAT | Effective cost of sales combining 30-day post-click and 24-hour post-view |
 | `e_cos_all_pv_24h` | FLOAT | Effective cost of sales for the past 24 hours |
 | `exposed_users` | FLOAT | The number of users exposed to an ad |
 | `overall_competition_win` | FLOAT | The percentage of auctions won in competition |
 | `reach` | FLOAT | Share of potential users who have been served an ad |
 | `revenue_generated_all_client_attribution` | FLOAT | Revenue generated from all client attribution sources |
 | `revenue_generated_all_pc_30d` | FLOAT | Revenue generated from 30-day post-click |
-| `revenue_generated_all_pc_30d_pv_24h` | FLOAT | Revenue combining 30-day and 24-hour views |
+| `revenue_generated_all_pc_30d_pv_24h` | FLOAT | Revenue combining 30-day post-click and 24-hour post-view |
 | `revenue_generated_all_pv_24h` | FLOAT | Revenue generated within the past 24 hours |
 | `roas_all_client_attribution` | FLOAT | Return on ad spend for all client attribution |
 | `sales_all_client_attribution` | FLOAT | Sales attributed to all client channels, including modeled metrics |

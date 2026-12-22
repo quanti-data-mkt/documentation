@@ -46,17 +46,17 @@ Une fois le connecteur créé, ouvrez l'onglet **Reports** et cliquez sur **Add 
 * **Table Type** : sélectionnez le type de votre table :
   * **Fact table** : une table contenant des métriques et des données datées (par exemple des événements, des transactions, des commandes)
   * **Dimension table** : une table composée exclusivement d'attributs descriptifs (par exemple des produits, des clients, des catégories)
-* **Sync Method** : choisissez votre méthode d'insertion. [En savoir plus](https://docs.quanti.io/key-concepts/data-insertion-strategies)
-  * [**INSERT**](https://docs.quanti.io/key-concepts/data-insertion-strategies/insert-mode) : ajoute les nouvelles lignes sans vérifier les doublons (recommandé pour les séries temporelles en ajout seul)
-  * [**REPLACE**](https://docs.quanti.io/key-concepts/data-insertion-strategies/replace-mode-delete-and-insert) : supprime les lignes dans le périmètre de la table et recharge des données fraîches
-  * [**UPSERT**](https://docs.quanti.io/key-concepts/data-insertion-strategies/upsert-mode-update-and-insert) : met à jour les lignes existantes ou en insère de nouvelles d'après une clé primaire, sans supprimer aucune ligne
+* **Sync Method** : choisissez votre méthode d'insertion. [En savoir plus](../../data-management/data-insertion-strategies/README.md)
+  * [**INSERT**](../../data-management/data-insertion-strategies/insert-mode.md) : ajoute les nouvelles lignes sans vérifier les doublons (recommandé pour les séries temporelles en ajout seul)
+  * [**REPLACE**](../../data-management/data-insertion-strategies/replace-mode-delete-and-insert.md) : supprime les lignes dans le périmètre de la table et recharge des données fraîches
+  * [**UPSERT**](../../data-management/data-insertion-strategies/upsert-mode-update-and-insert.md) : met à jour les lignes existantes ou en insère de nouvelles d'après une clé primaire, sans supprimer aucune ligne
 
 {% hint style="info" %}
 Vous pouvez ajouter autant de tables que nécessaire depuis la même base de données : chaque table est configurée indépendamment, avec sa propre méthode de synchronisation et son propre mapping.
 {% endhint %}
 
 {% hint style="info" %}
-Si vous avez du mal à déterminer la configuration la plus adaptée à votre cas, [consultez notre guide](https://docs.quanti.io/key-concepts/data-insertion-strategies/insertion-method-selection-guide).
+Si vous avez du mal à déterminer la configuration la plus adaptée à votre cas, [consultez notre guide](../../data-management/data-insertion-strategies/insertion-method-selection-guide.md).
 {% endhint %}
 {% endstep %}
 
@@ -175,6 +175,6 @@ FLUSH PRIVILEGES;
 
 <summary>Besoin d'aide ?</summary>
 
-Contactez le support QUANTI: à l'adresse support@quanti.io ou consultez notre documentation sur https://docs.quanti.io
+Contactez le support QUANTI: à l'adresse support@quanti.io ou consultez notre documentation sur https://www.quanti.io/learn/fr
 
 </details>

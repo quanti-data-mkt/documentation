@@ -488,8 +488,8 @@ Table: `sales_traffic_by_asin`
 | `mobile_app_session_percentage_b2b` | FLOAT | Pourcentage de sessions d'application mobile contenant au moins une page vue par un client Amazon Business pour un SKU/ASIN donné, par rapport au nombre total de sessions d'application mobile des clients Amazon Business pour l'ensemble des produits. |
 | `session_percentage` | FLOAT | Pourcentage de sessions contenant au moins une page vue pour un SKU/ASIN donné, par rapport au nombre total de sessions pour l'ensemble des produits. |
 | `session_percentage_b2b` | FLOAT | Pourcentage de sessions contenant au moins une page vue par un client Amazon Business pour un SKU/ASIN donné, par rapport au nombre total de sessions des clients Amazon Business pour l'ensemble des produits. |
-| `browser_page_views_percentage` | FLOAT | Pourcentage de vues navigateur reçues par un SKU/ASIN donné, par rapport au nombre total de pages vues mobiles pour l'ensemble des produits. |
-| `browser_page_views_percentage_b2b` | FLOAT | Pourcentage de vues navigateur des clients Amazon Business reçues par un SKU/ASIN donné, par rapport au nombre total de pages vues mobiles des clients Amazon Business pour l'ensemble des produits. |
+| `browser_page_views_percentage` | FLOAT | Part des vues navigateur reçues par un SKU/ASIN donné, par rapport au total des vues de pages navigateur pour tous les produits. |
+| `browser_page_views_percentage_b2b` | FLOAT | Part des vues navigateur des clients Amazon Business reçues par un SKU/ASIN donné, par rapport au total des vues de pages navigateur des clients Amazon Business pour tous les produits. |
 | `mobile_app_page_views_percentage` | FLOAT | Pourcentage de pages vues mobiles reçues par un SKU/ASIN donné, par rapport au nombre total de pages vues mobiles pour l'ensemble des produits. |
 | `mobile_app_page_views_percentage_b2b` | FLOAT | Pourcentage de pages vues mobiles des clients Amazon Business reçues par un SKU/ASIN donné, par rapport au nombre total de pages vues mobiles des clients Amazon Business pour l'ensemble des produits. |
 | `page_views_percentage` | FLOAT | Pourcentage de pages vues reçues par un SKU/ASIN donné, par rapport au nombre total de pages vues pour l'ensemble des produits. |
@@ -516,7 +516,7 @@ Table: `sales_traffic_by_asin`
 | `sessions` | INTEGER | Les sessions sont les visites de vos pages Amazon.com, par application mobile ou navigateur, par n'importe quel utilisateur. |
 | `sessions_b2b` | INTEGER | Les sessions B2B sont les visites de vos pages Amazon.com par des clients Amazon Business via l'application mobile ou le navigateur. |
 | `browser_page_views` | INTEGER | Les pages vues navigateur correspondent au nombre de fois où un utilisateur, quel qu'il soit, a consulté vos pages Amazon.com dans le navigateur sur la période sélectionnée. |
-| `browser_page_views_b2b` | INTEGER | Les pages vues navigateur correspondent au nombre de fois où un client Amazon Business a consulté vos pages Amazon.com dans le navigateur sur la période sélectionnée. |
+| `browser_page_views_b2b` | INTEGER | Les pages vues B2B navigateur correspondent au nombre de fois où un client Amazon Business a consulté vos pages Amazon.com dans le navigateur sur la période sélectionnée. |
 | `mobile_app_page_views` | INTEGER | Les pages vues de l'application mobile correspondent au nombre de fois où un utilisateur a consulté les pages de votre application mobile Amazon.com sur la période sélectionnée. |
 | `mobile_app_page_views_b2b` | INTEGER | Les pages vues B2B de l'application mobile correspondent au nombre de fois où un client Amazon Business a consulté les pages de votre application mobile Amazon.com sur la période sélectionnée. |
 | `page_views` | INTEGER | Les pages vues correspondent au nombre de fois où un utilisateur a visité vos pages Amazon.com via un navigateur ou l'application mobile sur la période choisie. |
@@ -550,7 +550,7 @@ Table: `sales_traffic_by_date`
 | `average_selling_price_currency_code` | STRING | Devise de average_selling_price_amount (ISO 4217). |
 | `average_selling_price_b2b_amount` | FLOAT | Prix moyen des unités vendues aux clients Amazon Business, calculé en divisant orderedProductSalesB2B par unitsOrderedB2B sur la période sélectionnée. |
 | `average_selling_price_b2b_currency_code` | STRING | Devise de average_selling_price_b2b_amount (ISO 4217). |
-| `refund_rate` | FLOAT | Métrique de conversion en pourcentage indiquant combien de commandes ont été remboursées par le vendeur, calculée en divisant unitsOrdered par unitsRefunded sur la période sélectionnée. |
+| `refund_rate` | FLOAT | Taux indiquant la part des commandes remboursées par le vendeur, calculé en divisant unitsRefunded par unitsOrdered sur la période sélectionnée. |
 | `claims_amount_currency_code` | STRING | Devise de claims_amount_amount (ISO 4217). |
 | `shipped_product_sales_currency_code` | STRING | Devise de shipped_product_sales_amount (ISO 4217). |
 | `buy_box_percentage` | FLOAT | Pourcentage de pages vues où la buy box (le lien d'ajout au panier) est apparue sur la page pour permettre aux clients d'ajouter votre produit à leur panier. |

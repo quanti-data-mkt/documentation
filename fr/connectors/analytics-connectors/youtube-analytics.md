@@ -2869,6 +2869,6 @@ Les données de la YouTube Reporting API sont généralement disponibles avec un
 
 <summary>Besoin d'aide ?</summary>
 
-Pour toute aide supplémentaire, consultez notre documentation complète sur [https://docs.quanti.io](https://docs.quanti.io/)
+Pour toute aide supplémentaire, consultez notre documentation complète sur [www.quanti.io/learn/fr](https://www.quanti.io/learn/fr)
 
 </details>
