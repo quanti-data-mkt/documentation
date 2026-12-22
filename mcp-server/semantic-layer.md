@@ -12,7 +12,7 @@ hidden: true
 
 Two fields, on the **Reports** tab of any connected account. They are read by your AI assistant (through the MCP server), not by the pipeline: nothing in your data changes if you leave them empty — but the answers you get do.
 
-### account\_description — What this connected account holds
+### account_description — What this connected account holds
 
 A sentence describing what this particular account brings in: which perimeter, which market, which brand.
 
@@ -24,7 +24,7 @@ Connector → **Reports** tab → _Description_, at the top of the page. It is s
 
 When a project has several accounts of the same connector — two Google Ads accounts, one per country, or three Google Sheets — the assistant has no way to tell them apart without this. Asked for "last month's spend", it picks one, and the figure looks perfectly plausible while being the wrong perimeter. Left empty, the mistake is silent; filled in, it cannot happen.
 
-### account\_purpose — What this account is used for
+### account_purpose — What this account is used for
 
 What the data serves: which decision, which reporting, which team.
 

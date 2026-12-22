@@ -129,7 +129,7 @@
   "connector.webhook-hubspot.product_events": "connectors/analytics-connectors/webhook-hubspot.md#Columns of every table",
   "connector.webhook-hubspot.signingKey": "connectors/analytics-connectors/webhook-hubspot.md#step:Paste the client secret",
   "connector.webhook-hubspot.ticket_events": "connectors/analytics-connectors/webhook-hubspot.md#Columns of every table",
-  "connector.webhook-hubspot.topics": "connectors/analytics-connectors/webhook-hubspot.md#step:Set the target URL in your HubSpot private app",
+  "connector.webhook-hubspot.topics": "connectors/analytics-connectors/webhook-hubspot.md#step:Set the target URL in HubSpot",
   "connector.webhook-shopify": "connectors/analytics-connectors/webhook-shopify.md",
   "connector.webhook-shopify.carts_create": "connectors/analytics-connectors/webhook-shopify.md#Columns of the cart tables",
   "connector.webhook-shopify.carts_update": "connectors/analytics-connectors/webhook-shopify.md#Columns of the cart tables",

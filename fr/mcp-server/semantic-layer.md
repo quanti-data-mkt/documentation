@@ -12,7 +12,7 @@ hidden: true
 
 Deux champs, dans l'onglet **Reports** de tout compte connecté. Ils sont lus par votre assistant IA (par le serveur MCP), pas par le pipeline : rien ne change dans vos données si vous les laissez vides, mais les réponses que vous obtenez, elles, changent.
 
-### account\_description : ce que contient ce compte connecté
+### account_description : ce que contient ce compte connecté
 
 Une phrase qui décrit ce que ce compte précis apporte : quel périmètre, quel marché, quelle marque.
 
@@ -24,7 +24,7 @@ Connecteur → onglet **Reports** → _Description_, en haut de la page. Il est 
 
 Quand un projet compte plusieurs comptes du même connecteur (deux comptes Google Ads, un par pays, ou trois Google Sheets), l'assistant n'a aucun moyen de les distinguer sans ce champ. Si on lui demande « les dépenses du mois dernier », il en choisit un, et le chiffre paraît tout à fait plausible alors qu'il porte sur le mauvais périmètre. Laissé vide, l'erreur est silencieuse ; renseigné, elle ne peut pas se produire.
 
-### account\_purpose : à quoi sert ce compte
+### account_purpose : à quoi sert ce compte
 
 Ce à quoi servent les données : quelle décision, quel reporting, quelle équipe.
 

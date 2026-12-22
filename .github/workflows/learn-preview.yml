@@ -32,6 +32,15 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
 
+      # Nothing is published if a page listed in SUMMARY.md has no public URL,
+      # or if a help key of the app opens on nothing (help_write of the internal
+      # MCP writes straight to main: this is its only guard).
+      - name: Check the page URLs
+        run: python3 scripts/build_page_urls.py --check
+
+      - name: Check the help keys
+        run: python3 scripts/check_help_map.py
+
       # The pages and their images are generated from the GitBook sources:
       # site/public is not versioned, so this step is not optional.
       - name: Convert the GitBook pages
