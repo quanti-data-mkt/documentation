@@ -1,11 +1,10 @@
-name: Learn preview
+name: Learn
 
-# Rebuilds the Starlight prototype and copies it to the preview server,
-# which www.quanti.io/learn reads through the Webflow Cloud relay.
-# The relay itself (site/relay) is deployed by hand with the Webflow CLI.
+# Every push to main rebuilds the documentation and publishes it on
+# www.quanti.io/learn (and preprod.quanti.io/learn: same folder on the server).
 on:
   push:
-    branches: [poc/starlight]
+    branches: [main]
     paths-ignore:
       - 'site/relay/**'
   workflow_dispatch:
@@ -42,6 +41,8 @@ jobs:
         working-directory: site
         env:
           ASTRO_TELEMETRY_DISABLED: 1
+          # Open to search engines (see site/src/routeData.ts)
+          LEARN_INDEXABLE: 1
         run: |
           npm ci
           npm run build

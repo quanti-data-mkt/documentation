@@ -10,7 +10,7 @@ description: 'Follow our setup guide to connect Google Ads Transparency to QUANT
 
 ## Overview
 
-The Google Ads Transparency connector gives you the ads served through Google in the European Economic Area (EEA) and Turkey, as published by Google in the [Google Ads Transparency Center](https://adstransparency.google.com/): advertiser, ad format, serving countries, first and last serving dates, impression ranges and audience selection criteria. Use it to see which competitors advertise on Google, where, since when and with which targeting.
+The Google Ads Transparency connector gives you the ads served through Google in the European Economic Area (EEA), Türkiye and Brazil, as published by Google in the [Google Ads Transparency Center](https://adstransparency.google.com/): advertiser, ad format, serving countries, first and last serving dates, impression ranges and audience selection criteria. Use it to see which competitors advertise on Google, where, since when and with which targeting.
 
 {% hint style="info" %}
 Google Ads Transparency is a **Market Insights** connector: QUANTI loads Google's public dataset once a day for all clients, and your project reads it through views limited to the advertisers you follow. Nothing runs in your project and no data is copied into it.
@@ -110,7 +110,7 @@ Table: `creative_stats`
 
 ## Notes
 
-* **Coverage**: all ads (not only political ones) shown in the EEA and Turkey since March 2023. An advertiser that does not advertise in Europe does not appear.
+* **Coverage**: all ads (not only political ones) shown in the EEA, Türkiye and Brazil since March 1, 2023. An advertiser that does not advertise in these regions does not appear.
 * **Refresh**: QUANTI reloads the full dataset once a day. Serving dates (`first_shown`, `last_shown`) go up to the previous day.
 * **Impressions are published late**: Google publishes impression ranges about 90 days after serving (`times_shown_availability_date`). Use serving dates for recent activity, impressions for older periods.
 * **No history**: the table is replaced on every load and reflects Google's current state.

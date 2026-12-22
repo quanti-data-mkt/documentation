@@ -2,11 +2,11 @@
 
 Ce guide n'est pas publié (absent de `SUMMARY.md`).
 
-`/learn` publie la même documentation que GitBook, en anglais et en français, sur le
-futur site www.quanti.io (dépôt séparé `quanti-data-mkt/website`, 100 % Astro
-statique). Tout est dans `site/`, sur la branche `poc/starlight`.
+`/learn` publie la documentation, en anglais et en français, sur www.quanti.io (le
+reste du site vient du dépôt séparé `quanti-data-mkt/website`, 100 % Astro statique).
+Tout est dans `site/`. Il remplace GitBook : docs.quanti.io redirige vers `/learn`.
 
-- Recette : https://preprod.quanti.io/learn (anglais) et `/learn/fr` (français).
+- Production : https://www.quanti.io/learn (anglais) et `/learn/fr` (français).
 - Adresses : celles de docs.quanti.io, préfixées par `/learn`, **sans barre oblique
   finale** (`trailingSlash: 'never'`).
 
@@ -57,7 +57,7 @@ python3 scripts/fr_sync.py                      # après une modification d'une 
 python3 site/scripts/import_gitbook.py          # toujours : régénère /learn
 ```
 
-Puis commit (sources **et** pages générées) et push sur `poc/starlight`.
+Puis commit (sources **et** pages générées) sur une branche, PR vers `main`.
 
 ## Construire et vérifier en local
 
@@ -93,11 +93,11 @@ Tout est dans `site/src/routeData.ts` (middleware de route Starlight) :
 Choix de langue : de **simples liens EN / FR** (`src/components/LanguageSelect.astro`),
 suivis par les robots (`nofollow` vers une page française non traduite).
 
-🚨 **Indexation fermée** : sans `LEARN_INDEXABLE=1` au build, toutes les pages portent
-`noindex, nofollow`, et nginx ajoute un en-tête `X-Robots-Tag`. Ouvrir = décision de
-Jérôme, puis poser la variable dans la CI et retirer l'en-tête nginx. Prévoir alors
-les redirections 301 depuis docs.quanti.io, `llms.txt`, et le sitemap dans le
-`robots.txt` du site.
+**Indexation ouverte** depuis le 2026-12-22 : la CI build avec `LEARN_INDEXABLE=1`.
+Sans cette variable, toutes les pages portent `noindex, nofollow` (c'est le défaut en
+local). Le sitemap `/learn/sitemap-index.xml` est déclaré dans le `robots.txt` du dépôt
+`website`, et docs.quanti.io redirige en 301 vers les mêmes chemins sous `/learn`
+(nginx du dépôt `website`). Reste à faire : `llms.txt`.
 
 Redirections d'adresses supprimées : `redirects` dans `site/astro.config.mjs` (exemple :
 `piano-analytics-1`). Astro écrit une page de renvoi (meta refresh + canonical), pas
@@ -105,9 +105,10 @@ un vrai 301.
 
 ## Déploiement
 
-- Workflow `.github/workflows/learn-preview.yml`, à chaque push sur `poc/starlight`
-  (~35 s) : import, build, contrôle du nombre de pages, contrôle des liens, rsync vers
-  la VM de recette, vérification que la page répond.
+- Workflow `.github/workflows/learn-preview.yml`, à chaque push sur `main` (~35 s) :
+  import, build, contrôle du nombre de pages, contrôle des liens, rsync vers la VM,
+  vérification que la page répond. Pas d'étape de recette : preprod et production
+  lisent le même dossier.
 - La VM (`51.15.255.24`) n'accepte l'écriture que dans le dossier du site (compte
   `deploy`, `rrsync`), clé dans le secret GitHub `LEARN_DEPLOY_KEY`.
 - `site/relay/` : ancien relais Webflow Cloud, déployé à la main, en voie d'abandon.

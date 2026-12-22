@@ -1,6 +1,14 @@
 {
  "en": [
   {
+   "href": "/learn/ask-ai/semantic-layer",
+   "title": "Semantic Layer",
+   "section": "Ask AI",
+   "description": "Describe each connected account so that your AI assistant picks the right data.",
+   "new": false,
+   "date": "2026-12-18"
+  },
+  {
    "href": "/learn/connect/connectors/google-ads",
    "title": "Google Ads",
    "section": "Connect",
@@ -39,17 +47,17 @@
    "description": "The advanced attribution table is a “conversion” scope table. It records all conversions made and attributes them to the sessions that participated.",
    "new": false,
    "date": "2026-12-17"
-  },
-  {
-   "href": "/learn/track/tag-tracker/tag-setup",
-   "title": "Tag setup",
-   "section": "Track",
-   "description": "Follow our setup guide to interger the QUANTI: tag",
-   "new": false,
-   "date": "2026-12-17"
   }
  ],
  "fr": [
+  {
+   "href": "/learn/fr/ask-ai/semantic-layer",
+   "title": "Semantic Layer",
+   "section": "Ask AI",
+   "description": "Décrivez chaque compte connecté pour que votre assistant IA choisisse les bonnes données.",
+   "new": false,
+   "date": "2026-12-18"
+  },
   {
    "href": "/learn/fr/connect/connectors/google-ads",
    "title": "Google Ads",
@@ -87,14 +95,6 @@
    "title": "advanced_attribution",
    "section": "Track",
    "description": "La table advanced attribution est une table de niveau « conversion ». Elle enregistre toutes les conversions réalisées et les attribue aux sessions qui y ont participé.",
-   "new": false,
-   "date": "2026-12-17"
-  },
-  {
-   "href": "/learn/fr/track/tag-tracker/tag-setup",
-   "title": "Configuration du tag",
-   "section": "Track",
-   "description": "Intégrez le tag QUANTI: en suivant notre guide de configuration",
    "new": false,
    "date": "2026-12-17"
   }
