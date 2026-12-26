@@ -116,12 +116,14 @@ Controls the sending of user-identifiable data for advertising purposes.
 
 ### ad\_storage
 
-Controls the use of data for personalized advertising (e.g., remarketing, audience targeting).
+Controls the use of local storage for advertising purposes (e.g., marketing cookies).
 
 ### ad\_personalization
 
-Controls the use of local storage for advertising purposes (e.g., marketing cookies).
+Controls the use of data for personalized advertising (e.g., remarketing, audience targeting).
 
 ### analytics\_storage
 
 Controls the use of storage for analytics data.
+
+With the server-side Quanti tag, `ad_storage` and `analytics_storage` hold `granted` or `denied`, read from Google Consent Mode when the tag's *Retrieve Consent Mode values* option is checked (the default). `ad_user_data` and `ad_personalization` are filled only when the site sends them as event parameters.
