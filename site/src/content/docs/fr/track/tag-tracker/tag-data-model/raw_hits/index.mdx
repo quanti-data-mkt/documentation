@@ -117,12 +117,14 @@ Contrôle l'envoi de données permettant d'identifier l'utilisateur à des fins 
 
 ### ad\_storage
 
-Contrôle l'utilisation des données pour la publicité personnalisée (par exemple remarketing, ciblage d'audience).
+Contrôle l'utilisation du stockage local à des fins publicitaires (par exemple cookies marketing).
 
 ### ad\_personalization
 
-Contrôle l'utilisation du stockage local à des fins publicitaires (par exemple cookies marketing).
+Contrôle l'utilisation des données pour la publicité personnalisée (par exemple remarketing, ciblage d'audience).
 
 ### analytics\_storage
 
 Contrôle l'utilisation du stockage pour les données d'analyse.
+
+Avec le tag Quanti côté serveur, `ad_storage` et `analytics_storage` valent `granted` ou `denied`, lus dans le Consent Mode de Google quand l'option *Retrieve Consent Mode values* du tag est cochée (c'est le réglage par défaut). `ad_user_data` et `ad_personalization` ne sont remplis que si le site les envoie en paramètres de l'événement.
