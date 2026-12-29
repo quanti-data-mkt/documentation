@@ -900,6 +900,47 @@ In QUANTI, at the **Select pre-built reports** step, click **Add custom report**
 
 > ⚠️ The GA4 API limits custom reports to **9 dimensions maximum**. Not all dimension/metric combinations are compatible — refer to the explorer to verify compatibility before configuring.
 
+#### Filter the custom report
+
+Add the optional **`dimensionFilter`** key to load only part of the data.
+
+**Keep a single value.** This report only loads Chrome sessions:
+
+```json
+{
+  "dimensions": "date,browser",
+  "metrics": "sessions",
+  "dimensionFilter": { "fieldName": "browser", "value": "Chrome" }
+}
+```
+
+**Exclude a combination of values.** This report loads everything except Chrome sessions on an 800x600 screen. Chrome sessions on other resolutions are kept:
+
+```json
+{
+  "dimensions": "date,browser,screenResolution",
+  "metrics": "sessions",
+  "dimensionFilter": {
+    "notExpression": {
+      "andGroup": {
+        "expressions": [
+          { "filter": { "fieldName": "browser", "stringFilter": { "matchType": "EXACT", "value": "Chrome" } } },
+          { "filter": { "fieldName": "screenResolution", "stringFilter": { "matchType": "EXACT", "value": "800x600" } } }
+        ]
+      }
+    }
+  }
+}
+```
+
+* **`notExpression`**: excludes what matches the condition inside it
+* **`andGroup`**: all conditions must match
+* **`orGroup`**: at least one condition must match. To exclude several combinations, put one `andGroup` per combination in an `orGroup`, inside `notExpression`
+
+The syntax is the one of the GA4 API: see the [FilterExpression reference](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/FilterExpression).
+
+The filter applies to the data loaded from then on. **To apply it to dates already loaded**, run a history reload.
+
 #### Map your fields (Schema)
 
 After configuring the query, the **Schema** step lets you define how fields are stored in your data warehouse:
