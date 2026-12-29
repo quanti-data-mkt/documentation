@@ -1,0 +1,7 @@
+{
+ "Aggregation level of the insights report": "Niveau d'agrégation du rapport Insights",
+ "Insights fields to retrieve (e.g. impressions, spend, clicks, actions, ad_id, campaign_name)": "Champs Insights à récupérer (ex. impressions, spend, clicks, actions, ad_id, campaign_name)",
+ "Breakdowns to split the data (e.g. age, gender, country, publisher_platform)": "Breakdowns qui découpent les données (ex. age, gender, country, publisher_platform)",
+ "Action breakdowns for action-based metrics (e.g. action_type, action_destination)": "Action breakdowns des métriques basées sur les actions (ex. action_type, action_destination)",
+ "Attribution windows for actions (e.g. 1d_click, 7d_click, 1d_view)": "Fenêtres d'attribution des actions (ex. 1d_click, 7d_click, 1d_view)"
+}

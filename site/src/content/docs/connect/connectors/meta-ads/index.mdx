@@ -787,11 +787,106 @@ Custom reports let you build your own queries against the [Meta Ads Insights API
 
 To validate field and breakdown combinations before configuring them in QUANTI, use the [Facebook Graph API Explorer](https://developers.facebook.com/docs/graph-api/guides/explorer/): it shows which fields are compatible with which breakdowns and surfaces errors before any data is collected.
 
+
+### JSON format
+
+A custom query is one JSON object, with the keys below.
+
+| Key | Required | Type | Values | Description |
+|---|---|---|---|---|
+| `level` | Yes | string | `account`, `campaign`, `adset`, `ad` | Aggregation level of the insights report |
+| `fields` | Yes | array of string |  | Insights fields to retrieve (e.g. impressions, spend, clicks, actions, ad_id, campaign_name) |
+| `breakdowns` | No | array of string | default: `[]` | Breakdowns to split the data (e.g. age, gender, country, publisher_platform) |
+| `action_breakdowns` | No | array of string | default: `[]` | Action breakdowns for action-based metrics (e.g. action_type, action_destination) |
+| `action_attribution_windows` | No | array of string | default: `[]` | Attribution windows for actions (e.g. 1d_click, 7d_click, 1d_view) |
+
+### Examples
+
+Requests of QUANTI: pre-built reports, which run in production.
+
+**Campaign Conversions** (pre-built report `campaign_conv`)
+
+```json
+{
+  "level": "campaign",
+  "breakdowns": [],
+  "fields": ["account_id", "account_name", "campaign_id", "campaign_name", "account_currency", "actions", "action_values"],
+  "action_attribution_windows": ["1d_view", "7d_click"]
+}
+```
+
+**Ad Stats Age Gender** (pre-built report `ad_stats_age_gender`)
+
+```json
+{
+  "level": "ad",
+  "breakdowns": ["age", "gender"],
+  "action_breakdowns": [],
+  "fields": ["account_id", "account_name", "ad_id", "ad_name", "adset_id", "adset_name", "campaign_id", "campaign_name", "clicks", "impressions", "spend", "reach"],
+  "action_attribution_windows": []
+}
+```
+
+### Values known to work
+
+Values used by the pre-built reports of this connector. Other values may exist in the provider's API: check its documentation before using one.
+
+- `fields`: `account_currency`, `account_id`, `account_name`, `action_values`, `actions`, `ad_id`, `ad_name`, `adset_id`, `adset_name`, `buying_type`, `campaign_id`, `campaign_name`, `clicks`, `conversion_rate_ranking`, `frequency`, `full_view_impressions`, `full_view_reach`, `impressions`, `inline_link_clicks`, `inline_post_engagement`, `objective`, `optimization_goal`, `reach`, `social_spend`, `spend`
+- `breakdowns`: `age`, `country`, `device_platform`, `gender`, `platform_position`, `publisher_platform`, `region`
+- `action_attribution_windows`: `1d_view`, `7d_click`
+
+
+
+### How QUANTI: runs your query
+
+* **Dates are set by QUANTI:.** Each sync asks Meta for one day at a time. Do not add `time_range`, `date_preset` or `time_increment` to the JSON.
+* **Only the five keys above are read.** Any other key is ignored without an error: the query runs, but without it.
+* **Lists become JSON columns.** A field that Meta returns as a list, such as `actions` or `action_values`, is stored as one JSON column.
+* **Testing a query** sends it to Meta for the last 7 days and one row. If Meta refuses it, its error message is shown as is: it names the invalid field or breakdown.
+
+### Meta limits
+
+* **History**: Meta returns at most 37 months of data. With a breakdown, `reach` and the `unique_*` fields are limited to the last 13 months.
+* **`action_breakdowns` needs `actions`**: when you set `action_breakdowns`, add `actions` to `fields`.
+* **Default action breakdown**: without `action_breakdowns`, Meta splits `actions` by `action_type`.
+
+### Common mistakes
+
+A date in the JSON is ignored: the table still holds one row per day, for every day synced.
+
+```json
+{ "level": "campaign", "fields": ["campaign_name", "spend"], "date_preset": "last_30d" }
+```
+
+Remove the key:
+
+```json
+{ "level": "campaign", "fields": ["campaign_name", "spend"] }
+```
+
+An action breakdown without `actions` in the fields:
+
+```json
+{ "level": "ad", "fields": ["ad_id", "spend"], "action_breakdowns": ["action_type"] }
+```
+
+Add `actions`:
+
+```json
+{ "level": "ad", "fields": ["ad_id", "spend", "actions"], "action_breakdowns": ["action_type"] }
+```
+
+Sources:
+
+* [Meta — Ad Account Insights reference](https://developers.facebook.com/docs/marketing-api/reference/ad-account/insights)
+* [Meta — Insights API Limits and Best Practices](https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/best-practices)
+* [Meta — Ads Insights API Metric Availability Updates (October 2025)](https://developers.facebook.com/blog/post/2025/10/16/ads-insights-api-metric-availability-updates/)
+
 ### Building a custom report
 
 In the connector setup, click **Add custom report** and configure:
 
-* **Fields**: metrics and dimensions from the Meta Insights API (e.g. `impressions`, `spend`, `clicks`, `actions`, `conversions`, `reach`, `frequency`, `cpm`, `cpc`, `ctr`…). The full list is available in [Meta's documentation](https://developers.facebook.com/docs/marketing-api/insights/parameters/v21.0#fields).
+* **Fields**: metrics and dimensions from the Meta Insights API (e.g. `impressions`, `spend`, `clicks`, `actions`, `conversions`, `reach`, `frequency`, `cpm`, `cpc`, `ctr`…). The full list is available in [Meta's documentation](https://developers.facebook.com/docs/marketing-api/reference/ad-account/insights).
 * **Breakdowns**: optional additional dimensions to split results by (e.g. `age`, `gender`, `country`, `region`, `device_platform`, `publisher_platform`, `impression_device`, `placement`…). Breakdowns must be compatible with the fields selected — the Graph API Explorer will flag incompatible combinations.
 * **Level**: granularity of the report — `ad`, `adset`, `campaign`, or `account`.
 * **Action attribution windows**: defines the conversion window used to attribute actions to ads. See the section below.

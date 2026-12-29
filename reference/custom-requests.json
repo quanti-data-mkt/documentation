@@ -1,0 +1,753 @@
+{
+ "_source": "connectors repository, origin/main at b742afd",
+ "connectors": {
+  "adobeanalytics": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": [
+     "dimension",
+     "metrics"
+    ],
+    "properties": {
+     "dimension": {
+      "type": "string",
+      "description": "Adobe Analytics dimension (e.g., variables/page, variables/campaign, variables/evar1)"
+     },
+     "metrics": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Adobe Analytics metrics (e.g., metrics/visits, metrics/pageviews, metrics/visitors)"
+     },
+     "filters": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "default": [],
+      "description": "Optional segment filters"
+     }
+    }
+   },
+   "strict": false,
+   "examples": []
+  },
+  "appsflyer": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": [
+     "groupings",
+     "kpis"
+    ],
+    "properties": {
+     "groupings": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "app_id",
+        "pid",
+        "c",
+        "geo",
+        "install_time"
+       ]
+      },
+      "description": "AppsFlyer Master API dimensions (groupings): app_id, pid (media source), c (campaign), geo (country), install_time (install date)"
+     },
+     "kpis": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "installs",
+        "clicks",
+        "impressions",
+        "cost",
+        "revenue",
+        "roi",
+        "arpu_ltv"
+       ]
+      },
+      "description": "AppsFlyer Master API LTV metrics (kpis): installs, clicks, impressions, cost, revenue, roi, arpu_ltv"
+     },
+     "filters": {
+      "type": "object",
+      "default": {},
+      "description": "Optional filters: pid (media source), geo (country ISO code), af_prt (agency), c (campaign)",
+      "properties": {
+       "pid": {
+        "type": "string"
+       },
+       "geo": {
+        "type": "string"
+       },
+       "af_prt": {
+        "type": "string"
+       },
+       "c": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   },
+   "strict": false,
+   "examples": []
+  },
+  "ga4": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": [
+     "dimensions",
+     "metrics"
+    ],
+    "properties": {
+     "dimensions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "GA4 dimensions (e.g. date, sessionSource, city, pagePath)"
+     },
+     "metrics": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "GA4 metrics (e.g. sessions, totalUsers, screenPageViews)"
+     },
+     "dimensionFilter": {
+      "type": "object",
+      "default": {},
+      "description": "Optional filter on dimensions. Short form to keep one value: {\"fieldName\": \"browser\", \"value\": \"Chrome\"}. To exclude or combine conditions, use a GA4 FilterExpression (filter, notExpression, andGroup, orGroup)."
+     }
+    }
+   },
+   "strict": false,
+   "examples": []
+  },
+  "googleads": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": [
+     "report",
+     "fields"
+    ],
+    "properties": {
+     "report": {
+      "type": "string",
+      "description": "Report type (campaign, ad_group, ad, keyword_view, age_range_view, etc.)"
+     },
+     "fields": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Fields to retrieve (e.g. campaign.id, metrics.impressions, segments.date)"
+     },
+     "filters": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "default": [],
+      "description": "GAQL filters (e.g. campaign.status = 'ENABLED')"
+     },
+     "sorts": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "default": [],
+      "description": "Sort orders (e.g. metrics.impressions DESC)"
+     }
+    }
+   },
+   "strict": false,
+   "examples": []
+  },
+  "lengow-catalog": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": [
+     "feedUrl"
+    ],
+    "properties": {
+     "feedUrl": {
+      "type": "string",
+      "description": "Public Lengow feed URL (e.g. https://feeds.lengow.io/3/abc123)"
+     }
+    }
+   },
+   "strict": false,
+   "examples": []
+  },
+  "matomo": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": [
+     "report",
+     "fields"
+    ],
+    "properties": {
+     "report": {
+      "type": "string",
+      "description": "Matomo API method (e.g., VisitsSummary.get, Actions.getPageUrls, DevicesDetection.getType)",
+      "examples": [
+       "VisitsSummary.get",
+       "Actions.getPageUrls",
+       "Referrers.getWebsites"
+      ]
+     },
+     "flat": {
+      "type": "string",
+      "enum": [
+       "0",
+       "1"
+      ],
+      "default": "1",
+      "description": "Flatten hierarchical data (1=yes, 0=no)"
+     },
+     "fields": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Fields to extract from the API response (e.g., nb_visits, nb_uniq_visitors, label)"
+     }
+    }
+   },
+   "strict": false,
+   "examples": []
+  },
+  "meta": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": [
+     "level",
+     "fields"
+    ],
+    "properties": {
+     "level": {
+      "type": "string",
+      "enum": [
+       "account",
+       "campaign",
+       "adset",
+       "ad"
+      ],
+      "description": "Aggregation level of the insights report"
+     },
+     "fields": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Insights fields to retrieve (e.g. impressions, spend, clicks, actions, ad_id, campaign_name)"
+     },
+     "breakdowns": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "default": [],
+      "description": "Breakdowns to split the data (e.g. age, gender, country, publisher_platform)"
+     },
+     "action_breakdowns": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "default": [],
+      "description": "Action breakdowns for action-based metrics (e.g. action_type, action_destination)"
+     },
+     "action_attribution_windows": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "default": [],
+      "description": "Attribution windows for actions (e.g. 1d_click, 7d_click, 1d_view)"
+     }
+    }
+   },
+   "strict": false,
+   "examples": [
+    {
+     "id": "ad_conv",
+     "name": "Ad Conversions",
+     "request": {
+      "level": "ad",
+      "breakdowns": [],
+      "action_breakdowns": [],
+      "fields": [
+       "account_id",
+       "account_name",
+       "campaign_id",
+       "campaign_name",
+       "adset_id",
+       "adset_name",
+       "ad_id",
+       "ad_name",
+       "account_currency",
+       "actions",
+       "action_values"
+      ],
+      "action_attribution_windows": [
+       "1d_view",
+       "7d_click"
+      ]
+     }
+    },
+    {
+     "id": "ad_conv_age_gender",
+     "name": "Ad Conversions Age Gender",
+     "request": {
+      "level": "ad",
+      "breakdowns": [
+       "age",
+       "gender"
+      ],
+      "action_breakdowns": [],
+      "fields": [
+       "account_id",
+       "account_name",
+       "ad_id",
+       "ad_name",
+       "adset_id",
+       "adset_name",
+       "campaign_id",
+       "campaign_name",
+       "account_currency",
+       "actions",
+       "action_values"
+      ],
+      "action_attribution_windows": [
+       "1d_view",
+       "7d_click"
+      ]
+     }
+    },
+    {
+     "id": "ad_conv_country_region",
+     "name": "Ad Conversions Country Region",
+     "request": {
+      "level": "ad",
+      "breakdowns": [
+       "country",
+       "region"
+      ],
+      "action_breakdowns": [],
+      "fields": [
+       "account_id",
+       "account_name",
+       "ad_id",
+       "ad_name",
+       "adset_id",
+       "adset_name",
+       "campaign_id",
+       "campaign_name",
+       "account_currency",
+       "actions",
+       "action_values"
+      ],
+      "action_attribution_windows": [
+       "1d_view",
+       "7d_click"
+      ]
+     }
+    },
+    {
+     "id": "ad_conv_device_platform_placement",
+     "name": "Ad Conversions Device Platform Placement",
+     "request": {
+      "level": "ad",
+      "breakdowns": [
+       "device_platform",
+       "platform_position",
+       "publisher_platform"
+      ],
+      "action_breakdowns": [],
+      "fields": [
+       "account_id",
+       "account_name",
+       "ad_id",
+       "ad_name",
+       "adset_id",
+       "adset_name",
+       "campaign_id",
+       "campaign_name",
+       "account_currency",
+       "actions",
+       "action_values"
+      ],
+      "action_attribution_windows": [
+       "1d_view",
+       "7d_click"
+      ]
+     }
+    },
+    {
+     "id": "ad_stats",
+     "name": "Ad Stats",
+     "request": {
+      "level": "ad",
+      "breakdowns": [],
+      "action_breakdowns": [],
+      "fields": [
+       "account_id",
+       "account_name",
+       "campaign_id",
+       "campaign_name",
+       "adset_id",
+       "adset_name",
+       "ad_id",
+       "ad_name",
+       "account_currency",
+       "impressions",
+       "clicks",
+       "spend",
+       "reach",
+       "buying_type",
+       "conversion_rate_ranking",
+       "frequency",
+       "full_view_impressions",
+       "full_view_reach",
+       "inline_link_clicks",
+       "inline_post_engagement",
+       "objective",
+       "optimization_goal",
+       "social_spend"
+      ],
+      "action_attribution_windows": []
+     }
+    },
+    {
+     "id": "ad_stats_age_gender",
+     "name": "Ad Stats Age Gender",
+     "request": {
+      "level": "ad",
+      "breakdowns": [
+       "age",
+       "gender"
+      ],
+      "action_breakdowns": [],
+      "fields": [
+       "account_id",
+       "account_name",
+       "ad_id",
+       "ad_name",
+       "adset_id",
+       "adset_name",
+       "campaign_id",
+       "campaign_name",
+       "clicks",
+       "impressions",
+       "spend",
+       "reach"
+      ],
+      "action_attribution_windows": []
+     }
+    },
+    {
+     "id": "ad_stats_country_region",
+     "name": "Ad Stats Country Region",
+     "request": {
+      "level": "ad",
+      "breakdowns": [
+       "country",
+       "region"
+      ],
+      "action_breakdowns": [],
+      "fields": [
+       "account_id",
+       "account_name",
+       "ad_id",
+       "ad_name",
+       "adset_id",
+       "adset_name",
+       "campaign_id",
+       "campaign_name",
+       "clicks",
+       "impressions",
+       "spend",
+       "reach"
+      ],
+      "action_attribution_windows": []
+     }
+    },
+    {
+     "id": "ad_stats_device_platform_placement",
+     "name": "Ad Stats Device Platform Placement",
+     "request": {
+      "level": "ad",
+      "breakdowns": [
+       "device_platform",
+       "platform_position",
+       "publisher_platform"
+      ],
+      "action_breakdowns": [],
+      "fields": [
+       "account_id",
+       "account_name",
+       "ad_id",
+       "ad_name",
+       "adset_id",
+       "adset_name",
+       "campaign_id",
+       "campaign_name",
+       "clicks",
+       "impressions",
+       "spend",
+       "reach"
+      ],
+      "action_attribution_windows": []
+     }
+    },
+    {
+     "id": "adset_conv",
+     "name": "Ad Set Conversions",
+     "request": {
+      "level": "adset",
+      "breakdowns": [],
+      "fields": [
+       "account_id",
+       "account_name",
+       "campaign_id",
+       "campaign_name",
+       "adset_id",
+       "adset_name",
+       "account_currency",
+       "actions",
+       "action_values"
+      ],
+      "action_attribution_windows": [
+       "1d_view",
+       "7d_click"
+      ]
+     }
+    },
+    {
+     "id": "adset_stats",
+     "name": "Adset Stats",
+     "request": {
+      "level": "adset",
+      "breakdowns": [],
+      "action_breakdowns": [],
+      "fields": [
+       "account_id",
+       "account_name",
+       "campaign_id",
+       "campaign_name",
+       "adset_id",
+       "adset_name",
+       "account_currency",
+       "impressions",
+       "clicks",
+       "spend",
+       "reach",
+       "buying_type",
+       "conversion_rate_ranking",
+       "frequency",
+       "full_view_impressions",
+       "full_view_reach",
+       "inline_link_clicks",
+       "inline_post_engagement",
+       "objective",
+       "optimization_goal",
+       "social_spend"
+      ],
+      "action_attribution_windows": []
+     }
+    },
+    {
+     "id": "campaign_conv",
+     "name": "Campaign Conversions",
+     "request": {
+      "level": "campaign",
+      "breakdowns": [],
+      "fields": [
+       "account_id",
+       "account_name",
+       "campaign_id",
+       "campaign_name",
+       "account_currency",
+       "actions",
+       "action_values"
+      ],
+      "action_attribution_windows": [
+       "1d_view",
+       "7d_click"
+      ]
+     }
+    },
+    {
+     "id": "campaign_stats",
+     "name": "Campaign Stats",
+     "request": {
+      "level": "campaign",
+      "breakdowns": [],
+      "action_breakdowns": [],
+      "fields": [
+       "account_id",
+       "account_name",
+       "campaign_id",
+       "campaign_name",
+       "account_currency",
+       "impressions",
+       "clicks",
+       "spend",
+       "reach",
+       "buying_type",
+       "conversion_rate_ranking",
+       "frequency",
+       "full_view_impressions",
+       "full_view_reach",
+       "inline_link_clicks",
+       "inline_post_engagement",
+       "objective",
+       "optimization_goal",
+       "social_spend"
+      ],
+      "action_attribution_windows": []
+     }
+    }
+   ]
+  },
+  "piano": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": [
+     "fields"
+    ],
+    "properties": {
+     "fields": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "default": [],
+      "description": "Piano Analytics columns to retrieve — dimensions (e.g. src, page, page_chapter1) and metrics (e.g. m_visits, m_page_loads, m_unique_visitors)"
+     },
+     "sort": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "default": [],
+      "description": "Sort columns (e.g. m_visits). Uses last metric by default if empty."
+     },
+     "filter": {
+      "type": "string",
+      "default": "",
+      "description": "Piano filter expression as JSON string (e.g. {\"$AND\":[{\"src\":{\"$eq\":\"SEO\"}}]})"
+     },
+     "segment": {
+      "type": "string",
+      "default": "",
+      "description": "Piano segment as a single JSON object, not an array: \"segment\": {\"segmentKey\": \"prospects_and_clients_new\"}. Applied to whole visits/visitors. The segment must exist in the Piano workspace and be readable with the account's API key."
+     }
+    }
+   },
+   "strict": false,
+   "examples": []
+  },
+  "piwikpro": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": [
+     "columns"
+    ],
+    "properties": {
+     "columns": {
+      "type": "array",
+      "default": [],
+      "description": "Piwik PRO columns. Each item is { \"column_id\": \"sessions\" } or, with an aggregation/transformation, { \"transformation_id\": \"sum\", \"column_id\": \"revenue\" } / { \"transformation_id\": \"to_date\", \"column_id\": \"timestamp\" }",
+      "items": {
+       "type": "object",
+       "required": [
+        "column_id"
+       ],
+       "properties": {
+        "column_id": {
+         "type": "string"
+        },
+        "transformation_id": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "order_by": {
+      "type": "array",
+      "default": [],
+      "description": "Positional order: [[1, \"desc\"]] sorts by the 2nd column descending"
+     },
+     "filters": {
+      "type": "object",
+      "default": {},
+      "description": "Dimension filter tree (WHERE), e.g. { \"operator\": \"and\", \"conditions\": [ { \"column_id\": \"source_medium\", \"condition\": { \"operator\": \"eq\", \"value\": \"google / cpc\" } } ] }"
+     },
+     "metric_filters": {
+      "type": "object",
+      "default": {},
+      "description": "Metric filter tree (HAVING), same shape as filters but on metrics with numeric operators (eq/neq/gt/gte/lt/lte), e.g. { \"operator\": \"and\", \"conditions\": [ { \"column_id\": \"sessions\", \"condition\": { \"operator\": \"gt\", \"value\": 100 } } ] }"
+     }
+    }
+   },
+   "strict": true,
+   "examples": []
+  },
+  "sa360": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": [
+     "report",
+     "fields"
+    ],
+    "properties": {
+     "report": {
+      "type": "string",
+      "description": "Report type (campaign, ad_group, keyword_view, ad_group_ad, etc.)"
+     },
+     "fields": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Fields to retrieve (e.g. campaign.id, metrics.impressions, segments.date)"
+     },
+     "filters": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "default": [],
+      "description": "SAQL filters (e.g. campaign.status = 'ENABLED')"
+     },
+     "sorts": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "default": [],
+      "description": "Sort orders (e.g. metrics.impressions DESC)"
+     }
+    }
+   },
+   "strict": false,
+   "examples": []
+  }
+ }
+}
