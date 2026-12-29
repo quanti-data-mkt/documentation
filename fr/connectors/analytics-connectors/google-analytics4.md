@@ -900,6 +900,47 @@ Dans QUANTI:, à l'étape **Select pre-built reports**, cliquez sur **Add custom
 
 > ⚠️ L'API GA4 limite les rapports personnalisés à **9 dimensions maximum**. Toutes les combinaisons de dimensions et de métriques ne sont pas compatibles : reportez-vous à l'explorateur pour vérifier la compatibilité avant de configurer.
 
+#### Filtrez le rapport personnalisé
+
+Ajoutez la clé facultative **`dimensionFilter`** pour ne charger qu'une partie des données.
+
+**Gardez une seule valeur.** Ce rapport ne charge que les sessions Chrome :
+
+```json
+{
+  "dimensions": "date,browser",
+  "metrics": "sessions",
+  "dimensionFilter": { "fieldName": "browser", "value": "Chrome" }
+}
+```
+
+**Excluez une combinaison de valeurs.** Ce rapport charge tout, sauf les sessions Chrome sur un écran 800x600. Les sessions Chrome dans les autres résolutions sont conservées :
+
+```json
+{
+  "dimensions": "date,browser,screenResolution",
+  "metrics": "sessions",
+  "dimensionFilter": {
+    "notExpression": {
+      "andGroup": {
+        "expressions": [
+          { "filter": { "fieldName": "browser", "stringFilter": { "matchType": "EXACT", "value": "Chrome" } } },
+          { "filter": { "fieldName": "screenResolution", "stringFilter": { "matchType": "EXACT", "value": "800x600" } } }
+        ]
+      }
+    }
+  }
+}
+```
+
+* **`notExpression`** : exclut ce qui correspond à la condition qu'elle contient
+* **`andGroup`** : toutes les conditions doivent être remplies
+* **`orGroup`** : au moins une condition doit être remplie. Pour exclure plusieurs combinaisons, placez un `andGroup` par combinaison dans un `orGroup`, à l'intérieur de `notExpression`
+
+La syntaxe est celle de l'API GA4 : consultez la [référence FilterExpression](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/FilterExpression).
+
+Le filtre s'applique aux données chargées à partir de ce moment. **Pour l'appliquer aux dates déjà chargées**, lancez un rechargement de l'historique.
+
 #### Mappez vos champs (Schema)
 
 Une fois la requête configurée, l'étape **Schema** vous permet de définir la façon dont les champs sont stockés dans votre data warehouse :
