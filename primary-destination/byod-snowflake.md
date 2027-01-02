@@ -45,14 +45,14 @@ When you open the project, a window shows a **setup script**, complete: your dat
 2. Open a worksheet in Snowsight and paste it.
 3. Run it as is, with the **ACCOUNTADMIN** role.
 
-The script only creates QUANTI:'s user and its two roles, one that loads and one that only reads, and gives them access to the database and warehouse from the form. It looks like this, for a project `P2F89CC8E` with the database `SHOP` and the warehouse `LOAD_WH`:
+The script only creates QUANTI:'s user and its two roles, one that loads and one that only reads, and gives them access to the database and warehouse from the form. It looks like this, for a project `PEXAMPLE1` with the database `SHOP` and the warehouse `LOAD_WH`:
 
 ```sql
 -- Run as ACCOUNTADMIN.
 SET warehouse_name = 'LOAD_WH';
 SET database_name  = 'SHOP';
-SET role_name      = 'QUANTI_P2F89CC8E_ROLE';
-SET user_name      = 'QUANTI_P2F89CC8E_USER';
+SET role_name      = 'QUANTI_PEXAMPLE1_ROLE';
+SET user_name      = 'QUANTI_PEXAMPLE1_USER';
 
 USE ROLE ACCOUNTADMIN;
 
@@ -71,7 +71,7 @@ GRANT USAGE ON WAREHOUSE identifier($warehouse_name) TO ROLE identifier($role_na
 GRANT USAGE, CREATE SCHEMA ON DATABASE identifier($database_name) TO ROLE identifier($role_name);
 
 -- Read-only role for the QUANTI: MCP server (used by your AI assistant): it only reads the schemas QUANTI: creates.
-SET reader_role_name = 'QUANTI_P2F89CC8E_READER';
+SET reader_role_name = 'QUANTI_PEXAMPLE1_READER';
 CREATE ROLE IF NOT EXISTS identifier($reader_role_name);
 GRANT ROLE identifier($reader_role_name) TO USER identifier($user_name);
 GRANT USAGE ON WAREHOUSE identifier($warehouse_name) TO ROLE identifier($reader_role_name);
@@ -113,7 +113,7 @@ On Snowflake, a serverless task in your account groups the hits into **visits** 
 It needs one more privilege, once per project. The **Install code** tab of your webhook shows the command with your role filled in:
 
 ```sql
-GRANT EXECUTE MANAGED TASK, EXECUTE TASK ON ACCOUNT TO ROLE QUANTI_P2F89CC8E_ROLE;
+GRANT EXECUTE MANAGED TASK, EXECUTE TASK ON ACCOUNT TO ROLE QUANTI_PEXAMPLE1_ROLE;
 ```
 
 Run it as ACCOUNTADMIN. Without it, hits are still collected, but no visits are computed. You can also uncomment this line in the setup script before running it.

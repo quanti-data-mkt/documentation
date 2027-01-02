@@ -56,25 +56,25 @@ Votre assistant IA ne lit qu'avec `QUANTI_<ID>_READER` : une table accordée à 
 Donnez un accès en lecture, rien de plus : `USAGE` sur le schéma, `SELECT` sur la table. Exécutez ces lignes en tant qu'ACCOUNTADMIN, ou avec le rôle propriétaire de la table. Pour le connecteur reverse :
 
 ```sql
-GRANT USAGE  ON SCHEMA NEW_DB.PUBLIC        TO ROLE QUANTI_P2F89CC8E_ROLE;
-GRANT SELECT ON TABLE  NEW_DB.PUBLIC.ADOBE1 TO ROLE QUANTI_P2F89CC8E_ROLE;
+GRANT USAGE  ON SCHEMA NEW_DB.PUBLIC        TO ROLE QUANTI_PEXAMPLE1_ROLE;
+GRANT SELECT ON TABLE  NEW_DB.PUBLIC.ADOBE1 TO ROLE QUANTI_PEXAMPLE1_ROLE;
 ```
 
 Pour votre assistant IA, les mêmes lignes avec le rôle en lecture seule :
 
 ```sql
-GRANT USAGE  ON SCHEMA NEW_DB.PUBLIC        TO ROLE QUANTI_P2F89CC8E_READER;
-GRANT SELECT ON TABLE  NEW_DB.PUBLIC.ADOBE1 TO ROLE QUANTI_P2F89CC8E_READER;
+GRANT USAGE  ON SCHEMA NEW_DB.PUBLIC        TO ROLE QUANTI_PEXAMPLE1_READER;
+GRANT SELECT ON TABLE  NEW_DB.PUBLIC.ADOBE1 TO ROLE QUANTI_PEXAMPLE1_READER;
 ```
 
 Pour toutes les tables d'un schéma, y compris celles que vous créerez plus tard (remplacez `_ROLE` par `_READER` pour votre assistant IA) :
 
 ```sql
-GRANT USAGE  ON SCHEMA NEW_DB.PUBLIC                    TO ROLE QUANTI_P2F89CC8E_ROLE;
-GRANT SELECT ON ALL TABLES    IN SCHEMA NEW_DB.PUBLIC   TO ROLE QUANTI_P2F89CC8E_ROLE;
-GRANT SELECT ON FUTURE TABLES IN SCHEMA NEW_DB.PUBLIC   TO ROLE QUANTI_P2F89CC8E_ROLE;
-GRANT SELECT ON ALL VIEWS     IN SCHEMA NEW_DB.PUBLIC   TO ROLE QUANTI_P2F89CC8E_ROLE;
-GRANT SELECT ON FUTURE VIEWS  IN SCHEMA NEW_DB.PUBLIC   TO ROLE QUANTI_P2F89CC8E_ROLE;
+GRANT USAGE  ON SCHEMA NEW_DB.PUBLIC                    TO ROLE QUANTI_PEXAMPLE1_ROLE;
+GRANT SELECT ON ALL TABLES    IN SCHEMA NEW_DB.PUBLIC   TO ROLE QUANTI_PEXAMPLE1_ROLE;
+GRANT SELECT ON FUTURE TABLES IN SCHEMA NEW_DB.PUBLIC   TO ROLE QUANTI_PEXAMPLE1_ROLE;
+GRANT SELECT ON ALL VIEWS     IN SCHEMA NEW_DB.PUBLIC   TO ROLE QUANTI_PEXAMPLE1_ROLE;
+GRANT SELECT ON FUTURE VIEWS  IN SCHEMA NEW_DB.PUBLIC   TO ROLE QUANTI_PEXAMPLE1_ROLE;
 ```
 
 Dans Snowsight, vous pouvez aussi ouvrir la table sous **Catalog » Explorer**, puis, dans **Privileges**, sélectionner **+ Privilege**, choisir le rôle de QUANTI: et le privilège `SELECT` ; le schéma a tout de même besoin de `USAGE`.
@@ -92,15 +92,15 @@ N'accordez jamais `OWNERSHIP` ni de privilèges d'écriture sur vos tables : QUA
 Pour le couper immédiatement, de façon réversible :
 
 ```sql
-ALTER USER QUANTI_P2F89CC8E_USER SET DISABLED = TRUE;
+ALTER USER QUANTI_PEXAMPLE1_USER SET DISABLED = TRUE;
 ```
 
 Quand vous supprimez le projet dans QUANTI:, son utilisateur et son rôle restent dans votre compte. Retirez-les vous-même :
 
 ```sql
-DROP USER IF EXISTS QUANTI_P2F89CC8E_USER;
-DROP ROLE IF EXISTS QUANTI_P2F89CC8E_ROLE;
-DROP ROLE IF EXISTS QUANTI_P2F89CC8E_READER;
+DROP USER IF EXISTS QUANTI_PEXAMPLE1_USER;
+DROP ROLE IF EXISTS QUANTI_PEXAMPLE1_ROLE;
+DROP ROLE IF EXISTS QUANTI_PEXAMPLE1_READER;
 ```
 
 Les schémas que QUANTI: a créés restent dans votre base de données, avec vos données : ne les supprimez que si vous n'en avez plus besoin.

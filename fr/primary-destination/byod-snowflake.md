@@ -45,14 +45,14 @@ Quand vous ouvrez le projet, une fenêtre affiche un **script d'installation** c
 2. Ouvrez une feuille de calcul (worksheet) dans Snowsight et collez-y le script.
 3. Exécutez-le tel quel, avec le rôle **ACCOUNTADMIN**.
 
-Le script crée uniquement l'utilisateur de QUANTI: et ses deux rôles, l'un qui charge et l'autre qui ne fait que lire, et leur donne accès à la base de données et au warehouse du formulaire. Voici à quoi il ressemble, pour un projet `P2F89CC8E` avec la base de données `SHOP` et le warehouse `LOAD_WH` :
+Le script crée uniquement l'utilisateur de QUANTI: et ses deux rôles, l'un qui charge et l'autre qui ne fait que lire, et leur donne accès à la base de données et au warehouse du formulaire. Voici à quoi il ressemble, pour un projet `PEXAMPLE1` avec la base de données `SHOP` et le warehouse `LOAD_WH` :
 
 ```sql
 -- Run as ACCOUNTADMIN.
 SET warehouse_name = 'LOAD_WH';
 SET database_name  = 'SHOP';
-SET role_name      = 'QUANTI_P2F89CC8E_ROLE';
-SET user_name      = 'QUANTI_P2F89CC8E_USER';
+SET role_name      = 'QUANTI_PEXAMPLE1_ROLE';
+SET user_name      = 'QUANTI_PEXAMPLE1_USER';
 
 USE ROLE ACCOUNTADMIN;
 
@@ -71,7 +71,7 @@ GRANT USAGE ON WAREHOUSE identifier($warehouse_name) TO ROLE identifier($role_na
 GRANT USAGE, CREATE SCHEMA ON DATABASE identifier($database_name) TO ROLE identifier($role_name);
 
 -- Read-only role for the QUANTI: MCP server (used by your AI assistant): it only reads the schemas QUANTI: creates.
-SET reader_role_name = 'QUANTI_P2F89CC8E_READER';
+SET reader_role_name = 'QUANTI_PEXAMPLE1_READER';
 CREATE ROLE IF NOT EXISTS identifier($reader_role_name);
 GRANT ROLE identifier($reader_role_name) TO USER identifier($user_name);
 GRANT USAGE ON WAREHOUSE identifier($warehouse_name) TO ROLE identifier($reader_role_name);
@@ -113,7 +113,7 @@ Sur Snowflake, une tâche serverless de votre compte regroupe les hits en **visi
 Elle a besoin d'un privilège supplémentaire, une fois par projet. L'onglet **Install code** de votre webhook affiche la commande, avec votre rôle déjà renseigné :
 
 ```sql
-GRANT EXECUTE MANAGED TASK, EXECUTE TASK ON ACCOUNT TO ROLE QUANTI_P2F89CC8E_ROLE;
+GRANT EXECUTE MANAGED TASK, EXECUTE TASK ON ACCOUNT TO ROLE QUANTI_PEXAMPLE1_ROLE;
 ```
 
 Exécutez-la en tant qu'ACCOUNTADMIN. Sans elle, les hits sont toujours collectés, mais aucune visite n'est calculée. Vous pouvez aussi décommenter cette ligne dans le script d'installation avant de l'exécuter.
